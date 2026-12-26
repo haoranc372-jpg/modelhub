@@ -66,5 +66,16 @@ window.SITE_CONFIG = {
       html: ""
     },
     contact: "haoranc372@gmail.com"
+  },
+  // 全网真实评论区（基于 GitHub Discussions / Giscus，免费免后端）
+  comments: {
+    enabled: true,
+    repo: "haoranc372-jpg/modelhub",
+    repoId: "R_kgDOWipJrA",
+    category: "General",
+    categoryId: "DIC_kwDOWipJrM4DObPa",
+    theme: "transparent_dark",
+    lang: "zh-CN",
+    discussionsUrl: "https://github.com/haoranc372-jpg/modelhub/discussions"
   }
 };

@@ -667,3 +667,11 @@ textarea { resize: vertical; line-height: 1.6; }
   .discuss-stage { grid-template-columns: 1fr; }
   .discuss-rail { position: static; }
 }
+
+/* Giscus Live Discussions */
+.giscus-panel { margin-top: 18px; }
+.giscus-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.giscus-note { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.giscus-link { font-size: 12.5px; color: var(--brand-2); white-space: nowrap; }
+.giscus-link:hover { color: var(--text); text-decoration: underline; }
+.giscus-host { min-height: 120px; }

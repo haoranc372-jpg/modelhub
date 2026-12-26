@@ -341,10 +341,12 @@
     }
     app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / <a href="#/cat/' + c.id + '">' + esc(c.name) + '</a> / ' + esc(t.name) + '</div><div class="detail-grid"><div>' + mainBlocks +
       '<div class="panel" style="padding:0;overflow:hidden"><div class="replies-head" style="display:flex;justify-content:space-between;align-items:center"><span>相关讨论（' + relPosts.length + '）</span><a href="#/forum" style="color:var(--brand-2)">全部讨论 →</a></div>' +
-      (relPosts.length ? relPosts.map(topicRow).join("") : '<div class="empty">暂无关于 ' + esc(t.name) + ' 的讨论，<a href="javascript:void(0)" data-post-tool="' + esc(isLlm ? t.vendorKey : t.id) + '" style="color:var(--brand-2)">发起第一篇</a>。</div>') + '</div></div>' +
+      (relPosts.length ? relPosts.map(topicRow).join("") : '<div class="empty">暂无关于 ' + esc(t.name) + ' 的讨论，<a href="javascript:void(0)" data-post-tool="' + esc(isLlm ? t.vendorKey : t.id) + '" style="color:var(--brand-2)">发起第一篇</a>。</div>') + '</div>' +
+      giscusPanelHtml("tool-" + t.id + " · " + t.name, "发表关于 " + t.name + " 的实测评价，全网访客可见") + '</div>' +
       '<aside class="side-stack">' + adSide() + '<div class="panel"><h2>' + (isLlm ? "其他厂商代表版本" : "同类工具") + '</h2><div class="mini-list">' + sideList.map(function (s) {
         return '<a class="mini-item" href="#/tool/' + esc(s.id) + '">' + logo(s, "sm") + '<div><b>' + esc(s.name) + '</b><small>' + esc(s.modelId || s.desc) + '</small></div></a>';
       }).join("") + '</div></div></aside></div></div>';
+    mountGiscus("tool-" + t.id + " · " + t.name);
   }
 
   function modelsContentHtml() {
@@ -489,17 +491,52 @@
     var name = (document.getElementById("stName").value || "").trim() || "示例工具名称", maker = (document.getElementById("stMaker").value || "").trim() || "开发团队", desc = (document.getElementById("stDesc").value || "").trim() || "一句话介绍这个工具的核心用途。", region = document.getElementById("stRegion").value || "国产", price = document.getElementById("stPrice").value || "freemium";
     box.innerHTML = '<div class="tool-card" style="pointer-events:none"><div class="tool-top"><span class="logo-tile fallback" style="background:' + colorOf(name) + '">' + esc(name.charAt(0)) + '</span><div style="min-width:0;flex:1"><h3 class="tool-name">' + esc(name) + '</h3><div class="tool-maker">' + esc(maker) + '</div></div></div><p class="tool-desc">' + esc(desc) + '</p><div class="tool-foot">' + priceChip(price) + '<span class="chip">' + esc(region) + '</span></div></div>';
   }
+  function giscusPanelHtml(term, subtitle) {
+    var c = cfg.comments;
+    if (!c || !c.enabled) return "";
+    var discUrl = c.discussionsUrl || ("https://github.com/" + c.repo + "/discussions");
+    return '<section class="panel giscus-panel"><div class="giscus-head"><div><h2 style="margin:0">实时全网讨论区</h2><p class="giscus-note">' + esc(subtitle || "所有访客可见 · 使用 GitHub 账号即可评论与点赞") + '</p></div><a class="giscus-link" href="' + esc(discUrl) + '" target="_blank" rel="noopener noreferrer">在 GitHub Discussions 查看 ↗</a></div><div id="giscusHost" class="giscus-host" data-giscus-term="' + esc(term) + '"></div></section>';
+  }
+  function mountGiscus(term) {
+    var c = cfg.comments, host = document.getElementById("giscusHost");
+    if (!c || !c.enabled || !host) return;
+    if (location.protocol === "file:") {
+      host.innerHTML = '<div class="empty">本地预览（file://）暂无法加载 GitHub 实时评论，请访问 <a href="https://haoranc372-jpg.github.io/modelhub/" target="_blank" rel="noopener noreferrer" style="color:var(--brand-2)">线上站点</a> 使用全网评论功能。</div>';
+      return;
+    }
+    host.innerHTML = "";
+    var s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.setAttribute("data-repo", c.repo);
+    s.setAttribute("data-repo-id", c.repoId);
+    s.setAttribute("data-category", c.category);
+    s.setAttribute("data-category-id", c.categoryId);
+    s.setAttribute("data-mapping", "specific");
+    s.setAttribute("data-term", term);
+    s.setAttribute("data-strict", "0");
+    s.setAttribute("data-reactions-enabled", "1");
+    s.setAttribute("data-emit-metadata", "0");
+    s.setAttribute("data-input-position", "top");
+    s.setAttribute("data-theme", c.theme || "transparent_dark");
+    s.setAttribute("data-lang", c.lang || "zh-CN");
+    s.setAttribute("crossorigin", "anonymous");
+    s.async = true;
+    host.appendChild(s);
+  }
   function renderForum() {
     var list = posts.filter(function (p) { return ui.node === "all" || p.node === ui.node; }).slice().sort(function (a, b) {
       return ui.forumSort === "hot" ? (((b.likes || 0) + (b.replies || []).length * 3) - ((a.likes || 0) + (a.replies || []).length * 3)) : (b.createdAt - a.createdAt);
     });
-    app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / 讨论区</div><div class="detail-grid"><div><div class="section-head" style="margin-bottom:14px"><h2>社区讨论<small>' + list.length + ' 篇</small></h2><div style="display:flex;gap:6px"><button type="button" class="tab' + (ui.forumSort === "latest" ? " active" : "") + '" data-fsort="latest">最新</button><button type="button" class="tab' + (ui.forumSort === "hot" ? " active" : "") + '" data-fsort="hot">最热</button></div></div><div class="tabs">' + cfg.nodes.map(function (n) { return '<button type="button" class="tab' + (ui.node === n.id ? " active" : "") + '" data-node="' + n.id + '">' + esc(n.name) + '</button>'; }).join("") + '</div>' + (list.length ? '<div class="topic-list">' + list.map(topicRow).join("") + '</div>' : '<div class="panel empty">该节点下暂无讨论。</div>') + '</div><aside class="side-stack"><div class="panel"><h2>参与讨论</h2><p style="font-size:13px">分享真实官方模型版本实测、MCP 配置或避坑经验。</p><button type="button" class="btn btn-primary" style="width:100%" data-open-post>发布新话题</button></div>' + adSide() + '</aside></div></div>';
+    var discNewUrl = (cfg.comments && cfg.comments.discussionsUrl ? cfg.comments.discussionsUrl : "https://github.com/haoranc372-jpg/modelhub/discussions") + "/new?category=general";
+    app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / 讨论区</div><div class="detail-grid"><div><div class="section-head" style="margin-bottom:14px"><h2>社区讨论<small>' + list.length + ' 篇</small></h2><div style="display:flex;gap:6px"><button type="button" class="tab' + (ui.forumSort === "latest" ? " active" : "") + '" data-fsort="latest">最新</button><button type="button" class="tab' + (ui.forumSort === "hot" ? " active" : "") + '" data-fsort="hot">最热</button></div></div><div class="tabs">' + cfg.nodes.map(function (n) { return '<button type="button" class="tab' + (ui.node === n.id ? " active" : "") + '" data-node="' + n.id + '">' + esc(n.name) + '</button>'; }).join("") + '</div>' + (list.length ? '<div class="topic-list">' + list.map(topicRow).join("") + '</div>' : '<div class="panel empty">该节点下暂无讨论。</div>') + '</div><aside class="side-stack"><div class="panel"><h2>参与讨论</h2><p style="font-size:13px">分享真实官方模型版本实测、MCP 配置或避坑经验。</p><button type="button" class="btn btn-primary" style="width:100%" data-open-post>发布新话题</button><a class="btn btn-ghost" style="width:100%;margin-top:8px" href="' + esc(discNewUrl) + '" target="_blank" rel="noopener noreferrer">发起全网公开新帖 ↗</a></div>' + adSide() + '</aside></div></div>';
   }
   function renderThread(id) {
     var p = posts.find(function (x) { return x.id === id; });
     if (!p) { app.innerHTML = '<div class="wrap"><div class="page-head"><h1>未找到该话题</h1><p><a href="#/forum" style="color:var(--brand-2)">返回讨论区 →</a></p></div></div>'; return; }
-    var liked = !!likes[p.id], rs = p.replies || [];
-    app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / <a href="#/forum">讨论区</a> / ' + esc(nodeName(p.node)) + '</div><div class="detail-grid"><div><article class="panel thread"><h1>' + esc(p.title) + '</h1><div class="thread-meta"><span class="avatar sm" style="background:' + colorOf(p.author) + '">' + esc((p.author || "匿").charAt(0)) + '</span><b>' + esc(p.author) + '</b><span>·</span><span>' + ago(p.createdAt) + '</span><span>·</span><span>' + (p.views || 0) + ' 次浏览</span><span class="node" style="margin-left:auto">' + esc(nodeName(p.node)) + '</span></div><div class="thread-body">' + esc(p.body) + '</div><div class="thread-actions"><button type="button" class="btn btn-ghost btn-sm like-btn' + (liked ? " on" : "") + '" data-like="' + p.id + '">赞同 · ' + (p.likes || 0) + '</button></div></article><section class="panel replies"><div class="replies-head">' + rs.length + ' 条回复</div>' + (rs.length ? rs.map(function (r) { return '<div class="reply"><span class="avatar sm" style="background:' + colorOf(r.author) + '">' + esc((r.author || "匿").charAt(0)) + '</span><div class="reply-body"><div class="reply-meta"><b>' + esc(r.author) + '</b>' + ago(r.t) + '</div><p class="reply-text">' + esc(r.text) + '</p></div></div>'; }).join("") : '<div class="empty">还没有回复，来写下第一条吧。</div>') + '<form class="reply-form" id="replyForm" data-topic="' + p.id + '"><input id="rfAuthor" maxlength="20" placeholder="昵称（选填，默认匿名用户）"><textarea id="rfText" rows="3" maxlength="1000" required placeholder="写下你的观点或实测补充..."></textarea><div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" type="submit">提交回复</button></div></form></section></div><aside class="side-stack">' + adSide() + '</aside></div></div>';
+    var liked = !!likes[p.id], rs = p.replies || [], term = "topic-" + p.id + " · " + p.title;
+    var localReplyHtml = location.protocol === "file:" ? '<form class="reply-form" id="replyForm" data-topic="' + p.id + '"><input id="rfAuthor" maxlength="20" placeholder="昵称（选填，默认匿名用户）"><textarea id="rfText" rows="3" maxlength="1000" required placeholder="写下你的观点或实测补充..."></textarea><div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" type="submit">提交回复</button></div></form>' : "";
+    app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / <a href="#/forum">讨论区</a> / ' + esc(nodeName(p.node)) + '</div><div class="detail-grid"><div><article class="panel thread"><h1>' + esc(p.title) + '</h1><div class="thread-meta"><span class="avatar sm" style="background:' + colorOf(p.author) + '">' + esc((p.author || "匿").charAt(0)) + '</span><b>' + esc(p.author) + '</b><span>·</span><span>' + ago(p.createdAt) + '</span><span>·</span><span>' + (p.views || 0) + ' 次浏览</span><span class="node" style="margin-left:auto">' + esc(nodeName(p.node)) + '</span></div><div class="thread-body">' + esc(p.body) + '</div><div class="thread-actions"><button type="button" class="btn btn-ghost btn-sm like-btn' + (liked ? " on" : "") + '" data-like="' + p.id + '">赞同 · ' + (p.likes || 0) + '</button></div></article><section class="panel replies"><div class="replies-head">' + rs.length + ' 条精选回复</div>' + (rs.length ? rs.map(function (r) { return '<div class="reply"><span class="avatar sm" style="background:' + colorOf(r.author) + '">' + esc((r.author || "匿").charAt(0)) + '</span><div class="reply-body"><div class="reply-meta"><b>' + esc(r.author) + '</b>' + ago(r.t) + '</div><p class="reply-text">' + esc(r.text) + '</p></div></div>'; }).join("") : '<div class="empty">暂无精选回复，欢迎在下方全网讨论区率先发言。</div>') + localReplyHtml + '</section>' + giscusPanelHtml(term, "所有访客可见 · 使用 GitHub 账号即可直接评论与互动") + '</div><aside class="side-stack">' + adSide() + '</aside></div></div>';
+    mountGiscus(term);
   }
   function renderAds() {
     app.innerHTML = '<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="crumb"><a href="#/">首页</a> / 广告投放</div><div class="page-head" style="padding-top:4px"><h1>广告投放与商务合作</h1><p>面向大模型开发者、AI 编程用户与工具重度爱好者。</p></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="panel"><h2>1. 双横幅精选位</h2><p>位于首页核心模型与多模态创作分区之间，支持定制背景、Banner 图片或 Google AdSense。</p></div><div class="panel"><h2>2. 工具网格原生位</h2><p>以工具卡片样式嵌入首页分类网格，与内容自然融合。</p></div><div class="panel"><h2>3. 侧边栏展示位</h2><p>覆盖首页快捷栏、全部模型版本/工具详情页与社区讨论页右侧。</p></div></div><div class="panel" style="margin-top:20px"><h2>配置方式与联系方式</h2><p>所有广告位集中定义在 <code>js/config.js</code> 的 <code>ads</code> 字段中，支持直接替换图片或粘贴 AdSense 代码；商务邮箱：<strong><a href="mailto:' + esc(cfg.ads.contact) + '">' + esc(cfg.ads.contact) + '</a></strong></p></div></div>';
