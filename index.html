@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模界 · AI 大模型与插件导航社区</title>
+  <meta name="description" content="收录国内外主流 AI 大模型、AI 编程工具、MCP Server 与浏览器插件，附真实用户讨论。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#/">
+        <span class="logo-mark">模</span>
+        <span class="logo-name">模界</span>
+      </a>
+      <nav class="topnav" id="topNav">
+        <a href="#/" data-nav="home">模型讨论</a>
+        <a href="#/models" data-nav="models">最新模型</a>
+        <a href="#/plugins" data-nav="plugins">插件与开源</a>
+        <a href="#/compare" data-nav="compare">模型对比</a>
+      </nav>
+      <form class="top-search" id="topSearchForm" role="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="topSearchInput" type="search" placeholder="搜索工具、模型或讨论" autocomplete="off" />
+        <kbd class="kbd-hint">/</kbd>
+      </form>
+      <a class="btn btn-ghost btn-sm" href="#/submit" data-nav="submit">提交工具</a>
+      <button class="btn btn-primary btn-sm" id="newPostBtn" type="button">发帖</button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <div id="app" class="app"></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-mark">模</span><span class="logo-name">模界</span></div>
+        <p>面向开发者的国内外 AI 大模型、MCP Server 与效率插件导航社区。本地零依赖运行，数据透明可控。</p>
+      </div>
+      <div class="footer-col">
+        <h4>探索导航</h4>
+        <a href="#/">模型讨论首页</a>
+        <a href="#/models">最新官方模型</a>
+        <a href="#/plugins">插件与开源库</a>
+        <a href="#/compare">官方版本对比器</a>
+      </div>
+      <div class="footer-col">
+        <h4>社区与合作</h4>
+        <a href="#/forum">社区讨论区</a>
+        <a href="#/submit">提交新工具</a>
+        <a href="#/ads">广告投放说明</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 模界 ModelHub · 纯前端静态社区架构，支持 GitHub Pages 免费部署</div>
+  </footer>
+
+  <div class="modal" id="postModal" aria-hidden="true">
+    <div class="modal-mask" data-close></div>
+    <form class="modal-box" id="postForm">
+      <div class="modal-head"><h3>发布新话题</h3><button type="button" class="icon-btn" data-close aria-label="关闭">&times;</button></div>
+      <input id="pfTitle" maxlength="80" required placeholder="标题：一句话说清楚你想讨论什么" />
+      <div class="row2"><select id="pfNode"></select><input id="pfAuthor" maxlength="20" placeholder="昵称（选填）" /></div>
+      <textarea id="pfBody" rows="7" maxlength="4000" required placeholder="正文：实测体验、问题描述、配置方法……"></textarea>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" type="submit">发布</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/official-models.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/posts-cn-global.js"></script>
+  <script src="./js/data-extra.js"></script>
+  <script src="./js/live-sync.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
