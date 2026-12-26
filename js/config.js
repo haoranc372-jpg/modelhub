@@ -65,6 +65,6 @@ window.SITE_CONFIG = {
       image: "",
       html: ""
     },
-    contact: "ads@example.com"
+    contact: "haoranc372@gmail.com"
   }
 };
