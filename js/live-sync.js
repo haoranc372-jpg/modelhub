@@ -1,5 +1,5 @@
 (function () {
-  var CACHE_KEY = "mj_live_cache_v2";
+  var CACHE_KEY = "mj_live_cache_v3";
   var TTL = 10 * 60 * 1000;
   var VENDORS = {
     deepseek:         { cat: "llm-cn",     maker: "DeepSeek",      region: "国产", logo: "deepseek", url: "https://www.deepseek.com" },
@@ -14,11 +14,28 @@
     openai:           { cat: "llm-global", maker: "OpenAI",        region: "海外", logo: "chatgpt",  url: "https://chatgpt.com" },
     anthropic:        { cat: "llm-global", maker: "Anthropic",     region: "海外", logo: "claude",   url: "https://claude.ai" },
     google:           { cat: "llm-global", maker: "Google",        region: "海外", logo: "gemini",   url: "https://gemini.google.com" },
-    "meta-llama":     { cat: "llm-global", maker: "Meta Llama",    region: "海外", logo: "llama",    url: "https://www.llama.com" },
+    "meta-llama":     { cat: "llm-global", maker: "Meta",          region: "海外", logo: "llama",    url: "https://www.llama.com" },
     mistralai:        { cat: "llm-global", maker: "Mistral AI",    region: "海外", logo: "mistral",  url: "https://mistral.ai" },
     "x-ai":           { cat: "llm-global", maker: "xAI Grok",      region: "海外", logo: "grok",     url: "https://grok.com" },
     perplexity:       { cat: "llm-global", maker: "Perplexity",    region: "海外", logo: "perplexity", url: "https://www.perplexity.ai" }
   };
+  var EXTRA_VENDORS = {
+    meta: "Meta", amazon: "Amazon Nova", inclusionai: "蚂蚁 InclusionAI",
+    "prime-intellect": "Prime Intellect", subquadratic: "Subquadratic",
+    juice: "Juice", scaledown: "ScaleDown", nvidia: "NVIDIA", cohere: "Cohere"
+  };
+
+  function cleanDesc(raw, maxLen) {
+    maxLen = maxLen || 180;
+    var s = String(raw || "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]*$/g, "$1")
+      .replace(/[`*_#]+/g, "")
+      .replace(/\s+/g, " ").trim();
+    if (s.length <= maxLen) return s;
+    var cut = s.slice(0, maxLen), sp = cut.lastIndexOf(" ");
+    return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, "") + "…";
+  }
 
   function readCache() { try { var r = localStorage.getItem(CACHE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
   function writeCache(d) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {} }
@@ -87,7 +104,7 @@
             cacheReadPerM: (m.pricing && m.pricing.input_cache_read != null) ? perM(m.pricing.input_cache_read) : null,
             isOpenWeight: !!m.is_open_weight, hfId: m.hugging_face_id || null,
             modalities: (m.architecture && m.architecture.input_modalities) || [],
-            desc: String(m.description || "").replace(/\s+/g, " ").trim().slice(0, 180),
+            desc: cleanDesc(m.description, 180),
             aaIntelligence: typeof aa.intelligence_index === "number" ? aa.intelligence_index : null,
             aaCoding: typeof aa.coding_agent_index === "number" ? aa.coding_agent_index : (typeof aa.coding_index === "number" ? aa.coding_index : null)
           });
@@ -97,11 +114,11 @@
       var latestModels = valid.slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); }).slice(0, 24).map(function (m) {
         var vKey = m.id.split("/")[0], info = VENDORS[vKey];
         return {
-          id: m.id, name: cleanName(m.name), vendor: info ? info.maker : vKey, created: m.created || 0,
+          id: m.id, name: cleanName(m.name), vendor: info ? info.maker : (EXTRA_VENDORS[vKey] || vKey), created: m.created || 0,
           context: m.context_length || null,
           inputPerM: (m.pricing && m.pricing.prompt != null) ? perM(m.pricing.prompt) : null,
           outputPerM: (m.pricing && m.pricing.completion != null) ? perM(m.pricing.completion) : null,
-          desc: String(m.description || "").replace(/\s+/g, " ").trim().slice(0, 140)
+          desc: cleanDesc(m.description, 140)
         };
       });
       return { officialModels: officialModels, latestModels: latestModels };
@@ -120,7 +137,7 @@
         seen[r.full_name] = true; cnt++;
         var ageDays = Math.max(1, (Date.now() - new Date(r.created_at || Date.now()).getTime()) / 86400000);
         var stars = r.stargazers_count || 0;
-        list.push({ fullName: r.full_name, url: r.html_url, avatar: (r.owner && r.owner.avatar_url) || "", stars: stars, forks: r.forks_count || 0, language: r.language || "Other", cat: classifyRepo(r), tier: tiers[ti], topics: (r.topics || []).slice(0, 4), desc: String(r.description).replace(/\s+/g, " ").trim().slice(0, 140), createdAt: r.created_at || "", pushedAt: r.pushed_at || "", starsPerDay: Number((stars / ageDays).toFixed(1)) });
+        list.push({ fullName: r.full_name, url: r.html_url, avatar: (r.owner && r.owner.avatar_url) || "", stars: stars, forks: r.forks_count || 0, language: r.language || "Other", cat: classifyRepo(r), tier: tiers[ti], topics: (r.topics || []).slice(0, 4), desc: cleanDesc(r.description, 140), createdAt: r.created_at || "", pushedAt: r.pushed_at || "", starsPerDay: Number((stars / ageDays).toFixed(1)) });
       }); });
       return list;
     });

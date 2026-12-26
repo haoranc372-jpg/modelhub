@@ -19,11 +19,35 @@ const VENDORS = {
   openai:           { cat: "llm-global", maker: "OpenAI",      region: "海外", logo: "chatgpt",  url: "https://chatgpt.com" },
   anthropic:        { cat: "llm-global", maker: "Anthropic",   region: "海外", logo: "claude",   url: "https://claude.ai" },
   google:           { cat: "llm-global", maker: "Google",      region: "海外", logo: "gemini",   url: "https://gemini.google.com" },
-  "meta-llama":     { cat: "llm-global", maker: "Meta Llama",  region: "海外", logo: "llama",    url: "https://www.llama.com" },
+  "meta-llama":     { cat: "llm-global", maker: "Meta",        region: "海外", logo: "llama",    url: "https://www.llama.com" },
   mistralai:        { cat: "llm-global", maker: "Mistral AI",  region: "海外", logo: "mistral",  url: "https://mistral.ai" },
   "x-ai":           { cat: "llm-global", maker: "xAI Grok",    region: "海外", logo: "grok",     url: "https://grok.com" },
   perplexity:       { cat: "llm-global", maker: "Perplexity",  region: "海外", logo: "perplexity", url: "https://www.perplexity.ai" }
 };
+const EXTRA_VENDORS = {
+  meta: "Meta",
+  amazon: "Amazon Nova",
+  inclusionai: "蚂蚁 InclusionAI",
+  "prime-intellect": "Prime Intellect",
+  subquadratic: "Subquadratic",
+  juice: "Juice",
+  scaledown: "ScaleDown",
+  nvidia: "NVIDIA",
+  cohere: "Cohere"
+};
+
+function cleanDesc(raw, maxLen = 180) {
+  const s = String(raw || "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*$/g, "$1")
+    .replace(/[`*_#]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (s.length <= maxLen) return s;
+  const cut = s.slice(0, maxLen);
+  const sp = cut.lastIndexOf(" ");
+  return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, "") + "…";
+}
 
 function perM(v) {
   const n = Number(v);
@@ -57,7 +81,7 @@ function toRecord(m, vendorKey, info) {
     isOpenWeight: Boolean(m.is_open_weight),
     hfId: m.hugging_face_id || null,
     modalities: m.architecture?.input_modalities || [],
-    desc: String(m.description || "").replace(/\s+/g, " ").trim().slice(0, 180),
+    desc: cleanDesc(m.description, 180),
     aaIntelligence: typeof aa.intelligence_index === "number" ? aa.intelligence_index : null,
     aaCoding: typeof aa.coding_agent_index === "number" ? aa.coding_agent_index : (typeof aa.coding_index === "number" ? aa.coding_index : null)
   };
@@ -112,11 +136,11 @@ async function fetchOpenRouter() {
       const vKey = m.id.split("/")[0];
       const info = VENDORS[vKey];
       return {
-        id: m.id, name: cleanName(m.name), vendor: info ? info.maker : vKey,
+        id: m.id, name: cleanName(m.name), vendor: info ? info.maker : (EXTRA_VENDORS[vKey] || vKey),
         created: m.created || 0, context: m.context_length || null,
         inputPerM: m.pricing?.prompt != null ? perM(m.pricing.prompt) : null,
         outputPerM: m.pricing?.completion != null ? perM(m.pricing.completion) : null,
-        desc: String(m.description || "").replace(/\s+/g, " ").trim().slice(0, 140)
+        desc: cleanDesc(m.description, 140)
       };
     });
   return { officialModels, latestModels };
@@ -162,7 +186,7 @@ async function fetchGitHubRepos(prevOss = []) {
         fullName: r.full_name, url: r.html_url, avatar: r.owner?.avatar_url || "",
         stars, forks: r.forks_count || 0, language: r.language || "Other",
         cat: classifyRepo(r), tier: b.tier, topics: (r.topics || []).slice(0, 4),
-        desc: String(r.description).replace(/\s+/g, " ").trim().slice(0, 140),
+        desc: cleanDesc(r.description, 140),
         createdAt: r.created_at || "", pushedAt: r.pushed_at || "",
         starsPerDay: Number((stars / ageDays).toFixed(1))
       });
