@@ -86,9 +86,9 @@ window.SITE_CONFIG = {
     { id: "coding-mcp", name: "编程与 MCP 互助", desc: "Cursor、Claude Code、MCP Server 接入排坑与配置分享" },
     { id: "prompts", name: "提示词与工作流", desc: "高效 Prompt 模板、Agent 编排与省钱调用技巧" }
   ],
-  // 可选：填入 Supabase 项目地址与 anon key 后，自动启用全网真实 GitHub / Google 登录、实时跨用户聊天与「国模之光」共享评分
+  // 已连接 Supabase 云端项目（启用全网真实 GitHub / Google 登录、实时跨用户聊天与「国模之光」共享评分）
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://znmcgdtxwlgnyaorpyff.supabase.co",
+    anonKey: "sb_publishable_rRAhhFY3GKgpIiv8xFhpWg_7i8Wh7sD"
   }
 };

@@ -52,7 +52,7 @@
   }
   function initCloud() {
     if (!cloudReady) return Promise.resolve();
-    return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js").then(function () {
+    return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js").then(function () {
       sb = window.supabase.createClient(sbCfg.url, sbCfg.anonKey);
       return sb.auth.getSession();
     }).then(function (res) {
@@ -64,6 +64,7 @@
       });
       sb.channel("mj-live")
         .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, function () { fetchCloudChat(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "chat_reactions" }, function () { fetchCloudChat(); })
         .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, function () { fetchCloudRatings(); })
         .subscribe();
       return Promise.all([fetchCloudChat(), fetchCloudRatings()]);
@@ -71,16 +72,26 @@
   }
   function fetchCloudChat() {
     if (!sb) return Promise.resolve();
-    return sb.from("chat_messages").select("*").order("created_at", { ascending: true }).limit(200).then(function (res) {
-      if (!res || !res.data) return;
+    return Promise.all([
+      sb.from("chat_messages").select("*").order("created_at", { ascending: true }).limit(200),
+      sb.from("chat_reactions").select("message_id,user_id,emoji")
+    ]).then(function (arr) {
+      var mRes = arr[0], rRes = arr[1];
+      if (!mRes || !mRes.data) return;
+      var rxMap = {};
+      ((rRes && rRes.data) || []).forEach(function (rx) {
+        rxMap[rx.message_id] = rxMap[rx.message_id] || {};
+        rxMap[rx.message_id][rx.emoji] = rxMap[rx.message_id][rx.emoji] || [];
+        rxMap[rx.message_id][rx.emoji].push(rx.user_id);
+      });
       var grouped = {};
-      res.data.forEach(function (r) {
+      mRes.data.forEach(function (r) {
         var ch = r.channel || "general"; grouped[ch] = grouped[ch] || [];
         grouped[ch].push({
           id: r.id, channel: ch, userId: r.user_id, userName: r.user_name,
           userAvatar: r.user_avatar || "", userProvider: r.user_provider || "github",
           content: r.content, replyTo: r.reply_to || null, modelCard: r.model_card || null,
-          reactions: r.reactions || {}, createdAt: new Date(r.created_at).getTime()
+          reactions: rxMap[r.id] || {}, createdAt: new Date(r.created_at).getTime()
         });
       });
       msgs = grouped; emit("mj:chat-updated", msgs);
@@ -120,7 +131,7 @@
     };
     if (!row.content && !row.modelCard) return Promise.resolve({ ok: false, reason: "empty" });
     if (cloudReady && sb) {
-      return sb.from("chat_messages").insert({ channel: row.channel, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo, model_card: row.modelCard, reactions: {} }).then(function (r) { return { ok: !r.error, error: r.error }; });
+      return sb.from("chat_messages").insert({ channel: row.channel, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo, model_card: row.modelCard }).then(function (r) { return { ok: !r.error, error: r.error }; });
     }
     msgs[ch] = msgs[ch] || []; msgs[ch].push(row); writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs);
     return Promise.resolve({ ok: true, message: row });
@@ -133,7 +144,13 @@
     if (idx === -1) arr.push(user.id); else arr.splice(idx, 1);
     if (arr.length) r[emoji] = arr; else delete r[emoji];
     m.reactions = r;
-    if (cloudReady && sb) { return sb.from("chat_messages").update({ reactions: r }).eq("id", msgId).then(function () { return { ok: true }; }); }
+    if (cloudReady && sb) {
+      var hasNow = arr.indexOf(user.id) !== -1;
+      var op = hasNow
+        ? sb.from("chat_reactions").insert({ message_id: msgId, user_id: user.id, emoji: emoji })
+        : sb.from("chat_reactions").delete().eq("message_id", msgId).eq("user_id", user.id).eq("emoji", emoji);
+      return op.then(function () { return { ok: true }; });
+    }
     writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true });
   }
   function deleteMessage(ch, msgId) {
