@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-27T06:45:15.223Z",
+  "updatedAt": "2026-12-27T12:41:03.304Z",
   "source": "openrouter+github",
   "officialModels": [
     {
