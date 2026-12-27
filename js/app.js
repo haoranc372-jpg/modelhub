@@ -135,9 +135,16 @@
     var cls = "logo-tile" + (size ? " " + size : "");
     var src = String(t.logo || "");
     var m = src.match(/\/([a-z0-9-]+)\.png$/i);
-    if (m && SVG_VENDORS.indexOf(m[1].toLowerCase()) !== -1) src = "./assets/logos-svg/" + m[1].toLowerCase() + ".svg";
+    var isData = false;
+    if (m && SVG_VENDORS.indexOf(m[1].toLowerCase()) !== -1) {
+      src = "./assets/logos-svg/" + m[1].toLowerCase() + ".svg";
+    } else if (window.TOOL_LOGOS && (window.TOOL_LOGOS[t.id] || (m && window.TOOL_LOGOS[m[1]]))) {
+      src = window.TOOL_LOGOS[t.id] || window.TOOL_LOGOS[m[1]];
+      isData = true;
+    }
     var fb = "this.parentNode.classList.add('fallback');this.parentNode.style.background='" + colorOf(t.name) + "';this.parentNode.textContent='" + esc(t.name.charAt(0)) + "'";
-    return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(t.name) + '" width="36" height="36" loading="lazy" decoding="async" onerror="' + fb + '"></span>';
+    var attrs = isData ? 'decoding="sync"' : 'loading="lazy" decoding="async"';
+    return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(t.name) + '" width="36" height="36" ' + attrs + ' onerror="' + fb + '"></span>';
   }
   function liveBadgeHtml() {
     var lv = getLive();
@@ -455,6 +462,44 @@
       ((extraFee.length || tiers) ? '<div class="tier-price-note">' + (extraFee.length ? '<div><b>附加计费：</b>' + esc(extraFee.join(" · ")) + '</div>' : "") + (tiers ? '<div><b>长上下文阶梯价：</b>' + tiers + '</div>' : "") + '</div>' : "") +
     '</div>';
   }
+  function estimateDeployTier(t) {
+    var raw = [t.name || "", t.hfId || "", t.modelId || ""].join(" ");
+    var mo = raw.match(/(\d+(?:\.\d+)?)\s*([BT])(?![a-z])(?:[\s_-]*A(\d+(?:\.\d+)?)\s*B)?/i);
+    if (!mo) return { badge: "需查看权重页确认参数规模", tone: "mid", vram: "未在型号名中标出参数量", fit: "请先打开 Hugging Face / 魔搭社区查看权重大小与量化版本，再决定本地还是云端运行。" };
+    var totalB = parseFloat(mo[1]) * (mo[2].toUpperCase() === "T" ? 1000 : 1);
+    var actB = mo[3] ? parseFloat(mo[3]) : null;
+    if (totalB <= 4) return { badge: "消费级轻跑 · 笔记本/CPU 可跑", tone: "easy", vram: "Q4 量化约 2–4 GB 显存或内存", fit: "非常适合普通电脑、MacBook M 系列或集显本地部署，Ollama / LM Studio 一键即可跑起。" };
+    if (totalB <= 14) return { badge: "主流消费卡可跑 · 入门推荐", tone: "easy", vram: "Q4 量化约 6–12 GB 显存", fit: "RTX 3060/4060 以上显卡或 16GB+ 统一内存 Mac 均可流畅对话。" };
+    if (totalB <= 40) return { badge: actB ? ("MoE 稀疏架构 · 进阶单卡可试（激活约 " + actB + "B）") : "进阶单卡 · 需大显存/大内存", tone: "mid", vram: "Q4 量化约 18–26 GB 显存/统一内存", fit: "推荐 RTX 3090/4090（24GB）或 32GB+ 统一内存 Mac；显存不足时优先挑 Q3/IQ4 量化版。" };
+    if (totalB <= 100) return { badge: actB ? ("大参数 MoE · 工作站/高配 Mac（激活约 " + actB + "B）") : "多卡/高配工作站级", tone: "hard", vram: "Q4 量化约 42–64 GB 显存/统一内存", fit: "建议 64GB–128GB 统一内存 Mac Studio、双卡 3090/4090，或直接租用云端算力/走 API。" };
+    return { badge: "集群/服务器级大模型 · 建议云算力或 API", tone: "hard", vram: "通常需多卡服务器 / 大内存节点（100GB+）", fit: "不建议普通家用电脑本地硬扛完整版；可优先寻找社区蒸馏小参数版，或直接调用 API / 云 GPU 部署。" };
+  }
+  function openDeployHtml(t) {
+    if (!t.isOpenWeight && !t.hfId) return "";
+    var tier = estimateDeployTier(t), kw = t.name || t.modelId || "", encKw = encodeURIComponent(kw);
+    var hfUrl = t.hfId ? ("https://huggingface.co/" + t.hfId) : ("https://huggingface.co/models?search=" + encKw);
+    var ollamaCmd = t.hfId ? ("ollama run hf.co/" + t.hfId) : ("ollama search " + kw);
+    var vllmCmd = t.hfId ? ("vllm serve " + t.hfId) : ("# 请在 Hugging Face 确认 repo ID 后运行 vllm serve <repo>");
+    var biliModel = "https://search.bilibili.com/all?keyword=" + encodeURIComponent(kw + " 本地部署 Ollama");
+    var biliBeginner = "https://search.bilibili.com/all?keyword=" + encodeURIComponent("Ollama LM Studio 本地部署大模型 保姆级教程");
+    var ytModel = "https://www.youtube.com/results?search_query=" + encodeURIComponent(kw + " local Ollama LM Studio");
+    var msUrl = "https://modelscope.cn/models?name=" + encKw;
+    var ollamaUrl = "https://ollama.com/search?q=" + encKw;
+    return '<div class="panel deploy-panel">' +
+      '<div class="dossier-head"><h2 style="margin:0">本地部署与教学指南</h2><span class="deploy-tier ' + tier.tone + '">' + esc(tier.badge) + '</span></div>' +
+      '<p class="official-note" style="margin:6px 0 12px"><b>显存/内存估算：</b>' + esc(tier.vram) + ' · ' + esc(tier.fit) + '</p>' +
+      '<div class="deploy-grid">' +
+        '<div class="deploy-card"><h3>1. Ollama（命令行最快）</h3><p>装好 Ollama 后可尝试直接拉取 GGUF 权重（若官方仓库无现成 GGUF，点下方去 Ollama 搜索社区量化版）。</p><div class="deploy-cmd"><code>' + esc(ollamaCmd) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(ollamaCmd) + '">复制</button></div><a class="deploy-mini-link" href="' + ollamaUrl + '" target="_blank" rel="noopener noreferrer">在 Ollama 搜索该模型 ↗</a></div>' +
+        '<div class="deploy-card"><h3>2. LM Studio（图形化零命令行）</h3><p>打开 LM Studio → 搜索模型名 → 优先选 <b>Q4_K_M</b> 量化版，一键下载并自动匹配显卡/苹果芯片。</p><div class="deploy-cmd"><code>' + esc(kw) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(kw) + '">复制搜索词</button></div><a class="deploy-mini-link" href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer">下载 LM Studio 官网 ↗</a></div>' +
+        '<div class="deploy-card"><h3>3. 国内镜像与 vLLM 进阶</h3><p>国内下载权重建议走魔搭社区（ModelScope）高速源；Linux 多卡服务器可使用 vLLM 启动 OpenAI 兼容服务。</p><div class="deploy-cmd"><code>' + esc(vllmCmd) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(vllmCmd) + '">复制</button></div><div class="deploy-inline-links"><a href="' + msUrl + '" target="_blank" rel="noopener noreferrer">魔搭镜像 ↗</a><a href="' + esc(hfUrl) + '" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></div></div>' +
+      '</div>' +
+      '<div class="deploy-tut"><span class="deploy-tut-lbl">实操视频教程（实时检索，避免失效死链）：</span><div class="deploy-links">' +
+        '<a class="deploy-link-btn bili" href="' + biliModel + '" target="_blank" rel="noopener noreferrer">▶ B站搜该模型部署教程 ↗</a>' +
+        '<a class="deploy-link-btn bili" href="' + biliBeginner + '" target="_blank" rel="noopener noreferrer">▶ B站 Ollama / LM Studio 保姆级 ↗</a>' +
+        '<a class="deploy-link-btn yt" href="' + ytModel + '" target="_blank" rel="noopener noreferrer">▶ YouTube 本地实测教程 ↗</a>' +
+        '<a class="deploy-link-btn" href="#/chat?ch=' + (t.cat === "llm-cn" ? "cn-models" : "global-models") + '&card=' + encodeURIComponent(t.id) + '">💬 带卡进群问量化选择 →</a>' +
+      '</div></div></div>';
+  }
   function renderTool(id) {
     var t = toolById(id);
     if (!t) { app.innerHTML = '<div class="wrap"><div class="page-head"><h1>未找到该模型或工具</h1><p><a href="#/" style="color:var(--brand-2)">返回首页 →</a></p></div></div>'; return; }
@@ -488,7 +533,7 @@
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
-        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
+        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + openDeployHtml(t) + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
       sideList = otherSample;
     } else {
       sideList = allTools().filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 5);
@@ -825,6 +870,7 @@
     var oflt = e.target.closest("[data-of]"); if (oflt) { ui.ossFilter = oflt.getAttribute("data-of"); renderPluginsPage(); return; }
     var osort = e.target.closest("[data-osort]"); if (osort) { ui.ossSort = osort.getAttribute("data-osort"); renderPluginsPage(); return; }
     var mTab = e.target.closest("[data-mcp-tab]"); if (mTab) { ui.mcpTab = mTab.getAttribute("data-mcp-tab"); var tm = location.hash.match(/^#\/tool\/([^/?]+)/); if (tm) renderTool(tm[1]); return; }
+    var ctBtn = e.target.closest("[data-copy-text]"); if (ctBtn) { copyText(ctBtn.getAttribute("data-copy-text") || "", "已复制到剪贴板"); return; }
     var cmBtn = e.target.closest("[data-copy-mcp]"); if (cmBtn) { var mt = toolById(cmBtn.getAttribute("data-copy-mcp")); if (mt && mt.mcpConfig) copyText(JSON.stringify(mt.mcpConfig, null, 2), "MCP JSON 已复制"); return; }
     var cpBtn = e.target.closest("[data-cmp-preset]"); if (cpBtn) { ui.compareIds = cpBtn.getAttribute("data-cmp-preset").split(","); renderCompare(); return; }
     var jn = e.target.closest("[data-jump-node]"); if (jn) { ui.node = jn.getAttribute("data-jump-node"); }

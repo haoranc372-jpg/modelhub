@@ -54,7 +54,10 @@
       var raw = localStorage.getItem("mj_user_tools_v1"), ut = raw ? JSON.parse(raw) : [];
       if (Array.isArray(ut)) ut.forEach(function (t) { if (t && t.id && !seen[t.id]) { seen[t.id] = true; base.push(t); } });
     } catch (e) {}
-    return base;
+    return base.map(function (t) {
+      if (window.TOOL_LOGOS && window.TOOL_LOGOS[t.id]) return Object.assign({}, t, { logo: window.TOOL_LOGOS[t.id] });
+      return t;
+    });
   }
   function pickDiverse(list, n, keyFn) {
     var used = {}, out = [], rest = [];
