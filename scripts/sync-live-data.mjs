@@ -77,6 +77,21 @@ function cleanName(name) {
 function slugId(modelId) {
   return "llm-" + String(modelId).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+function extraMeta(m) {
+  const ov = Array.isArray(m.pricing?.overrides) ? m.pricing.overrides : [];
+  const caps = (m.supported_parameters || []).filter(p => ["reasoning", "reasoning_effort", "tools", "structured_outputs", "logprobs", "web_search_options"].includes(p));
+  return {
+    modality: m.architecture?.modality || "",
+    outModalities: m.architecture?.output_modalities || ["text"],
+    tokenizer: m.architecture?.tokenizer || null,
+    knowledgeCutoff: m.knowledge_cutoff || null,
+    isModerated: m.top_provider?.is_moderated ?? null,
+    cacheWritePerM: m.pricing?.input_cache_write != null ? perM(m.pricing.input_cache_write) : null,
+    webSearchPerReq: m.pricing?.web_search != null ? Number(m.pricing.web_search) : null,
+    tieredPricing: ov.map(o => ({ minTokens: o.min_prompt_tokens || 0, inputPerM: o.prompt != null ? perM(o.prompt) : null, outputPerM: o.completion != null ? perM(o.completion) : null })),
+    capabilities: caps
+  };
+}
 function toRecord(m, vendorKey, info) {
   const aa = m.benchmarks?.artificial_analysis || {};
   return {
@@ -98,6 +113,7 @@ function toRecord(m, vendorKey, info) {
     isOpenWeight: Boolean(m.is_open_weight),
     hfId: m.hugging_face_id || null,
     modalities: m.architecture?.input_modalities || [],
+    ...extraMeta(m),
     desc: cleanDesc(m.description),
     aaIntelligence: typeof aa.intelligence_index === "number" ? aa.intelligence_index : null,
     aaCoding: typeof aa.coding_agent_index === "number" ? aa.coding_agent_index : (typeof aa.coding_index === "number" ? aa.coding_index : null)
@@ -155,8 +171,14 @@ async function fetchOpenRouter() {
       return {
         id: m.id, name: cleanName(m.name), vendor: info ? info.maker : (EXTRA_VENDORS[vKey] || vKey),
         created: m.created || 0, context: m.context_length || null,
+        maxOut: m.top_provider?.max_completion_tokens || null,
         inputPerM: m.pricing?.prompt != null ? perM(m.pricing.prompt) : null,
         outputPerM: m.pricing?.completion != null ? perM(m.pricing.completion) : null,
+        cacheReadPerM: m.pricing?.input_cache_read != null ? perM(m.pricing.input_cache_read) : null,
+        isOpenWeight: Boolean(m.is_open_weight),
+        hfId: m.hugging_face_id || null,
+        modalities: m.architecture?.input_modalities || [],
+        ...extraMeta(m),
         desc: cleanDesc(m.description)
       };
     });

@@ -1,5 +1,5 @@
 (function () {
-  var CACHE_KEY = "mj_live_cache_v5";
+  var CACHE_KEY = "mj_live_cache_v6";
   var TTL = 10 * 60 * 1000;
   var VENDORS = {
     deepseek:         { cat: "llm-cn",     maker: "DeepSeek",      region: "国产", logo: "deepseek", url: "https://www.deepseek.com" },
@@ -51,6 +51,22 @@
   function perM(v) { var n = Number(v); return (!Number.isFinite(n) || n <= 0) ? 0 : Number((n * 1e6).toFixed(3)); }
   function cleanName(n) { return String(n || "").replace(/^[^:]+:\s*/, "").trim(); }
   function slugId(mid) { return "llm-" + String(mid).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function extraMeta(m) {
+    var arch = m.architecture || {}, pr = m.pricing || {}, tp = m.top_provider || {};
+    var ov = Array.isArray(pr.overrides) ? pr.overrides : [];
+    var caps = (m.supported_parameters || []).filter(function (p) { return ["reasoning", "reasoning_effort", "tools", "structured_outputs", "logprobs", "web_search_options"].indexOf(p) !== -1; });
+    return {
+      modality: arch.modality || "",
+      outModalities: arch.output_modalities || ["text"],
+      tokenizer: arch.tokenizer || null,
+      knowledgeCutoff: m.knowledge_cutoff || null,
+      isModerated: typeof tp.is_moderated === "boolean" ? tp.is_moderated : null,
+      cacheWritePerM: pr.input_cache_write != null ? perM(pr.input_cache_write) : null,
+      webSearchPerReq: pr.web_search != null ? Number(pr.web_search) : null,
+      tieredPricing: ov.map(function (o) { return { minTokens: o.min_prompt_tokens || 0, inputPerM: o.prompt != null ? perM(o.prompt) : null, outputPerM: o.completion != null ? perM(o.completion) : null }; }),
+      capabilities: caps
+    };
+  }
   function isRelevantAiRepo(r) {
     var s = [r.full_name, r.description].concat(r.topics || []).join(" ").toLowerCase();
     return /\b(ai|llm|mcp|agent|agentic|claude|cursor|gpt|gemini|deepseek|qwen|ollama|rag|prompt|copilot|vllm|openai|anthropic|langchain|obsidian|browser-use|codex|model-context-protocol|plugin)\b/.test(s);
@@ -103,7 +119,7 @@
           var m = hits[i], base = m.id.replace(/-\d{4,}$/, "").replace(/-\d{8}$/, "");
           if (seen[base]) continue; seen[base] = true;
           var aa = (m.benchmarks && m.benchmarks.artificial_analysis) || {};
-          officialModels.push({
+          officialModels.push(Object.assign({
             id: slugId(m.id), modelId: m.id, name: cleanName(m.name), cat: info.cat, vendorKey: vKey,
             maker: info.maker, region: info.region, logo: "./assets/logos/" + info.logo + ".png", url: info.url,
             created: m.created || 0, context: m.context_length || null,
@@ -116,19 +132,23 @@
             desc: cleanDesc(m.description),
             aaIntelligence: typeof aa.intelligence_index === "number" ? aa.intelligence_index : null,
             aaCoding: typeof aa.coding_agent_index === "number" ? aa.coding_agent_index : (typeof aa.coding_index === "number" ? aa.coding_index : null)
-          });
+          }, extraMeta(m)));
           if (++count >= 5) break;
         }
       });
       var latestModels = valid.slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); }).slice(0, 24).map(function (m) {
         var vKey = m.id.split("/")[0], info = VENDORS[vKey];
-        return {
+        return Object.assign({
           id: m.id, name: cleanName(m.name), vendor: info ? info.maker : (EXTRA_VENDORS[vKey] || vKey), created: m.created || 0,
           context: m.context_length || null,
+          maxOut: (m.top_provider && m.top_provider.max_completion_tokens) || null,
           inputPerM: (m.pricing && m.pricing.prompt != null) ? perM(m.pricing.prompt) : null,
           outputPerM: (m.pricing && m.pricing.completion != null) ? perM(m.pricing.completion) : null,
+          cacheReadPerM: (m.pricing && m.pricing.input_cache_read != null) ? perM(m.pricing.input_cache_read) : null,
+          isOpenWeight: !!m.is_open_weight, hfId: m.hugging_face_id || null,
+          modalities: (m.architecture && m.architecture.input_modalities) || [],
           desc: cleanDesc(m.description)
-        };
+        }, extraMeta(m));
       });
       return { officialModels: officialModels, latestModels: latestModels };
     });

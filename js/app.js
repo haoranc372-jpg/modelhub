@@ -40,7 +40,15 @@
       url: "https://openrouter.ai/" + m.id, created: m.created || 0,
       context: m.context || null, maxOut: null, inputPerM: m.inputPerM != null ? m.inputPerM : null,
       outputPerM: m.outputPerM != null ? m.outputPerM : null, cacheReadPerM: null,
-      isOpenWeight: false, hfId: null, modalities: ["text"], desc: m.desc || "",
+      isOpenWeight: !!m.isOpenWeight, hfId: m.hfId || null,
+      modalities: m.modalities || ["text"], modality: m.modality || "",
+      outModalities: m.outModalities || ["text"], tokenizer: m.tokenizer || null,
+      knowledgeCutoff: m.knowledgeCutoff || null, isModerated: m.isModerated != null ? m.isModerated : null,
+      cacheReadPerM: m.cacheReadPerM != null ? m.cacheReadPerM : null,
+      cacheWritePerM: m.cacheWritePerM != null ? m.cacheWritePerM : null,
+      webSearchPerReq: m.webSearchPerReq != null ? m.webSearchPerReq : null,
+      tieredPricing: m.tieredPricing || [], capabilities: m.capabilities || [],
+      desc: m.desc || "",
       aaIntelligence: null, aaCoding: null
     };
   }
@@ -389,6 +397,40 @@
       '<section class="section"><div class="section-head"><h2>相关讨论<small>' + hitPosts.length + '</small></h2></div>' + (hitPosts.length ? '<div class="topic-list">' + hitPosts.map(topicRow).join("") + '</div>' : '<div class="panel empty">没有匹配的讨论。</div>') + '</section></div>';
   }
 
+  function modelDossierHtml(t) {
+    var specs = window.MODEL_SPECS || { vendors: {}, models: {} };
+    var vSpec = (specs.vendors && specs.vendors[t.vendorKey]) || {};
+    var mSpec = (specs.models && specs.models[t.modelId]) || {};
+    var chipTxt = mSpec.chip || vSpec.chip || "官方未公开披露具体训练芯片与卡数";
+    var chipStatus = mSpec.chip ? "公开披露" : (vSpec.chipStatus || "未公开");
+    var chipBadgeCls = chipStatus === "公开披露" ? "open" : (chipStatus === "部分披露" ? "paid" : "");
+    var chipNote = vSpec.chipNote || "未查到该单版本训练硬件型号、卡数或训练时长的官方披露。";
+    var capLabel = { reasoning: "原生深度思考", reasoning_effort: "可调思考强度", tools: "工具调用 / MCP", structured_outputs: "结构化 JSON 输出", logprobs: "Logprobs 概率输出", web_search_options: "内置联网搜索选项" };
+    var caps = (t.capabilities || []).map(function (c) { return '<span class="cap-pill">' + esc(capLabel[c] || c) + '</span>'; }).join("");
+    var tiers = (t.tieredPricing || []).map(function (o) {
+      return '输入超过 <b>' + fmtCtx(o.minTokens) + '</b> Token 时：' + fmtPrice(o.inputPerM) + ' / ' + fmtPrice(o.outputPerM) + '（per 1M）';
+    }).join("；");
+    var extraFee = [];
+    if (t.cacheReadPerM != null) extraFee.push("缓存读 " + fmtPrice(t.cacheReadPerM) + "/M");
+    if (t.cacheWritePerM != null) extraFee.push("缓存写 " + fmtPrice(t.cacheWritePerM) + "/M");
+    if (t.webSearchPerReq != null) extraFee.push("联网搜索 $" + t.webSearchPerReq + "/次");
+    var posTxt = mSpec.positioning || (modelZhBrief(t) + (caps ? "；支持 API 编程调用与结构化任务接入。" : "。"));
+    var archTxt = mSpec.arch || "官方未公开总参数量 / 激活参数细节";
+    var licTxt = mSpec.license || (t.isOpenWeight ? "开源权重（请以 Hugging Face 仓库协议为准）" : "商业闭源 API");
+    var modDir = t.modality || (((t.modalities && t.modalities.length) ? t.modalities.join("+") : "text") + "->" + ((t.outModalities && t.outModalities.length) ? t.outModalities.join("+") : "text"));
+    return '<div class="panel dossier-panel"><h2>完整技术档案<span class="source-pill" style="margin-left:8px;vertical-align:middle">真实公开数据</span></h2>' +
+      '<p class="official-note">以下参数取自 OpenRouter 实时接口与厂商公开技术报告/基础设施披露；未公开细节均如实标注，绝不猜测或虚构。</p>' +
+      '<div class="dossier-pos"><span>产品定位与适用场景</span><p>' + esc(posTxt) + '</p></div>' +
+      '<div class="dossier-grid">' +
+        '<div class="dossier-item"><span>训练芯片 / 算力底座 <em class="chip ' + chipBadgeCls + '" style="margin-left:6px">' + esc(chipStatus) + '</em></span><b>' + esc(chipTxt) + '</b><small>' + esc(chipNote) + '</small></div>' +
+        '<div class="dossier-item"><span>模型架构与参数规模</span><b>' + esc(archTxt) + '</b><small>协议：' + esc(licTxt) + '</small></div>' +
+        '<div class="dossier-item"><span>模态方向 / 分词器</span><b>' + esc(modDir) + '</b><small>Tokenizer：' + esc(t.tokenizer || "未公布") + '</small></div>' +
+        '<div class="dossier-item"><span>知识截止 / 内容审核</span><b>' + esc(t.knowledgeCutoff || "官方未公布") + '</b><small>OpenRouter 审核过滤：' + (t.isModerated === true ? "开启" : (t.isModerated === false ? "关闭" : "未注明")) + '</small></div>' +
+      '</div>' +
+      (caps ? '<div class="dossier-sub"><span>原生能力支持（OpenRouter supported_parameters）</span><div class="cap-pills">' + caps + '</div></div>' : "") +
+      ((extraFee.length || tiers) ? '<div class="tier-price-note">' + (extraFee.length ? '<div><b>附加计费：</b>' + esc(extraFee.join(" · ")) + '</div>' : "") + (tiers ? '<div><b>长上下文阶梯价：</b>' + tiers + '</div>' : "") + '</div>' : "") +
+    '</div>';
+  }
   function renderTool(id) {
     var t = toolById(id);
     if (!t) { app.innerHTML = '<div class="wrap"><div class="page-head"><h1>未找到该模型或工具</h1><p><a href="#/" style="color:var(--brand-2)">返回首页 →</a></p></div></div>'; return; }
@@ -421,7 +463,7 @@
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
-        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + aaHtml + verTable;
+        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + aaHtml + verTable;
       sideList = otherSample;
     } else {
       sideList = allTools().filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 5);

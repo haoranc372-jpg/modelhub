@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:13:54.145Z",
+  "updatedAt": "2026-12-27T00:17:09.885Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -23,6 +23,23 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "DeepSeek",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use.",
       "aaIntelligence": 40,
@@ -50,6 +67,22 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "DeepSeek",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "DeepSeek V4 Flash Vision Exp is an experimental vision-enabled version of DeepSeek V4 Flash 0731 from DeepSeek, adding image understanding while matching the base model on text capabilities including agents.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -74,6 +107,23 @@
       "hfId": "deepseek-ai/DeepSeek-V4-Pro-0813",
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "DeepSeek",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro.",
       "aaIntelligence": null,
@@ -100,6 +150,23 @@
       "modalities": [
         "text"
       ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "DeepSeek",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -124,6 +191,21 @@
       "hfId": "deepseek-ai/DeepSeek-V3.2",
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "DeepSeek",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance.",
       "aaIntelligence": null,
@@ -152,6 +234,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Qwen",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max.",
       "aaIntelligence": 24,
       "aaCoding": null
@@ -179,6 +278,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Qwen",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": 1.781,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Qwen4 Max is the flagship model in Alibaba's Qwen4 series.",
       "aaIntelligence": 39,
       "aaCoding": null
@@ -205,6 +321,23 @@
         "text",
         "image",
         "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Qwen",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Qwen3.8 Max Prime is a higher-throughput variant of Qwen3.8 Max from Alibaba's Qwen team, served as a separate SKU at a higher price point.",
       "aaIntelligence": null,
@@ -234,6 +367,22 @@
         "audio",
         "video"
       ],
+      "modality": "text+image+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Qwen",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Qwen3.8 Omni Flash is an omni-modal reasoning model from Alibaba, the first Qwen model built around agentic capabilities with native audio-video understanding.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -260,6 +409,23 @@
         "text",
         "image",
         "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Qwen",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": 2.5,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team.",
       "aaIntelligence": null,
@@ -288,6 +454,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family.",
       "aaIntelligence": 44,
       "aaCoding": null
@@ -314,6 +497,23 @@
         "text",
         "image",
         "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window.",
       "aaIntelligence": 43,
@@ -342,6 +542,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -368,6 +585,22 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -393,6 +626,22 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Kimi K2.6 is Moonshot AI's next-generation multimodal model, designed for long-horizon coding, coding-driven UI/UX generation, and multi-agent orchestration.",
       "aaIntelligence": null,
@@ -421,6 +670,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning and generalized coding capabilities.",
       "aaIntelligence": 37,
       "aaCoding": null
@@ -448,6 +714,22 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GLM-5.3-FlashX-Legal (GLM-Legal) is Z.ai's legal-domain variant of GLM-5.3-FlashX, a native multimodal model that accepts text, image, and video input and produces text.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -472,6 +754,22 @@
       "hfId": null,
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "tools"
       ],
       "desc": "GLM-5.3-Prime is the high-speed variant of Z.ai's GLM-5.3, inheriting its full capabilities while delivering 1.5–2× the output throughput through inference acceleration.",
       "aaIntelligence": null,
@@ -500,6 +798,22 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GLM-5.3-FlashX is the high-speed variant of Z.ai's GLM-5.3-Flash, a native multimodal model delivering inference speeds of up to 200 tokens/s.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -526,6 +840,23 @@
         "text",
         "image",
         "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks.",
       "aaIntelligence": 26,
@@ -554,6 +885,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters.",
       "aaIntelligence": 43,
       "aaCoding": null
@@ -580,6 +928,34 @@
         "text",
         "image",
         "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [
+        {
+          "minTokens": 0,
+          "inputPerM": 0.075,
+          "outputPerM": 0.3
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        }
+      ],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity.",
       "aaIntelligence": null,
@@ -608,6 +984,22 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "MiniMax-M3 is a multimodal foundation model from MiniMax.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -633,6 +1025,20 @@
       "modalities": [
         "text"
       ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "tools"
+      ],
       "desc": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -657,6 +1063,22 @@
       "hfId": "MiniMaxAI/MiniMax-M2.5",
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity.",
       "aaIntelligence": null,
@@ -684,6 +1106,22 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship Hy4.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -709,6 +1147,22 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Hy4 flash is a cost-efficient variant of Hy4 from Tencent, served with roughly a quarter of the flagship's parameter count for lower latency and cost.",
       "aaIntelligence": 22,
@@ -736,6 +1190,23 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "The official release of Hy4 delivers comprehensive and substantial improvements over Hy4 Preview, with particularly strong gains in agentic capabilities and performance across a wide range of long-horizon, real-world productivity.",
       "aaIntelligence": 32,
       "aaCoding": null
@@ -761,6 +1232,17 @@
       "modalities": [
         "text"
       ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [],
       "desc": "Hy-MT2-1.8B is a compact 1.8B-parameter translation model from Tencent.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -785,6 +1267,19 @@
       "hfId": "tencent/Hy-MT2-30B-A3B",
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "structured_outputs"
       ],
       "desc": "Hy-MT2-30B-A3B is Tencent's flagship translation model in the Hy-MT2 family.",
       "aaIntelligence": null,
@@ -813,6 +1308,21 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Seed 2.1 Turbo is a multimodal model from ByteDance Seed for coding and long-horizon agent workflows.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -839,6 +1349,28 @@
         "text",
         "image",
         "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [
+        {
+          "minTokens": 128000,
+          "inputPerM": 0.5,
+          "outputPerM": 4
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across.",
       "aaIntelligence": null,
@@ -867,6 +1399,28 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [
+        {
+          "minTokens": 128000,
+          "inputPerM": 0.2,
+          "outputPerM": 0.8
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Seed-2.0-mini targets latency-sensitive, high-concurrency, and cost-sensitive scenarios, emphasizing fast response and flexible inference deployment.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -892,6 +1446,22 @@
       "modalities": [
         "text"
       ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research.",
       "aaIntelligence": 29,
       "aaCoding": 34
@@ -916,6 +1486,22 @@
       "hfId": null,
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model.",
       "aaIntelligence": null,
@@ -944,6 +1530,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters.",
       "aaIntelligence": 37,
       "aaCoding": null
@@ -971,6 +1574,23 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -995,6 +1615,26 @@
       "hfId": null,
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 50,
+      "webSearchPerReq": null,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 80,
+          "outputPerM": 300
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "structured_outputs"
       ],
       "desc": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities.",
       "aaIntelligence": null,
@@ -1024,6 +1664,28 @@
         "text",
         "audio"
       ],
+      "modality": "text+image+file+audio->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 10,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 16,
+          "outputPerM": 60
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work.",
       "aaIntelligence": 61,
       "aaCoding": 55
@@ -1050,6 +1712,28 @@
         "file",
         "image",
         "text"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 10,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 16,
+          "outputPerM": 60
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "GPT-6.2 Astra Pro is the same underlying model as GPT-6.2 Astra, served with reasoning.mode set to pro for higher-quality responses on complex tasks.",
       "aaIntelligence": null,
@@ -1078,6 +1762,28 @@
         "image",
         "text"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 10,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 16,
+          "outputPerM": 60
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects.",
       "aaIntelligence": null,
       "aaCoding": 53
@@ -1104,6 +1810,28 @@
         "file",
         "image",
         "text"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 2.5,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 4,
+          "outputPerM": 15
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "GPT-6.2 Sol Pro is the same underlying model as GPT-6.2 Sol, served with reasoning.mode set to pro for higher-quality responses on complex tasks.",
       "aaIntelligence": null,
@@ -1132,6 +1860,22 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 5,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price.",
       "aaIntelligence": 65,
       "aaCoding": 60
@@ -1158,6 +1902,22 @@
         "text",
         "image",
         "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 2.5,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price.",
       "aaIntelligence": 59,
@@ -1186,6 +1946,22 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": 10,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision.",
       "aaIntelligence": 62,
       "aaCoding": 58
@@ -1213,6 +1989,22 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 10,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1239,6 +2031,22 @@
         "text",
         "image",
         "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": "2026-01-01",
+      "isModerated": true,
+      "cacheWritePerM": 12.5,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity.",
       "aaIntelligence": null,
@@ -1269,6 +2077,22 @@
         "text",
         "video"
       ],
+      "modality": "text+image+file+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Gemini",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.014,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
       "aaIntelligence": 55,
       "aaCoding": 50
@@ -1297,6 +2121,22 @@
         "image",
         "text",
         "video"
+      ],
+      "modality": "text+image+file+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Gemini",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.014,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work.",
       "aaIntelligence": 59,
@@ -1327,6 +2167,22 @@
         "text",
         "video"
       ],
+      "modality": "text+image+file+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Gemini",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.014,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than.",
       "aaIntelligence": 51,
       "aaCoding": 52
@@ -1356,6 +2212,22 @@
         "text",
         "video"
       ],
+      "modality": "text+image+file+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Gemini",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.014,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work.",
       "aaIntelligence": 55,
       "aaCoding": 55
@@ -1383,6 +2255,21 @@
         "image",
         "video"
       ],
+      "modality": "text+image+video->text+video",
+      "outModalities": [
+        "text",
+        "video"
+      ],
+      "tokenizer": "Gemini",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.014,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort"
+      ],
       "desc": "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1408,6 +2295,21 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Llama4",
+      "knowledgeCutoff": "2024-08-31",
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Llama 4 Maverick 17B Instruct (128E) is a high-capacity multimodal language model from Meta, built on a mixture-of-experts (MoE) architecture with 128 experts and 17 billion active parameters per forward.",
       "aaIntelligence": null,
@@ -1435,6 +2337,20 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Llama4",
+      "knowledgeCutoff": "2024-08-31",
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Llama 4 Scout 17B Instruct (16E) is a mixture-of-experts (MoE) language model developed by Meta, activating 17 billion parameters out of a total of 109B.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1459,6 +2375,21 @@
       "hfId": "meta-llama/Llama-3.3-70B-Instruct",
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Llama3",
+      "knowledgeCutoff": "2023-12-31",
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out).",
       "aaIntelligence": null,
@@ -1485,6 +2416,20 @@
       "modalities": [
         "text"
       ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Llama3",
+      "knowledgeCutoff": "2023-12-31",
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "structured_outputs"
+      ],
       "desc": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1509,6 +2454,19 @@
       "hfId": "meta-llama/Meta-Llama-3.1-70B-Instruct",
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Llama3",
+      "knowledgeCutoff": "2023-12-31",
+      "isModerated": true,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "tools"
       ],
       "desc": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases.",
       "aaIntelligence": null,
@@ -1536,6 +2494,23 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads.",
       "aaIntelligence": 37,
       "aaCoding": 47
@@ -1561,6 +2536,23 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios.",
       "aaIntelligence": 34,
@@ -1588,6 +2580,17 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [],
       "desc": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1613,6 +2616,23 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Mistral Large 4 is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads.",
       "aaIntelligence": 24,
@@ -1641,6 +2661,22 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1667,6 +2703,29 @@
         "text",
         "image",
         "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Grok",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [
+        {
+          "minTokens": 200000,
+          "inputPerM": 4,
+          "outputPerM": 12
+        }
+      ],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6.",
       "aaIntelligence": 34,
@@ -1695,6 +2754,29 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Grok",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [
+        {
+          "minTokens": 200000,
+          "inputPerM": 4,
+          "outputPerM": 12
+        }
+      ],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by Grok 4.7.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1721,6 +2803,29 @@
         "text",
         "image",
         "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Grok",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [
+        {
+          "minTokens": 200000,
+          "inputPerM": 4,
+          "outputPerM": 12
+        }
+      ],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
       ],
       "desc": "Grok 4.5 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM.",
       "aaIntelligence": null,
@@ -1749,6 +2854,29 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Grok",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [
+        {
+          "minTokens": 200000,
+          "inputPerM": 2.5,
+          "outputPerM": 5
+        }
+      ],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Grok 4.3 is a reasoning model from SpaceXSI.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1776,6 +2904,28 @@
         "image",
         "file"
       ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Grok",
+      "knowledgeCutoff": "2025-09-01",
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [
+        {
+          "minTokens": 200000,
+          "inputPerM": 2.5,
+          "outputPerM": 5
+        }
+      ],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs"
+      ],
       "desc": "Grok 4.20 Multi-Agent is a variant of SpaceXSI’s Grok 4.20 designed for collaborative, agent-based workflows.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1801,6 +2951,21 @@
       "modalities": [
         "text",
         "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.018,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "structured_outputs",
+        "web_search_options"
       ],
       "desc": "Exclusively available on the OpenRouter API, Sonar Pro's new Pro Search mode is Perplexity's most advanced agentic search system. It is designed for deeper reasoning and analysis.",
       "aaIntelligence": null,
@@ -1828,6 +2993,20 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "web_search_options"
+      ],
       "desc": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT).",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1854,6 +3033,19 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [],
+      "capabilities": [
+        "web_search_options"
+      ],
       "desc": "Note: Sonar Pro pricing includes Perplexity search pricing.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1878,6 +3070,20 @@
       "hfId": null,
       "modalities": [
         "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "web_search_options"
       ],
       "desc": "Sonar Deep Research is a research-focused model designed for multi-step retrieval, synthesis, and reasoning across complex topics.",
       "aaIntelligence": null,
@@ -1905,6 +3111,19 @@
         "text",
         "image"
       ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.005,
+      "tieredPricing": [],
+      "capabilities": [
+        "web_search_options"
+      ],
       "desc": "Sonar is lightweight, affordable, fast, and simple to use — now featuring citations and the ability to customize sources.",
       "aaIntelligence": null,
       "aaCoding": null
@@ -1917,8 +3136,34 @@
       "vendor": "Kimi 月之暗面",
       "created": 1798207066,
       "context": 1048576,
+      "maxOut": 943718,
       "inputPerM": 0.3,
       "outputPerM": 1.2,
+      "cacheReadPerM": 0.006,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family."
     },
     {
@@ -1927,8 +3172,32 @@
       "vendor": "腾讯混元",
       "created": 1798084902,
       "context": 1048576,
+      "maxOut": 65536,
       "inputPerM": 0.035,
       "outputPerM": 0.14,
+      "cacheReadPerM": 0.002,
+      "isOpenWeight": true,
+      "hfId": "tencent/Hy4.1-flash",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship Hy4."
     },
     {
@@ -1937,8 +3206,35 @@
       "vendor": "OpenAI",
       "created": 1797888342,
       "context": 1050000,
+      "maxOut": 128000,
       "inputPerM": 40,
       "outputPerM": 200,
+      "cacheReadPerM": 2,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 50,
+      "webSearchPerReq": null,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 80,
+          "outputPerM": 300
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "structured_outputs"
+      ],
       "desc": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities."
     },
     {
@@ -1947,8 +3243,33 @@
       "vendor": "Anthropic",
       "created": 1797877359,
       "context": 1000000,
+      "maxOut": 128000,
       "inputPerM": 4,
       "outputPerM": 20,
+      "cacheReadPerM": 0.2,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 5,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price."
     },
     {
@@ -1957,8 +3278,33 @@
       "vendor": "Anthropic",
       "created": 1797877358,
       "context": 1000000,
+      "maxOut": 128000,
       "inputPerM": 2,
       "outputPerM": 10,
+      "cacheReadPerM": 0.1,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Claude",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 2.5,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price."
     },
     {
@@ -1967,8 +3313,33 @@
       "vendor": "Subquadratic",
       "created": 1797869677,
       "context": 4194304,
+      "maxOut": 32768,
       "inputPerM": 0.05,
       "outputPerM": 0.25,
+      "cacheReadPerM": 0.005,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "modality": "text+image+file->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "SubQ Savant 1.5 is a long-context reasoning model from Subquadratic."
     },
     {
@@ -1977,8 +3348,32 @@
       "vendor": "Prime Intellect",
       "created": 1797646072,
       "context": 1048576,
+      "maxOut": 131072,
       "inputPerM": 0.1,
       "outputPerM": 0.4,
+      "cacheReadPerM": 0.01,
+      "isOpenWeight": true,
+      "hfId": "PrimeIntellect/INTELLECT-4",
+      "modalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work."
     },
     {
@@ -1987,8 +3382,34 @@
       "vendor": "Meta",
       "created": 1797630757,
       "context": 1048576,
+      "maxOut": 943718,
       "inputPerM": 0.3,
       "outputPerM": 1.2,
+      "cacheReadPerM": 0.04,
+      "isOpenWeight": true,
+      "hfId": "meta-models/Muse-Glimmer-1.5-30B",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": "2026-02-28",
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU."
     },
     {
@@ -1997,8 +3418,35 @@
       "vendor": "Google",
       "created": 1797612338,
       "context": 1048576,
+      "maxOut": 65536,
       "inputPerM": 1.5,
       "outputPerM": 7.5,
+      "cacheReadPerM": 0.075,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "modality": "text+image+file+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Gemini",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.014,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search."
     },
     {
@@ -2007,8 +3455,33 @@
       "vendor": "Mistral AI",
       "created": 1797522689,
       "context": 1048576,
+      "maxOut": 262144,
       "inputPerM": 0.084,
       "outputPerM": 0.24,
+      "cacheReadPerM": 0.01,
+      "isOpenWeight": true,
+      "hfId": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads."
     },
     {
@@ -2017,8 +3490,33 @@
       "vendor": "Mistral AI",
       "created": 1797522689,
       "context": 1048576,
+      "maxOut": 262144,
       "inputPerM": 0.042,
       "outputPerM": 0.12,
+      "cacheReadPerM": 0.005,
+      "isOpenWeight": true,
+      "hfId": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios."
     },
     {
@@ -2027,8 +3525,32 @@
       "vendor": "nex-agi",
       "created": 1797504610,
       "context": 262144,
+      "maxOut": 235929,
       "inputPerM": 0.6,
       "outputPerM": 2.4,
+      "cacheReadPerM": 0.012,
+      "isOpenWeight": true,
+      "hfId": "nex-agi/Nex-IC",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Nex-IC is a multimodal agentic model from Nex-AGI, built on DeepSeek-V4.1-Flash-1017 for the semiconductor industry."
     },
     {
@@ -2037,8 +3559,27 @@
       "vendor": "Juice",
       "created": 1797368414,
       "context": 32000,
+      "maxOut": 28800,
       "inputPerM": 4,
       "outputPerM": 22,
+      "cacheReadPerM": null,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [],
       "desc": "Juice 1 is a design model from MagicPath."
     },
     {
@@ -2047,8 +3588,28 @@
       "vendor": "ScaleDown",
       "created": 1797356898,
       "context": 100000,
+      "maxOut": 90000,
       "inputPerM": 0.04,
       "outputPerM": 0,
+      "cacheReadPerM": null,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "tools"
+      ],
       "desc": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency."
     },
     {
@@ -2057,8 +3618,33 @@
       "vendor": "DeepSeek",
       "created": 1797250980,
       "context": 1048576,
+      "maxOut": 943718,
       "inputPerM": 0.02,
       "outputPerM": 0.1,
+      "cacheReadPerM": 0.018,
+      "isOpenWeight": true,
+      "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "DeepSeek",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use."
     },
     {
@@ -2067,8 +3653,40 @@
       "vendor": "OpenAI",
       "created": 1796996550,
       "context": 1050000,
+      "maxOut": 128000,
       "inputPerM": 8,
       "outputPerM": 40,
+      "cacheReadPerM": 0.4,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "modality": "text+image+file+audio->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "GPT",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": 10,
+      "webSearchPerReq": 0.01,
+      "tieredPricing": [
+        {
+          "minTokens": 272000,
+          "inputPerM": 16,
+          "outputPerM": 60
+        }
+      ],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work."
     },
     {
@@ -2077,8 +3695,35 @@
       "vendor": "Meta",
       "created": 1796741635,
       "context": 1048576,
+      "maxOut": 943718,
       "inputPerM": 0.07,
       "outputPerM": 0.35,
+      "cacheReadPerM": 0.002,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "file",
+        "audio"
+      ],
+      "modality": "text+image+file+audio+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to Muse Ember."
     },
     {
@@ -2087,8 +3732,34 @@
       "vendor": "通义千问 Qwen",
       "created": 1796350868,
       "context": 1048576,
+      "maxOut": 65536,
       "inputPerM": 0.02,
       "outputPerM": 0.15,
+      "cacheReadPerM": null,
+      "isOpenWeight": true,
+      "hfId": "Qwen/Qwen4-35B-A3B",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Qwen",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max."
     },
     {
@@ -2097,8 +3768,34 @@
       "vendor": "MiniMax",
       "created": 1796311489,
       "context": 1048576,
+      "maxOut": 524288,
       "inputPerM": 0.8,
       "outputPerM": 3.1,
+      "cacheReadPerM": 0.05,
+      "isOpenWeight": false,
+      "hfId": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters."
     },
     {
@@ -2107,8 +3804,34 @@
       "vendor": "智谱 GLM",
       "created": 1796186836,
       "context": 1048576,
+      "maxOut": 943718,
       "inputPerM": 1.4,
       "outputPerM": 4.4,
+      "cacheReadPerM": 0.26,
+      "isOpenWeight": true,
+      "hfId": "zai-org/GLM-5.4",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning and generalized coding capabilities."
     },
     {
@@ -2117,8 +3840,31 @@
       "vendor": "Amazon Nova",
       "created": 1796147413,
       "context": 1048576,
+      "maxOut": 131072,
       "inputPerM": 1,
       "outputPerM": 3,
+      "cacheReadPerM": 0.03,
+      "isOpenWeight": true,
+      "hfId": "Amazon-FMR/Ergo",
+      "modalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": true,
+      "cacheWritePerM": null,
+      "webSearchPerReq": 0.012,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters."
     },
     {
@@ -2127,8 +3873,34 @@
       "vendor": "阶跃星辰",
       "created": 1796019325,
       "context": 1048576,
+      "maxOut": 64000,
       "inputPerM": 1,
       "outputPerM": 2.7,
+      "cacheReadPerM": 0.1,
+      "isOpenWeight": true,
+      "hfId": "stepfun-ai/Step-5",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modality": "text+image+video->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "logprobs",
+        "reasoning",
+        "reasoning_effort",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters."
     },
     {
@@ -2137,8 +3909,31 @@
       "vendor": "蚂蚁 InclusionAI",
       "created": 1795705284,
       "context": 131072,
+      "maxOut": 32768,
       "inputPerM": 0.12,
       "outputPerM": 0.36,
+      "cacheReadPerM": 0.024,
+      "isOpenWeight": true,
+      "hfId": "inclusionAI/LingSante-3.1-air-VL",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "structured_outputs",
+        "tools"
+      ],
       "desc": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE."
     },
     {
@@ -2147,8 +3942,30 @@
       "vendor": "蚂蚁 InclusionAI",
       "created": 1795589560,
       "context": 262144,
+      "maxOut": 32768,
       "inputPerM": 0.5,
       "outputPerM": 1,
+      "cacheReadPerM": 0.05,
+      "isOpenWeight": true,
+      "hfId": "inclusionAI/Ling-3.2-air",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "modality": "text+image->text",
+      "outModalities": [
+        "text"
+      ],
+      "tokenizer": "Other",
+      "knowledgeCutoff": null,
+      "isModerated": false,
+      "cacheWritePerM": null,
+      "webSearchPerReq": null,
+      "tieredPricing": [],
+      "capabilities": [
+        "reasoning",
+        "tools"
+      ],
       "desc": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding."
     }
   ],
