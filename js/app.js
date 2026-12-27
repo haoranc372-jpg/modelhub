@@ -264,6 +264,20 @@
       }).join("") + '</div></div></div>';
   }
 
+  function homeChatBentoHtml() {
+    var hub = window.AUTH_HUB;
+    var chs = hub ? hub.getChannels() : (cfg.chatChannels || []);
+    return '<div class="chat-bento-wrap" id="homeChatBento"><div class="section-head" style="margin-bottom:10px"><h2>实时聊天广场<small>5 个主题频道 · 附带全量模型与插件卡片</small></h2><a href="#/chat">进入聊天广场 →</a></div><div class="chat-bento">' +
+      chs.map(function (c, i) {
+        var list = hub ? hub.getMessages(c.id) : [];
+        var last = list.length ? list[list.length - 1] : null;
+        var snippet = last ? ((last.userName || "开发者") + "：" + String(last.content || (last.modelCard ? ("分享了 " + last.modelCard.name) : "")).slice(0, 56)) : (c.desc || "点击进入频道发言");
+        return '<a class="chat-bento-card' + (i < 2 ? " featured" : "") + '" href="#/chat?ch=' + esc(c.id) + '">' +
+          '<div class="cbc-head"><b># ' + esc(c.name) + '</b><span class="cbc-cnt' + (list.length ? " has" : "") + '">' + (list.length ? (list.length + " 条") : "待开聊") + '</span></div>' +
+          '<p>' + esc(snippet) + '</p>' +
+          '<div class="cbc-foot"><span>' + (last ? ago(last.createdAt) : "进入发第一句话") + '</span><span>进入 →</span></div></a>';
+      }).join("") + '</div></div>';
+  }
   function homeDiscussionsHtml() {
     var modelTags = [["all", "全部模型"], ["deepseek", "DeepSeek"], ["openai", "OpenAI / GPT"], ["anthropic", "Claude"], ["google", "Gemini"], ["qwen", "通义千问"], ["moonshotai", "Kimi"], ["mcp", "MCP 与插件"]];
     var aliases = { openai: ["openai", "chatgpt"], anthropic: ["anthropic", "claude"], google: ["google", "gemini"], moonshotai: ["moonshotai", "kimi"], mcp: ["mcp", "context7", "playwright", "immersive", "sider", "cursor", "trae", "claudecode"] };
@@ -285,7 +299,8 @@
       return html;
     });
     var moreBtn = remain > 0 ? '<div style="margin-top:14px;text-align:center"><button type="button" class="btn btn-ghost" data-more-topics>展开更多讨论（还有 ' + remain + ' 篇）</button></div>' : "";
-    return '<div class="discuss-toolbar">' +
+    var emptyBar = '<div class="empty-compact"><div><h3>社区长帖讨论区 · 等待第一篇实测帖</h3><p>本站已清空所有预置内容，聊天、讨论与「国模之光」评分均由真实用户产生。</p></div><div class="empty-compact-acts"><a class="btn btn-primary btn-sm" href="#/chat">进入实时聊天</a><button type="button" class="btn btn-ghost btn-sm" data-open-post>发布第一篇讨论</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">GitHub 公开帖 ↗</a></div></div>';
+    return homeChatBentoHtml() + '<div class="discuss-toolbar">' +
       '<div class="discuss-bar-top"><h2>模型讨论主广场<small>' + filtered.length + ' 篇讨论</small></h2>' +
         '<div style="display:flex;gap:8px;align-items:center"><div class="lb-tabs">' +
           '<button type="button" class="lb-tab' + (ui.homeTopicSort === "latest" ? " active" : "") + '" data-hsort="latest">最新</button>' +
@@ -297,14 +312,15 @@
       '<div class="tabs" style="margin-bottom:0">' + cfg.nodes.map(function (n) {
         return '<button type="button" class="tab' + (ui.homeTopicNode === n.id ? " active" : "") + '" data-hnode="' + n.id + '">' + esc(n.name) + '</button>';
       }).join("") + '</div></div>' +
-      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : '<div class="panel empty" style="padding:36px 24px"><h3 style="margin:0 0 8px;color:var(--text);font-size:16px">暂无预置演示帖 · 等待真实用户发布第一篇讨论</h3><p style="margin:0 0 18px;font-size:13px;color:var(--sub)">本站已清空所有预置内容，所有聊天、讨论与「国模之光」评分均由真实用户产生。</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#/chat">进入实时聊天广场</a><button type="button" class="btn btn-ghost btn-sm" data-open-post>发布第一篇讨论</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">去 GitHub 发起公开帖 ↗</a></div></div>');
+      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : emptyBar);
   }
   function homeRailHtml() {
     var lv = getLive(), lm = (lv.latestModels || []).slice(0, 5);
     var rising = (lv.ossProjects || []).filter(function (r) { return r.tier === "rising"; }).sort(function (a, b) { return (b.starsPerDay || 0) - (a.starsPerDay || 0); }).slice(0, 2);
     var prac = (lv.ossProjects || []).filter(function (r) { return r.tier === "practical"; }).slice(0, 2);
     var mix = rising.concat(prac);
-    return '<div class="rail-panel"><div class="rail-head"><h3>参与模型讨论</h3></div><p style="font-size:12.5px;color:var(--sub);margin:0 0 12px">分享实测体验、版本价格对比或插件配置，无虚构榜单与灌水评分。</p><div style="display:flex;gap:8px"><button type="button" class="btn btn-primary btn-sm" style="flex:1" data-open-post>发布新话题</button><a class="btn btn-ghost btn-sm" style="flex:1" href="#/submit">提交插件</a></div></div>' +
+    var rCnt = (window.AUTH_HUB && window.AUTH_HUB.getRatings) ? window.AUTH_HUB.getRatings().length : 0;
+    return '<div class="rail-panel"><div class="rail-head"><h3>国模之光 · 真实口碑</h3><a href="#/cn-light">去评分 →</a></div><p style="font-size:12.5px;color:var(--sub);margin:0 0 10px">目前累计 <b style="color:#fcd34d">' + rCnt + '</b> 条真实用户评分，厂家榜与模型榜 100% 实名投票算出。</p><div style="display:flex;gap:8px"><button type="button" class="btn btn-primary btn-sm" style="flex:1" data-open-post>发布新话题</button><a class="btn btn-ghost btn-sm" style="flex:1" href="#/submit">提交插件</a></div></div>' +
       '<div class="rail-panel"><div class="rail-head"><h3>最新官方模型</h3><a href="#/models">全部 ' + officialModels().length + ' 版本 →</a></div><div class="live-mini-list">' +
       lm.map(function (m) {
         var price = m.inputPerM === 0 && m.outputPerM === 0 ? "免费 ($0)" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
@@ -368,17 +384,26 @@
       '<g class="cube-glint g2" transform="translate(218,162)"><path d="M0-8 L1.4-1.4 L8 0 L1.4 1.4 L0 8 L-1.4 1.4 L-8 0 L-1.4-1.4 Z" fill="#e0f2fe"/></g>' +
       '<g class="cube-glint g3" transform="translate(338,176)"><path d="M0-9 L1.5-1.5 L9 0 L1.5 1.5 L0 9 L-1.5 1.5 L-9 0 L-1.5-1.5 Z" fill="#f0f9ff"/></g>' +
       '</svg>';
+    var openCount = officialModels().filter(function (m) { return m.isOpenWeight || m.hfId; }).length;
+    var pluginCount = TOOLS.length + userTools.length;
+    var chatChCount = (cfg.chatChannels || []).length || 5;
+    var heroKpis = '<div class="bento-kpis">' +
+      '<a class="bento-kpi" href="#/models"><span>在售模型版本 <i>→</i></span><b data-countup="' + offCount + '">' + offCount + '</b><small>OpenRouter 目录实时同步</small></a>' +
+      '<a class="bento-kpi" href="#/models"><span>开源可本地部署 <i>→</i></span><b data-countup="' + openCount + '">' + openCount + '</b><small>附显存估算与教学直达</small></a>' +
+      '<a class="bento-kpi" href="#/plugins"><span>实用插件与动效库 <i>→</i></span><b data-countup="' + pluginCount + '">' + pluginCount + '</b><small>含 MCP JSON 与 React Bits</small></a>' +
+      '<a class="bento-kpi" href="#/chat"><span>实时聊天频道 <i>→</i></span><b data-countup="' + chatChCount + '">' + chatChCount + '</b><small>全量对应模型/插件卡片</small></a>' +
+    '</div>';
     app.innerHTML =
-      '<div class="hero-band" id="heroBand"><div class="wrap"><section class="hero-split">' +
-        '<div class="hero-copy"><span class="hero-eyebrow">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span>' +
-          '<h1>聊聊真正好用的<br><em>AI 模型与版本</em></h1>' +
+      '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><div class="wrap"><section class="hero-split">' +
+        '<div class="hero-copy"><span class="hero-eyebrow"><span class="rb-shiny">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span></span>' +
+          '<h1><span class="rb-blur-word" style="--d:0ms">聊聊真正好用的</span><br><em class="rb-blur-word rb-grad-text" style="--d:140ms">AI 模型与版本</em></h1>' +
           '<p>围绕 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek V4.1、Qwen4、Kimi K3.2 等具体版本展开讨论、参数对比与插件分享。</p>' +
-          '<form class="hero-search" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+          '<form class="hero-search rb-star-border" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
             '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
           '<div class="hot-words"><span>快捷直达：</span><a href="#/chat">聊天广场</a><a href="#/cn-light">国模之光评分</a><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件</a></div></div>' +
         '<div class="hero-visual">' + orbitStageHtml + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉">' + cubeRaysSvg + '</div>' +
           '<div class="hero-float f2"><span>实时聊天</span><b>' + (posts.length ? (posts.length + ' 篇真实讨论') : '5 个主题频道开放') + '</b></div>' +
-          '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section></div></div>' +
+          '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section>' + heroKpis + '</div></div>' +
       (tickerHtml ? '<div class="model-ticker" aria-label="最新模型速览滚动带"><div class="ticker-track">' + tickerHtml + tickerHtml + '</div></div>' : '') +
       '<div class="wrap">' +
         '<div class="discuss-stage"><main id="homeDiscussMain">' + homeDiscussionsHtml() + '</main><aside class="discuss-rail" id="homeDiscussRail">' + homeRailHtml() + '</aside></div>' +
@@ -956,6 +981,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePostModal(); closeAcctMenu(); var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); } } var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("heroSearchInput") || document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
   var revealIO = null;
   function observeReveals() {
+    if (window.RB_FX) window.RB_FX.refresh();
     var nodes = document.querySelectorAll(".reveal"); if (!nodes.length) return;
     if (!("IntersectionObserver" in window)) { nodes.forEach(function (n) { n.classList.add("is-in"); }); return; }
     if (revealIO) revealIO.disconnect();
@@ -978,11 +1004,15 @@
       }
     }, { passive: true });
   }
+  window.addEventListener("mj:chat-updated", function () {
+    var cb = document.getElementById("homeChatBento");
+    if (cb) { cb.outerHTML = homeChatBentoHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
+  });
   window.addEventListener("mj:live-updated", function () {
     var raw = location.hash || "#/";
-    if (raw === "#/" || raw === "#" || raw === "") { var dr = document.getElementById("homeDiscussRail"); if (dr) dr.innerHTML = homeRailHtml(); }
+    if (raw === "#/" || raw === "#" || raw === "") { var dr = document.getElementById("homeDiscussRail"); if (dr) dr.innerHTML = homeRailHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
     else if (raw.indexOf("#/models") === 0 || raw.indexOf("#/radar") === 0) { var mc = document.getElementById("modelsContent"); if (mc) mc.innerHTML = modelsContentHtml(); }
-    else if (raw.indexOf("#/plugins") === 0) { var pc = document.getElementById("pluginsContent"); if (pc) pc.innerHTML = pluginsContentHtml(); }
+    else if (raw.indexOf("#/plugins") === 0) { var pc = document.getElementById("pluginsContent"); if (pc) pc.innerHTML = pluginsContentHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
     else if (raw.indexOf("#/compare") === 0) renderCompare();
   });
   window.addEventListener("hashchange", function () { route(); setTimeout(observeReveals, 30); });

@@ -54,6 +54,7 @@
   T("raycastai", "Raycast AI", "client", "Raycast", "freemium", "海外", "https://www.raycast.com", "macOS 效率启动器内置 AI，支持快捷键划词改写与丰富扩展商店。", "全局快捷键唤起|AI 扩展与插件市场|多模型切换|日常效率神器");
   T("zoteroai", "Zotero GPT / Aria", "browser", "Zotero 社区", "open", "海外", "https://www.zotero.org", "科研党必备 Zotero 文献阅读插件，在 PDF 旁直接总结论文和问答。", "论文 PDF 边读边问|支持自定义 OpenAI 接口|引用摘录整理|开源免费");
   T("potapp", "Pot 划词翻译", "client", "Pot-App", "open", "国产", "https://pot-app.com", "开源跨平台划词翻译与 OCR 软件，内置多家大模型接口接入。", "划词/截图翻译|离线与大模型双引擎|Win/macOS/Linux|完全开源");
+  T("reactbits", "React Bits", "coding", "David Haz", "open", "海外", "https://reactbits.dev", "高质感开源动效 UI 组件库，收录百余款聚光卡片、流光文字、星轨边框与着色器背景。", "110+ 高质感交互动效组件|支持 JS / TS 与 CSS / Tailwind|一键复制源码或 CLI 安装|极光/丝绸/光束等背景特效", true);
 })();
 
 (function () {
@@ -61,7 +62,7 @@
     "immersive", "sider", "monica", "cherry", "ollama", "lmstudio", "chatbox",
     "cursor", "trae", "cline", "lingma", "ghcopilot", "claudecode",
     "context7", "playwright", "filesystemmcp", "fetchmcp", "memorymcp", "sequentialmcp",
-    "obsidianai", "raycastai", "zoteroai", "potapp", "dify", "n8n", "openwebui"
+    "obsidianai", "raycastai", "zoteroai", "potapp", "reactbits", "dify", "n8n", "openwebui"
   ];
   var MCP = {
     context7: { mcpServers: { context7: { command: "npx", args: ["-y", "@upstash/context7-mcp"] } } },
