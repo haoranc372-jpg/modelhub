@@ -484,15 +484,17 @@
           var cmpAct = s.id === t.id ? '<span class="chip" style="opacity:.7">当前版本</span>' : '<a class="btn btn-ghost btn-sm" href="#/compare?ids=' + esc(t.id + "," + s.id) + '">对比</a>';
           return '<tr class="' + (s.id === t.id ? "is-cur" : "") + '"><td><a class="ver-name" href="#/tool/' + esc(s.id) + '">' + esc(s.name) + '</a></td><td class="model-ver-id">' + esc(s.modelId) + '</td><td class="mono-val">' + fmtCtx(s.context) + '</td><td class="mono-val">' + (s.maxOut ? fmtCtx(s.maxOut) : "—") + '</td><td class="mono-val">' + esc(fmtPricePair(s)) + '</td><td>' + (s.isOpenWeight ? '<span class="chip open">开源</span>' : '<span class="chip">闭源</span>') + '</td><td>' + cmpAct + '</td></tr>';
         }).join("") + '</tbody></table></div></div>';
+      var chatCh = t.cat === "llm-cn" ? "cn-models" : "global-models";
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
-        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div>' +
+        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
         '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
       sideList = otherSample;
     } else {
       sideList = allTools().filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 5);
+      var toolCh = ["coding", "mcp", "browser", "client"].indexOf(t.cat) !== -1 ? "coding-mcp" : (["image", "video", "audio"].indexOf(t.cat) !== -1 ? "prompts" : "general");
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p>' +
-        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.id) + '">讨论这个工具</button></div></div></div>' +
+        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><a class="btn btn-ghost" href="#/chat?ch=' + toolCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.id) + '">讨论这个工具</button></div></div></div>' +
         '<div class="facts"><div><span>所属分类</span><b>' + esc(c.name) + '</b></div><div><span>开发商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>定价模式</span><b>' + (PRICE[t.price] ? PRICE[t.price][0] : "其他") + '</b></div></div>' +
         mcpHtml + '<div class="panel"><h2>核心特性</h2><ul class="feature-list">' + (t.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul></div>';
     }
@@ -752,7 +754,12 @@
     var segs = path.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
     window.scrollTo(0, 0);
     if (!segs.length) { setNav("home"); setPageMeta("", "围绕国内外主流 AI 大模型版本展开实测讨论、参数对比与 MCP 插件分享。"); renderHome(); return; }
-    if (segs[0] === "chat") { setNav("chat"); setPageMeta("聊天广场", "多频道 AI 大模型实时聊天广场，支持嵌入模型卡片、引用回复与 GitHub/Google 登录。"); if (window.CHAT_UI) window.CHAT_UI.render(app); return; }
+    if (segs[0] === "chat") {
+      var cq = new URLSearchParams(qs);
+      setNav("chat"); setPageMeta("聊天广场", "多频道 AI 大模型实时聊天广场，支持嵌入全部模型与插件卡片、引用回复与 GitHub/Google 登录。");
+      if (window.CHAT_UI) window.CHAT_UI.render(app, { ch: cq.get("ch"), card: cq.get("card"), key: raw });
+      return;
+    }
     if (segs[0] === "cn-light") { setNav("cn-light"); setPageMeta("国模之光 · 用户口碑榜", "由真实用户对国产大模型厂商和具体在售版本进行 1–5 星评分与标签评价。"); if (window.CN_LIGHT_UI) window.CN_LIGHT_UI.render(app); return; }
     if (segs[0] === "cat" && segs[1]) { ui.catFilter = "all"; ui.catVendor = "all"; setNav(""); var cc = catById(segs[1]); setPageMeta(cc.name, "浏览 " + cc.name + " 分类下的模型版本与实用工具。"); renderCat(segs[1]); return; }
     if (segs[0] === "tool" && segs[1]) { setNav(""); var tt = toolById(segs[1]); setPageMeta(tt ? tt.name : "详情", tt ? (tt.modelId ? modelZhBrief(tt) : tt.desc) : "模型与工具详情。"); renderTool(segs[1]); return; }
