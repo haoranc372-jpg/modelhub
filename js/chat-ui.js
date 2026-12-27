@@ -9,7 +9,6 @@
   function provBadge(p) {
     if (p === "github") return '<span class="prov-pill github">GitHub</span>';
     if (p === "google") return '<span class="prov-pill google">Google</span>';
-    if (p === "system") return '<span class="prov-pill sys">官方助手</span>';
     return '<span class="prov-pill">访客</span>';
   }
   function avatarHtml(uName, uAv) {
@@ -50,7 +49,7 @@
     var curCh = chs.find(function (c) { return c.id === st.channel; }) || chs[0];
     var q = st.query.trim().toLowerCase();
     var list = hub.getMessages(curCh.id).filter(function (m) { return !q || [m.content, m.userName, m.modelCard ? m.modelCard.name : ""].join(" ").toLowerCase().indexOf(q) !== -1; });
-    var modePill = hub.isCloudReady() ? '<span class="live-badge"><i class="live-dot"></i>全网实时同步（Supabase）</span>' : '<span class="live-badge"><i class="live-dot syncing"></i>本地体验模式 · 配置 Supabase 启用全网实时</span>';
+    var modePill = hub.isCloudReady() ? '<span class="live-badge"><i class="live-dot"></i>全网实时在线</span>' : '<span class="live-badge"><i class="live-dot syncing"></i>离线预览模式</span>';
     var accCard = u
       ? '<div class="chat-acc">' + avatarHtml(u.name, u.avatar) + '<div><b>' + esc(u.name) + '</b>' + provBadge(u.provider) + '</div></div><button type="button" class="btn btn-ghost btn-sm" style="width:100%" data-auth-logout>退出登录</button>'
       : '<p style="font-size:12.5px;color:var(--sub);margin:0 0 10px">登录后可发送消息、表情回应与引用回复，支持 GitHub / Google 登录。</p><button type="button" class="btn btn-primary btn-sm" style="width:100%" data-open-auth>登录 / 昵称体验</button>';

@@ -64,7 +64,7 @@
   function render(container) {
     st.root = container || st.root; if (!st.root) return;
     var rs = allRatings(), hub = window.AUTH_HUB, u = hub ? hub.getUser() : null;
-    var cloudPill = (hub && hub.isCloudReady()) ? '<span class="live-badge"><i class="live-dot"></i>全网实时共享评分（Supabase）</span>' : '<span class="live-badge"><i class="live-dot syncing"></i>本地体验评分 · 配置 Supabase 后全网共享</span>';
+    var cloudPill = (hub && hub.isCloudReady()) ? '<span class="live-badge"><i class="live-dot"></i>全网实时同步</span>' : '<span class="live-badge"><i class="live-dot syncing"></i>本地预览评分</span>';
     var bodyHtml = "";
     if (st.tab === "vendor") {
       var vRows = vendorRows();

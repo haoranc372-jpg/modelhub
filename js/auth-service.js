@@ -3,7 +3,7 @@
   var sbCfg = cfg.supabase || {};
   var cloudReady = !!(sbCfg.url && sbCfg.anonKey);
   var sb = null, user = null, initPromise = null;
-  var K_USER = "mj_auth_user_v1", K_CHAT = "mj_chat_msgs_v1", K_RATE = "mj_cn_ratings_v1";
+  var K_USER = "mj_auth_user_v1", K_CHAT = "mj_chat_msgs_v2", K_RATE = "mj_cn_ratings_v1";
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
@@ -13,24 +13,6 @@
   function readJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(fb)); } catch (e) { return JSON.parse(JSON.stringify(fb)); } }
   function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function emit(name, detail) { window.dispatchEvent(new CustomEvent(name, { detail: detail })); }
-  function seedLocalChat() {
-    if (msgs.general && msgs.general.length) return;
-    var now = Date.now();
-    msgs.general = [{
-      id: "sys-welcome-1", channel: "general", userId: "system", userName: "模界小助手",
-      userAvatar: "", userProvider: "system",
-      content: "欢迎来到模界聊天广场！点击下方「插入模型」可以把任意在售模型卡片直接发到群里讨论。配置 Supabase 后可自动升级为全网 GitHub / Google 登录实时聊天。",
-      replyTo: null, modelCard: null, reactions: { "👍": ["system"] }, createdAt: now - 300000
-    }];
-    msgs["cn-models"] = [{
-      id: "sys-cn-1", channel: "cn-models", userId: "system", userName: "模界小助手",
-      userAvatar: "", userProvider: "system",
-      content: "聊完国产模型实测体验，别忘了去「国模之光」给具体模型打个分，厂家榜和模型榜完全由真实用户投票算出。",
-      replyTo: null, modelCard: null, reactions: { "🔥": ["system"] }, createdAt: now - 240000
-    }];
-    writeJson(K_CHAT, msgs);
-  }
-  seedLocalChat();
   if (!cloudReady) { user = readJson(K_USER, null); }
 
   function mapSbUser(u) {
@@ -123,7 +105,7 @@
       var localMsgs = readJson(K_CHAT, {});
       Object.keys(localMsgs).forEach(function (ch) {
         (localMsgs[ch] || []).forEach(function (lm) {
-          if (isLocalId(lm.userId) || lm.userProvider === "system") {
+          if (isLocalId(lm.userId)) {
             grouped[ch] = grouped[ch] || [];
             if (!grouped[ch].some(function (x) { return x.id === lm.id; })) grouped[ch].push(lm);
           }

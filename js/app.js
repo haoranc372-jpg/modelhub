@@ -723,7 +723,7 @@
     mountGiscus(term);
   }
   function renderAds() {
-    app.innerHTML = '<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="crumb"><a href="#/">首页</a> / 广告投放</div><div class="page-head" style="padding-top:4px"><h1>广告投放与商务合作</h1><p>面向大模型开发者、AI 编程用户与工具重度爱好者。</p></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="panel"><h2>1. 双横幅精选位</h2><p>位于首页核心模型与多模态创作分区之间，支持定制背景、Banner 图片或 Google AdSense。</p></div><div class="panel"><h2>2. 工具网格原生位</h2><p>以工具卡片样式嵌入首页分类网格，与内容自然融合。</p></div><div class="panel"><h2>3. 侧边栏展示位</h2><p>覆盖首页快捷栏、全部模型版本/工具详情页与社区讨论页右侧。</p></div></div><div class="panel" style="margin-top:20px"><h2>配置方式与联系方式</h2><p>所有广告位集中定义在 <code>js/config.js</code> 的 <code>ads</code> 字段中，支持直接替换图片或粘贴 AdSense 代码；商务邮箱：<strong><a href="mailto:' + esc(cfg.ads.contact) + '">' + esc(cfg.ads.contact) + '</a></strong></p></div></div>';
+    app.innerHTML = '<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="crumb"><a href="#/">首页</a> / 广告投放</div><div class="page-head" style="padding-top:4px"><h1>广告投放与商务合作</h1><p>面向大模型开发者、AI 编程用户与工具重度爱好者。</p></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="panel"><h2>1. 双横幅精选位</h2><p>位于首页核心模型与多模态创作分区之间，支持定制背景、Banner 图片或原生赞助展示。</p></div><div class="panel"><h2>2. 工具网格原生位</h2><p>以工具卡片样式嵌入首页分类网格，与内容自然融合。</p></div><div class="panel"><h2>3. 侧边栏展示位</h2><p>覆盖首页快捷栏、全部模型版本/工具详情页与社区讨论页右侧。</p></div></div><div class="panel" style="margin-top:20px"><h2>合作方式与联系方式</h2><p>支持横幅图片、原生卡片与品牌定制合作；商务合作与广告投放请联系邮箱：<strong><a href="mailto:' + esc(cfg.ads.contact) + '">' + esc(cfg.ads.contact) + '</a></strong></p></div></div>';
   }
 
   var modal = document.getElementById("postModal"), pendingTool = "";
@@ -844,7 +844,7 @@
       window.AUTH_HUB.loginOAuth(prov).then(function (r) {
         if (!r || r.ok) return;
         if (r.reason === "sdk_load_failed") toast("登录组件加载失败，请按 Ctrl+F5 强制刷新页面");
-        else if (r.reason === "need_config") toast("Supabase 云端配置缺失");
+        else if (r.reason === "need_config") toast("登录服务暂不可用，请稍后重试");
         else toast("登录启动失败：" + ((r.error && r.error.message) || "请稍后重试"));
       });
       return;
@@ -859,8 +859,6 @@
     var btn = document.getElementById("authNavBtn"), menu = document.getElementById("accountMenu");
     if (!btn || !window.AUTH_HUB) return;
     var u = window.AUTH_HUB.getUser();
-    var hint = document.getElementById("authCloudHint");
-    if (hint && window.AUTH_HUB.isCloudReady()) hint.textContent = "已连接 Supabase 云端：GitHub / Google 登录、聊天消息与「国模之光」评分全网实时同步。";
     if (!u) {
       btn.setAttribute("data-open-auth", ""); btn.removeAttribute("data-toggle-acct");
       btn.classList.remove("is-in"); btn.innerHTML = "登录";
