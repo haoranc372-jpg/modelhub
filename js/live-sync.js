@@ -1,5 +1,5 @@
 (function () {
-  var CACHE_KEY = "mj_live_cache_v3";
+  var CACHE_KEY = "mj_live_cache_v4";
   var TTL = 10 * 60 * 1000;
   var VENDORS = {
     deepseek:         { cat: "llm-cn",     maker: "DeepSeek",      region: "国产", logo: "deepseek", url: "https://www.deepseek.com" },
@@ -26,13 +26,12 @@
   };
 
   function cleanDesc(raw, maxLen) {
-    maxLen = maxLen || 180;
     var s = String(raw || "")
       .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
       .replace(/\[([^\]]+)\]\([^)]*$/g, "$1")
       .replace(/[`*_#]+/g, "")
       .replace(/\s+/g, " ").trim();
-    if (s.length <= maxLen) return s;
+    if (!maxLen || s.length <= maxLen) return s;
     var cut = s.slice(0, maxLen), sp = cut.lastIndexOf(" ");
     return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, "") + "…";
   }
@@ -104,7 +103,7 @@
             cacheReadPerM: (m.pricing && m.pricing.input_cache_read != null) ? perM(m.pricing.input_cache_read) : null,
             isOpenWeight: !!m.is_open_weight, hfId: m.hugging_face_id || null,
             modalities: (m.architecture && m.architecture.input_modalities) || [],
-            desc: cleanDesc(m.description, 180),
+            desc: cleanDesc(m.description),
             aaIntelligence: typeof aa.intelligence_index === "number" ? aa.intelligence_index : null,
             aaCoding: typeof aa.coding_agent_index === "number" ? aa.coding_agent_index : (typeof aa.coding_index === "number" ? aa.coding_index : null)
           });
@@ -118,7 +117,7 @@
           context: m.context_length || null,
           inputPerM: (m.pricing && m.pricing.prompt != null) ? perM(m.pricing.prompt) : null,
           outputPerM: (m.pricing && m.pricing.completion != null) ? perM(m.pricing.completion) : null,
-          desc: cleanDesc(m.description, 140)
+          desc: cleanDesc(m.description)
         };
       });
       return { officialModels: officialModels, latestModels: latestModels };
@@ -137,7 +136,7 @@
         seen[r.full_name] = true; cnt++;
         var ageDays = Math.max(1, (Date.now() - new Date(r.created_at || Date.now()).getTime()) / 86400000);
         var stars = r.stargazers_count || 0;
-        list.push({ fullName: r.full_name, url: r.html_url, avatar: (r.owner && r.owner.avatar_url) || "", stars: stars, forks: r.forks_count || 0, language: r.language || "Other", cat: classifyRepo(r), tier: tiers[ti], topics: (r.topics || []).slice(0, 4), desc: cleanDesc(r.description, 140), createdAt: r.created_at || "", pushedAt: r.pushed_at || "", starsPerDay: Number((stars / ageDays).toFixed(1)) });
+        list.push({ fullName: r.full_name, url: r.html_url, avatar: (r.owner && r.owner.avatar_url) || "", stars: stars, forks: r.forks_count || 0, language: r.language || "Other", cat: classifyRepo(r), tier: tiers[ti], topics: (r.topics || []).slice(0, 4), desc: cleanDesc(r.description), createdAt: r.created_at || "", pushedAt: r.pushed_at || "", starsPerDay: Number((stars / ageDays).toFixed(1)) });
       }); });
       return list;
     });
