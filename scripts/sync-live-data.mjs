@@ -102,7 +102,7 @@ function toRecord(m, vendorKey, info) {
     vendorKey,
     maker: info.maker,
     region: info.region,
-    logo: `./assets/logos/${info.logo}.png`,
+    logo: `./assets/logos-svg/${info.logo}.svg`,
     url: info.url,
     created: m.created || 0,
     context: m.context_length || null,

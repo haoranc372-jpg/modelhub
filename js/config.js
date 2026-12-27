@@ -77,5 +77,18 @@ window.SITE_CONFIG = {
     theme: "transparent_dark",
     lang: "zh-CN",
     discussionsUrl: "https://github.com/haoranc372-jpg/modelhub/discussions"
+  },
+  // 聊天广场频道定义
+  chatChannels: [
+    { id: "general", name: "综合闲聊广场", desc: "国内外大模型日常交流、体验吐槽与动态速报" },
+    { id: "cn-models", name: "国模实测与打分", desc: "DeepSeek、千问、Kimi、智谱、MiniMax、混元等国产模型实战对比" },
+    { id: "global-models", name: "海外模型讨论", desc: "GPT、Claude、Gemini、Llama、Mistral、Grok 等版本实测" },
+    { id: "coding-mcp", name: "编程与 MCP 互助", desc: "Cursor、Claude Code、MCP Server 接入排坑与配置分享" },
+    { id: "prompts", name: "提示词与工作流", desc: "高效 Prompt 模板、Agent 编排与省钱调用技巧" }
+  ],
+  // 可选：填入 Supabase 项目地址与 anon key 后，自动启用全网真实 GitHub / Google 登录、实时跨用户聊天与「国模之光」共享评分
+  supabase: {
+    url: "",
+    anonKey: ""
   }
 };

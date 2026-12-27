@@ -1,5 +1,5 @@
 (function () {
-  var CACHE_KEY = "mj_live_cache_v6";
+  var CACHE_KEY = "mj_live_cache_v7";
   var TTL = 10 * 60 * 1000;
   var VENDORS = {
     deepseek:         { cat: "llm-cn",     maker: "DeepSeek",      region: "国产", logo: "deepseek", url: "https://www.deepseek.com" },
@@ -121,7 +121,7 @@
           var aa = (m.benchmarks && m.benchmarks.artificial_analysis) || {};
           officialModels.push(Object.assign({
             id: slugId(m.id), modelId: m.id, name: cleanName(m.name), cat: info.cat, vendorKey: vKey,
-            maker: info.maker, region: info.region, logo: "./assets/logos/" + info.logo + ".png", url: info.url,
+            maker: info.maker, region: info.region, logo: "./assets/logos-svg/" + info.logo + ".svg", url: info.url,
             created: m.created || 0, context: m.context_length || null,
             maxOut: (m.top_provider && m.top_provider.max_completion_tokens) || null,
             inputPerM: (m.pricing && m.pricing.prompt != null) ? perM(m.pricing.prompt) : null,

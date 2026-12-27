@@ -1,0 +1,166 @@
+(function () {
+  var cfg = window.SITE_CONFIG || {};
+  var sbCfg = cfg.supabase || {};
+  var cloudReady = !!(sbCfg.url && sbCfg.anonKey);
+  var sb = null, user = null;
+  var K_USER = "mj_auth_user_v1", K_CHAT = "mj_chat_msgs_v1", K_RATE = "mj_cn_ratings_v1";
+  var msgs = readJson(K_CHAT, {});
+  var ratings = readJson(K_RATE, []);
+  var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
+
+  function readJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(fb)); } catch (e) { return JSON.parse(JSON.stringify(fb)); } }
+  function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function emit(name, detail) { window.dispatchEvent(new CustomEvent(name, { detail: detail })); }
+  function seedLocalChat() {
+    if (msgs.general && msgs.general.length) return;
+    var now = Date.now();
+    msgs.general = [{
+      id: "sys-welcome-1", channel: "general", userId: "system", userName: "模界小助手",
+      userAvatar: "", userProvider: "system",
+      content: "欢迎来到模界聊天广场！点击下方「插入模型」可以把任意在售模型卡片直接发到群里讨论。配置 Supabase 后可自动升级为全网 GitHub / Google 登录实时聊天。",
+      replyTo: null, modelCard: null, reactions: { "👍": ["system"] }, createdAt: now - 300000
+    }];
+    msgs["cn-models"] = [{
+      id: "sys-cn-1", channel: "cn-models", userId: "system", userName: "模界小助手",
+      userAvatar: "", userProvider: "system",
+      content: "聊完国产模型实测体验，别忘了去「国模之光」给具体模型打个分，厂家榜和模型榜完全由真实用户投票算出。",
+      replyTo: null, modelCard: null, reactions: { "🔥": ["system"] }, createdAt: now - 240000
+    }];
+    writeJson(K_CHAT, msgs);
+  }
+  seedLocalChat();
+  if (!cloudReady) { user = readJson(K_USER, null); }
+
+  function mapSbUser(u) {
+    if (!u) return null;
+    var meta = u.user_metadata || {};
+    var prov = (u.app_metadata && u.app_metadata.provider) || "github";
+    return {
+      id: u.id,
+      name: meta.full_name || meta.user_name || meta.name || (u.email ? u.email.split("@")[0] : "开发者"),
+      avatar: meta.avatar_url || meta.picture || "",
+      provider: prov === "google" ? "google" : "github"
+    };
+  }
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      if (window.supabase && window.supabase.createClient) { resolve(); return; }
+      var s = document.createElement("script");
+      s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function initCloud() {
+    if (!cloudReady) return Promise.resolve();
+    return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js").then(function () {
+      sb = window.supabase.createClient(sbCfg.url, sbCfg.anonKey);
+      return sb.auth.getSession();
+    }).then(function (res) {
+      user = res && res.data && res.data.session ? mapSbUser(res.data.session.user) : null;
+      emit("mj:auth-changed", user);
+      sb.auth.onAuthStateChange(function (_ev, sess) {
+        user = sess ? mapSbUser(sess.user) : null;
+        emit("mj:auth-changed", user);
+      });
+      sb.channel("mj-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, function () { fetchCloudChat(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, function () { fetchCloudRatings(); })
+        .subscribe();
+      return Promise.all([fetchCloudChat(), fetchCloudRatings()]);
+    }).catch(function () {});
+  }
+  function fetchCloudChat() {
+    if (!sb) return Promise.resolve();
+    return sb.from("chat_messages").select("*").order("created_at", { ascending: true }).limit(200).then(function (res) {
+      if (!res || !res.data) return;
+      var grouped = {};
+      res.data.forEach(function (r) {
+        var ch = r.channel || "general"; grouped[ch] = grouped[ch] || [];
+        grouped[ch].push({
+          id: r.id, channel: ch, userId: r.user_id, userName: r.user_name,
+          userAvatar: r.user_avatar || "", userProvider: r.user_provider || "github",
+          content: r.content, replyTo: r.reply_to || null, modelCard: r.model_card || null,
+          reactions: r.reactions || {}, createdAt: new Date(r.created_at).getTime()
+        });
+      });
+      msgs = grouped; emit("mj:chat-updated", msgs);
+    });
+  }
+  function fetchCloudRatings() {
+    if (!sb) return Promise.resolve();
+    return sb.from("cn_ratings").select("*").order("updated_at", { ascending: false }).then(function (res) {
+      if (!res || !res.data) return;
+      ratings = res.data.map(function (r) {
+        return { modelId: r.model_id, vendorKey: r.vendor_key, userId: r.user_id, userName: r.user_name, userProvider: r.user_provider || "github", score: r.score, tags: r.tags || [], comment: r.comment || "", updatedAt: new Date(r.updated_at).getTime() };
+      });
+      emit("mj:ratings-updated", ratings);
+    });
+  }
+  function loginOAuth(provider) {
+    if (!cloudReady || !sb) return Promise.resolve({ ok: false, reason: "need_config" });
+    return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.href.split("#")[0] + (location.hash || "#/chat") } }).then(function (r) { return { ok: !r.error, error: r.error }; });
+  }
+  function loginGuest(name) {
+    var clean = String(name || "").trim().slice(0, 20) || "访客开发者";
+    user = { id: "local-" + clean.toLowerCase().replace(/\s+/g, "-"), name: clean, avatar: "", provider: "guest" };
+    writeJson(K_USER, user); emit("mj:auth-changed", user);
+    return Promise.resolve({ ok: true, user: user });
+  }
+  function logout() {
+    if (cloudReady && sb) { return sb.auth.signOut().then(function () { user = null; emit("mj:auth-changed", null); }); }
+    user = null; try { localStorage.removeItem(K_USER); } catch (e) {} emit("mj:auth-changed", null); return Promise.resolve();
+  }
+  function sendMessage(ch, payload) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var row = {
+      id: "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      channel: ch, userId: user.id, userName: user.name, userAvatar: user.avatar || "",
+      userProvider: user.provider || "guest", content: String(payload.content || "").trim(),
+      replyTo: payload.replyTo || null, modelCard: payload.modelCard || null, reactions: {}, createdAt: Date.now()
+    };
+    if (!row.content && !row.modelCard) return Promise.resolve({ ok: false, reason: "empty" });
+    if (cloudReady && sb) {
+      return sb.from("chat_messages").insert({ channel: row.channel, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo, model_card: row.modelCard, reactions: {} }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    }
+    msgs[ch] = msgs[ch] || []; msgs[ch].push(row); writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs);
+    return Promise.resolve({ ok: true, message: row });
+  }
+  function toggleReaction(ch, msgId, emoji) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var list = msgs[ch] || [], m = list.find(function (x) { return x.id === msgId; });
+    if (!m) return Promise.resolve({ ok: false });
+    var r = Object.assign({}, m.reactions || {}), arr = (r[emoji] || []).slice(), idx = arr.indexOf(user.id);
+    if (idx === -1) arr.push(user.id); else arr.splice(idx, 1);
+    if (arr.length) r[emoji] = arr; else delete r[emoji];
+    m.reactions = r;
+    if (cloudReady && sb) { return sb.from("chat_messages").update({ reactions: r }).eq("id", msgId).then(function () { return { ok: true }; }); }
+    writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true });
+  }
+  function deleteMessage(ch, msgId) {
+    if (!user) return Promise.resolve({ ok: false });
+    if (cloudReady && sb) { return sb.from("chat_messages").delete().eq("id", msgId).then(function () { return { ok: true }; }); }
+    msgs[ch] = (msgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); });
+    writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true });
+  }
+  function submitRating(d) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var rec = { modelId: d.modelId, vendorKey: d.vendorKey, userId: user.id, userName: user.name, userProvider: user.provider || "guest", score: Math.max(1, Math.min(5, Number(d.score) || 5)), tags: d.tags || [], comment: String(d.comment || "").trim().slice(0, 140), updatedAt: Date.now() };
+    if (cloudReady && sb) {
+      return sb.from("cn_ratings").upsert({ model_id: rec.modelId, vendor_key: rec.vendorKey, user_id: user.id, user_name: rec.userName, user_provider: rec.userProvider, score: rec.score, tags: rec.tags, comment: rec.comment, updated_at: new Date().toISOString() }, { onConflict: "model_id,user_id" }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    }
+    var idx = ratings.findIndex(function (x) { return x.modelId === rec.modelId && x.userId === rec.userId; });
+    if (idx === -1) ratings.unshift(rec); else ratings[idx] = rec;
+    writeJson(K_RATE, ratings); emit("mj:ratings-updated", ratings); return Promise.resolve({ ok: true, rating: rec });
+  }
+  window.AUTH_HUB = {
+    isCloudReady: function () { return cloudReady; },
+    getUser: function () { return user; },
+    getChannels: function () { return channels; },
+    loginOAuth: loginOAuth, loginGuest: loginGuest, logout: logout,
+    getMessages: function (ch) { return (msgs[ch] || []).slice(); },
+    sendMessage: sendMessage, toggleReaction: toggleReaction, deleteMessage: deleteMessage,
+    getRatings: function () { return ratings.slice(); },
+    submitRating: submitRating
+  };
+  initCloud();
+})();

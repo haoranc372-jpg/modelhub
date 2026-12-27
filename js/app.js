@@ -36,7 +36,7 @@
       id: "latest-" + String(m.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       modelId: m.id, name: m.name, cat: isCn ? "llm-cn" : "llm-global", vendorKey: vKey,
       maker: m.vendor || vKey, region: isCn ? "国产" : "海外",
-      logo: logoMap[vKey] ? ("./assets/logos/" + logoMap[vKey] + ".png") : "",
+      logo: logoMap[vKey] ? ("./assets/logos-svg/" + logoMap[vKey] + ".svg") : "",
       url: "https://openrouter.ai/" + m.id, created: m.created || 0,
       context: m.context || null, maxOut: null, inputPerM: m.inputPerM != null ? m.inputPerM : null,
       outputPerM: m.outputPerM != null ? m.outputPerM : null, cacheReadPerM: null,
@@ -129,10 +129,14 @@
   function icon(path, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 16) + '" height="' + (size || 16) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>'; }
   var I_CHAT = "M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z";
 
+  var SVG_VENDORS = ["chatgpt","claude","gemini","deepseek","qwen","kimi","zhipu","hailuo","yuanbao","doubao","yiyan","yuewen","llama","mistral","grok","perplexity"];
   function logo(t, size) {
     var cls = "logo-tile" + (size ? " " + size : "");
+    var src = String(t.logo || "");
+    var m = src.match(/\/([a-z0-9-]+)\.png$/i);
+    if (m && SVG_VENDORS.indexOf(m[1].toLowerCase()) !== -1) src = "./assets/logos-svg/" + m[1].toLowerCase() + ".svg";
     var fb = "this.parentNode.classList.add('fallback');this.parentNode.style.background='" + colorOf(t.name) + "';this.parentNode.textContent='" + esc(t.name.charAt(0)) + "'";
-    return '<span class="' + cls + '"><img src="' + esc(t.logo) + '" alt="' + esc(t.name) + '" width="36" height="36" loading="lazy" decoding="async" onerror="' + fb + '"></span>';
+    return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(t.name) + '" width="36" height="36" loading="lazy" decoding="async" onerror="' + fb + '"></span>';
   }
   function liveBadgeHtml() {
     var lv = getLive();
@@ -337,7 +341,7 @@
         var rad = (idx * 60) * Math.PI / 180;
         var lx = (50 + 50 * Math.sin(rad)).toFixed(3);
         var ty = (50 - 50 * Math.cos(rad)).toFixed(3);
-        return '<a class="orbit-node" style="left:' + lx + '%;top:' + ty + '%" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"><span class="orbit-icon"><span class="orbit-core"><img src="./assets/logos/' + v[2] + '.png" alt="' + esc(v[1]) + '" width="15" height="15" decoding="async"></span></span></a>';
+        return '<a class="orbit-node" style="left:' + lx + '%;top:' + ty + '%" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"><span class="orbit-icon"><span class="orbit-core"><img src="./assets/logos-svg/' + v[2] + '.svg" alt="' + esc(v[1]) + '" width="20" height="20" decoding="async"></span></span></a>';
       }).join("") + '</div></div>';
     var cubeRaysSvg = '<svg class="hero-cube-rays" viewBox="0 0 560 315" fill="none" aria-hidden="true">' +
       '<defs>' +
@@ -363,7 +367,7 @@
           '<p>围绕 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek V4.1、Qwen4、Kimi K3.2 等具体版本展开讨论、参数对比与插件分享。</p>' +
           '<form class="hero-search" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
             '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
-          '<div class="hot-words"><span>快捷直达：</span><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件与开源</a><a href="#/compare">版本对比</a></div></div>' +
+          '<div class="hot-words"><span>快捷直达：</span><a href="#/chat">聊天广场</a><a href="#/cn-light">国模之光评分</a><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件</a></div></div>' +
         '<div class="hero-visual">' + orbitStageHtml + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉">' + cubeRaysSvg + '</div>' +
           '<div class="hero-float f2"><span>社区讨论</span><b>' + posts.length + ' 篇编辑整理</b></div>' +
           '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section></div></div>' +
@@ -482,7 +486,7 @@
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
-        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + aaHtml + verTable;
+        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
       sideList = otherSample;
     } else {
       sideList = allTools().filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 5);
@@ -746,6 +750,8 @@
     var segs = path.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
     window.scrollTo(0, 0);
     if (!segs.length) { setNav("home"); setPageMeta("", "围绕国内外主流 AI 大模型版本展开实测讨论、参数对比与 MCP 插件分享。"); renderHome(); return; }
+    if (segs[0] === "chat") { setNav("chat"); setPageMeta("聊天广场", "多频道 AI 大模型实时聊天广场，支持嵌入模型卡片、引用回复与 GitHub/Google 登录。"); if (window.CHAT_UI) window.CHAT_UI.render(app); return; }
+    if (segs[0] === "cn-light") { setNav("cn-light"); setPageMeta("国模之光 · 用户口碑榜", "由真实用户对国产大模型厂商和具体在售版本进行 1–5 星评分与标签评价。"); if (window.CN_LIGHT_UI) window.CN_LIGHT_UI.render(app); return; }
     if (segs[0] === "cat" && segs[1]) { ui.catFilter = "all"; ui.catVendor = "all"; setNav(""); var cc = catById(segs[1]); setPageMeta(cc.name, "浏览 " + cc.name + " 分类下的模型版本与实用工具。"); renderCat(segs[1]); return; }
     if (segs[0] === "tool" && segs[1]) { setNav(""); var tt = toolById(segs[1]); setPageMeta(tt ? tt.name : "详情", tt ? (tt.modelId ? modelZhBrief(tt) : tt.desc) : "模型与工具详情。"); renderTool(segs[1]); return; }
     if (segs[0] === "models" || segs[0] === "radar") { setNav("models"); setPageMeta("最新模型库", "按 OpenRouter 模型目录同步展示国内外在售模型版本、上下文窗口与 API 定价。"); renderModelsPage(); return; }
@@ -816,9 +822,32 @@
     var pt = e.target.closest("[data-post-tool]"); if (pt) { openPostModal(pt.getAttribute("data-post-tool")); return; }
     var nd = e.target.closest("[data-node]"); if (nd) { ui.node = nd.getAttribute("data-node"); renderForum(); return; }
     var fs = e.target.closest("[data-fsort]"); if (fs) { ui.forumSort = fs.getAttribute("data-fsort"); renderForum(); return; }
-    var lk = e.target.closest("[data-like]"); if (lk) { var lid = lk.getAttribute("data-like"), lp = posts.find(function (x) { return x.id === lid; }); if (!lp) return; if (likes[lid]) { delete likes[lid]; lp.likes = Math.max(0, (lp.likes || 0) - 1); } else { likes[lid] = true; lp.likes = (lp.likes || 0) + 1; } save(); renderThread(lid); }
+    var lk = e.target.closest("[data-like]"); if (lk) { var lid = lk.getAttribute("data-like"), lp = posts.find(function (x) { return x.id === lid; }); if (!lp) return; if (likes[lid]) { delete likes[lid]; lp.likes = Math.max(0, (lp.likes || 0) - 1); } else { likes[lid] = true; lp.likes = (lp.likes || 0) + 1; } save(); renderThread(lid); return; }
+    if (e.target.closest("[data-open-auth]")) { var am = document.getElementById("authModal"); if (am) { am.classList.add("open"); am.setAttribute("aria-hidden", "false"); } return; }
+    if (e.target.closest("[data-auth-close]")) { var am2 = document.getElementById("authModal"); if (am2) { am2.classList.remove("open"); am2.setAttribute("aria-hidden", "true"); } return; }
+    if (e.target.closest("[data-auth-logout]") && window.AUTH_HUB) { window.AUTH_HUB.logout().then(function () { toast("已退出登录"); }); return; }
+    var oa = e.target.closest("[data-oauth]"); if (oa && window.AUTH_HUB) { var prov = oa.getAttribute("data-oauth"); window.AUTH_HUB.loginOAuth(prov).then(function (r) { if (r && !r.ok && r.reason === "need_config") toast("请先在 js/config.js 填入 Supabase url/anonKey 以启用 " + prov + " 登录，或先用下方昵称体验"); }); return; }
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePostModal(); var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("heroSearchInput") || document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
+  function syncAuthNav() {
+    var btn = document.getElementById("authNavBtn"); if (!btn || !window.AUTH_HUB) return;
+    var u = window.AUTH_HUB.getUser();
+    btn.textContent = u ? u.name : "登录";
+    btn.classList.toggle("is-in", !!u);
+    var hint = document.getElementById("authCloudHint");
+    if (hint && window.AUTH_HUB.isCloudReady()) hint.textContent = "已连接 Supabase 云端：GitHub / Google 登录、聊天消息与「国模之光」评分全网实时同步。";
+  }
+  document.addEventListener("submit", function (e) {
+    if (e.target.id === "guestLoginForm" && window.AUTH_HUB) {
+      e.preventDefault(); var nm = document.getElementById("guestNameInput").value.trim(); if (!nm) return;
+      window.AUTH_HUB.loginGuest(nm).then(function () {
+        var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); }
+        toast("已以「" + nm + "」身份登录（本地体验模式）");
+      });
+    }
+  });
+  window.addEventListener("mj:auth-changed", syncAuthNav);
+  syncAuthNav();
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePostModal(); var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); } } var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("heroSearchInput") || document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
   var revealIO = null;
   function observeReveals() {
     var nodes = document.querySelectorAll(".reveal"); if (!nodes.length) return;
