@@ -111,7 +111,17 @@
       var tb = e.target.closest("[data-cn-tab]"); if (tb) { st.tab = tb.getAttribute("data-cn-tab"); st.rateTarget = ""; render(); return; }
       var vf = e.target.closest("[data-cn-v]"); if (vf) { st.vendor = vf.getAttribute("data-cn-v"); render(); return; }
       var gv = e.target.closest("[data-cn-goto-vendor]"); if (gv) { st.tab = "model"; st.vendor = gv.getAttribute("data-cn-goto-vendor"); render(); return; }
-      var or = e.target.closest("[data-cn-open-rate]"); if (or) { var mid = or.getAttribute("data-cn-open-rate"); st.rateTarget = (st.rateTarget === mid ? "" : mid); st.draftScore = 5; st.draftTags = []; st.draftComment = ""; render(); return; }
+      var or = e.target.closest("[data-cn-open-rate]"); if (or) {
+        var mid = or.getAttribute("data-cn-open-rate");
+        if (st.rateTarget === mid) { st.rateTarget = ""; render(); return; }
+        st.rateTarget = mid;
+        var curU = window.AUTH_HUB && window.AUTH_HUB.getUser();
+        var prev = curU ? allRatings().find(function (x) { return x.modelId === mid && x.userId === curU.id; }) : null;
+        st.draftScore = prev ? prev.score : 5;
+        st.draftTags = prev && prev.tags ? prev.tags.slice() : [];
+        st.draftComment = prev ? (prev.comment || "") : "";
+        render(); return;
+      }
       if (e.target.closest("[data-cn-cancel]")) { st.rateTarget = ""; render(); return; }
       var sb = e.target.closest("[data-cn-star]"); if (sb) { st.draftScore = Number(sb.getAttribute("data-cn-star")); var box = sb.closest(".rate-panel"); if (box) { box.querySelectorAll(".star-pick").forEach(function (x) { x.classList.toggle("on", Number(x.getAttribute("data-cn-star")) <= st.draftScore); }); var rv = box.querySelector(".rate-val"); if (rv) rv.textContent = st.draftScore + " / 5"; } return; }
       var tg = e.target.closest("[data-cn-tag]"); if (tg) { var v = tg.getAttribute("data-cn-tag"), i = st.draftTags.indexOf(v); if (i === -1 && st.draftTags.length < 3) st.draftTags.push(v); else if (i !== -1) st.draftTags.splice(i, 1); tg.classList.toggle("on", st.draftTags.indexOf(v) !== -1); return; }
@@ -123,7 +133,13 @@
       if (!window.CHAT_UI || !window.CHAT_UI.ensureAuth()) return;
       var mid = form.getAttribute("data-cn-rate-form"), vk = form.getAttribute("data-cn-vk");
       window.AUTH_HUB.submitRating({ modelId: mid, vendorKey: vk, score: st.draftScore, tags: st.draftTags.slice(), comment: st.draftComment }).then(function (res) {
-        if (res && res.ok) { st.rateTarget = ""; st.draftTags = []; st.draftComment = ""; if (location.hash.indexOf("#/cn-light") === 0) render(); else window.dispatchEvent(new HashChangeEvent("hashchange")); }
+        if (res && res.ok) {
+          if (window.MJ_TOAST) window.MJ_TOAST(res.localOnly ? "评分已保存在本地（登录 GitHub/Google 可全网共享）" : "真实评分已同步到云端！");
+          st.rateTarget = ""; st.draftTags = []; st.draftComment = "";
+          if (location.hash.indexOf("#/cn-light") === 0) render(); else window.dispatchEvent(new HashChangeEvent("hashchange"));
+        } else {
+          if (window.MJ_TOAST) window.MJ_TOAST("评分提交失败：" + ((res && res.error && res.error.message) || "请先登录后重试"));
+        }
       });
     });
     window.addEventListener("mj:ratings-updated", function () { if (location.hash.indexOf("#/cn-light") === 0) render(); });

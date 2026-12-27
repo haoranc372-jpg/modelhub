@@ -116,6 +116,7 @@
       if (!val && !st.modelCard) return;
       window.AUTH_HUB.sendMessage(st.channel, { content: val, replyTo: st.replyTo, modelCard: st.modelCard }).then(function (res) {
         if (res && res.ok) { st.replyTo = null; st.modelCard = null; render(); }
+        else if (window.MJ_TOAST) window.MJ_TOAST("发送失败：" + ((res && res.error && res.error.message) || "请先登录后重试"));
       });
     });
     window.addEventListener("mj:chat-updated", function () { if (document.getElementById("chatStream")) render(); });

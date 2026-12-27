@@ -2,11 +2,13 @@
   var cfg = window.SITE_CONFIG || {};
   var sbCfg = cfg.supabase || {};
   var cloudReady = !!(sbCfg.url && sbCfg.anonKey);
-  var sb = null, user = null;
+  var sb = null, user = null, initPromise = null;
   var K_USER = "mj_auth_user_v1", K_CHAT = "mj_chat_msgs_v1", K_RATE = "mj_cn_ratings_v1";
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
+  function isCloudAuthed() { return !!(cloudReady && sb && user && user.provider !== "guest"); }
+  function isLocalId(id) { return String(id || "").indexOf("local-") === 0; }
 
   function readJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(fb)); } catch (e) { return JSON.parse(JSON.stringify(fb)); } }
   function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -54,28 +56,45 @@
   }
   function initCloud() {
     if (!cloudReady) return Promise.resolve();
-    return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js").then(function () {
+    var pSdk = (window.supabase && window.supabase.createClient)
+      ? Promise.resolve()
+      : loadScript("https://unpkg.com/@supabase/supabase-js@2.121.0/dist/umd/supabase.js");
+    initPromise = pSdk.then(function () {
       sb = window.supabase.createClient(sbCfg.url, sbCfg.anonKey, {
         auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true }
       });
       return sb.auth.getSession();
     }).then(function (res) {
-      user = res && res.data && res.data.session ? mapSbUser(res.data.session.user) : null;
+      var sessUser = res && res.data && res.data.session ? mapSbUser(res.data.session.user) : null;
+      user = sessUser || readJson(K_USER, null);
       if (/[?&]code=/.test(location.search) && window.history && history.replaceState) {
         history.replaceState({}, document.title, location.pathname + (location.hash || "#/chat"));
       }
       emit("mj:auth-changed", user);
       sb.auth.onAuthStateChange(function (_ev, sess) {
-        user = sess ? mapSbUser(sess.user) : null;
-        emit("mj:auth-changed", user);
+        if (sess && sess.user) {
+          user = mapSbUser(sess.user);
+          try { localStorage.removeItem(K_USER); } catch (e) {}
+          emit("mj:auth-changed", user);
+        } else if (!readJson(K_USER, null)) {
+          user = null;
+          emit("mj:auth-changed", user);
+        }
       });
-      sb.channel("mj-live")
-        .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, function () { fetchCloudChat(); })
-        .on("postgres_changes", { event: "*", schema: "public", table: "chat_reactions" }, function () { fetchCloudChat(); })
-        .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, function () { fetchCloudRatings(); })
-        .subscribe();
+      try {
+        sb.channel("mj-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, function () { fetchCloudChat(); })
+          .on("postgres_changes", { event: "*", schema: "public", table: "chat_reactions" }, function () { fetchCloudChat(); })
+          .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, function () { fetchCloudRatings(); })
+          .subscribe();
+      } catch (e) {}
       return Promise.all([fetchCloudChat(), fetchCloudRatings()]);
-    }).catch(function () {});
+    }).catch(function (err) {
+      if (window.console && console.warn) console.warn("Supabase init failed:", err);
+      user = readJson(K_USER, null);
+      emit("mj:auth-changed", user);
+    });
+    return initPromise;
   }
   function fetchCloudChat() {
     if (!sb) return Promise.resolve();
@@ -101,6 +120,16 @@
           reactions: rxMap[r.id] || {}, createdAt: new Date(r.created_at).getTime()
         });
       });
+      var localMsgs = readJson(K_CHAT, {});
+      Object.keys(localMsgs).forEach(function (ch) {
+        (localMsgs[ch] || []).forEach(function (lm) {
+          if (isLocalId(lm.userId) || lm.userProvider === "system") {
+            grouped[ch] = grouped[ch] || [];
+            if (!grouped[ch].some(function (x) { return x.id === lm.id; })) grouped[ch].push(lm);
+          }
+        });
+        if (grouped[ch]) grouped[ch].sort(function (a, b) { return a.createdAt - b.createdAt; });
+      });
       msgs = grouped; emit("mj:chat-updated", msgs);
     });
   }
@@ -108,16 +137,22 @@
     if (!sb) return Promise.resolve();
     return sb.from("cn_ratings").select("*").order("updated_at", { ascending: false }).then(function (res) {
       if (!res || !res.data) return;
-      ratings = res.data.map(function (r) {
+      var cloudList = res.data.map(function (r) {
         return { modelId: r.model_id, vendorKey: r.vendor_key, userId: r.user_id, userName: r.user_name, userProvider: r.user_provider || "github", score: r.score, tags: r.tags || [], comment: r.comment || "", updatedAt: new Date(r.updated_at).getTime() };
       });
+      var localList = readJson(K_RATE, []).filter(function (lr) { return isLocalId(lr.userId); });
+      ratings = cloudList.concat(localList);
       emit("mj:ratings-updated", ratings);
     });
   }
   function loginOAuth(provider) {
-    if (!cloudReady || !sb) return Promise.resolve({ ok: false, reason: "need_config" });
-    var keepHash = (location.hash && location.hash.indexOf("#/") === 0) ? location.hash : "#/chat";
-    return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname + keepHash } }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    if (!cloudReady) return Promise.resolve({ ok: false, reason: "need_config" });
+    var wait = (!sb && initPromise) ? initPromise : Promise.resolve();
+    return wait.then(function () {
+      if (!sb) return { ok: false, reason: "sdk_load_failed" };
+      var keepHash = (location.hash && location.hash.indexOf("#/") === 0) ? location.hash : "#/chat";
+      return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname + keepHash } }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    });
   }
   function loginGuest(name) {
     var clean = String(name || "").trim().slice(0, 20) || "访客开发者";
@@ -126,8 +161,12 @@
     return Promise.resolve({ ok: true, user: user });
   }
   function logout() {
-    if (cloudReady && sb) { return sb.auth.signOut().then(function () { user = null; emit("mj:auth-changed", null); }); }
-    user = null; try { localStorage.removeItem(K_USER); } catch (e) {} emit("mj:auth-changed", null); return Promise.resolve();
+    var wasOAuth = user && user.provider !== "guest";
+    user = null; try { localStorage.removeItem(K_USER); } catch (e) {}
+    if (wasOAuth && cloudReady && sb) {
+      return sb.auth.signOut().then(function () { emit("mj:auth-changed", null); }, function () { emit("mj:auth-changed", null); });
+    }
+    emit("mj:auth-changed", null); return Promise.resolve();
   }
   function sendMessage(ch, payload) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
@@ -138,11 +177,15 @@
       replyTo: payload.replyTo || null, modelCard: payload.modelCard || null, reactions: {}, createdAt: Date.now()
     };
     if (!row.content && !row.modelCard) return Promise.resolve({ ok: false, reason: "empty" });
-    if (cloudReady && sb) {
-      return sb.from("chat_messages").insert({ channel: row.channel, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo, model_card: row.modelCard }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    if (isCloudAuthed()) {
+      return sb.from("chat_messages").insert({ channel: row.channel, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo, model_card: row.modelCard }).then(function (r) {
+        if (!r.error) fetchCloudChat();
+        return { ok: !r.error, error: r.error };
+      });
     }
-    msgs[ch] = msgs[ch] || []; msgs[ch].push(row); writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs);
-    return Promise.resolve({ ok: true, message: row });
+    var localMsgs = readJson(K_CHAT, {}); localMsgs[ch] = localMsgs[ch] || []; localMsgs[ch].push(row); writeJson(K_CHAT, localMsgs);
+    msgs[ch] = msgs[ch] || []; msgs[ch].push(row); emit("mj:chat-updated", msgs);
+    return Promise.resolve({ ok: true, localOnly: true, message: row });
   }
   function toggleReaction(ch, msgId, emoji) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
@@ -152,33 +195,44 @@
     if (idx === -1) arr.push(user.id); else arr.splice(idx, 1);
     if (arr.length) r[emoji] = arr; else delete r[emoji];
     m.reactions = r;
-    if (cloudReady && sb) {
+    if (isCloudAuthed() && !String(msgId).startsWith("m-") && !String(msgId).startsWith("sys-")) {
       var hasNow = arr.indexOf(user.id) !== -1;
       var op = hasNow
         ? sb.from("chat_reactions").insert({ message_id: msgId, user_id: user.id, emoji: emoji })
         : sb.from("chat_reactions").delete().eq("message_id", msgId).eq("user_id", user.id).eq("emoji", emoji);
-      return op.then(function () { return { ok: true }; });
+      return op.then(function () { fetchCloudChat(); return { ok: true }; });
     }
-    writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true });
+    writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true, localOnly: true });
   }
   function deleteMessage(ch, msgId) {
     if (!user) return Promise.resolve({ ok: false });
-    if (cloudReady && sb) { return sb.from("chat_messages").delete().eq("id", msgId).then(function () { return { ok: true }; }); }
+    if (isCloudAuthed() && !String(msgId).startsWith("m-")) {
+      return sb.from("chat_messages").delete().eq("id", msgId).then(function () { fetchCloudChat(); return { ok: true }; });
+    }
+    var localMsgs = readJson(K_CHAT, {}); localMsgs[ch] = (localMsgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); }); writeJson(K_CHAT, localMsgs);
     msgs[ch] = (msgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); });
-    writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true });
+    emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true });
   }
   function submitRating(d) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
     var rec = { modelId: d.modelId, vendorKey: d.vendorKey, userId: user.id, userName: user.name, userProvider: user.provider || "guest", score: Math.max(1, Math.min(5, Number(d.score) || 5)), tags: d.tags || [], comment: String(d.comment || "").trim().slice(0, 140), updatedAt: Date.now() };
-    if (cloudReady && sb) {
-      return sb.from("cn_ratings").upsert({ model_id: rec.modelId, vendor_key: rec.vendorKey, user_id: user.id, user_name: rec.userName, user_provider: rec.userProvider, score: rec.score, tags: rec.tags, comment: rec.comment, updated_at: new Date().toISOString() }, { onConflict: "model_id,user_id" }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    if (isCloudAuthed()) {
+      return sb.from("cn_ratings").upsert({ model_id: rec.modelId, vendor_key: rec.vendorKey, user_id: user.id, user_name: rec.userName, user_provider: rec.userProvider, score: rec.score, tags: rec.tags, comment: rec.comment, updated_at: new Date().toISOString() }, { onConflict: "model_id,user_id" }).then(function (r) {
+        if (!r.error) fetchCloudRatings();
+        return { ok: !r.error, error: r.error };
+      });
     }
+    var localList = readJson(K_RATE, []);
+    var li = localList.findIndex(function (x) { return x.modelId === rec.modelId && x.userId === rec.userId; });
+    if (li === -1) localList.unshift(rec); else localList[li] = rec;
+    writeJson(K_RATE, localList);
     var idx = ratings.findIndex(function (x) { return x.modelId === rec.modelId && x.userId === rec.userId; });
     if (idx === -1) ratings.unshift(rec); else ratings[idx] = rec;
-    writeJson(K_RATE, ratings); emit("mj:ratings-updated", ratings); return Promise.resolve({ ok: true, rating: rec });
+    emit("mj:ratings-updated", ratings); return Promise.resolve({ ok: true, localOnly: true, rating: rec });
   }
   window.AUTH_HUB = {
     isCloudReady: function () { return cloudReady; },
+    isCloudAuthed: isCloudAuthed,
     getUser: function () { return user; },
     getChannels: function () { return channels; },
     loginOAuth: loginOAuth, loginGuest: loginGuest, logout: logout,

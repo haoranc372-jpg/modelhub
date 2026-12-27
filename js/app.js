@@ -119,7 +119,8 @@
     var d = Math.floor(h / 24); return d < 30 ? d + " 天前" : fmtDate(ts);
   }
   var toastTimer;
-  function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+  function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600); }
+  window.MJ_TOAST = toast;
   function copyText(txt, okMsg) {
     function fb() { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(okMsg || "已复制"); } catch (e) {} document.body.removeChild(ta); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(okMsg || "已复制"); }).catch(fb); else fb();
@@ -837,7 +838,17 @@
     if (e.target.closest("[data-open-auth]")) { var am = document.getElementById("authModal"); if (am) { am.classList.add("open"); am.setAttribute("aria-hidden", "false"); } return; }
     if (e.target.closest("[data-auth-close]")) { var am2 = document.getElementById("authModal"); if (am2) { am2.classList.remove("open"); am2.setAttribute("aria-hidden", "true"); } return; }
     if (e.target.closest("[data-auth-logout]") && window.AUTH_HUB) { window.AUTH_HUB.logout().then(function () { toast("已退出登录"); }); return; }
-    var oa = e.target.closest("[data-oauth]"); if (oa && window.AUTH_HUB) { var prov = oa.getAttribute("data-oauth"); window.AUTH_HUB.loginOAuth(prov).then(function (r) { if (r && !r.ok && r.reason === "need_config") toast("请先在 js/config.js 填入 Supabase url/anonKey 以启用 " + prov + " 登录，或先用下方昵称体验"); }); return; }
+    var oa = e.target.closest("[data-oauth]"); if (oa && window.AUTH_HUB) {
+      var prov = oa.getAttribute("data-oauth");
+      toast("正在跳转到 " + (prov === "google" ? "Google" : "GitHub") + " 登录授权页...");
+      window.AUTH_HUB.loginOAuth(prov).then(function (r) {
+        if (!r || r.ok) return;
+        if (r.reason === "sdk_load_failed") toast("登录组件加载失败，请按 Ctrl+F5 强制刷新页面");
+        else if (r.reason === "need_config") toast("Supabase 云端配置缺失");
+        else toast("登录启动失败：" + ((r.error && r.error.message) || "请稍后重试"));
+      });
+      return;
+    }
   });
   function closeAcctMenu() { var m = document.getElementById("accountMenu"); if (m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); } }
   function userAvatarHtml(u, sz) {
