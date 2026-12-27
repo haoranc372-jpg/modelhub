@@ -746,6 +746,7 @@
   }
   function route() {
     var raw = location.hash || "#/", path = raw.replace(/^#/, ""), qIdx = path.indexOf("?"), qs = qIdx >= 0 ? path.slice(qIdx + 1) : "";
+    if (/^#(access_token|error)=/.test(raw)) { setNav("home"); renderHome(); return; }
     if (qIdx >= 0) path = path.slice(0, qIdx);
     var segs = path.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
     window.scrollTo(0, 0);
@@ -823,18 +824,59 @@
     var nd = e.target.closest("[data-node]"); if (nd) { ui.node = nd.getAttribute("data-node"); renderForum(); return; }
     var fs = e.target.closest("[data-fsort]"); if (fs) { ui.forumSort = fs.getAttribute("data-fsort"); renderForum(); return; }
     var lk = e.target.closest("[data-like]"); if (lk) { var lid = lk.getAttribute("data-like"), lp = posts.find(function (x) { return x.id === lid; }); if (!lp) return; if (likes[lid]) { delete likes[lid]; lp.likes = Math.max(0, (lp.likes || 0) - 1); } else { likes[lid] = true; lp.likes = (lp.likes || 0) + 1; } save(); renderThread(lid); return; }
+    var tAcct = e.target.closest("[data-toggle-acct]");
+    if (tAcct) {
+      var menu = document.getElementById("accountMenu");
+      if (menu) { var willOpen = !menu.classList.contains("open"); menu.classList.toggle("open", willOpen); menu.setAttribute("aria-hidden", willOpen ? "false" : "true"); }
+      return;
+    }
+    var amEl = document.getElementById("accountMenu");
+    if (amEl && amEl.classList.contains("open") && (!e.target.closest("#authWrap") || e.target.closest("#accountMenu a, #accountMenu button"))) {
+      amEl.classList.remove("open"); amEl.setAttribute("aria-hidden", "true");
+    }
     if (e.target.closest("[data-open-auth]")) { var am = document.getElementById("authModal"); if (am) { am.classList.add("open"); am.setAttribute("aria-hidden", "false"); } return; }
     if (e.target.closest("[data-auth-close]")) { var am2 = document.getElementById("authModal"); if (am2) { am2.classList.remove("open"); am2.setAttribute("aria-hidden", "true"); } return; }
     if (e.target.closest("[data-auth-logout]") && window.AUTH_HUB) { window.AUTH_HUB.logout().then(function () { toast("已退出登录"); }); return; }
     var oa = e.target.closest("[data-oauth]"); if (oa && window.AUTH_HUB) { var prov = oa.getAttribute("data-oauth"); window.AUTH_HUB.loginOAuth(prov).then(function (r) { if (r && !r.ok && r.reason === "need_config") toast("请先在 js/config.js 填入 Supabase url/anonKey 以启用 " + prov + " 登录，或先用下方昵称体验"); }); return; }
   });
+  function closeAcctMenu() { var m = document.getElementById("accountMenu"); if (m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); } }
+  function userAvatarHtml(u, sz) {
+    if (u.avatar) return '<img class="acct-av" style="width:' + sz + 'px;height:' + sz + 'px" src="' + esc(u.avatar) + '" alt="" width="' + sz + '" height="' + sz + '">';
+    return '<span class="acct-av acct-av-fb" style="width:' + sz + 'px;height:' + sz + 'px;background:' + colorOf(u.name) + '">' + esc((u.name || "?").charAt(0).toUpperCase()) + '</span>';
+  }
   function syncAuthNav() {
-    var btn = document.getElementById("authNavBtn"); if (!btn || !window.AUTH_HUB) return;
+    var btn = document.getElementById("authNavBtn"), menu = document.getElementById("accountMenu");
+    if (!btn || !window.AUTH_HUB) return;
     var u = window.AUTH_HUB.getUser();
-    btn.textContent = u ? u.name : "登录";
-    btn.classList.toggle("is-in", !!u);
     var hint = document.getElementById("authCloudHint");
     if (hint && window.AUTH_HUB.isCloudReady()) hint.textContent = "已连接 Supabase 云端：GitHub / Google 登录、聊天消息与「国模之光」评分全网实时同步。";
+    if (!u) {
+      btn.setAttribute("data-open-auth", ""); btn.removeAttribute("data-toggle-acct");
+      btn.classList.remove("is-in"); btn.innerHTML = "登录";
+      if (menu) { menu.innerHTML = ""; closeAcctMenu(); }
+      return;
+    }
+    var provTxt = u.provider === "github" ? "GitHub" : (u.provider === "google" ? "Google" : "访客");
+    var provLong = u.provider === "github" ? "GitHub 已认证" : (u.provider === "google" ? "Google 已认证" : "本地体验账号");
+    var subInfo = u.email || (u.handle ? ("@" + u.handle) : "本地浏览器保存");
+    var msgCnt = 0;
+    (window.AUTH_HUB.getChannels() || []).forEach(function (c) {
+      msgCnt += (window.AUTH_HUB.getMessages(c.id) || []).filter(function (m) { return m.userId === u.id; }).length;
+    });
+    var rateCnt = (window.AUTH_HUB.getRatings() || []).filter(function (r) { return r.userId === u.id; }).length;
+    btn.removeAttribute("data-open-auth"); btn.setAttribute("data-toggle-acct", "");
+    btn.classList.add("is-in");
+    btn.innerHTML = '<span class="acct-pill-av">' + userAvatarHtml(u, 22) + '<i class="acct-dot"></i></span><span class="acct-pill-name">' + esc(u.name) + '</span><span class="acct-pill-prov">' + provTxt + '</span><span class="acct-caret">▾</span>';
+    if (menu) {
+      menu.innerHTML = '<div class="acct-head">' + userAvatarHtml(u, 44) + '<div class="acct-meta"><b>' + esc(u.name) + '</b><small>' + esc(subInfo) + '</small><span class="prov-pill ' + esc(u.provider) + '">' + provLong + '</span></div></div>' +
+        '<div class="acct-stats"><div><b>' + msgCnt + '</b><span>聊天发言</span></div><div><b>' + rateCnt + '</b><span>国模评分</span></div></div>' +
+        '<div class="acct-actions">' +
+          '<a class="acct-item" href="#/chat">进入实时聊天广场</a>' +
+          '<a class="acct-item" href="#/cn-light">前往「国模之光」评分</a>' +
+          '<button type="button" class="acct-item" data-open-auth>切换登录方式 / 账号</button>' +
+          '<button type="button" class="acct-item danger" data-auth-logout>退出登录</button>' +
+        '</div>';
+    }
   }
   document.addEventListener("submit", function (e) {
     if (e.target.id === "guestLoginForm" && window.AUTH_HUB) {
@@ -846,8 +888,10 @@
     }
   });
   window.addEventListener("mj:auth-changed", syncAuthNav);
+  window.addEventListener("mj:chat-updated", syncAuthNav);
+  window.addEventListener("mj:ratings-updated", syncAuthNav);
   syncAuthNav();
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePostModal(); var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); } } var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("heroSearchInput") || document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePostModal(); closeAcctMenu(); var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); } } var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("heroSearchInput") || document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
   var revealIO = null;
   function observeReveals() {
     var nodes = document.querySelectorAll(".reveal"); if (!nodes.length) return;

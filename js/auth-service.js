@@ -38,6 +38,8 @@
     return {
       id: u.id,
       name: meta.full_name || meta.user_name || meta.name || (u.email ? u.email.split("@")[0] : "开发者"),
+      handle: meta.user_name || meta.preferred_username || "",
+      email: u.email || "",
       avatar: meta.avatar_url || meta.picture || "",
       provider: prov === "google" ? "google" : "github"
     };
@@ -53,10 +55,15 @@
   function initCloud() {
     if (!cloudReady) return Promise.resolve();
     return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js").then(function () {
-      sb = window.supabase.createClient(sbCfg.url, sbCfg.anonKey);
+      sb = window.supabase.createClient(sbCfg.url, sbCfg.anonKey, {
+        auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true }
+      });
       return sb.auth.getSession();
     }).then(function (res) {
       user = res && res.data && res.data.session ? mapSbUser(res.data.session.user) : null;
+      if (/[?&]code=/.test(location.search) && window.history && history.replaceState) {
+        history.replaceState({}, document.title, location.pathname + (location.hash || "#/chat"));
+      }
       emit("mj:auth-changed", user);
       sb.auth.onAuthStateChange(function (_ev, sess) {
         user = sess ? mapSbUser(sess.user) : null;
@@ -109,7 +116,8 @@
   }
   function loginOAuth(provider) {
     if (!cloudReady || !sb) return Promise.resolve({ ok: false, reason: "need_config" });
-    return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.href.split("#")[0] + (location.hash || "#/chat") } }).then(function (r) { return { ok: !r.error, error: r.error }; });
+    var keepHash = (location.hash && location.hash.indexOf("#/") === 0) ? location.hash : "#/chat";
+    return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname + keepHash } }).then(function (r) { return { ok: !r.error, error: r.error }; });
   }
   function loginGuest(name) {
     var clean = String(name || "").trim().slice(0, 20) || "访客开发者";

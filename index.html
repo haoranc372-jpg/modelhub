@@ -36,7 +36,10 @@
         <input id="topSearchInput" type="search" aria-label="搜索工具、模型或讨论" placeholder="搜索工具、模型或讨论" autocomplete="off" />
         <kbd class="kbd-hint">/</kbd>
       </form>
-      <button class="btn btn-ghost btn-sm auth-nav-btn" id="authNavBtn" type="button" data-open-auth>登录</button>
+      <div class="auth-wrap" id="authWrap">
+        <button class="btn btn-ghost btn-sm auth-nav-btn" id="authNavBtn" type="button" data-open-auth>登录</button>
+        <div class="account-menu" id="accountMenu" aria-hidden="true"></div>
+      </div>
       <button class="btn btn-primary btn-sm" id="newPostBtn" type="button">发帖</button>
     </div>
     <div class="scroll-progress" id="scrollProgress"></div>

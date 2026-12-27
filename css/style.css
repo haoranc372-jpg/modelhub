@@ -1063,3 +1063,44 @@ textarea { resize: vertical; line-height: 1.6; }
 
 @media (max-width: 1080px) { .chat-shell { grid-template-columns: 1fr; } .chat-channels, .chat-rail { position: static; } }
 @media (max-width: 720px) { .vendor-rank-card, .cn-model-row { grid-template-columns: 28px 36px minmax(0, 1fr); } .vr-score, .vr-act { grid-column: 1 / -1; text-align: left; } }
+
+/* Top-Right Account Pill & Profile Dropdown Card */
+.auth-wrap { position: relative; flex-shrink: 0; }
+.auth-nav-btn.is-in {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px 0 6px;
+  border-radius: 99px; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06); color: var(--text); max-width: 210px;
+}
+.auth-nav-btn.is-in:hover { border-color: rgba(255,255,255,0.38); background: rgba(255,255,255,0.1); }
+.acct-pill-av { position: relative; display: inline-flex; flex-shrink: 0; }
+.acct-av { border-radius: 50%; object-fit: cover; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px; border: 1px solid rgba(255,255,255,0.22); }
+.acct-av-fb { line-height: 1; }
+.acct-dot { position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: #34d399; border: 1.5px solid #09090b; }
+.acct-pill-name { font-size: 12.8px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px; }
+.acct-pill-prov { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--sub); white-space: nowrap; }
+.acct-caret { font-size: 10px; color: var(--muted); }
+.account-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; width: 276px;
+  border-radius: 14px; padding: 14px; z-index: 120;
+  background: linear-gradient(180deg, rgba(20,22,29,0.98), rgba(11,12,17,0.98));
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 22px 54px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.08);
+  opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.account-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.acct-head { display: flex; align-items: center; gap: 11px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.acct-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.acct-meta b { font-size: 14px; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-meta small { font-size: 11.5px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.acct-stats > div { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; text-align: center; }
+.acct-stats b { display: block; font-family: var(--mono); font-size: 16px; color: var(--text); }
+.acct-stats span { font-size: 11px; color: var(--muted); }
+.acct-actions { display: flex; flex-direction: column; gap: 3px; padding-top: 8px; }
+.acct-item { display: flex; align-items: center; width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; background: transparent; color: var(--sub); font-size: 12.8px; text-align: left; cursor: pointer; text-decoration: none; transition: background .12s, color .12s; }
+.acct-item:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+.acct-item.danger { color: #fca5a5; }
+.acct-item.danger:hover { background: rgba(244,63,94,0.12); color: #fecdd3; }
+@media (max-width: 640px) { .acct-pill-prov { display: none; } .acct-pill-name { max-width: 64px; } }
