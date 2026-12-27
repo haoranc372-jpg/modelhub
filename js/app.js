@@ -317,9 +317,24 @@
       return '<a class="ticker-pill" href="#/tool/' + esc(m.id) + '"><i class="ticker-dot"></i><b>' + esc(m.name) + '</b><span>' + fmtCtx(m.context) + '</span><span>' + pr + '</span></a>';
     }).join("");
     var orbitSvg = '<svg class="hero-orbit-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">' +
-      '<g class="orbit-ring-1"><circle cx="230" cy="230" r="172" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 9"/><circle cx="402" cy="230" r="3.5" fill="rgba(228,228,231,0.9)"/><circle cx="58" cy="230" r="2.2" fill="rgba(147,197,253,0.75)"/></g>' +
-      '<g class="orbit-ring-2"><ellipse cx="230" cy="230" rx="212" ry="126" stroke="rgba(147,197,253,0.12)" stroke-width="1" transform="rotate(-18 230 230)"/><circle cx="430" cy="175" r="2.8" fill="rgba(110,231,183,0.8)"/></g>' +
+      '<g class="orbit-ring-1"><circle cx="230" cy="230" r="172" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 9"/></g>' +
+      '<g class="orbit-ring-2"><ellipse cx="230" cy="230" rx="212" ry="126" stroke="rgba(147,197,253,0.12)" stroke-width="1" transform="rotate(-18 230 230)"/></g>' +
       '</svg>';
+    var orbitVendors = [
+      ["openai", "OpenAI", "chatgpt"],
+      ["anthropic", "Claude", "claude"],
+      ["google", "Gemini", "gemini"],
+      ["deepseek", "DeepSeek", "deepseek"],
+      ["qwen", "通义千问", "qwen"],
+      ["moonshotai", "Kimi", "kimi"]
+    ];
+    var orbitLogosHtml = '<div class="hero-orbit-logos" aria-label="主流大模型生态轨道"><div class="orbit-ring-track">' +
+      orbitVendors.map(function (v, idx) {
+        var hit = officialModels().find(function (m) { return m.vendorKey === v[0] && !/cyber/i.test(m.modelId || ""); }) || officialModels().find(function (m) { return m.vendorKey === v[0]; });
+        var href = hit ? ("#/tool/" + esc(hit.id)) : "#/models";
+        var lbl = hit ? (v[1] + " · " + hit.name) : v[1];
+        return '<a class="orbit-node" style="--deg:' + (idx * 60) + 'deg" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"><span class="orbit-icon"><img src="./assets/logos/' + v[2] + '.png" alt="' + esc(v[1]) + '" width="22" height="22" decoding="async"></span></a>';
+      }).join("") + '</div></div>';
     var cubeRaysSvg = '<svg class="hero-cube-rays" viewBox="0 0 560 315" fill="none" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="rayW" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="45%" stop-color="#f1f5f9" stop-opacity="0.9"/><stop offset="55%" stop-color="#dbeafe" stop-opacity="0.95"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
@@ -345,7 +360,7 @@
           '<form class="hero-search" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
             '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
           '<div class="hot-words"><span>快捷直达：</span><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件与开源</a><a href="#/compare">版本对比</a></div></div>' +
-        '<div class="hero-visual">' + orbitSvg + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉">' + cubeRaysSvg + '</div>' +
+        '<div class="hero-visual">' + orbitSvg + orbitLogosHtml + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉">' + cubeRaysSvg + '</div>' +
           '<div class="hero-float f2"><span>社区讨论</span><b>' + posts.length + ' 篇编辑整理</b></div>' +
           '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section></div></div>' +
       (tickerHtml ? '<div class="model-ticker" aria-label="最新模型速览滚动带"><div class="ticker-track">' + tickerHtml + tickerHtml + '</div></div>' : '') +

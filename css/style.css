@@ -133,6 +133,37 @@ body.is-home .top-search { visibility: hidden; }
 }
 .hero-orbit-svg .orbit-ring-1 { transform-origin: 230px 230px; animation: orbitCW 36s linear infinite; }
 .hero-orbit-svg .orbit-ring-2 { transform-origin: 230px 230px; animation: orbitCCW 52s linear infinite; }
+.hero-orbit-logos {
+  --orbit-r: 196px;
+  position: absolute; inset: 0; display: grid; place-items: center;
+  pointer-events: none; z-index: 3;
+}
+.orbit-ring-track {
+  position: relative; width: 0; height: 0;
+  animation: orbitTrackCW 42s linear infinite;
+}
+.hero-orbit-logos:hover .orbit-ring-track,
+.hero-orbit-logos:hover .orbit-icon { animation-play-state: paused; }
+.orbit-node {
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--deg)) translateY(calc(-1 * var(--orbit-r))) rotate(calc(-1 * var(--deg)));
+  text-decoration: none;
+}
+.orbit-icon {
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: rgba(244, 246, 250, 0.94);
+  border: 1px solid rgba(255,255,255,0.68);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.52), 0 0 18px rgba(196,220,255,0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: transform .18s ease, box-shadow .18s ease;
+  animation: orbitIconCCW 42s linear infinite;
+}
+.orbit-icon img { width: 22px; height: 22px; object-fit: contain; display: block; mask-image: none; -webkit-mask-image: none; mix-blend-mode: normal; }
+.orbit-node:hover .orbit-icon {
+  box-shadow: 0 12px 28px rgba(0,0,0,0.64), 0 0 24px rgba(147,197,253,0.48), inset 0 1px 0 #fff;
+  filter: brightness(1.06);
+}
+@media (max-width: 1180px) { .hero-orbit-logos { --orbit-r: 158px; } .orbit-icon { width: 32px; height: 32px; } .orbit-icon img { width: 18px; height: 18px; } }
+@media (max-width: 760px) { .hero-orbit-logos { display: none; } }
 .hero-stage-3d {
   position: relative; z-index: 1; width: 100%; max-width: 580px;
   mix-blend-mode: screen;
@@ -813,6 +844,8 @@ textarea { resize: vertical; line-height: 1.6; }
 @keyframes auroraDriftB { 0% { transform: translate(2%, 2%) scale(1.05); opacity: 0.55; } 100% { transform: translate(-4%, -2%) scale(0.96); opacity: 0.9; } }
 @keyframes orbitCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes orbitCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes orbitTrackCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes orbitIconCCW { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
 @keyframes floatChipA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes floatChipB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -879,7 +912,7 @@ textarea { resize: vertical; line-height: 1.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-band::before, .hero-band::after, .hero-orbit-svg g, .cube-ray, .cube-glint, .hero-float, .ticker-track, .topbar::after, .live-dot::after, .hero-eyebrow::after, .btn-primary::after, .ad-banner, .ad-banner .ad-art, .ad-banner::before, .ad-side, .ad-side::before, .ad-tool::before, .ad-orb, .ad-beam, .ad-glass-sweep, .ad-emblem, .ad-cta::after, .card-stagger { animation: none !important; }
+  .hero-band::before, .hero-band::after, .hero-orbit-svg g, .orbit-ring-track, .orbit-icon, .cube-ray, .cube-glint, .hero-float, .ticker-track, .topbar::after, .live-dot::after, .hero-eyebrow::after, .btn-primary::after, .ad-banner, .ad-banner .ad-art, .ad-banner::before, .ad-side, .ad-side::before, .ad-tool::before, .ad-orb, .ad-beam, .ad-glass-sweep, .ad-emblem, .ad-cta::after, .card-stagger { animation: none !important; }
 }
 
 /* Complete Verifiable Technical Dossier */
