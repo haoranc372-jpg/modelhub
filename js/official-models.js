@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-27T12:41:03.304Z",
+  "updatedAt": "2026-12-27T18:33:41.445Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -14,10 +14,10 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "url": "https://www.deepseek.com",
       "created": 1797250980,
       "context": 1048576,
-      "maxOut": 943718,
-      "inputPerM": 0.02,
-      "outputPerM": 0.1,
-      "cacheReadPerM": 0.018,
+      "maxOut": 393216,
+      "inputPerM": 0.15,
+      "outputPerM": 0.6,
+      "cacheReadPerM": 0.003,
       "isOpenWeight": true,
       "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "modalities": [
@@ -33,7 +33,38 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "isModerated": false,
       "cacheWritePerM": null,
       "webSearchPerReq": null,
-      "tieredPricing": [],
+      "tieredPricing": [
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.3,
+          "outputPerM": 1.2
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.3,
+          "outputPerM": 1.2
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        }
+      ],
       "capabilities": [
         "logprobs",
         "reasoning",
@@ -919,9 +950,9 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "created": 1792379569,
       "context": 1048576,
       "maxOut": 524288,
-      "inputPerM": 0.15,
-      "outputPerM": 0.6,
-      "cacheReadPerM": 0.015,
+      "inputPerM": 0.075,
+      "outputPerM": 0.3,
+      "cacheReadPerM": 0.007,
       "isOpenWeight": true,
       "hfId": "MiniMaxAI/MiniMax-M3.1-Flash",
       "modalities": [
@@ -3618,10 +3649,10 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "vendor": "DeepSeek",
       "created": 1797250980,
       "context": 1048576,
-      "maxOut": 943718,
-      "inputPerM": 0.02,
-      "outputPerM": 0.1,
-      "cacheReadPerM": 0.018,
+      "maxOut": 393216,
+      "inputPerM": 0.15,
+      "outputPerM": 0.6,
+      "cacheReadPerM": 0.003,
       "isOpenWeight": true,
       "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "modalities": [
@@ -3637,7 +3668,38 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "isModerated": false,
       "cacheWritePerM": null,
       "webSearchPerReq": null,
-      "tieredPricing": [],
+      "tieredPricing": [
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.3,
+          "outputPerM": 1.2
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.3,
+          "outputPerM": 1.2
+        },
+        {
+          "minTokens": 0,
+          "inputPerM": 0.15,
+          "outputPerM": 0.6
+        }
+      ],
       "capabilities": [
         "logprobs",
         "reasoning",
