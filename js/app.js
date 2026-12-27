@@ -1,6 +1,6 @@
 (function () {
   var cfg = window.SITE_CONFIG, TOOLS = window.TOOLS || [];
-  var KEY_POSTS = "mj_posts_v3", KEY_LIKES = "mj_likes_v3", KEY_USER_TOOLS = "mj_user_tools_v1";
+  var KEY_POSTS = "mj_posts_v4", KEY_LIKES = "mj_likes_v4", KEY_USER_TOOLS = "mj_user_tools_v1";
   var app = document.getElementById("app");
   var posts = load(KEY_POSTS, window.INITIAL_POSTS || []);
   (function mergeSeedPosts() {
@@ -289,7 +289,7 @@
       '<div class="tabs" style="margin-bottom:0">' + cfg.nodes.map(function (n) {
         return '<button type="button" class="tab' + (ui.homeTopicNode === n.id ? " active" : "") + '" data-hnode="' + n.id + '">' + esc(n.name) + '</button>';
       }).join("") + '</div></div>' +
-      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : '<div class="panel empty">该模型或节点下暂无讨论，点击右上角「发起讨论」发布第一篇。</div>');
+      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : '<div class="panel empty" style="padding:36px 24px"><h3 style="margin:0 0 8px;color:var(--text);font-size:16px">暂无预置演示帖 · 等待真实用户发布第一篇讨论</h3><p style="margin:0 0 18px;font-size:13px;color:var(--sub)">本站已清空所有预置内容，所有聊天、讨论与「国模之光」评分均由真实用户产生。</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#/chat">进入实时聊天广场</a><button type="button" class="btn btn-ghost btn-sm" data-open-post>发布第一篇讨论</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">去 GitHub 发起公开帖 ↗</a></div></div>');
   }
   function homeRailHtml() {
     var lv = getLive(), lm = (lv.latestModels || []).slice(0, 5);
@@ -369,7 +369,7 @@
             '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
           '<div class="hot-words"><span>快捷直达：</span><a href="#/chat">聊天广场</a><a href="#/cn-light">国模之光评分</a><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件</a></div></div>' +
         '<div class="hero-visual">' + orbitStageHtml + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉">' + cubeRaysSvg + '</div>' +
-          '<div class="hero-float f2"><span>社区讨论</span><b>' + posts.length + ' 篇编辑整理</b></div>' +
+          '<div class="hero-float f2"><span>实时聊天</span><b>' + (posts.length ? (posts.length + ' 篇真实讨论') : '5 个主题频道开放') + '</b></div>' +
           '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section></div></div>' +
       (tickerHtml ? '<div class="model-ticker" aria-label="最新模型速览滚动带"><div class="ticker-track">' + tickerHtml + tickerHtml + '</div></div>' : '') +
       '<div class="wrap">' +

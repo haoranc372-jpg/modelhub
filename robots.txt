@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haoranc372-jpg.github.io/modelhub/sitemap.xml

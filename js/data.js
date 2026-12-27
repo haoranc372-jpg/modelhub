@@ -45,39 +45,5 @@
 
   window.TOOLS = list;
 
-  var now = Date.now(), M = 60000, H = 60 * M, D = 24 * H;
-  function R(author, text, ago) { return { author: author, text: text, t: now - ago }; }
-
-  window.INITIAL_POSTS = [
-    { id: "t1", node: "review", tools: ["deepseek"], title: "DeepSeek API 用了一个月，开启缓存后成本只有原来的三分之一", author: "林舟", createdAt: now - 2 * H, likes: 86, views: 1530,
-      body: "团队把日志摘要、SQL 解释、单测生成全部切到了 DeepSeek API。\n\n几点经验：\n1. system prompt 和工具定义放最前面且保持不变，缓存命中率很高；\n2. 简单任务用 chat 模型，复杂排错再上推理模型；\n3. 需要严格 JSON 时本地再做一次 schema 校验。\n\n大家高峰期有没有遇到过限流？",
-      replies: [R("阿木", "缓存这个点太关键了，千万别把时间戳拼进 system prompt。", 80 * M), R("Kerry", "高峰期偶尔排队，我们做了 DeepSeek → 通义千问 的自动回退。", 40 * M)] },
-    { id: "t2", node: "compare", tools: ["claude", "gemini"], title: "Claude 和 Gemini 做大仓库重构，体验差别有多大？", author: "陈默", createdAt: now - 5 * H, likes: 64, views: 1120,
-      body: "同一个 3 万行的 TS + Python 仓库，跑了跨文件重构和接口同步：\n\n- Claude：改动克制，边界条件考虑周全，很少动无关文件；\n- Gemini：上下文大，把整个仓库和文档一次塞进去做分析很从容。\n\n现在我的流程是 Gemini 先出改造清单，Claude 再逐步落地。",
-      replies: [R("Zero", "同款工作流，一个负责看全局，一个负责精准下刀。", 3 * H)] },
-    { id: "t3", node: "plugin", tools: ["context7", "playwright", "cursor"], title: "MCP 不是挂得越多越好：我只留了这 4 个", author: "苏航", createdAt: now - 9 * H, likes: 132, views: 2380,
-      body: "一开始挂了十几个 MCP，结果工具描述就吃掉上万 token，模型还经常选错工具。\n\n现在只保留：\n1. Context7 —— 查最新文档；\n2. Playwright MCP —— 改完页面自动截图检查；\n3. GitHub MCP —— 看 PR 和 CI；\n4. 一个只读数据库 MCP。\n\n其余按项目临时开启。",
-      replies: [R("North", "按项目启用确实能明显提速。", 7 * H), R("小周", "求推荐靠谱的只读 Postgres MCP。", 4 * H)] },
-    { id: "t4", node: "compare", tools: ["kimi", "qwen"], title: "Kimi vs 通义千问：50 页 PDF 财报解读实测", author: "白夜", createdAt: now - 1 * D, likes: 47, views: 860,
-      body: "同一份带大量合并单元格的财报 PDF：\n\n- Kimi：连续追问细节时上下文衔接自然；\n- 通义千问：表格抽取稳定，而且有开源模型可以私有化部署。\n\n建议：让模型回答时标注原文页码，方便人工核对。",
-      replies: [R("Ming", "标注页码 + 引用原句，核对效率高很多。", 20 * H)] },
-    { id: "t5", node: "review", tools: ["cursor", "trae"], title: "Trae 免费版能替代 Cursor 吗？用了两周说说感受", author: "Ethan", createdAt: now - 1.4 * D, likes: 58, views: 990,
-      body: "优点：国内直连、免费、中文交互友好，Builder 模式做小项目很快。\n不足：大仓库上下文理解和多文件修改的稳定性还是 Cursor 更好。\n\n个人项目和学习用 Trae 完全够，公司主力仍然是 Cursor。",
-      replies: [R("Yuki", "同感，Trae 做原型非常快。", 1.2 * D)] },
-    { id: "t6", node: "help", tools: ["immersive", "sider"], title: "求推荐：支持自定义 API Key 的网页翻译 / 总结插件", author: "阿泽", createdAt: now - 2 * D, likes: 21, views: 430,
-      body: "平时看英文论文和 GitHub 比较多，不想再多订一份会员。想找能填自己 DeepSeek 或 OpenAI 兼容接口的插件，大家在用哪款？",
-      replies: [R("林舟", "沉浸式翻译可以填自定义接口，配 DeepSeek 很便宜。", 1.8 * D), R("夏风", "Sider 的多模型对比也不错，不过高级功能要订阅。", 1.5 * D)] },
-    { id: "t7", node: "share", tools: ["ollama", "cherry", "deepseek"], title: "Ollama + Cherry Studio 本地部署 DeepSeek 完整步骤", author: "Leo", createdAt: now - 3 * D, likes: 95, views: 1870,
-      body: "1. 安装 Ollama，执行 ollama run deepseek-r1:14b；\n2. 安装 Cherry Studio，在模型服务里添加 Ollama，地址填 http://localhost:11434；\n3. 选择模型即可对话，还能挂本地知识库。\n\n16G 显存跑 14b 很流畅，8G 建议用 7b。",
-      replies: [R("安然", "照着做一次成功，感谢！", 2.5 * D)] },
-    { id: "t8", node: "review", tools: ["claudecode"], title: "Claude Code 在终端里改大项目，比 IDE 插件强在哪？", author: "陈默", createdAt: now - 4 * D, likes: 73, views: 1240,
-      body: "最大的感受是它会自己跑测试、看报错、再修改，形成闭环。配合一份简短的项目说明文件，基本不需要手动贴上下文。缺点是费用不低，适合重度用户。",
-      replies: [] },
-    { id: "t9", node: "compare", tools: ["openai", "anthropic", "chatgpt", "claude"], title: "GPT-6.3 Astra vs Claude Opus 5.6 实际工程体验对比", author: "周岚", createdAt: now - 45 * M, likes: 112, views: 1840,
-      body: "两边官方定价差距很明显（GPT-6.3 Astra $8/$40 per M，Claude Opus 5.6 $4/$20 per M），实测了跨文件架构修改和复杂前端交互：\n\n- Claude Opus 5.6 在长程编码代理与成本控制上非常均衡；\n- GPT-6.3 Astra 在多模态工程设计与原生音视频/文件输入场景更全面。\n\n大家主力写代码目前停在哪个版本？",
-      replies: [R("林舟", "日常开发我会用 Sonnet 5.6 / DeepSeek V4.1 Flash 打底，啃硬骨头再切 Opus 5.6。", 20 * M)] },
-    { id: "t10", node: "review", tools: ["google", "moonshotai", "gemini", "kimi"], title: "Gemini Helium 与 Kimi K3.2 Flash 百万上下文实测", author: "许诺", createdAt: now - 3 * H, likes: 59, views: 920,
-      body: "两者官方上下文都是 1M 级别，但定价差了好几倍（Kimi K3.2 Flash $0.3/$1.2 per M，Gemini Helium $1.5/$7.5 per M）。\n\n拿 400 页技术手册做检索问答，Kimi K3.2 Flash 的中文归纳性价比很突出；Gemini Helium 在带图表与多模态文档的场景依然稳。",
-      replies: [R("白夜", "纯文本中文长文我会优先 Kimi K3.2 Flash，省下来的额度够跑很多轮了。", 2 * H)] }
-  ];
+  window.INITIAL_POSTS = [];
 })();
