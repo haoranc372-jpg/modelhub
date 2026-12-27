@@ -36,6 +36,23 @@ const EXTRA_VENDORS = {
   cohere: "Cohere"
 };
 
+function finishSentence(s) {
+  if (!/(\.{2,}|…)$/.test(s)) return s;
+  const body = s.replace(/(\.{2,}|…)+$/, "").trim();
+  let lastEnd = -1;
+  const re = /[.!?](?=\s|$)/g;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    if (m.index >= 40) lastEnd = m.index;
+  }
+  if (lastEnd !== -1) return body.slice(0, lastEnd + 1).trim();
+  const cleaned = body
+    .replace(/[,;:\-—(\s]+$/, "")
+    .replace(/\b(and|or|with|for|of|to|in|on|at|by|from|that|which|the|a|an|its|their|as|is|are|can|will|such)\s*$/i, "")
+    .replace(/[,;:\-—(\s]+$/, "")
+    .trim();
+  return cleaned ? (/[.!?]$/.test(cleaned) ? cleaned : cleaned + ".") : body;
+}
 function cleanDesc(raw, maxLen = 0) {
   const s = String(raw || "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
@@ -43,10 +60,10 @@ function cleanDesc(raw, maxLen = 0) {
     .replace(/[`*_#]+/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  if (!maxLen || s.length <= maxLen) return s;
+  if (!maxLen || s.length <= maxLen) return finishSentence(s);
   const cut = s.slice(0, maxLen);
   const sp = cut.lastIndexOf(" ");
-  return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, "") + "…";
+  return finishSentence((sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, ""));
 }
 
 function perM(v) {

@@ -1,5 +1,5 @@
 (function () {
-  var CACHE_KEY = "mj_live_cache_v4";
+  var CACHE_KEY = "mj_live_cache_v5";
   var TTL = 10 * 60 * 1000;
   var VENDORS = {
     deepseek:         { cat: "llm-cn",     maker: "DeepSeek",      region: "国产", logo: "deepseek", url: "https://www.deepseek.com" },
@@ -25,15 +25,25 @@
     juice: "Juice", scaledown: "ScaleDown", nvidia: "NVIDIA", cohere: "Cohere"
   };
 
+  function finishSentence(s) {
+    if (!/(\.{2,}|…)$/.test(s)) return s;
+    var body = s.replace(/(\.{2,}|…)+$/, "").trim(), lastEnd = -1, re = /[.!?](?=\s|$)/g, m;
+    while ((m = re.exec(body)) !== null) { if (m.index >= 40) lastEnd = m.index; }
+    if (lastEnd !== -1) return body.slice(0, lastEnd + 1).trim();
+    var cleaned = body.replace(/[,;:\-—(\s]+$/, "")
+      .replace(/\b(and|or|with|for|of|to|in|on|at|by|from|that|which|the|a|an|its|their|as|is|are|can|will|such)\s*$/i, "")
+      .replace(/[,;:\-—(\s]+$/, "").trim();
+    return cleaned ? (/[.!?]$/.test(cleaned) ? cleaned : cleaned + ".") : body;
+  }
   function cleanDesc(raw, maxLen) {
     var s = String(raw || "")
       .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
       .replace(/\[([^\]]+)\]\([^)]*$/g, "$1")
       .replace(/[`*_#]+/g, "")
       .replace(/\s+/g, " ").trim();
-    if (!maxLen || s.length <= maxLen) return s;
+    if (!maxLen || s.length <= maxLen) return finishSentence(s);
     var cut = s.slice(0, maxLen), sp = cut.lastIndexOf(" ");
-    return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, "") + "…";
+    return finishSentence((sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, ""));
   }
 
   function readCache() { try { var r = localStorage.getItem(CACHE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }

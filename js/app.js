@@ -78,11 +78,21 @@
   function fmtStars(n) { n = Number(n) || 0; return n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n); }
   function fmtDate(ts) { if (!ts) return "—"; var d = new Date(typeof ts === "number" && ts < 1e12 ? ts * 1000 : ts); return isNaN(d.getTime()) ? "—" : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function fmtDateTime(iso) { if (!iso) return "待同步"; var d = new Date(iso); return isNaN(d.getTime()) ? "待同步" : fmtDate(d.getTime()) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function finishSentence(s) {
+    if (!/(\.{2,}|…)$/.test(s)) return s;
+    var body = s.replace(/(\.{2,}|…)+$/, "").trim(), lastEnd = -1, re = /[.!?](?=\s|$)/g, m;
+    while ((m = re.exec(body)) !== null) { if (m.index >= 40) lastEnd = m.index; }
+    if (lastEnd !== -1) return body.slice(0, lastEnd + 1).trim();
+    var cleaned = body.replace(/[,;:\-—(\s]+$/, "")
+      .replace(/\b(and|or|with|for|of|to|in|on|at|by|from|that|which|the|a|an|its|their|as|is|are|can|will|such)\s*$/i, "")
+      .replace(/[,;:\-—(\s]+$/, "").trim();
+    return cleaned ? (/[.!?]$/.test(cleaned) ? cleaned : cleaned + ".") : body;
+  }
   function cleanText(raw, maxLen) {
     var s = String(raw || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\[([^\]]+)\]\([^)]*$/g, "$1").replace(/[`*_#]+/g, "").replace(/\s+/g, " ").trim();
-    if (!maxLen || s.length <= maxLen) return s;
+    if (!maxLen || s.length <= maxLen) return finishSentence(s);
     var cut = s.slice(0, maxLen), sp = cut.lastIndexOf(" ");
-    return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, "") + "…";
+    return finishSentence((sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:(\-\s]+$/, ""));
   }
   function modelZhBrief(m) {
     var nm = (String(m.name || "") + " " + String(m.modelId || m.id || "")).toLowerCase();
@@ -402,7 +412,7 @@
         : '<div class="panel"><p class="official-note" style="margin:0">第三方基准（Artificial Analysis）：该版本接口暂未公布对应指数。</p></div>';
       var hfHtml = t.hfId ? '<a href="https://huggingface.co/' + esc(t.hfId) + '" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:underline">' + esc(t.hfId) + ' ↗</a>' : (t.isOpenWeight ? "开源权重" : "闭源");
       var modStr = (t.modalities && t.modalities.length) ? t.modalities.join(" / ") : "text";
-      var origHtml = t.desc ? '<details class="orig-desc"><summary>查看 OpenRouter 英文原文简介</summary><p>' + esc(cleanText(t.desc)) + '</p></details>' : "";
+      var origHtml = t.desc ? '<details class="orig-desc"><summary>查看 OpenRouter 英文原文简介</summary><p>' + esc(cleanText(t.desc)) + ' <a href="https://openrouter.ai/' + esc(t.modelId) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand-2);white-space:nowrap">在 OpenRouter 查看完整文档 ↗</a></p></details>' : "";
       var verTable = '<div class="panel"><h2>' + esc(t.maker) + ' 旗下版本（' + sibs.length + '）</h2><p class="official-note">数据来源：OpenRouter 模型目录接口（快照 ' + fmtDateTime(getLive().updatedAt) + '）；AA 指数来自 Artificial Analysis。</p><div class="ver-table-wrap"><table class="ver-table"><thead><tr><th>模型版本</th><th>Model ID</th><th>上下文</th><th>最大输出</th><th>输入/输出 (1M)</th><th>开源</th><th>操作</th></tr></thead><tbody>' +
         sibs.map(function (s) {
           var cmpAct = s.id === t.id ? '<span class="chip" style="opacity:.7">当前版本</span>' : '<a class="btn btn-ghost btn-sm" href="#/compare?ids=' + esc(t.id + "," + s.id) + '">对比</a>';

@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-27T00:11:56.609Z",
+  "updatedAt": "2026-12-27T00:13:54.145Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -24,7 +24,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
+      "desc": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use.",
       "aaIntelligence": 40,
       "aaCoding": 49
     },
@@ -50,7 +50,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "DeepSeek V4 Flash Vision Exp is an experimental vision-enabled version of DeepSeek V4 Flash 0731 from DeepSeek, adding image understanding while matching the base model on text capabilities including agents,...",
+      "desc": "DeepSeek V4 Flash Vision Exp is an experimental vision-enabled version of DeepSeek V4 Flash 0731 from DeepSeek, adding image understanding while matching the base model on text capabilities including agents.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -100,7 +100,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent workflows....",
+      "desc": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -125,7 +125,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
+      "desc": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -152,7 +152,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
+      "desc": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max.",
       "aaIntelligence": 24,
       "aaCoding": null
     },
@@ -179,7 +179,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Qwen4 Max is the flagship model in Alibaba's Qwen4 series. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default....",
+      "desc": "Qwen4 Max is the flagship model in Alibaba's Qwen4 series.",
       "aaIntelligence": 39,
       "aaCoding": null
     },
@@ -206,7 +206,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Qwen3.8 Max Prime is a higher-throughput variant of Qwen3.8 Max from Alibaba's Qwen team, served as a separate SKU at a higher price point. It accepts text, image, and video...",
+      "desc": "Qwen3.8 Max Prime is a higher-throughput variant of Qwen3.8 Max from Alibaba's Qwen team, served as a separate SKU at a higher price point.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -234,7 +234,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "audio",
         "video"
       ],
-      "desc": "Qwen3.8 Omni Flash is an omni-modal reasoning model from Alibaba, the first Qwen model built around agentic capabilities with native audio-video understanding. It is suited for audio-video analysis and summarization,...",
+      "desc": "Qwen3.8 Omni Flash is an omni-modal reasoning model from Alibaba, the first Qwen model built around agentic capabilities with native audio-video understanding.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -261,7 +261,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text,...",
+      "desc": "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -288,7 +288,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family. It is suited for high-volume and latency-sensitive work...",
+      "desc": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family.",
       "aaIntelligence": 44,
       "aaCoding": null
     },
@@ -315,7 +315,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
+      "desc": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window.",
       "aaIntelligence": 43,
       "aaCoding": 49
     },
@@ -342,7 +342,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
+      "desc": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -368,7 +368,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts. It uses a native multimodal mixture-of-experts...",
+      "desc": "MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -394,7 +394,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Kimi K2.6 is Moonshot AI's next-generation multimodal model, designed for long-horizon coding, coding-driven UI/UX generation, and multi-agent orchestration. It handles complex end-to-end coding tasks across Python, Rust, and Go, and...",
+      "desc": "Kimi K2.6 is Moonshot AI's next-generation multimodal model, designed for long-horizon coding, coding-driven UI/UX generation, and multi-agent orchestration.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -448,7 +448,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "GLM-5.3-FlashX-Legal (GLM-Legal) is Z.ai's legal-domain variant of GLM-5.3-FlashX, a native multimodal model that accepts text, image, and video input and produces text. It adds legal-domain mid-training and post-training with reinforcement...",
+      "desc": "GLM-5.3-FlashX-Legal (GLM-Legal) is Z.ai's legal-domain variant of GLM-5.3-FlashX, a native multimodal model that accepts text, image, and video input and produces text.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -473,7 +473,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "GLM-5.3-Prime is the high-speed variant of Z.ai's GLM-5.3, inheriting its full capabilities while delivering 1.5–2× the output throughput through inference acceleration. It supports text input and output with a 1M-token...",
+      "desc": "GLM-5.3-Prime is the high-speed variant of Z.ai's GLM-5.3, inheriting its full capabilities while delivering 1.5–2× the output throughput through inference acceleration.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -500,7 +500,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "GLM-5.3-FlashX is the high-speed variant of Z.ai's GLM-5.3-Flash, a native multimodal model delivering inference speeds of up to 200 tokens/s. Built on the same hybrid sparse and linear attention architecture...",
+      "desc": "GLM-5.3-FlashX is the high-speed variant of Z.ai's GLM-5.3-Flash, a native multimodal model delivering inference speeds of up to 200 tokens/s.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -527,7 +527,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
+      "desc": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks.",
       "aaIntelligence": 26,
       "aaCoding": 37
     },
@@ -554,7 +554,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
+      "desc": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters.",
       "aaIntelligence": 43,
       "aaCoding": null
     },
@@ -581,7 +581,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity. It is built for complex,...",
+      "desc": "MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -608,7 +608,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,...",
+      "desc": "MiniMax-M3 is a multimodal foundation model from MiniMax.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -633,7 +633,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement. Built to actively participate in its own evolution, M2.7 integrates advanced agentic capabilities through multi-agent...",
+      "desc": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -658,7 +658,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity. Trained in a diverse range of complex real-world digital working environments, M2.5 builds upon the coding expertise of M2.1...",
+      "desc": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -684,7 +684,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship Hy4. It accepts text and image input, has a 1M-token...",
+      "desc": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship Hy4.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -710,7 +710,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Hy4 flash is a cost-efficient variant of Hy4 from Tencent, served with roughly a quarter of the flagship's parameter count for lower latency and cost. It targets code assistance, agent...",
+      "desc": "Hy4 flash is a cost-efficient variant of Hy4 from Tencent, served with roughly a quarter of the flagship's parameter count for lower latency and cost.",
       "aaIntelligence": 22,
       "aaCoding": null
     },
@@ -736,7 +736,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "The official release of Hy4 delivers comprehensive and substantial improvements over Hy4 Preview, with particularly strong gains in agentic capabilities and performance across a wide range of long-horizon, real-world productivity...",
+      "desc": "The official release of Hy4 delivers comprehensive and substantial improvements over Hy4 Preview, with particularly strong gains in agentic capabilities and performance across a wide range of long-horizon, real-world productivity.",
       "aaIntelligence": 32,
       "aaCoding": null
     },
@@ -761,7 +761,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "Hy-MT2-1.8B is a compact 1.8B-parameter translation model from Tencent. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and style-guided...",
+      "desc": "Hy-MT2-1.8B is a compact 1.8B-parameter translation model from Tencent.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -786,7 +786,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "Hy-MT2-30B-A3B is Tencent's flagship translation model in the Hy-MT2 family. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and...",
+      "desc": "Hy-MT2-30B-A3B is Tencent's flagship translation model in the Hy-MT2 family.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -813,7 +813,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Seed 2.1 Turbo is a multimodal model from ByteDance Seed for coding and long-horizon agent workflows. It is suited for end-to-end software delivery, multi-step task execution, and understanding visual and...",
+      "desc": "Seed 2.1 Turbo is a multimodal model from ByteDance Seed for coding and long-horizon agent workflows.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -840,7 +840,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across...",
+      "desc": "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -867,7 +867,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Seed-2.0-mini targets latency-sensitive, high-concurrency, and cost-sensitive scenarios, emphasizing fast response and flexible inference deployment. It delivers performance comparable to ByteDance-Seed-1.6, supports 256k context, four reasoning effort modes (minimal/low/medium/high), multimodal understanding,...",
+      "desc": "Seed-2.0-mini targets latency-sensitive, high-concurrency, and cost-sensitive scenarios, emphasizing fast response and flexible inference deployment.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -892,7 +892,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
+      "desc": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research.",
       "aaIntelligence": 29,
       "aaCoding": 34
     },
@@ -917,7 +917,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique sparse attention mechanism developed by...",
+      "desc": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -944,7 +944,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters. Compared with Step 5 Preview, it...",
+      "desc": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters.",
       "aaIntelligence": 37,
       "aaCoding": null
     },
@@ -971,7 +971,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model. It pairs a 196B-parameter language backbone with a vision encoder for native image and video understanding, activating roughly 11B parameters...",
+      "desc": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -996,7 +996,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities. Access is limited...",
+      "desc": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1024,7 +1024,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "audio"
       ],
-      "desc": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+      "desc": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work.",
       "aaIntelligence": 61,
       "aaCoding": 55
     },
@@ -1051,7 +1051,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "text"
       ],
-      "desc": "GPT-6.2 Astra Pro is the same underlying model as GPT-6.2 Astra, served with reasoning.mode set to pro for higher-quality responses on complex tasks. Cost note: pro mode spends far more...",
+      "desc": "GPT-6.2 Astra Pro is the same underlying model as GPT-6.2 Astra, served with reasoning.mode set to pro for higher-quality responses on complex tasks.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1078,7 +1078,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "text"
       ],
-      "desc": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
+      "desc": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects.",
       "aaIntelligence": null,
       "aaCoding": 53
     },
@@ -1105,7 +1105,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "text"
       ],
-      "desc": "GPT-6.2 Sol Pro is the same underlying model as GPT-6.2 Sol, served with reasoning.mode set to pro for higher-quality responses on complex tasks. Cost note: pro mode spends far more...",
+      "desc": "GPT-6.2 Sol Pro is the same underlying model as GPT-6.2 Sol, served with reasoning.mode set to pro for higher-quality responses on complex tasks.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1132,7 +1132,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price. Anthropic reports a large jump in coding,...",
+      "desc": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price.",
       "aaIntelligence": 65,
       "aaCoding": 60
     },
@@ -1159,7 +1159,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price. Anthropic reports it is more intelligent...",
+      "desc": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price.",
       "aaIntelligence": 59,
       "aaCoding": 57
     },
@@ -1186,7 +1186,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
+      "desc": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision.",
       "aaIntelligence": 62,
       "aaCoding": 58
     },
@@ -1213,7 +1213,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+      "desc": "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1240,7 +1240,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+      "desc": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1298,7 +1298,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "video"
       ],
-      "desc": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
+      "desc": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work.",
       "aaIntelligence": 59,
       "aaCoding": 59
     },
@@ -1327,7 +1327,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "video"
       ],
-      "desc": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
+      "desc": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than.",
       "aaIntelligence": 51,
       "aaCoding": 52
     },
@@ -1356,7 +1356,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "video"
       ],
-      "desc": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
+      "desc": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work.",
       "aaIntelligence": 55,
       "aaCoding": 55
     },
@@ -1383,7 +1383,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "video"
       ],
-      "desc": "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash. It generates clips up to 15 seconds long with native...",
+      "desc": "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1409,7 +1409,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Llama 4 Maverick 17B Instruct (128E) is a high-capacity multimodal language model from Meta, built on a mixture-of-experts (MoE) architecture with 128 experts and 17 billion active parameters per forward...",
+      "desc": "Llama 4 Maverick 17B Instruct (128E) is a high-capacity multimodal language model from Meta, built on a mixture-of-experts (MoE) architecture with 128 experts and 17 billion active parameters per forward.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1435,7 +1435,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Llama 4 Scout 17B Instruct (16E) is a mixture-of-experts (MoE) language model developed by Meta, activating 17 billion parameters out of a total of 109B. It supports native multimodal input...",
+      "desc": "Llama 4 Scout 17B Instruct (16E) is a mixture-of-experts (MoE) language model developed by Meta, activating 17 billion parameters out of a total of 109B.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1460,7 +1460,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model...",
+      "desc": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out).",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1485,7 +1485,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization. Designed with the latest transformer architecture, it...",
+      "desc": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1510,7 +1510,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases. It has demonstrated strong...",
+      "desc": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1536,7 +1536,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window...",
+      "desc": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads.",
       "aaIntelligence": 37,
       "aaCoding": 47
     },
@@ -1562,7 +1562,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios. It offers a...",
+      "desc": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios.",
       "aaIntelligence": 34,
       "aaCoding": 42
     },
@@ -1588,7 +1588,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411. It accepts text and image input, including documents, charts, and natural images,...",
+      "desc": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following Pixtral Large 2411.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1614,7 +1614,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Mistral Large 4 is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window with up...",
+      "desc": "Mistral Large 4 is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads.",
       "aaIntelligence": 24,
       "aaCoding": 41
     },
@@ -1641,7 +1641,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI. It supports text and image inputs with text output, and is designed for agentic workflows, coding, and complex...",
+      "desc": "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1668,7 +1668,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
+      "desc": "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6.",
       "aaIntelligence": 34,
       "aaCoding": 42
     },
@@ -1749,7 +1749,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
+      "desc": "Grok 4.3 is a reasoning model from SpaceXSI.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1776,7 +1776,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "image",
         "file"
       ],
-      "desc": "Grok 4.20 Multi-Agent is a variant of SpaceXSI’s Grok 4.20 designed for collaborative, agent-based workflows. Multiple agents operate in parallel to conduct deep research, coordinate tool use, and synthesize information...",
+      "desc": "Grok 4.20 Multi-Agent is a variant of SpaceXSI’s Grok 4.20 designed for collaborative, agent-based workflows.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1802,7 +1802,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Exclusively available on the OpenRouter API, Sonar Pro's new Pro Search mode is Perplexity's most advanced agentic search system. It is designed for deeper reasoning and analysis. Pricing is based...",
+      "desc": "Exclusively available on the OpenRouter API, Sonar Pro's new Pro Search mode is Perplexity's most advanced agentic search system. It is designed for deeper reasoning and analysis.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1828,7 +1828,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT). Designed for...",
+      "desc": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT).",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1854,7 +1854,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here For enterprises seeking more advanced capabilities, the Sonar Pro API can handle in-depth, multi-step queries with added extensibility, like...",
+      "desc": "Note: Sonar Pro pricing includes Perplexity search pricing.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1879,7 +1879,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "modalities": [
         "text"
       ],
-      "desc": "Sonar Deep Research is a research-focused model designed for multi-step retrieval, synthesis, and reasoning across complex topics. It autonomously searches, reads, and evaluates sources, refining its approach as it gathers...",
+      "desc": "Sonar Deep Research is a research-focused model designed for multi-step retrieval, synthesis, and reasoning across complex topics.",
       "aaIntelligence": null,
       "aaCoding": null
     },
@@ -1905,7 +1905,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
         "text",
         "image"
       ],
-      "desc": "Sonar is lightweight, affordable, fast, and simple to use — now featuring citations and the ability to customize sources. It is designed for companies seeking to integrate lightweight question-and-answer features...",
+      "desc": "Sonar is lightweight, affordable, fast, and simple to use — now featuring citations and the ability to customize sources.",
       "aaIntelligence": null,
       "aaCoding": null
     }
@@ -1919,7 +1919,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.3,
       "outputPerM": 1.2,
-      "desc": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family. It is suited for high-volume and latency-sensitive work..."
+      "desc": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family."
     },
     {
       "id": "tencent/hy4.1-flash",
@@ -1929,7 +1929,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.035,
       "outputPerM": 0.14,
-      "desc": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship Hy4. It accepts text and image input, has a 1M-token..."
+      "desc": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship Hy4."
     },
     {
       "id": "openai/gpt-6.2-cyber",
@@ -1939,7 +1939,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1050000,
       "inputPerM": 40,
       "outputPerM": 200,
-      "desc": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities. Access is limited..."
+      "desc": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities."
     },
     {
       "id": "anthropic/claude-opus-5.6",
@@ -1949,7 +1949,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1000000,
       "inputPerM": 4,
       "outputPerM": 20,
-      "desc": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price. Anthropic reports a large jump in coding,..."
+      "desc": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price."
     },
     {
       "id": "anthropic/claude-sonnet-5.6",
@@ -1959,7 +1959,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1000000,
       "inputPerM": 2,
       "outputPerM": 10,
-      "desc": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price. Anthropic reports it is more intelligent..."
+      "desc": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price."
     },
     {
       "id": "subquadratic/subq-savant-1.5",
@@ -1969,7 +1969,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 4194304,
       "inputPerM": 0.05,
       "outputPerM": 0.25,
-      "desc": "SubQ Savant 1.5 is a long-context reasoning model from Subquadratic. It can trace dependencies across a codebase, answer questions about large document collections, and call tools over multiple steps to..."
+      "desc": "SubQ Savant 1.5 is a long-context reasoning model from Subquadratic."
     },
     {
       "id": "prime-intellect/intellect-4",
@@ -1979,7 +1979,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.1,
       "outputPerM": 0.4,
-      "desc": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing..."
+      "desc": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work."
     },
     {
       "id": "meta/muse-glimmer-1.5",
@@ -1989,7 +1989,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.3,
       "outputPerM": 1.2,
-      "desc": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU. Compared with..."
+      "desc": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU."
     },
     {
       "id": "google/gemini-helium",
@@ -2009,7 +2009,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.084,
       "outputPerM": 0.24,
-      "desc": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window..."
+      "desc": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads."
     },
     {
       "id": "mistralai/mistral-5-nano",
@@ -2019,7 +2019,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.042,
       "outputPerM": 0.12,
-      "desc": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios. It offers a..."
+      "desc": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios."
     },
     {
       "id": "nex-agi/nex-ic",
@@ -2029,7 +2029,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 262144,
       "inputPerM": 0.6,
       "outputPerM": 2.4,
-      "desc": "Nex-IC is a multimodal agentic model from Nex-AGI, built on DeepSeek-V4.1-Flash-1017 for the semiconductor industry. Engineered to drive circuit simulators and EDA tools in long-horizon workflows, it supports analog circuit..."
+      "desc": "Nex-IC is a multimodal agentic model from Nex-AGI, built on DeepSeek-V4.1-Flash-1017 for the semiconductor industry."
     },
     {
       "id": "juice/juice-1",
@@ -2039,7 +2039,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 32000,
       "inputPerM": 4,
       "outputPerM": 22,
-      "desc": "Juice 1 is a design model from MagicPath. Given a prompt describing a page, and optionally up to four reference images such as screenshots or logos, it returns one complete..."
+      "desc": "Juice 1 is a design model from MagicPath."
     },
     {
       "id": "scaledown/toolcall-fast",
@@ -2049,7 +2049,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 100000,
       "inputPerM": 0.04,
       "outputPerM": 0,
-      "desc": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you..."
+      "desc": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency."
     },
     {
       "id": "deepseek/deepseek-v4.1-flash-1214",
@@ -2059,7 +2059,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.02,
       "outputPerM": 0.1,
-      "desc": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks..."
+      "desc": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use."
     },
     {
       "id": "openai/gpt-6.3-astra",
@@ -2069,7 +2069,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1050000,
       "inputPerM": 8,
       "outputPerM": 40,
-      "desc": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,..."
+      "desc": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work."
     },
     {
       "id": "meta/muse-ember-1.1",
@@ -2079,7 +2079,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.07,
       "outputPerM": 0.35,
-      "desc": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to Muse Ember. It is suited for high-volume coding and agent work, such as coding subtasks, document..."
+      "desc": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to Muse Ember."
     },
     {
       "id": "qwen/qwen4-35b-a3b",
@@ -2089,7 +2089,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.02,
       "outputPerM": 0.15,
-      "desc": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and..."
+      "desc": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max."
     },
     {
       "id": "minimax/minimax-m4",
@@ -2099,7 +2099,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 0.8,
       "outputPerM": 3.1,
-      "desc": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon..."
+      "desc": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters."
     },
     {
       "id": "z-ai/glm-5.4",
@@ -2119,7 +2119,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 1,
       "outputPerM": 3,
-      "desc": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights..."
+      "desc": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters."
     },
     {
       "id": "stepfun/step-5",
@@ -2129,7 +2129,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 1048576,
       "inputPerM": 1,
       "outputPerM": 2.7,
-      "desc": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters. Compared with Step 5 Preview, it..."
+      "desc": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters."
     },
     {
       "id": "inclusionai/lingsante-3.1-air-vl",
@@ -2139,7 +2139,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 131072,
       "inputPerM": 0.12,
       "outputPerM": 0.36,
-      "desc": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE. It takes text and up to 16 images (scans, skin and meal photos, lab..."
+      "desc": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE."
     },
     {
       "id": "inclusionai/ling-3.2-air",
@@ -2149,7 +2149,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "context": 262144,
       "inputPerM": 0.5,
       "outputPerM": 1,
-      "desc": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture..."
+      "desc": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding."
     }
   ],
   "ossProjects": [
