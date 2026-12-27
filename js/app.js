@@ -145,18 +145,21 @@
       '<div class="tool-top"><span class="logo-tile fallback" style="background:' + esc(a.logoBg) + '">' + esc(a.logoText) + '</span><div><h3 class="tool-name">' + esc(a.name) + '</h3><div class="tool-maker">合作推广位</div></div></div>' +
       '<p class="tool-desc">' + esc(a.desc) + '</p><div class="tool-foot"><span class="chip">推广</span></div></a>';
   }
+  function adFxHtml() {
+    return '<span class="ad-fx" aria-hidden="true"><i class="ad-orb ad-orb-1"></i><i class="ad-orb ad-orb-2"></i><i class="ad-beam ad-beam-1"></i><i class="ad-beam ad-beam-2"></i><i class="ad-glass-sweep"></i></span>';
+  }
   function adBanner(a) {
     if (a.html) return '<div class="ad-banner" style="padding:0">' + a.html + '</div>';
     if (a.image) return '<a class="ad-banner" href="' + esc(a.url) + '" style="padding:0"><span class="ad-label">赞助</span><img src="' + esc(a.image) + '" alt="' + esc(a.title) + '" style="width:100%;height:100%;object-fit:cover"></a>';
     var artHtml = a.art ? '<img class="ad-art" src="' + esc(a.art) + '" alt="" aria-hidden="true">' : "";
-    return '<a class="ad-banner' + (a.art ? " has-art" : "") + '" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#d6d3d1") + '">' + artHtml + '<span class="ad-label">赞助</span>' +
+    return '<a class="ad-banner' + (a.art ? " has-art" : "") + '" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#d6d3d1") + '">' + artHtml + adFxHtml() + '<span class="ad-label">赞助</span>' +
       '<span class="ad-emblem">' + esc(a.monogram || "01") + '</span><div style="min-width:0"><h4>' + esc(a.title) + '</h4><p>' + esc(a.desc) + '</p></div><span class="ad-cta">' + esc(a.cta) + '</span></a>';
   }
   function adSide() {
     var a = cfg.ads.sidebar; if (!cfg.ads.enabled || !a || !a.enabled) return "";
     if (a.html) return '<div class="ad-side">' + a.html + '</div>';
     if (a.image) return '<a class="ad-side" href="' + esc(a.url) + '" style="padding:0"><span class="ad-label">赞助</span><img src="' + esc(a.image) + '" alt="" style="width:100%"></a>';
-    return '<a class="ad-side" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#a1a1aa") + '"><span class="ad-label">赞助</span>' +
+    return '<a class="ad-side" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#a1a1aa") + '">' + adFxHtml() + '<span class="ad-label">赞助</span>' +
       '<div class="ad-side-head"><span class="ad-emblem" style="width:32px;height:32px;font-size:11px">' + esc(a.monogram || "合") + '</span><h4>' + esc(a.title) + '</h4></div>' +
       '<p>' + esc(a.desc) + '</p><span class="ad-cta">' + esc(a.cta) + '</span></a>';
   }
@@ -300,6 +303,23 @@
       '<g class="orbit-ring-1"><circle cx="230" cy="230" r="172" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 9"/><circle cx="402" cy="230" r="3.5" fill="rgba(228,228,231,0.9)"/><circle cx="58" cy="230" r="2.2" fill="rgba(147,197,253,0.75)"/></g>' +
       '<g class="orbit-ring-2"><ellipse cx="230" cy="230" rx="212" ry="126" stroke="rgba(147,197,253,0.12)" stroke-width="1" transform="rotate(-18 230 230)"/><circle cx="430" cy="175" r="2.8" fill="rgba(110,231,183,0.8)"/></g>' +
       '</svg>';
+    var cubeRaysSvg = '<svg class="hero-cube-rays" viewBox="0 0 560 315" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="rayW" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="45%" stop-color="#f1f5f9" stop-opacity="0.9"/><stop offset="55%" stop-color="#dbeafe" stop-opacity="0.95"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="rayB" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#93c5fd" stop-opacity="0"/><stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.9"/><stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/></linearGradient>' +
+        '<filter id="raySoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>' +
+      '</defs>' +
+      '<g filter="url(#raySoft)">' +
+        '<polygon class="cube-ray r1" points="168,66 266,120 263,126 164,71" fill="url(#rayW)"/>' +
+        '<polygon class="cube-ray r2" points="300,118 398,64 401,69 303,124" fill="url(#rayB)"/>' +
+        '<polygon class="cube-ray r3" points="154,198 258,144 261,150 158,205" fill="url(#rayB)"/>' +
+        '<polygon class="cube-ray r4" points="292,188 394,244 391,250 288,194" fill="url(#rayW)"/>' +
+        '<polygon class="cube-ray r5" points="278,42 284,42 282,138 279,138" fill="url(#rayW)"/>' +
+      '</g>' +
+      '<g class="cube-glint g1" transform="translate(279,106)"><path d="M0-11 L1.8-1.8 L11 0 L1.8 1.8 L0 11 L-1.8 1.8 L-11 0 L-1.8-1.8 Z" fill="#fff"/></g>' +
+      '<g class="cube-glint g2" transform="translate(218,162)"><path d="M0-8 L1.4-1.4 L8 0 L1.4 1.4 L0 8 L-1.4 1.4 L-8 0 L-1.4-1.4 Z" fill="#e0f2fe"/></g>' +
+      '<g class="cube-glint g3" transform="translate(338,176)"><path d="M0-9 L1.5-1.5 L9 0 L1.5 1.5 L0 9 L-1.5 1.5 L-9 0 L-1.5-1.5 Z" fill="#f0f9ff"/></g>' +
+      '</svg>';
     app.innerHTML =
       '<div class="hero-band" id="heroBand"><div class="wrap"><section class="hero-split">' +
         '<div class="hero-copy"><span class="hero-eyebrow">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span>' +
@@ -308,7 +328,7 @@
           '<form class="hero-search" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
             '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
           '<div class="hot-words"><span>快捷直达：</span><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件与开源</a><a href="#/compare">版本对比</a></div></div>' +
-        '<div class="hero-visual">' + orbitSvg + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉"></div>' +
+        '<div class="hero-visual">' + orbitSvg + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="模界 AI 模型与模块化插件三维主视觉">' + cubeRaysSvg + '</div>' +
           '<div class="hero-float f2"><span>社区讨论</span><b>' + posts.length + ' 篇编辑整理</b></div>' +
           '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section></div></div>' +
       (tickerHtml ? '<div class="model-ticker" aria-label="最新模型速览滚动带"><div class="ticker-track">' + tickerHtml + tickerHtml + '</div></div>' : '') +

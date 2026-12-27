@@ -139,19 +139,20 @@ body.is-home .top-search { visibility: hidden; }
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform; animation: floatSlow 7s ease-in-out infinite;
 }
-.hero-stage-3d::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.20) 47%, rgba(165,205,255,0.34) 52%, transparent 66%);
-  background-size: 240% 240%; background-repeat: no-repeat;
-  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 50% 50%, #000 35%, transparent 78%);
-  mask-image: radial-gradient(ellipse 56% 62% at 50% 50%, #000 35%, transparent 78%);
-  animation: cubeLightSweep 5.4s ease-in-out infinite;
+.hero-cube-rays {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2; mix-blend-mode: screen;
 }
-.hero-stage-3d::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: radial-gradient(circle at 50% 50%, rgba(210,230,255,0.26) 0%, rgba(110,231,183,0.10) 34%, transparent 66%);
-  animation: cubeCorePulse 4.6s ease-in-out infinite alternate;
-}
+.cube-ray { transform-box: fill-box; transform-origin: center; }
+.cube-ray.r1 { animation: rayBreathe 3.8s ease-in-out infinite alternate; }
+.cube-ray.r2 { animation: rayBreathe 4.6s ease-in-out 0.9s infinite alternate; }
+.cube-ray.r3 { animation: rayBreathe 4.1s ease-in-out 1.7s infinite alternate; }
+.cube-ray.r4 { animation: rayBreathe 5.2s ease-in-out 0.4s infinite alternate; }
+.cube-ray.r5 { animation: rayBreathe 3.4s ease-in-out 2.1s infinite alternate; }
+.cube-glint { transform-box: fill-box; transform-origin: center; }
+.cube-glint.g1 { animation: glintPulse 3.6s ease-in-out infinite; }
+.cube-glint.g2 { animation: glintPulse 4.4s ease-in-out 1.3s infinite; }
+.cube-glint.g3 { animation: glintPulse 4.0s ease-in-out 2.2s infinite; }
 .hero-visual img {
   display: block;
   width: 100%;
@@ -161,7 +162,6 @@ body.is-home .top-search { visibility: hidden; }
   -webkit-mask-image: radial-gradient(ellipse 64% 68% at 50% 50%, #000 38%, rgba(0,0,0,0.55) 60%, transparent 82%);
   mask-image: radial-gradient(ellipse 64% 68% at 50% 50%, #000 38%, rgba(0,0,0,0.55) 60%, transparent 82%);
   filter: contrast(1.08) brightness(1.02);
-  animation: cubePrismBreath 6.2s ease-in-out infinite alternate;
   user-select: none;
 }
 .hero-float {
@@ -337,8 +337,22 @@ body.is-home .top-search { visibility: hidden; }
   animation: adArtFloat 14s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
-.ad-banner > *:not(.ad-art):not(.ad-label) { position: relative; z-index: 1; }
-.ad-banner > .ad-label { z-index: 2; }
+.ad-banner > *:not(.ad-art):not(.ad-fx):not(.ad-label) { position: relative; z-index: 2; }
+.ad-banner > .ad-label, .ad-side > .ad-label { z-index: 4; }
+.ad-side > *:not(.ad-fx):not(.ad-label) { position: relative; z-index: 2; }
+.ad-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; border-radius: inherit; }
+.ad-orb { position: absolute; border-radius: 50%; filter: blur(26px); pointer-events: none; will-change: transform, opacity; }
+.ad-orb-1 { width: 170px; height: 170px; left: 10%; top: -55%; background: radial-gradient(circle, rgba(226,232,240,0.34), rgba(147,197,253,0.16) 52%, transparent 72%); animation: adOrbDrift1 11s ease-in-out infinite alternate; }
+.ad-orb-2 { width: 150px; height: 150px; right: 14%; bottom: -55%; background: radial-gradient(circle, rgba(110,231,183,0.22), rgba(147,197,253,0.12) 55%, transparent 74%); animation: adOrbDrift2 14s ease-in-out infinite alternate; }
+.ad-beam { position: absolute; top: -45%; bottom: -45%; pointer-events: none; transform: rotate(-24deg); filter: blur(10px); will-change: opacity, transform; }
+.ad-beam-1 { left: 26%; width: 78px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16) 45%, rgba(196,220,255,0.22) 55%, transparent); animation: adBeamBreathe 6.4s ease-in-out infinite alternate; }
+.ad-beam-2 { left: 62%; width: 54px; background: linear-gradient(90deg, transparent, rgba(165,243,252,0.14) 50%, transparent); animation: adBeamBreathe 8.2s ease-in-out 1.8s infinite alternate; }
+.ad-glass-sweep {
+  position: absolute; top: -20%; bottom: -20%; left: -45%; width: 34%;
+  transform: rotate(-18deg); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.085) 50%, transparent);
+  animation: adSurfaceSweep 8.5s ease-in-out infinite;
+}
 .ad-banner::before, .ad-side::before, .ad-tool::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.58) 48%, rgba(147,197,253,0.46) 58%, transparent 100%);
@@ -346,7 +360,7 @@ body.is-home .top-search { visibility: hidden; }
   animation: adRailSweep 6.2s ease-in-out infinite;
 }
 .ad-banner:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--ad-accent, #7466ff) 55%, var(--line-2)); box-shadow: 0 14px 36px rgba(0,0,0,0.5); }
-.ad-emblem { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; font-size: 12px; font-weight: 750; color: #fff; background: var(--ad-accent, #7466ff); box-shadow: inset 0 1px 0 rgba(255,255,255,0.24); animation: emblemBreath 4.2s ease-in-out infinite alternate; }
+.ad-emblem { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; font-size: 12px; font-weight: 750; color: #fff; background: rgba(255,255,255,0.09); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 8px 20px rgba(0,0,0,0.35); animation: emblemBreath 4.2s ease-in-out infinite alternate; }
 .ad-banner h4 { margin: 0 0 3px; font-size: 15px; font-weight: 650; }
 .ad-banner p { margin: 0; font-size: 12.5px; color: var(--sub); }
 .ad-banner .ad-cta, .ad-side .ad-cta { position: relative; overflow: hidden; margin-left: auto; flex-shrink: 0; padding: 6px 13px; border-radius: 8px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.06); color: var(--text); font-size: 12.5px; font-weight: 600; transition: border-color .16s, background .16s; }
@@ -838,6 +852,32 @@ textarea { resize: vertical; line-height: 1.6; }
   100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 0 18px rgba(196,220,255,0.26); }
 }
 
+@keyframes rayBreathe {
+  0% { opacity: 0.14; transform: scaleX(0.96); }
+  100% { opacity: 0.96; transform: scaleX(1.06); }
+}
+@keyframes glintPulse {
+  0%, 100% { opacity: 0.12; transform: scale(0.55) rotate(0deg); }
+  50% { opacity: 0.98; transform: scale(1.18) rotate(12deg); }
+}
+@keyframes adOrbDrift1 {
+  0% { transform: translate(0, 0) scale(0.94); opacity: 0.55; }
+  100% { transform: translate(48%, 34%) scale(1.18); opacity: 0.95; }
+}
+@keyframes adOrbDrift2 {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+  100% { transform: translate(-42%, -30%) scale(1.22); opacity: 0.88; }
+}
+@keyframes adBeamBreathe {
+  0% { opacity: 0.2; transform: rotate(-24deg) translateX(-14px); }
+  100% { opacity: 0.88; transform: rotate(-24deg) translateX(18px); }
+}
+@keyframes adSurfaceSweep {
+  0%, 40% { left: -45%; opacity: 0; }
+  55% { opacity: 1; }
+  85%, 100% { left: 132%; opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-band::before, .hero-band::after, .hero-orbit-svg g, .hero-stage-3d::before, .hero-stage-3d::after, .hero-visual img, .hero-float, .ticker-track, .topbar::after, .live-dot::after, .hero-eyebrow::after, .btn-primary::after, .ad-banner, .ad-banner .ad-art, .ad-banner::before, .ad-side, .ad-side::before, .ad-tool::before, .ad-emblem, .ad-cta::after, .card-stagger { animation: none !important; }
+  .hero-band::before, .hero-band::after, .hero-orbit-svg g, .cube-ray, .cube-glint, .hero-float, .ticker-track, .topbar::after, .live-dot::after, .hero-eyebrow::after, .btn-primary::after, .ad-banner, .ad-banner .ad-art, .ad-banner::before, .ad-side, .ad-side::before, .ad-tool::before, .ad-orb, .ad-beam, .ad-glass-sweep, .ad-emblem, .ad-cta::after, .card-stagger { animation: none !important; }
 }
