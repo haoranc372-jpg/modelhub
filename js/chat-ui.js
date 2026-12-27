@@ -6,6 +6,35 @@
   function fmtBody(txt) { return esc(txt).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>"); }
   function colorOf(s) { var p = ["#334155", "#0f766e", "#1d4ed8", "#6d28d9", "#3f3f46", "#0369a1"], h = 0; s = String(s || "?"); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return p[h % p.length]; }
   function allModels() { var lv = window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || {}); return (lv.officialModels || []); }
+  function allTools() { return window.TOOLS || []; }
+  var CAT_LABEL = { coding: "AI 编程", mcp: "MCP", browser: "浏览器插件", client: "客户端/工作流", image: "AI 绘图", video: "AI 视频", audio: "语音/音乐" };
+  var PRICE_LABEL = { free: "免费", freemium: "免费+付费", paid: "付费", open: "开源" };
+  function itemMetaLine(x) {
+    if (x.cat === "llm-cn" || x.cat === "llm-global") {
+      var ctx = x.context >= 1000000 ? Math.round(x.context / 1048576) + "M" : (x.context ? Math.round(x.context / 1024) + "K" : "—");
+      var pr = (x.inputPerM === 0 && x.outputPerM === 0) ? "免费" : (x.inputPerM != null ? "$" + x.inputPerM + "/M" : "未公布");
+      return ctx + " · " + pr;
+    }
+    return (CAT_LABEL[x.cat] || "工具") + " · " + (PRICE_LABEL[x.price] || "详情");
+  }
+  function channelCardSpec(chId) {
+    var ms = allModels(), cn = ms.filter(function (m) { return m.cat === "llm-cn"; }), gl = ms.filter(function (m) { return m.cat === "llm-global"; });
+    var ts = allTools();
+    if (chId === "cn-models") return { items: cn, btnLabel: "＋ 国模卡", searchPlaceholder: "搜索国产大模型版本...", railTitle: "快捷插入国模卡", railLinkHref: "#/cn-light", railLinkText: "评分榜 →", quickItems: cn.slice(0, 4) };
+    if (chId === "global-models") return { items: gl, btnLabel: "＋ 海外模型卡", searchPlaceholder: "搜索海外大模型版本...", railTitle: "快捷插入海外模型卡", railLinkHref: "#/compare", railLinkText: "对比器 →", quickItems: gl.slice(0, 4) };
+    if (chId === "coding-mcp") {
+      var dev = ts.filter(function (t) { return ["coding", "mcp", "browser", "client"].indexOf(t.cat) !== -1; });
+      var qDev = dev.filter(function (t) { return (t.cat === "coding" || t.cat === "mcp") && t.hot; }).concat(dev.filter(function (t) { return t.cat === "coding" || t.cat === "mcp"; })).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4);
+      return { items: dev, btnLabel: "＋ 插件/MCP卡", searchPlaceholder: "搜索编程工具 / MCP 插件...", railTitle: "快捷插入编程与 MCP 卡", railLinkHref: "#/plugins", railLinkText: "插件库 →", quickItems: qDev };
+    }
+    if (chId === "prompts") {
+      var pref = ["dify", "coze", "n8n", "cherry", "openrouter"];
+      var wf = ts.filter(function (t) { return pref.indexOf(t.id) !== -1 || t.cat === "client"; });
+      wf.sort(function (a, b) { var ia = pref.indexOf(a.id), ib = pref.indexOf(b.id); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); });
+      return { items: wf.concat(ms), btnLabel: "＋ 工作流/模型卡", searchPlaceholder: "搜索工作流工具或大模型...", railTitle: "快捷插入工作流/模型卡", railLinkHref: "#/plugins", railLinkText: "插件库 →", quickItems: wf.slice(0, 2).concat(cn.slice(0, 1), gl.slice(0, 1)) };
+    }
+    return { items: ms, btnLabel: "＋ 模型卡", searchPlaceholder: "搜索国内外在售模型版本...", railTitle: "快捷插入热门模型卡", railLinkHref: "#/models", railLinkText: "全部模型 →", quickItems: cn.slice(0, 2).concat(gl.slice(0, 2)) };
+  }
   function provBadge(p) {
     if (p === "github") return '<span class="prov-pill github">GitHub</span>';
     if (p === "google") return '<span class="prov-pill google">Google</span>';
@@ -16,7 +45,7 @@
   }
   function msgHtml(m, curUser) {
     var quote = m.replyTo ? '<div class="chat-quote"><b>' + esc(m.replyTo.userName) + '</b>：' + esc(m.replyTo.snippet) + '</div>' : "";
-    var mc = m.modelCard ? '<a class="chat-model-embed" href="#/tool/' + esc(m.modelCard.id) + '">' + (m.modelCard.logo ? '<img src="' + esc(m.modelCard.logo) + '" alt="" width="24" height="24">' : '') + '<div><b>' + esc(m.modelCard.name) + '</b><small>' + esc(m.modelCard.maker) + ' · ' + esc(m.modelCard.meta) + '</small></div><span>查看档案 →</span></a>' : "";
+    var mc = m.modelCard ? '<a class="chat-model-embed" href="#/tool/' + esc(m.modelCard.id) + '">' + (m.modelCard.logo ? '<img src="' + esc(m.modelCard.logo) + '" alt="" width="24" height="24">' : '') + '<div><b>' + esc(m.modelCard.name) + '</b><small>' + esc(m.modelCard.maker) + ' · ' + esc(m.modelCard.meta) + '</small></div><span>查看详情 →</span></a>' : "";
     var rMap = m.reactions || {};
     var reactHtml = EMOJIS.map(function (em) {
       var arr = rMap[em] || [], on = curUser && arr.indexOf(curUser.id) !== -1;
@@ -29,19 +58,15 @@
       quote + (m.content ? '<div class="chat-text">' + fmtBody(m.content) + '</div>' : "") + mc +
       '<div class="chat-reacts">' + reactHtml + '</div></div></div>';
   }
-  function modelMetaLine(m) {
-    var ctx = m.context >= 1000000 ? Math.round(m.context / 1048576) + "M" : (m.context ? Math.round(m.context / 1024) + "K" : "—");
-    var pr = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
-    return ctx + " · " + pr;
-  }
   function pickerHtml() {
     if (!st.pickerOpen) return "";
+    var spec = channelCardSpec(st.channel);
     var q = st.pickerQuery.trim().toLowerCase();
-    var hits = allModels().filter(function (m) { return !q || [m.name, m.maker, m.modelId].join(" ").toLowerCase().indexOf(q) !== -1; }).slice(0, 12);
-    return '<div class="model-picker-pop"><div class="mp-head"><input id="chatPickerSearch" type="search" placeholder="搜索要插入的模型版本..." value="' + esc(st.pickerQuery) + '"><button type="button" class="icon-btn" data-chat-picker-close>&times;</button></div><div class="mp-list">' +
-      hits.map(function (m) {
-        return '<button type="button" class="mp-item" data-chat-pick-model="' + esc(m.id) + '"><img src="' + esc(m.logo) + '" alt="" width="20" height="20"><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + ' · ' + esc(modelMetaLine(m)) + '</small></button>';
-      }).join("") + '</div></div>';
+    var hits = spec.items.filter(function (m) { return !q || [m.name, m.maker, m.modelId || m.id, m.desc || ""].join(" ").toLowerCase().indexOf(q) !== -1; }).slice(0, 12);
+    return '<div class="model-picker-pop"><div class="mp-head"><input id="chatPickerSearch" type="search" placeholder="' + esc(spec.searchPlaceholder) + '" value="' + esc(st.pickerQuery) + '"><button type="button" class="icon-btn" data-chat-picker-close>&times;</button></div><div class="mp-list">' +
+      (hits.length ? hits.map(function (m) {
+        return '<button type="button" class="mp-item" data-chat-pick-model="' + esc(m.id) + '"><img src="' + esc(m.logo) + '" alt="" width="20" height="20"><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + ' · ' + esc(itemMetaLine(m)) + '</small></button>';
+      }).join("") : '<div class="empty" style="padding:14px">当前频道没有匹配的卡片</div>') + '</div></div>';
   }
   function render(container) {
     st.root = container || st.root; if (!st.root || !window.AUTH_HUB) return;
@@ -53,7 +78,7 @@
     var accCard = u
       ? '<div class="chat-acc">' + avatarHtml(u.name, u.avatar) + '<div><b>' + esc(u.name) + '</b>' + provBadge(u.provider) + '</div></div><button type="button" class="btn btn-ghost btn-sm" style="width:100%" data-auth-logout>退出登录</button>'
       : '<p style="font-size:12.5px;color:var(--sub);margin:0 0 10px">登录后可发送消息、表情回应与引用回复，支持 GitHub / Google 登录。</p><button type="button" class="btn btn-primary btn-sm" style="width:100%" data-open-auth>登录 / 昵称体验</button>';
-    var hotCn = allModels().filter(function (m) { return m.cat === "llm-cn"; }).slice(0, 4);
+    var spec = channelCardSpec(curCh.id);
     st.root.innerHTML = '<div class="wrap" style="padding-top:22px;padding-bottom:48px"><div class="chat-shell">' +
       '<aside class="chat-channels"><div class="side-title">聊天频道</div>' + chs.map(function (c) {
         var cnt = hub.getMessages(c.id).length;
@@ -63,13 +88,13 @@
       '<div class="chat-stream" id="chatStream">' + (list.length ? list.map(function (m) { return msgHtml(m, u); }).join("") : '<div class="empty">这个频道还没有消息，发第一句话开场吧。</div>') + '</div>' +
       '<div class="chat-compose-wrap">' + pickerHtml() +
         (st.replyTo ? '<div class="compose-chip">回复 <b>' + esc(st.replyTo.userName) + '</b>：' + esc(st.replyTo.snippet) + '<button type="button" data-chat-unreply>&times;</button></div>' : "") +
-        (st.modelCard ? '<div class="compose-chip">已附带模型卡：<b>' + esc(st.modelCard.name) + '</b><button type="button" data-chat-unmodel>&times;</button></div>' : "") +
-        '<form class="chat-composer" id="chatComposeForm"><button type="button" class="btn btn-ghost btn-sm" data-chat-picker title="插入模型卡片">＋ 模型卡</button>' +
+        (st.modelCard ? '<div class="compose-chip">已附带卡片：<b>' + esc(st.modelCard.name) + '</b><button type="button" data-chat-unmodel>&times;</button></div>' : "") +
+        '<form class="chat-composer" id="chatComposeForm"><button type="button" class="btn btn-ghost btn-sm" data-chat-picker title="插入对应频道卡片">' + esc(spec.btnLabel) + '</button>' +
         '<textarea id="chatInput" rows="1" maxlength="1000" placeholder="' + (u ? ("在 #" + curCh.name + " 发消息…（Enter 发送，Shift+Enter 换行，支持 `代码`）") : "点击右侧或此处登录后发言…") + '"></textarea>' +
         '<button type="submit" class="btn btn-primary btn-sm">发送</button></form></div></section>' +
       '<aside class="chat-rail"><div class="rail-panel"><div class="rail-head"><h3>当前账号</h3></div>' + accCard + '</div>' +
-      '<div class="rail-panel"><div class="rail-head"><h3>快捷插入国模卡</h3><a href="#/cn-light">评分榜 →</a></div><div class="chat-hot-models">' +
-        hotCn.map(function (m) { return '<button type="button" class="chat-hm-btn" data-chat-pick-model="' + esc(m.id) + '"><img src="' + esc(m.logo) + '" alt="" width="18" height="18"><span>' + esc(m.name) + '</span></button>'; }).join("") +
+      '<div class="rail-panel"><div class="rail-head"><h3>' + esc(spec.railTitle) + '</h3><a href="' + esc(spec.railLinkHref) + '">' + esc(spec.railLinkText) + '</a></div><div class="chat-hot-models">' +
+        spec.quickItems.map(function (m) { return '<button type="button" class="chat-hm-btn" data-chat-pick-model="' + esc(m.id) + '"><img src="' + esc(m.logo) + '" alt="" width="18" height="18"><span>' + esc(m.name) + '</span></button>'; }).join("") +
       '</div></div></aside></div></div>';
     var stream = document.getElementById("chatStream"); if (stream) stream.scrollTop = stream.scrollHeight;
   }
@@ -81,12 +106,12 @@
   function bindEvents() {
     document.addEventListener("click", function (e) {
       if (!st.root || !document.getElementById("chatStream")) return;
-      var ch = e.target.closest("[data-chat-ch]"); if (ch) { st.channel = ch.getAttribute("data-chat-ch"); st.replyTo = null; render(); return; }
+      var ch = e.target.closest("[data-chat-ch]"); if (ch) { st.channel = ch.getAttribute("data-chat-ch"); st.replyTo = null; st.pickerOpen = false; st.pickerQuery = ""; render(); return; }
       if (e.target.closest("[data-chat-picker]")) { st.pickerOpen = !st.pickerOpen; render(); return; }
       if (e.target.closest("[data-chat-picker-close]")) { st.pickerOpen = false; render(); return; }
       var pm = e.target.closest("[data-chat-pick-model]"); if (pm) {
-        var m = allModels().find(function (x) { return x.id === pm.getAttribute("data-chat-pick-model"); });
-        if (m) { st.modelCard = { id: m.id, name: m.name, maker: m.maker, logo: m.logo, meta: modelMetaLine(m) }; st.pickerOpen = false; render(); var ci = document.getElementById("chatInput"); if (ci) ci.focus(); }
+        var m = allModels().concat(allTools()).find(function (x) { return x.id === pm.getAttribute("data-chat-pick-model"); });
+        if (m) { st.modelCard = { id: m.id, name: m.name, maker: m.maker, logo: m.logo, meta: itemMetaLine(m) }; st.pickerOpen = false; render(); var ci = document.getElementById("chatInput"); if (ci) ci.focus(); }
         return;
       }
       if (e.target.closest("[data-chat-unreply]")) { st.replyTo = null; render(); return; }
