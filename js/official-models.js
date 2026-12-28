@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-27T18:33:41.445Z",
+  "updatedAt": "2026-12-28T00:48:04.146Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -14,10 +14,10 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "url": "https://www.deepseek.com",
       "created": 1797250980,
       "context": 1048576,
-      "maxOut": 393216,
-      "inputPerM": 0.15,
-      "outputPerM": 0.6,
-      "cacheReadPerM": 0.003,
+      "maxOut": 943718,
+      "inputPerM": 0.02,
+      "outputPerM": 0.1,
+      "cacheReadPerM": 0.018,
       "isOpenWeight": true,
       "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "modalities": [
@@ -33,38 +33,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "isModerated": false,
       "cacheWritePerM": null,
       "webSearchPerReq": null,
-      "tieredPricing": [
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.3,
-          "outputPerM": 1.2
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.3,
-          "outputPerM": 1.2
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        }
-      ],
+      "tieredPricing": [],
       "capabilities": [
         "logprobs",
         "reasoning",
@@ -3649,10 +3618,10 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "vendor": "DeepSeek",
       "created": 1797250980,
       "context": 1048576,
-      "maxOut": 393216,
-      "inputPerM": 0.15,
-      "outputPerM": 0.6,
-      "cacheReadPerM": 0.003,
+      "maxOut": 943718,
+      "inputPerM": 0.02,
+      "outputPerM": 0.1,
+      "cacheReadPerM": 0.018,
       "isOpenWeight": true,
       "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "modalities": [
@@ -3668,38 +3637,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "isModerated": false,
       "cacheWritePerM": null,
       "webSearchPerReq": null,
-      "tieredPricing": [
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.3,
-          "outputPerM": 1.2
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.3,
-          "outputPerM": 1.2
-        },
-        {
-          "minTokens": 0,
-          "inputPerM": 0.15,
-          "outputPerM": 0.6
-        }
-      ],
+      "tieredPricing": [],
       "capabilities": [
         "logprobs",
         "reasoning",
