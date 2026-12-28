@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T00:48:04.146Z",
+  "updatedAt": "2026-12-28T07:12:20.634Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -224,9 +224,9 @@
       "created": 1796350868,
       "context": 1048576,
       "maxOut": 65536,
-      "inputPerM": 0.02,
-      "outputPerM": 0.15,
-      "cacheReadPerM": null,
+      "inputPerM": 0.06,
+      "outputPerM": 0.36,
+      "cacheReadPerM": 0.003,
       "isOpenWeight": true,
       "hfId": "Qwen/Qwen4-35B-A3B",
       "modalities": [
@@ -919,9 +919,9 @@
       "created": 1792379569,
       "context": 1048576,
       "maxOut": 524288,
-      "inputPerM": 0.075,
-      "outputPerM": 0.3,
-      "cacheReadPerM": 0.007,
+      "inputPerM": 0.15,
+      "outputPerM": 0.6,
+      "cacheReadPerM": 0.015,
       "isOpenWeight": true,
       "hfId": "MiniMaxAI/MiniMax-M3.1-Flash",
       "modalities": [
@@ -3733,9 +3733,9 @@
       "created": 1796350868,
       "context": 1048576,
       "maxOut": 65536,
-      "inputPerM": 0.02,
-      "outputPerM": 0.15,
-      "cacheReadPerM": null,
+      "inputPerM": 0.06,
+      "outputPerM": 0.36,
+      "cacheReadPerM": 0.003,
       "isOpenWeight": true,
       "hfId": "Qwen/Qwen4-35B-A3B",
       "modalities": [
