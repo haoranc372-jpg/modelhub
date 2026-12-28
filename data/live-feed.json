@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T07:12:20.634Z",
+  "updatedAt": "2026-12-28T12:50:10.100Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -224,9 +224,9 @@
       "created": 1796350868,
       "context": 1048576,
       "maxOut": 65536,
-      "inputPerM": 0.06,
-      "outputPerM": 0.36,
-      "cacheReadPerM": 0.003,
+      "inputPerM": 0.02,
+      "outputPerM": 0.15,
+      "cacheReadPerM": null,
       "isOpenWeight": true,
       "hfId": "Qwen/Qwen4-35B-A3B",
       "modalities": [
@@ -3382,10 +3382,10 @@
       "vendor": "Meta",
       "created": 1797630757,
       "context": 1048576,
-      "maxOut": 65536,
-      "inputPerM": 0.29,
+      "maxOut": 943718,
+      "inputPerM": 0.3,
       "outputPerM": 1.2,
-      "cacheReadPerM": 0.039,
+      "cacheReadPerM": 0.04,
       "isOpenWeight": true,
       "hfId": "meta-models/Muse-Glimmer-1.5-30B",
       "modalities": [
@@ -3733,9 +3733,9 @@
       "created": 1796350868,
       "context": 1048576,
       "maxOut": 65536,
-      "inputPerM": 0.06,
-      "outputPerM": 0.36,
-      "cacheReadPerM": 0.003,
+      "inputPerM": 0.02,
+      "outputPerM": 0.15,
+      "cacheReadPerM": null,
       "isOpenWeight": true,
       "hfId": "Qwen/Qwen4-35B-A3B",
       "modalities": [
