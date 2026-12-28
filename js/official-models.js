@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-28T12:50:10.100Z",
+  "updatedAt": "2026-12-28T18:42:24.845Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -919,9 +919,9 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "created": 1792379569,
       "context": 1048576,
       "maxOut": 524288,
-      "inputPerM": 0.15,
-      "outputPerM": 0.6,
-      "cacheReadPerM": 0.015,
+      "inputPerM": 0.075,
+      "outputPerM": 0.3,
+      "cacheReadPerM": 0.007,
       "isOpenWeight": true,
       "hfId": "MiniMaxAI/MiniMax-M3.1-Flash",
       "modalities": [
@@ -3005,6 +3005,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "tieredPricing": [],
       "capabilities": [
         "reasoning",
+        "structured_outputs",
         "web_search_options"
       ],
       "desc": "Note: Sonar Pro pricing includes Perplexity search pricing. See details here Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT).",
@@ -3083,6 +3084,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "tieredPricing": [],
       "capabilities": [
         "reasoning",
+        "structured_outputs",
         "web_search_options"
       ],
       "desc": "Sonar Deep Research is a research-focused model designed for multi-step retrieval, synthesis, and reasoning across complex topics.",
@@ -3122,6 +3124,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "webSearchPerReq": 0.005,
       "tieredPricing": [],
       "capabilities": [
+        "structured_outputs",
         "web_search_options"
       ],
       "desc": "Sonar is lightweight, affordable, fast, and simple to use — now featuring citations and the ability to customize sources.",
