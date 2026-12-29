@@ -52,6 +52,36 @@ window.MEDIA_MODELS = [
     url: "https://tongyi.aliyun.com/wanxiang/", docsUrl: "https://help.aliyun.com/zh/model-studio/", verifiedAt: "2026-12-29"
   },
   {
+    id: "qwen-image-edit", modelId: "Qwen/Qwen-Image-Edit", name: "Qwen-Image-Edit",
+    cat: "media-image", mediaType: "image", region: "国产", maker: "阿里云通义", vendorKey: "qwen",
+    logo: "./assets/logos-svg/qwen.svg", isOpenWeight: true, hfId: "Qwen/Qwen-Image-Edit", created: 1755419521,
+    resolution: "最高 2K", duration: "多画幅", nativeAudio: false,
+    pricingText: "开源自托管 / 百炼 API", arch: "20B 语义+外观双路编辑 DiT", license: "Apache 2.0",
+    capabilities: ["精确文字改字", "语义与外观编辑", "中英文双语", "开源权重"],
+    desc: "阿里通义开源的图像编辑分支模型，支持中英文海报原位改字、对象替换与风格迁移，Apache 2.0 可商用。",
+    url: "https://huggingface.co/Qwen/Qwen-Image-Edit", docsUrl: "https://huggingface.co/Qwen/Qwen-Image-Edit", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "cogview-4-6b", modelId: "zai-org/CogView4-6B", name: "智谱 CogView4-6B",
+    cat: "media-image", mediaType: "image", region: "国产", maker: "智谱 AI", vendorKey: "z-ai",
+    logo: "./assets/logos-svg/zhipu.svg", isOpenWeight: true, hfId: "zai-org/CogView4-6B", created: 1740998398,
+    resolution: "512–2048 任意比例", duration: "任意画幅", nativeAudio: false,
+    pricingText: "开源免费自托管 / 智谱 API", arch: "6B DiT + GLM-4 编码器", license: "Apache 2.0",
+    capabilities: ["任意分辨率生成", "原生汉字渲染", "GLM-4 文本编码", "开源权重"],
+    desc: "智谱开源的 6B 生图模型，采用 GLM-4 双语编码器，原生支持中文字体渲染与任意画幅分辨率直出。",
+    url: "https://huggingface.co/zai-org/CogView4-6B", docsUrl: "https://huggingface.co/zai-org/CogView4-6B", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "minimax-image-01", modelId: "minimax/image-01", name: "MiniMax Image-01",
+    cat: "media-image", mediaType: "image", region: "国产", maker: "MiniMax 稀宇科技", vendorKey: "minimax",
+    logo: "./assets/logos-svg/hailuo.svg", isOpenWeight: false, hfId: null, created: 1741564800,
+    resolution: "最高 2K", duration: "多画幅", nativeAudio: false,
+    pricingText: "MiniMax 开放平台按张计费", arch: "商业闭源生图模型", license: "商业闭源 API",
+    capabilities: ["写实人像质感", "角色参考保持", "中文语义准确", "开放平台 API"],
+    desc: "MiniMax 推出的商业生图模型，主打高性价比写实画面、细腻人像质感与参考主体一致性生成。",
+    url: "https://hailuoai.video", docsUrl: "https://platform.minimaxi.com", verifiedAt: "2026-12-29"
+  },
+  {
     id: "flux-2-dev", modelId: "black-forest-labs/FLUX.2-dev", name: "FLUX.2 [dev]",
     cat: "media-image", mediaType: "image", region: "海外", maker: "Black Forest Labs", vendorKey: "bfl",
     logo: "./assets/logos/flux.png", isOpenWeight: true, hfId: "black-forest-labs/FLUX.2-dev", created: 1763824028,
@@ -121,6 +151,36 @@ window.MEDIA_MODELS = [
     desc: "Stability AI 开源的 8.1B 多模态扩散模型，拥有成熟的 ComfyUI、ControlNet 与社区微调生态。",
     url: "https://stability.ai", docsUrl: "https://huggingface.co/stabilityai/stable-diffusion-3.5-large", verifiedAt: "2026-12-29"
   },
+  {
+    id: "openai-gpt-image", modelId: "openai/gpt-image", name: "OpenAI GPT Image",
+    cat: "media-image", mediaType: "image", region: "海外", maker: "OpenAI", vendorKey: "openai",
+    logo: "./assets/logos-svg/chatgpt.svg", isOpenWeight: false, hfId: null, created: 1761868800,
+    resolution: "1024×1024 / 1536×1024", duration: "多画幅 + 透明底", nativeAudio: false,
+    pricingText: "OpenAI API 按画质/Token 计费", arch: "原生多模态自回归视觉生成", license: "商业闭源 API",
+    capabilities: ["多轮对话改图", "精准文字排版", "透明背景输出", "OpenAI 官方 API"],
+    desc: "OpenAI 原生多模态生图与编辑系列（初代 gpt-image-1 已迭代至新一代版本），擅长复杂指令遵循与图文排版。",
+    url: "https://openai.com", docsUrl: "https://platform.openai.com/docs/guides/image-generation", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "google-nano-banana", modelId: "google/gemini-flash-image", name: "Gemini Flash Image (Nano Banana)",
+    cat: "media-image", mediaType: "image", region: "海外", maker: "Google DeepMind", vendorKey: "google",
+    logo: "./assets/logos-svg/gemini.svg", isOpenWeight: false, hfId: null, created: 1764547200,
+    resolution: "高清 + 透明图层", duration: "多画幅", nativeAudio: false,
+    pricingText: "Gemini API / AI Studio 按量计费", arch: "Gemini 原生多模态生图与编辑", license: "商业闭源 API",
+    capabilities: ["高速局部编辑", "角色一致性保持", "透明图层分解", "AI Studio API"],
+    desc: "Google Gemini 生态高速多模态生图与编辑系列（Nano Banana），支持自然语言精细改图、联网语境与透明图层。",
+    url: "https://aistudio.google.com", docsUrl: "https://ai.google.dev/gemini-api/docs/image-generation", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "xai-grok-imagine", modelId: "x-ai/grok-imagine", name: "xAI Grok Imagine",
+    cat: "media-image", mediaType: "image", region: "海外", maker: "xAI", vendorKey: "x-ai",
+    logo: "./assets/logos-svg/grok.svg", isOpenWeight: false, hfId: null, created: 1754870400,
+    resolution: "高清多画幅", duration: "多画幅", nativeAudio: false,
+    pricingText: "xAI API / X 订阅", arch: "商业闭源自回归图像生成", license: "商业闭源 API",
+    capabilities: ["实时热点语境", "写实光影风格", "高速出图", "xAI API"],
+    desc: "xAI 集成于 Grok 生态的原生视觉生成模型，结合实时信息语境与写实渲染风格，提供 API 与订阅调用。",
+    url: "https://x.ai", docsUrl: "https://docs.x.ai", verifiedAt: "2026-12-29"
+  },
   /* ===== 视频生成大模型（13 款：国产 9 + 海外 4） ===== */
   {
     id: "kling-2-6", modelId: "kuaishou/kling-2.6", name: "可灵 Kling 2.6",
@@ -130,6 +190,16 @@ window.MEDIA_MODELS = [
     pricingText: "官网积分 / 可灵 API 按秒计费", arch: "3D 时空注意力商业闭源架构", license: "商业闭源 API",
     capabilities: ["文生 / 图生视频", "原生音画同步", "物理运动自然", "首尾帧控制"],
     desc: "快手可灵主力视频生成版本，运动物理规律稳定、运镜自然，并支持原生音画同步与商业 API 接入。",
+    url: "https://klingai.com", docsUrl: "https://klingai.com", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "kling-3-0", modelId: "kuaishou/kling-3.0", name: "可灵 Kling 3.0",
+    cat: "media-video", mediaType: "video", region: "国产", maker: "快手可灵", vendorKey: "kuaishou",
+    logo: "./assets/logos/kling.png", isOpenWeight: false, hfId: null, created: 1775001600,
+    resolution: "1080p", duration: "多镜头 10s–15s", nativeAudio: true,
+    pricingText: "官网积分 / 可灵 API 按秒计费", arch: "新一代多镜头时空注意力架构", license: "商业闭源 API",
+    capabilities: ["多镜头叙事", "原生口型与音效", "高动态物理仿真", "商业 API"],
+    desc: "快手可灵新一代旗舰视频模型，强化多镜头连贯叙事、复杂物理交互与原生音画口型同步。",
     url: "https://klingai.com", docsUrl: "https://klingai.com", verifiedAt: "2026-12-29"
   },
   {
@@ -213,6 +283,16 @@ window.MEDIA_MODELS = [
     url: "https://huggingface.co/THUDM/CogVideoX1.5-5B", docsUrl: "https://huggingface.co/THUDM/CogVideoX1.5-5B", verifiedAt: "2026-12-29"
   },
   {
+    id: "skyreels-v2", modelId: "Skywork/SkyReels-V2-DF-14B-540P", name: "昆仑万维 SkyReels-V2 (14B)",
+    cat: "media-video", mediaType: "video", region: "国产", maker: "昆仑万维 Skywork", vendorKey: "skywork",
+    logo: "", isOpenWeight: true, hfId: "Skywork/SkyReels-V2-DF-14B-540P", created: 1744982440,
+    resolution: "540p / 720p", duration: "支持长镜头续写", nativeAudio: false,
+    pricingText: "开源免费自托管", arch: "14B Diffusion Forcing 无限长视频架构", license: "Skywork Open License",
+    capabilities: ["长镜头无限续写", "影视分镜适配", "Diffusion Forcing", "开源权重"],
+    desc: "昆仑万维开源的 14B 长视频生成模型，采用 Diffusion Forcing 机制，支持稳定连贯的长镜头视频续写。",
+    url: "https://huggingface.co/Skywork/SkyReels-V2-DF-14B-540P", docsUrl: "https://huggingface.co/Skywork/SkyReels-V2-DF-14B-540P", verifiedAt: "2026-12-29"
+  },
+  {
     id: "google-veo-3-1", modelId: "google/veo-3.1", name: "Google Veo 3.1",
     cat: "media-video", mediaType: "video", region: "海外", maker: "Google DeepMind", vendorKey: "google",
     logo: "./assets/logos-svg/gemini.svg", isOpenWeight: false, hfId: null, created: 1760486400,
@@ -231,6 +311,36 @@ window.MEDIA_MODELS = [
     capabilities: ["跨镜头角色一致", "影视级运镜控制", "Turbo 低价 I2V API", "专业后期套件"],
     desc: "影视创作者常用平台 Runway 第四代模型，跨镜头角色与场景一致性突出，Turbo 图生视频 API 成本亲民。",
     url: "https://runwayml.com", docsUrl: "https://docs.dev.runwayml.com", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "runway-gen-4-5", modelId: "runway/gen-4.5", name: "Runway Gen-4.5",
+    cat: "media-video", mediaType: "video", region: "海外", maker: "Runway", vendorKey: "runway",
+    logo: "./assets/logos/runway.png", isOpenWeight: false, hfId: null, created: 1767225600,
+    resolution: "720p / 1080p", duration: "5s / 10s", nativeAudio: false,
+    pricingText: "Runway 订阅 / 官方 API", arch: "新一代影视级高一致视频架构", license: "商业闭源 API / 订阅",
+    capabilities: ["强角色一致性", "精确镜头运控", "运动笔刷控制", "专业影视制作"],
+    desc: "Runway 主力影视视频生成版本，强化跨镜头角色一致、精确摄像机轨迹与局部运动控制。",
+    url: "https://runwayml.com", docsUrl: "https://docs.dev.runwayml.com", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "pika-2-2", modelId: "pika/v2.2", name: "Pika 2.2",
+    cat: "media-video", mediaType: "video", region: "海外", maker: "Pika Labs", vendorKey: "pika",
+    logo: "./assets/logos/pika.png", isOpenWeight: false, hfId: null, created: 1740700800,
+    resolution: "720p / 1080p", duration: "5s / 10s", nativeAudio: false,
+    pricingText: "Pika 积分订阅 / API", arch: "商业闭源轻量特效视频模型", license: "商业闭源 API",
+    capabilities: ["Pikaffects 创意特效", "首尾帧转场", "1080p 输出", "轻快高性价比"],
+    desc: "Pika Labs 轻量高性价比视频模型，主打创意特效动画、平滑首尾帧转场与短视频快速成片。",
+    url: "https://pika.art", docsUrl: "https://pika.art", verifiedAt: "2026-12-29"
+  },
+  {
+    id: "grok-imagine-video", modelId: "x-ai/grok-imagine-video", name: "xAI Grok Imagine Video",
+    cat: "media-video", mediaType: "video", region: "海外", maker: "xAI", vendorKey: "x-ai",
+    logo: "./assets/logos-svg/grok.svg", isOpenWeight: false, hfId: null, created: 1772323200,
+    resolution: "720p / 1080p", duration: "5s–10s", nativeAudio: true,
+    pricingText: "xAI API / Grok 订阅", arch: "商业闭源音画联合视频架构", license: "商业闭源 API",
+    capabilities: ["原生音画生成", "文生 / 图生视频", "实时语境结合", "xAI API"],
+    desc: "xAI 推出的音画一体视频生成模型，支持文/图生视频与原生音效合成，集成于 Grok 平台与 API。",
+    url: "https://x.ai", docsUrl: "https://docs.x.ai", verifiedAt: "2026-12-29"
   },
   {
     id: "luma-ray-2", modelId: "luma/ray-2", name: "Luma Ray 2",

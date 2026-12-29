@@ -2,8 +2,8 @@
   var cfg = window.SITE_CONFIG, TOOLS = window.TOOLS || [];
   var app = document.getElementById("app");
   var ui = {
-    homeChatCh: "general", homeModelTab: "all", homeModelFilter: "",
-    modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsView: "all", modelsDisplay: "table", modelsLimit: 18,
+    homeChatCh: "general", homeModelTab: "llm", homeModelRegion: "all", homeModelFilter: "",
+    modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsLatestOnly: false, modelsView: "llm", modelsDisplay: "table", modelsLimit: 18,
     pluginsQuery: "", pluginCuratedTab: "all", pluginMode: "practical", ossFilter: "all", ossSort: "practical",
     mcpTab: "cursor", compareIds: []
   };
@@ -236,36 +236,41 @@
       '</form></section>';
   }
   function homeModelRowsHtml() {
-    var tab = ui.homeModelTab || "all", q = (ui.homeModelFilter || "").trim().toLowerCase();
+    var tab = ui.homeModelTab || "llm", reg = ui.homeModelRegion || "all", q = (ui.homeModelFilter || "").trim().toLowerCase();
     if (tab === "image" || tab === "video") {
       var mList = mediaModels().filter(function (m) {
         if (m.mediaType !== tab) return false;
+        if (reg !== "all" && m.region !== reg) return false;
         if (!q) return true;
         return [m.name, m.modelId, m.maker, m.desc].join(" ").toLowerCase().indexOf(q) !== -1;
       });
-      var mHead = '<div class="ml-head"><span>模型版本</span><span>规格</span><span>计费方式</span><span style="text-align:right">权重</span></div>';
+      var mHead = '<div class="ml-head"><span>模型版本</span><span>' + (tab === "video" ? "分辨率 / 时长" : "输出分辨率") + '</span><span>计费方式</span><span style="text-align:right">权重</span></div>';
       return mHead + (mList.length ? mList.map(mediaLedgerRow).join("") : '<div class="empty-line" style="border:0;border-radius:0">没有匹配的模型版本。</div>');
     }
-    var src = tab === "latest" ? (getLive().latestModels || []).map(resolveLatestTarget) : officialModels();
-    var pool = src.filter(function (m) {
-      if (tab === "cn" && m.region !== "国产") return false;
-      if (tab === "global" && m.region !== "海外") return false;
-      if (tab === "open" && !m.isOpenWeight) return false;
+    var pool = officialModels().filter(function (m) {
+      if (reg !== "all" && m.region !== reg) return false;
       if (!q) return true;
       return [m.name, m.modelId, m.maker].join(" ").toLowerCase().indexOf(q) !== -1;
     });
-    var list = (tab === "all" && !q) ? pickDistinctVendors(pool, 14) : pool.slice(0, 14);
+    var list = (reg === "all" && !q) ? pickDistinctVendors(pool, 14) : pool.slice(0, 14);
     var head = '<div class="ml-head"><span>模型版本</span><span>上下文</span><span>输入 / 输出 (1M)</span><span style="text-align:right">权重</span></div>';
     return head + (list.length ? list.map(modelLedgerRow).join("") : '<div class="empty-line" style="border:0;border-radius:0">没有匹配的模型版本。</div>');
   }
   function homeModelTableHtml() {
-    var tabs = [["all", "全部"], ["latest", "近期"], ["cn", "国产"], ["global", "海外"], ["open", "开源"], ["image", "生图"], ["video", "视频"]];
+    var llmCnt = officialModels().length;
+    var imgCnt = mediaModels().filter(function (m) { return m.mediaType === "image"; }).length;
+    var vidCnt = mediaModels().filter(function (m) { return m.mediaType === "video"; }).length;
+    var tabs = [["llm", "语言模型", llmCnt], ["image", "生图模型", imgCnt], ["video", "视频模型", vidCnt]];
+    var regs = [["all", "全部"], ["国产", "国产"], ["海外", "海外"]];
+    var curTab = (ui.homeModelTab === "image" || ui.homeModelTab === "video") ? ui.homeModelTab : "llm";
     return '<section class="gh-box">' +
       '<div class="gh-box-head"><div class="gh-tabs">' + tabs.map(function (t) {
-        return '<button type="button" class="gh-tab' + (ui.homeModelTab === t[0] ? " active" : "") + '" data-hmtab="' + t[0] + '">' + t[1] + '</button>';
-      }).join("") + '</div><input id="homeModelFilter" class="gh-filter-input" type="search" value="' + esc(ui.homeModelFilter || "") + '" placeholder="筛选模型..." autocomplete="off"></div>' +
+        return '<button type="button" class="gh-tab' + (curTab === t[0] ? " active" : "") + '" data-hmtab="' + t[0] + '">' + t[1] + ' <small>' + t[2] + '</small></button>';
+      }).join("") + '</div><div class="gh-head-right"><div class="gh-reg-group" role="group" aria-label="地区筛选">' + regs.map(function (r) {
+        return '<button type="button" class="gh-reg-btn' + ((ui.homeModelRegion || "all") === r[0] ? " active" : "") + '" data-hmreg="' + r[0] + '">' + r[1] + '</button>';
+      }).join("") + '</div><input id="homeModelFilter" class="gh-filter-input" type="search" value="' + esc(ui.homeModelFilter || "") + '" placeholder="筛选模型..." autocomplete="off"></div></div>' +
       '<div class="model-ledger" id="homeModelTableBody">' + homeModelRowsHtml() + '</div>' +
-      '<div class="gh-box-foot"><span>OpenRouter · ' + officialModels().length + ' 个版本</span><a href="#/models">全部与对比 →</a></div></section>';
+      '<div class="gh-box-foot"><span>三大分类 · 语言 ' + llmCnt + ' / 生图 ' + imgCnt + ' / 视频 ' + vidCnt + '</span><a href="#/models?view=' + curTab + '">查看全部 →</a></div></section>';
   }
   function homeCnSnapshotHtml() {
     var cns = officialModels().filter(function (m) { return m.cat === "llm-cn"; });
@@ -610,18 +615,8 @@
         : chromaWrap(mItems.map(mediaModelCard).join(""), 3);
     }
     var head = '<div class="ml-head"><span>模型版本</span><span>上下文</span><span>输入 / 输出 (1M)</span><span style="text-align:right">权重 / 对比</span></div>';
-    if (ui.modelsView === "latest") {
-      var allLatest = (lv.latestModels || []).filter(function (m) {
-        if (ui.modelsVendor !== "all" && m.vendor !== ui.modelsVendor) return false;
-        if (!q) return true;
-        return [m.name, m.id, m.vendor, m.desc].join(" ").toLowerCase().indexOf(q) !== -1;
-      }).map(resolveLatestTarget);
-      if (!allLatest.length) return '<div class="empty-line"><span>没有匹配的新发布模型。</span></div>' + compareTrayHtml();
-      return (isTable
-        ? '<div class="model-ledger">' + head + allLatest.map(modelLedgerRow).join("") + '</div>'
-        : chromaWrap(allLatest.map(chromaModelCard).join(""), 3)) + compareTrayHtml();
-    }
-    var allVer = officialModels().filter(function (m) {
+    var llmSrc = ui.modelsLatestOnly ? (lv.latestModels || []).map(resolveLatestTarget) : officialModels();
+    var allVer = llmSrc.filter(function (m) {
       if (ui.modelsRegion !== "all" && m.region !== ui.modelsRegion) return false;
       if (ui.modelsOpen === "open" && !m.isOpenWeight) return false;
       if (ui.modelsOpen === "closed" && m.isOpenWeight) return false;
@@ -637,7 +632,13 @@
       : chromaWrap(visibleVer.map(chromaModelCard).join(""), 3)) + moreBtn + compareTrayHtml();
   }
   function renderModelsPage() {
-    var lv = getLive(), vSet = ["all"], isCmp = ui.modelsView === "compare", isMediaTab = (ui.modelsView === "image" || ui.modelsView === "video");
+    var lv = getLive(), vSet = ["all"];
+    if (ui.modelsView === "all") ui.modelsView = "llm";
+    if (ui.modelsView === "latest") { ui.modelsView = "llm"; ui.modelsLatestOnly = true; }
+    var isCmp = ui.modelsView === "compare", isMediaTab = (ui.modelsView === "image" || ui.modelsView === "video");
+    var llmCnt = officialModels().length;
+    var imgCnt = mediaModels().filter(function (m) { return m.mediaType === "image"; }).length;
+    var vidCnt = mediaModels().filter(function (m) { return m.mediaType === "video"; }).length;
     if (isMediaTab) {
       mediaModels().filter(function (m) { return m.mediaType === ui.modelsView; }).forEach(function (m) { if (vSet.indexOf(m.maker) === -1) vSet.push(m.maker); });
     } else {
@@ -646,13 +647,16 @@
     }
     var isTable = ui.modelsDisplay === "table";
     var navTabs = '<div class="lb-tabs">' +
-      '<button type="button" class="lb-tab' + (ui.modelsView === "all" ? " active" : "") + '" data-mview="all">语言模型</button>' +
-      '<button type="button" class="lb-tab' + (ui.modelsView === "latest" ? " active" : "") + '" data-mview="latest">近期发布</button>' +
-      '<button type="button" class="lb-tab' + (ui.modelsView === "image" ? " active" : "") + '" data-mview="image">生图模型</button>' +
-      '<button type="button" class="lb-tab' + (ui.modelsView === "video" ? " active" : "") + '" data-mview="video">视频模型</button>' +
+      '<button type="button" class="lb-tab' + (ui.modelsView === "llm" ? " active" : "") + '" data-mview="llm">语言模型 (' + llmCnt + ')</button>' +
+      '<button type="button" class="lb-tab' + (ui.modelsView === "image" ? " active" : "") + '" data-mview="image">生图模型 (' + imgCnt + ')</button>' +
+      '<button type="button" class="lb-tab' + (ui.modelsView === "video" ? " active" : "") + '" data-mview="video">视频模型 (' + vidCnt + ')</button>' +
+      '<span class="tab-sep" aria-hidden="true"></span>' +
       '<button type="button" class="lb-tab' + (isCmp ? " active" : "") + '" data-mview="compare">版本对比</button></div>';
+    var latestBtn = (!isMediaTab && !isCmp)
+      ? '<span class="eyebrow-sep" style="padding:0 4px">·</span><button type="button" class="tab' + (ui.modelsLatestOnly ? " active" : "") + '" data-mlatest>仅看近期</button>'
+      : '';
     var barHtml = isCmp
-      ? '<div class="sub-bar"><div class="sub-bar-row">' + navTabs + '<span class="sub-meta-row">选择 2–3 个版本同屏对比</span></div></div>'
+      ? '<div class="sub-bar"><div class="sub-bar-row">' + navTabs + '<span class="sub-meta-row">选择 2–3 个语言模型同屏对比</span></div></div>'
       : '<div class="sub-bar">' +
         '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="modelsSearch" type="search" aria-label="搜索模型或厂商" value="' + esc(ui.modelsQuery) + '" placeholder="搜索模型或厂商..." autocomplete="off"></div>' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + navTabs +
@@ -661,6 +665,7 @@
           [["all", "全部"], ["国产", "国产"], ["海外", "海外"]].map(function (r) { return '<button type="button" class="tab' + (ui.modelsRegion === r[0] ? " active" : "") + '" data-mr="' + r[0] + '">' + r[1] + '</button>'; }).join("") +
           '<span class="eyebrow-sep" style="padding:0 4px">·</span>' +
           [["all", "全部权重"], ["open", "开源"], ["closed", "闭源"]].map(function (o) { return '<button type="button" class="tab' + (ui.modelsOpen === o[0] ? " active" : "") + '" data-mo="' + o[0] + '">' + o[1] + '</button>'; }).join("") +
+          latestBtn +
         '</div><select id="modelsVendorSel" class="sub-select" aria-label="筛选厂商">' + vSet.map(function (v) { return '<option value="' + esc(v) + '"' + (ui.modelsVendor === v ? " selected" : "") + '>' + (v === "all" ? "全部厂商" : esc(v)) + '</option>'; }).join("") + '</select></div></div>';
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>模型库</h1><p>语言模型、生图与视频生成大模型版本、规格与定价</p></div>' +
@@ -692,6 +697,7 @@
     var fn = String(r.fullName || "").toLowerCase(), shortName = fn.split("/")[1] || fn;
     return !!curatedRepos[fn] || !!curatedRepos[shortName];
   }
+  var PLUGIN_CATS = ["coding", "mcp", "browser", "client"];
   function pluginsContentHtml() {
     var q = ui.pluginsQuery.trim().toLowerCase(), lv = getLive(), allOss = lv.ossProjects || [];
     var curatedRepos = { "cline/cline": true, "upstash/context7": true, "microsoft/playwright-mcp": true, "ollama/ollama": true, "langgenius/dify": true, "n8n-io/n8n": true, "open-webui/open-webui": true, "logancyang/obsidian-copilot": true, "pot-app/pot-desktop": true };
@@ -703,6 +709,7 @@
     var matchQ = function (arr) { return !q || arr.join(" ").toLowerCase().indexOf(q) !== -1; };
     if (mode === "practical") {
       var curated = TOOLS.filter(function (t) {
+        if (PLUGIN_CATS.indexOf(t.cat) === -1) return false;
         if (ui.pluginCuratedTab !== "all" && t.cat !== ui.pluginCuratedTab) return false;
         return matchQ([t.name, t.maker, t.desc, t.cat]);
       });
@@ -885,9 +892,10 @@
     if (segs[0] === "tool" && segs[1]) { setNav(""); var tt = toolById(segs[1]); setPageMeta(tt ? tt.name : "详情", tt ? (tt.modelId ? modelZhBrief(tt) : tt.desc) : "模型与工具详情。"); renderTool(segs[1]); return; }
     if (segs[0] === "models" || segs[0] === "radar") {
       var mq = new URLSearchParams(qs), mvq = mq.get("view");
-      if (mvq === "compare" || mvq === "image" || mvq === "video") ui.modelsView = mvq;
-      else if (ui.modelsView === "compare") ui.modelsView = "all";
-      setNav("models"); setPageMeta("模型库", "语言模型、生图与视频生成大模型版本、规格、定价与同屏对比。"); renderModelsPage(); return;
+      if (mvq === "compare" || mvq === "image" || mvq === "video" || mvq === "llm") { ui.modelsView = mvq; ui.modelsLatestOnly = false; }
+      else if (mvq === "latest") { ui.modelsView = "llm"; ui.modelsLatestOnly = true; }
+      else if (ui.modelsView === "compare") ui.modelsView = "llm";
+      setNav("models"); setPageMeta("模型库", "语言模型、生图与视频生成大模型三大分类版本、规格、定价与同屏对比。"); renderModelsPage(); return;
     }
     if (segs[0] === "plugins") { setNav("plugins"); setPageMeta("插件开源", "高频实用 AI 插件、MCP JSON 一键配置、潜力新星与高星开源项目。"); renderPluginsPage(); return; }
     if (segs[0] === "videos") {
@@ -941,6 +949,8 @@
   document.addEventListener("click", function (e) {
     var sl = e.target.closest("[data-sync-live]"); if (sl && window.LIVE_SYNC) { toast("正在同步 OpenRouter 模型与 GitHub 开源..."); window.LIVE_SYNC.refresh(true).then(function () { toast("数据已同步"); }); return; }
     var hmt = e.target.closest("[data-hmtab]"); if (hmt) { ui.homeModelTab = hmt.getAttribute("data-hmtab"); document.querySelectorAll("[data-hmtab]").forEach(function (x) { x.classList.toggle("active", x === hmt); }); var hb2 = document.getElementById("homeModelTableBody"); if (hb2) hb2.innerHTML = homeModelRowsHtml(); return; }
+    var hmr = e.target.closest("[data-hmreg]"); if (hmr) { ui.homeModelRegion = hmr.getAttribute("data-hmreg"); document.querySelectorAll("[data-hmreg]").forEach(function (x) { x.classList.toggle("active", x === hmr); }); var hbR = document.getElementById("homeModelTableBody"); if (hbR) hbR.innerHTML = homeModelRowsHtml(); return; }
+    var mlBtn = e.target.closest("[data-mlatest]"); if (mlBtn) { ui.modelsLatestOnly = !ui.modelsLatestOnly; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var hch = e.target.closest("[data-hchat-ch]"); if (hch) { ui.homeChatCh = hch.getAttribute("data-hchat-ch"); var hfEl = document.getElementById("homeLiveFeed"); if (hfEl) { hfEl.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); } return; }
     var mmBtn = e.target.closest("[data-more-models]"); if (mmBtn) { ui.modelsLimit = (ui.modelsLimit || 18) + 18; var mc2 = document.getElementById("modelsContent"); if (mc2) mc2.innerHTML = modelsContentHtml(); return; }
     var mvw = e.target.closest("[data-mview]"); if (mvw) { ui.modelsView = mvw.getAttribute("data-mview"); ui.modelsVendor = "all"; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
