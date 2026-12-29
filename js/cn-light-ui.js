@@ -72,7 +72,7 @@
     var cns = cnModels(), bodyHtml = "", vendorSelHtml = "";
     if (st.tab === "vendor") {
       var vRows = vendorRows();
-      bodyHtml = '<div class="rank-sheet rb-glass rb-glow-card">' + vRows.map(function (v, idx) {
+      bodyHtml = '<div class="rank-sheet border-glow-card"><span class="edge-light" aria-hidden="true"></span><div class="border-glow-inner">' + vRows.map(function (v, idx) {
         var scoreHtml = v.avg != null ? ('<b class="score-num">' + v.avg.toFixed(1) + '</b><small>/5 · ' + v.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
         var tagsHtml = v.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
         return '<div class="rank-row rb-glare" style="--c1:' + vColor(v.vendorKey) + '"><span class="glare-bar" aria-hidden="true"></span><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
@@ -80,7 +80,7 @@
           '<div class="vr-info"><h3>' + esc(v.maker) + '</h3><small>' + v.models.length + ' 个版本' + (v.bestModel ? (' · ' + esc(v.bestModel.name)) : '') + '</small>' + (tagsHtml ? '<div class="vr-tags">' + tagsHtml + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
           '<div class="vr-act"><button type="button" class="btn btn-ghost btn-sm" data-cn-goto-vendor="' + esc(v.vendorKey) + '">查看模型 →</button></div></div>';
-      }).join("") + '</div>';
+      }).join("") + '</div></div>';
     } else {
       var vSet = [{ k: "all", n: "全部厂商" }], seen = {};
       cns.forEach(function (m) { if (!seen[m.vendorKey]) { seen[m.vendorKey] = true; vSet.push({ k: m.vendorKey, n: m.maker }); } });
@@ -92,7 +92,7 @@
         if (b.s.count !== a.s.count) return b.s.count - a.s.count;
         return (b.m.created || 0) - (a.m.created || 0);
       });
-      bodyHtml = '<div class="rank-sheet rb-glass rb-glow-card">' + list.map(function (item, idx) {
+      bodyHtml = '<div class="rank-sheet border-glow-card"><span class="edge-light" aria-hidden="true"></span><div class="border-glow-inner">' + list.map(function (item, idx) {
         var m = item.m, s = item.s, open = st.rateTarget === m.modelId;
         var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
         return '<div class="rank-row rb-glare" style="--c1:' + vColor(m.vendorKey) + '"><span class="glare-bar" aria-hidden="true"></span><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
@@ -101,16 +101,17 @@
           '<div class="vr-score">' + scoreHtml + '</div>' +
           '<div class="vr-act"><button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' btn-sm" data-cn-open-rate="' + esc(m.modelId) + '">' + (open ? "收起" : "评分") + '</button></div>' +
           (open ? '<div class="rank-row-inline">' + rateFormHtml(m, true) + '</div>' : '') + '</div>';
-      }).join("") + '</div>';
+      }).join("") + '</div></div>';
     }
     st.root.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>国模之光</h1><p>社区成员对国产模型的实测打分</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val">' + rs.length + ' 条评分</span><span class="eyebrow-sep">·</span><span class="mono-val">' + cns.length + ' 个版本</span>' + (u ? '' : '<button type="button" class="btn btn-primary btn-sm" data-open-auth>登录评分</button>') + '</div></header>' +
-      '<div class="sub-bar rb-glass"><div class="sub-bar-row"><div class="lb-tabs">' +
+      '<div class="sub-bar spotlight-card"><div class="sub-bar-row"><div class="lb-tabs">' +
         '<button type="button" class="lb-tab' + (st.tab === "vendor" ? " active" : "") + '" data-cn-tab="vendor">厂家榜</button>' +
         '<button type="button" class="lb-tab' + (st.tab === "model" ? " active" : "") + '" data-cn-tab="model">模型榜</button></div>' +
         vendorSelHtml +
         '<a class="sub-right-link" href="#/chat?ch=cn-models">国模频道 →</a></div></div>' + bodyHtml + '</div>';
+    if (window.RB_VERBATIM) window.RB_VERBATIM.mount();
   }
   function bindEvents() {
     document.addEventListener("click", function (e) {

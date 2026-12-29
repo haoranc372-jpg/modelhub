@@ -25,16 +25,26 @@
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   var PALETTE = ["#52525b", "#3f3f46", "#334155", "#0f766e", "#1d4ed8", "#6d28d9"];
   function colorOf(s) { var h = 0; s = String(s || "?"); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return PALETTE[h % PALETTE.length]; }
-  var CN_VENDORS = ["deepseek", "qwen", "moonshotai", "z-ai", "minimax", "tencent", "bytedance-seed", "baidu", "stepfun", "inclusionai"];
-  function accentOf(item) {
-    if (item && (item.region === "国产" || (item.vendorKey && CN_VENDORS.indexOf(item.vendorKey) !== -1))) {
-      return ["rgba(226,178,98,0.68)", "rgba(242,239,233,0.38)", "rgba(168,162,158,0.28)"];
-    }
-    return ["rgba(214,211,209,0.58)", "rgba(242,239,233,0.36)", "rgba(226,178,98,0.34)"];
-  }
-  function accentStyle(item) {
-    var a = accentOf(item);
-    return 'style="--c1:' + a[0] + ';--c2:' + a[1] + ';--c3:' + a[2] + '"';
+  var CHROMA_VENDORS = {
+    deepseek: "#38bdf8", openai: "#34d399", anthropic: "#f59e0b", google: "#60a5fa",
+    qwen: "#c084fc", moonshotai: "#fbbf24", "z-ai": "#818cf8", minimax: "#fb7185",
+    tencent: "#38bdf8", "bytedance-seed": "#22d3ee", baidu: "#60a5fa", stepfun: "#34d399",
+    "meta-llama": "#818cf8", mistralai: "#fb923c", "x-ai": "#e2e8f0", perplexity: "#2dd4bf"
+  };
+  var CHROMA_CATS = {
+    coding: "#38bdf8", mcp: "#c084fc", browser: "#34d399", client: "#60a5fa",
+    image: "#f472b6", video: "#fb923c", audio: "#2dd4bf", engine: "#38bdf8",
+    agent: "#c084fc", plugin: "#34d399", app: "#60a5fa"
+  };
+  function chromaAccentOf(item) {
+    if (!item) return "#c084fc";
+    if (item.vendorKey && CHROMA_VENDORS[item.vendorKey]) return CHROMA_VENDORS[item.vendorKey];
+    if (item.cat && CHROMA_CATS[item.cat]) return CHROMA_CATS[item.cat];
+    var lang = String(item.language || "").toLowerCase();
+    if (lang === "python") return "#60a5fa";
+    if (lang === "typescript" || lang === "javascript") return "#38bdf8";
+    if (lang === "rust" || lang === "go") return "#fb923c";
+    return "#c084fc";
   }
   function getLive() { return window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || { updatedAt: "", status: "snapshot", syncing: false, officialModels: [], latestModels: [], ossProjects: [] }); }
   function officialModels() { return (getLive().officialModels || []); }
@@ -297,26 +307,28 @@
         (m.content ? '<div class="hf-msg-text">' + esc(m.content) + '</div>' : "") + ref + '</div></div>';
     }).join("") : '<div class="hf-empty"><p>这个频道还没有新发言。</p><p class="hf-empty-sub">直接发一条今天测过的模型体验，或去 <a href="#/chat?ch=' + esc(cur.id) + '">完整聊天室</a> 附带模型与插件卡片。</p></div>';
     var ph = u ? ("在「" + cur.name + "」说点什么...") : "输入你想聊的内容，发送前可一键登录或填昵称";
-    return '<section class="home-feed-panel rb-glass rb-glow-card" id="homeLiveFeed">' +
+    return '<section class="border-glow-card home-feed-panel" id="homeLiveFeed" data-bg-animated="1"><span class="edge-light" aria-hidden="true"></span><div class="border-glow-inner">' +
       '<div class="hf-head"><div class="hf-tabs" role="tablist" aria-label="聊天频道">' + tabs + '</div>' +
       '<a class="hf-full-link" href="#/chat?ch=' + esc(cur.id) + '">完整聊天室 ↗</a></div>' +
       '<div class="hf-stream" id="homeFeedStream">' + streamHtml + '</div>' +
       '<form class="hf-compose" id="homeChatForm">' +
         '<input id="homeChatInput" type="text" maxlength="500" autocomplete="off" placeholder="' + esc(ph) + '">' +
         '<button type="submit" class="btn btn-primary btn-sm">发送</button>' +
-      '</form></section>';
+      '</form></div></section>';
   }
   function homeQuickModelsHtml() {
     var cnRep = pickDistinctVendors(officialModels().filter(function (t) { return t.cat === "llm-cn"; }), 3);
     var glRep = pickDistinctVendors(officialModels().filter(function (t) { return t.cat === "llm-global"; }), 3);
     var mix = glRep.concat(cnRep);
     return '<section class="hm-sec"><div class="section-head" style="margin-bottom:10px"><h2>常用模型速查</h2><a href="#/models">全部 ' + officialModels().length + ' 个版本 →</a></div>' +
-      '<div class="hm-grid">' + mix.map(function (m) {
+      '<div class="chroma-grid has-frame cols-2"><div class="chroma-frame-rim" aria-hidden="true"></div><div class="chroma-grid-inner">' + mix.map(function (m) {
         var pr = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : (fmtPricePair(m));
-        return '<a class="hm-cell" href="#/tool/' + esc(m.id) + '">' + logo(m, "sm") +
+        return '<a class="chroma-card" href="#/tool/' + esc(m.id) + '" style="--chroma-accent:' + chromaAccentOf(m) + '">' +
+          '<span class="chroma-wash" aria-hidden="true"></span><span class="chroma-card-rim" aria-hidden="true"></span><span class="chroma-card-glow" aria-hidden="true"></span>' +
+          '<div class="cc-head">' + logo(m, "sm") +
           '<div class="hm-info"><b>' + esc(m.name) + '</b><small>' + esc(m.modelId) + '</small></div>' +
-          '<div class="hm-meta"><span>' + esc(pr) + '</span><small>' + esc(fmtCtx(m.context)) + '</small></div></a>';
-      }).join("") + '</div></section>';
+          '<div class="hm-meta"><span>' + esc(pr) + '</span><small>' + esc(fmtCtx(m.context)) + '</small></div></div></a>';
+      }).join("") + '</div></div></section>';
   }
   function homeDiscussionsHtml() {
     var modelTags = [["all", "全部模型"], ["deepseek", "DeepSeek"], ["openai", "OpenAI / GPT"], ["anthropic", "Claude"], ["google", "Gemini"], ["qwen", "通义千问"], ["moonshotai", "Kimi"], ["mcp", "MCP 与插件"]];
@@ -361,17 +373,17 @@
     var sponsorHtml = (cfg.ads && cfg.ads.enabled && sbAd && sbAd.enabled && (sbAd.image || sbAd.html))
       ? adSide()
       : '<div class="hr-sponsor"><span class="hr-sponsor-label">赞助与合作</span><br>支持原生图文或 AdSense 接入 · <a href="mailto:' + esc(cfg.ads.contact) + '">' + esc(cfg.ads.contact) + '</a> · <a href="#/ads">说明</a></div>';
-    return '<div class="hr-block"><div class="hr-head"><h3>近期收录</h3><a href="#/models">全部 ' + officialModels().length + ' →</a></div><div class="hr-model-list">' +
+    return '<div class="spotlight-card"><div class="hr-block"><div class="hr-head"><h3>近期收录</h3><a href="#/models">全部 ' + officialModels().length + ' →</a></div><div class="hr-model-list">' +
       lm.map(function (m) {
         var price = m.inputPerM === 0 && m.outputPerM === 0 ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "—");
         var tgt = resolveLatestTarget(m);
         return '<a class="hr-model-row" href="#/tool/' + esc(tgt.id) + '"><div class="hr-mr-left"><b>' + esc(m.name) + '</b><small>' + esc(m.id) + '</small></div><span class="hr-mr-price">' + price + '</span></a>';
       }).join("") + '</div>' +
-      '<div class="hr-sync-foot"><span>OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="hr-sync-btn" data-sync-live>刷新</button></div></div>' +
-      '<div class="hr-block"><div class="hr-head"><h3>国模之光</h3><span>' + rCnt + ' 条评分</span></div>' +
+      '<div class="hr-sync-foot"><span>OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="hr-sync-btn" data-sync-live>刷新</button></div></div></div>' +
+      '<div class="spotlight-card"><div class="hr-block"><div class="hr-head"><h3>国模之光</h3><span>' + rCnt + ' 条评分</span></div>' +
       '<p class="hr-note">对用过的国产大模型打分写评，排序随真实投票实时更新。</p>' +
       '<div class="hr-actions"><a class="btn btn-primary btn-sm" href="#/cn-light">进入评分</a><a class="btn btn-ghost btn-sm" href="#/submit">提交工具</a></div>' +
-      sponsorHtml + '</div>';
+      sponsorHtml + '</div></div>';
   }
   function renderHome() {
     var list = allTools(), offCount = officialModels().length, mcpCount = list.filter(function (t) { return t.cat === "mcp"; }).length;
@@ -580,16 +592,16 @@
           return '<tr class="' + (s.id === t.id ? "is-cur" : "") + '"><td><a class="ver-name" href="#/tool/' + esc(s.id) + '">' + esc(s.name) + '</a></td><td class="model-ver-id">' + esc(s.modelId) + '</td><td class="mono-val">' + fmtCtx(s.context) + '</td><td class="mono-val">' + (s.maxOut ? fmtCtx(s.maxOut) : "—") + '</td><td class="mono-val">' + esc(fmtPricePair(s)) + '</td><td>' + (s.isOpenWeight ? '<span class="chip open">开源</span>' : '<span class="chip">闭源</span>') + '</td><td>' + cmpAct + '</td></tr>';
         }).join("") + '</tbody></table></div></div>';
       var chatCh = t.cat === "llm-cn" ? "cn-models" : "global-models";
-      mainBlocks = '<div class="detail-hero rb-glass">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
-        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div>' +
+      mainBlocks = '<div class="detail-hero border-glow-card"><span class="edge-light" aria-hidden="true"></span><div class="border-glow-inner">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
+        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.vendorKey) + '">讨论该版本</button></div></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
         '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + openDeployHtml(t) + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
       sideList = otherSample;
     } else {
       sideList = allTools().filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 5);
       var toolCh = ["coding", "mcp", "browser", "client"].indexOf(t.cat) !== -1 ? "coding-mcp" : (["image", "video", "audio"].indexOf(t.cat) !== -1 ? "prompts" : "general");
-      mainBlocks = '<div class="detail-hero rb-glass">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p>' +
-        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><a class="btn btn-ghost" href="#/chat?ch=' + toolCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.id) + '">讨论这个工具</button></div></div></div>' +
+      mainBlocks = '<div class="detail-hero border-glow-card"><span class="edge-light" aria-hidden="true"></span><div class="border-glow-inner">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p>' +
+        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><a class="btn btn-ghost" href="#/chat?ch=' + toolCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a><button type="button" class="btn btn-ghost" data-post-tool="' + esc(t.id) + '">讨论这个工具</button></div></div></div></div>' +
         '<div class="facts"><div><span>所属分类</span><b>' + esc(c.name) + '</b></div><div><span>开发商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>定价模式</span><b>' + (PRICE[t.price] ? PRICE[t.price][0] : "其他") + '</b></div></div>' +
         mcpHtml + '<div class="panel"><h2>核心特性</h2><ul class="feature-list">' + (t.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul></div>';
     }
@@ -617,19 +629,22 @@
       '<p class="dc-desc">' + esc(t.desc) + '</p>' +
       '<div class="dc-foot"><span>' + esc(PRICE[t.price] ? PRICE[t.price][0] : "工具") + ' · ' + esc(t.region) + '</span><span class="card-arrow">→</span></div></a>';
   }
+  function chromaWrap(itemsHtml, cols) {
+    return '<div class="chroma-grid has-frame cols-' + (cols || 3) + '"><div class="chroma-frame-rim" aria-hidden="true"></div><div class="chroma-grid-inner">' + itemsHtml + '</div></div>';
+  }
   function chromaModelCard(m) {
     var pf = (m.inputPerM === 0 && m.outputPerM === 0) ? '<span class="cc-chip free">免费 ($0)</span>' : ('<span class="cc-chip mono-val">' + esc(fmtPricePair(m)) + '/M</span>');
     var wt = m.isOpenWeight ? '<span class="cc-chip open">开源权重</span>' : '';
-    return '<a class="rb-chroma-card rb-glow-card rb-glare" href="#/tool/' + esc(m.id) + '" ' + accentStyle(m) + '>' +
-      '<span class="glare-bar" aria-hidden="true"></span>' +
+    return '<a class="chroma-card" href="#/tool/' + esc(m.id) + '" style="--chroma-accent:' + chromaAccentOf(m) + '">' +
+      '<span class="chroma-wash" aria-hidden="true"></span><span class="chroma-card-rim" aria-hidden="true"></span><span class="chroma-card-glow" aria-hidden="true"></span>' +
       '<div class="cc-head">' + logo(m, "sm") + '<div class="cc-title"><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small></div></div>' +
       '<p class="cc-desc">' + esc(modelZhBrief(m)) + '</p>' +
       '<div class="cc-foot"><span class="cc-chip mono-val">' + esc(fmtCtx(m.context)) + '</span>' + pf + wt + '</div></a>';
   }
   function chromaToolCard(t) {
     var pCls = t.price === "free" ? " free" : (t.price === "open" ? " open" : "");
-    return '<a class="rb-chroma-card rb-glow-card rb-glare" href="#/tool/' + esc(t.id) + '" ' + accentStyle(t) + '>' +
-      '<span class="glare-bar" aria-hidden="true"></span>' +
+    return '<a class="chroma-card" href="#/tool/' + esc(t.id) + '" style="--chroma-accent:' + chromaAccentOf(t) + '">' +
+      '<span class="chroma-wash" aria-hidden="true"></span><span class="chroma-card-rim" aria-hidden="true"></span><span class="chroma-card-glow" aria-hidden="true"></span>' +
       '<div class="cc-head">' + logo(t, "sm") + '<div class="cc-title"><b>' + esc(t.name) + '</b><small>' + esc(t.maker) + '</small></div></div>' +
       '<p class="cc-desc">' + esc(t.desc) + '</p>' +
       '<div class="cc-foot"><span class="cc-chip' + pCls + '">' + esc(PRICE[t.price] ? PRICE[t.price][0] : "工具") + '</span><span class="cc-chip">' + esc(t.region) + '</span></div></a>';
@@ -656,7 +671,7 @@
       if (!allLatest.length) return '<div class="empty-line"><span>没有匹配的新发布模型。</span></div>';
       return isTable
         ? '<div class="model-ledger">' + head + allLatest.map(modelLedgerRow).join("") + '</div>'
-        : '<div class="chroma-grid">' + allLatest.map(chromaModelCard).join("") + '</div>';
+        : chromaWrap(allLatest.map(chromaModelCard).join(""), 3);
     }
     var allVer = officialModels().filter(function (m) {
       if (ui.modelsRegion !== "all" && m.region !== ui.modelsRegion) return false;
@@ -671,7 +686,7 @@
     if (!visibleVer.length) return '<div class="empty-line"><span>当前筛选下暂无模型版本。</span></div>';
     return (isTable
       ? '<div class="model-ledger">' + head + visibleVer.map(modelLedgerRow).join("") + '</div>'
-      : '<div class="chroma-grid">' + visibleVer.map(chromaModelCard).join("") + '</div>') + moreBtn;
+      : chromaWrap(visibleVer.map(chromaModelCard).join(""), 3)) + moreBtn;
   }
   function renderModelsPage() {
     var lv = getLive(), vSet = ["all"];
@@ -681,7 +696,7 @@
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>模型目录</h1><p>国内外在售大模型版本、上下文窗口与 API 定价</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val">OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="sub-sync-btn" data-sync-live>刷新</button></div></header>' +
-      '<div class="sub-bar rb-glass">' +
+      '<div class="sub-bar spotlight-card">' +
         '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="modelsSearch" type="search" aria-label="搜索模型名称、Model ID 或厂商" value="' + esc(ui.modelsQuery) + '" placeholder="搜索模型名称、Model ID 或厂商..." autocomplete="off"></div>' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="lb-tabs"><button type="button" class="lb-tab' + (ui.modelsView === "all" ? " active" : "") + '" data-mview="all">全部版本</button><button type="button" class="lb-tab' + (ui.modelsView === "latest" ? " active" : "") + '" data-mview="latest">近期发布</button></div>' +
         '<div class="mdisp-tabs" role="group" aria-label="显示方式"><button type="button" class="mdisp-btn' + (!isTable ? " active" : "") + '" data-mdisp="cards">卡片</button><button type="button" class="mdisp-btn' + (isTable ? " active" : "") + '" data-mdisp="table">列表</button></div></div></div>' +
@@ -699,8 +714,8 @@
     var rightStat = r.tier === "rising" && r.starsPerDay
       ? '<span class="dc-stat">★ ' + fmtStars(r.stars) + ' <em class="dc-rise">+' + r.starsPerDay + '/天</em></span>'
       : '<span class="dc-stat">★ ' + fmtStars(r.stars) + '</span>';
-    return '<a class="rb-chroma-card rb-glow-card rb-glare" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" ' + accentStyle(r) + '>' +
-      '<span class="glare-bar" aria-hidden="true"></span>' +
+    return '<a class="chroma-card" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" style="--chroma-accent:' + chromaAccentOf(r) + '">' +
+      '<span class="chroma-wash" aria-hidden="true"></span><span class="chroma-card-rim" aria-hidden="true"></span><span class="chroma-card-glow" aria-hidden="true"></span>' +
       '<div class="cc-head">' + av + '<div class="cc-title"><b>' + esc(r.fullName) + '</b><small>' + esc(catName[r.cat] || "开源") + ' · ' + esc(r.language) + '</small></div></div>' +
       '<p class="cc-desc">' + esc(cleanText(r.desc, 110)) + '</p>' +
       '<div class="cc-foot">' + rightStat + '<span class="mono-val" style="margin-left:auto">' + (r.tier === "rising" && r.createdAt ? fmtDate(r.createdAt) : fmtDate(r.pushedAt)) + ' ↗</span></div></a>';
@@ -730,8 +745,8 @@
         return matchQ([r.fullName, r.desc, r.language].concat(r.topics || []));
       }).sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
       return '<section class="section" style="margin-top:0"><div class="section-head"><h2>精选工具与 MCP<small>' + curated.length + ' 款</small></h2></div>' +
-        (curated.length ? '<div class="chroma-grid">' + curated.map(chromaToolCard).join("") + '</div>' : '<div class="empty-line"><span>该分类下暂无匹配工具。</span></div>') + '</section>' +
-        (pracOss.length ? '<section class="section"><div class="section-head"><h2>活跃开源项目<small>' + pracOss.length + ' 个</small></h2></div><div class="chroma-grid">' + pracOss.map(ossCardHtml).join("") + '</div></section>' : '');
+        (curated.length ? chromaWrap(curated.map(chromaToolCard).join(""), 3) : '<div class="empty-line"><span>该分类下暂无匹配工具。</span></div>') + '</section>' +
+        (pracOss.length ? '<section class="section"><div class="section-head"><h2>活跃开源项目<small>' + pracOss.length + ' 个</small></h2></div>' + chromaWrap(pracOss.map(ossCardHtml).join(""), 3) + '</section>' : '');
     }
     var filtered = allOss.filter(function (r) {
       if (isDuplicateOss(r, curatedRepos)) return false;
@@ -745,7 +760,7 @@
       return (b.stars || 0) - (a.stars || 0);
     });
     return filtered.length
-      ? '<div class="chroma-grid">' + filtered.map(ossCardHtml).join("") + '</div>'
+      ? chromaWrap(filtered.map(ossCardHtml).join(""), 3)
       : '<div class="empty-line"><span>当前筛选下暂无对应项目。</span></div>';
   }
   function renderPluginsPage() {
@@ -761,7 +776,7 @@
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>插件与开源</h1><p>AI 编程、MCP Server、桌面客户端与活跃开源项目</p></div>' +
       '<div class="sub-meta-row"><a class="btn btn-ghost btn-sm" href="#/submit">提交工具 →</a></div></header>' +
-      '<div class="sub-bar rb-glass">' +
+      '<div class="sub-bar spotlight-card">' +
         '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pluginsSearch" type="search" aria-label="搜索插件、MCP 或开源仓库" value="' + esc(ui.pluginsQuery) + '" placeholder="搜索插件、MCP 或 GitHub 仓库..." autocomplete="off"></div>' +
         '<div class="lb-tabs">' + modes.map(function (m) { return '<button type="button" class="lb-tab' + (mode === m[0] ? " active" : "") + '" data-pmode="' + m[0] + '">' + m[1] + '</button>'; }).join("") + '</div></div>' +
         '<div class="sub-bar-row"><div class="tabs" style="margin:0">' + subTabs + '</div></div>' +
@@ -796,8 +811,8 @@
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>模型对比</h1><p>同屏对比上下文窗口、API 定价与开源规格</p></div>' +
       '<div class="cmp-presets-inline">' + presets.map(function (p) { return '<button type="button" class="tab" data-cmp-preset="' + esc(p[0].join(",")) + '">' + esc(p[1]) + '</button>'; }).join("") + '</div></header>' +
-      '<div class="cmp-sheet rb-glass rb-glow-card"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">规格项</th>' + picked.map(function (m, idx) {
-        return '<th><div class="cmp-col-head"><span class="cmp-col-accent" style="--c1:' + accentOf(m)[0] + '"></span><select class="cmp-col-sel" data-cmp-slot="' + idx + '" aria-label="选择对比模型 ' + (idx + 1) + '">' + opts(m.id, idx === 2) + '</select><div class="cmp-model-meta">' + logo(m, "sm") + '<div><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + '</small></div></div></div></th>';
+      '<div class="cmp-sheet border-glow-card"><span class="edge-light" aria-hidden="true"></span><div class="border-glow-inner"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">规格项</th>' + picked.map(function (m, idx) {
+        return '<th><div class="cmp-col-head"><span class="cmp-col-accent" style="--c1:' + chromaAccentOf(m) + '"></span><select class="cmp-col-sel" data-cmp-slot="' + idx + '" aria-label="选择对比模型 ' + (idx + 1) + '">' + opts(m.id, idx === 2) + '</select><div class="cmp-model-meta">' + logo(m, "sm") + '<div><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + '</small></div></div></div></th>';
       }).join("") + (showAddCol ? '<th><select class="cmp-col-sel" data-cmp-slot="2" aria-label="添加第 3 个对比模型"><option value="">＋ 添加对比模型</option>' + ms.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.maker + " · " + m.name) + '</option>'; }).join("") + '</select></th>' : "") + '</tr></thead><tbody>' +
         row("Model ID", function (m) { return '<code>' + esc(m.modelId) + '</code>'; }) +
         row("发布日期", function (m) { return '<span class="mono-val">' + fmtDate(m.created) + '</span>'; }) +
@@ -809,7 +824,7 @@
         row("AA 智能指数", function (m) { return m.aaIntelligence != null ? '<b class="mono-val">' + m.aaIntelligence + '</b>' : '<span style="color:var(--muted)">未公布</span>'; }) +
         row("AA 编程代理", function (m) { return m.aaCoding != null ? '<b class="mono-val">' + m.aaCoding + '</b>' : '<span style="color:var(--muted)">未公布</span>'; }) +
         row("快捷操作", function (m) { return '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">官网 ↗</a><a class="btn btn-ghost btn-sm" href="#/tool/' + esc(m.id) + '">详情</a></div>'; }) +
-      '</tbody></table></div></div></div>';
+      '</tbody></table></div></div></div></div>';
   }
 
   function renderSubmit() {
@@ -962,13 +977,13 @@
   });
   document.addEventListener("input", function (e) {
     if (e.target.closest && e.target.closest("#submitToolForm")) updateSubmitPreview();
-    if (e.target.id === "modelsSearch") { ui.modelsQuery = e.target.value; ui.modelsLimit = 16; var mc = document.getElementById("modelsContent"); if (mc) mc.innerHTML = modelsContentHtml(); }
-    if (e.target.id === "pluginsSearch") { ui.pluginsQuery = e.target.value; var pc = document.getElementById("pluginsContent"); if (pc) pc.innerHTML = pluginsContentHtml(); }
+    if (e.target.id === "modelsSearch") { ui.modelsQuery = e.target.value; ui.modelsLimit = 18; var mc = document.getElementById("modelsContent"); if (mc) { mc.innerHTML = modelsContentHtml(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); } }
+    if (e.target.id === "pluginsSearch") { ui.pluginsQuery = e.target.value; var pc = document.getElementById("pluginsContent"); if (pc) { pc.innerHTML = pluginsContentHtml(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); } }
   });
   document.addEventListener("change", function (e) {
     if (e.target.closest && e.target.closest("#submitToolForm")) updateSubmitPreview();
-    if (e.target.id === "modelsVendorSel") { ui.modelsVendor = e.target.value; ui.modelsLimit = 16; var mcV = document.getElementById("modelsContent"); if (mcV) mcV.innerHTML = modelsContentHtml(); return; }
-    if (e.target.hasAttribute && e.target.hasAttribute("data-cmp-slot")) { var idx = Number(e.target.getAttribute("data-cmp-slot")), v = e.target.value; if (idx === 2 && !v) ui.compareIds = ui.compareIds.slice(0, 2); else ui.compareIds[idx] = v; renderCompare(); }
+    if (e.target.id === "modelsVendorSel") { ui.modelsVendor = e.target.value; ui.modelsLimit = 18; var mcV = document.getElementById("modelsContent"); if (mcV) { mcV.innerHTML = modelsContentHtml(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); } return; }
+    if (e.target.hasAttribute && e.target.hasAttribute("data-cmp-slot")) { var idx = Number(e.target.getAttribute("data-cmp-slot")), v = e.target.value; if (idx === 2 && !v) ui.compareIds = ui.compareIds.slice(0, 2); else ui.compareIds[idx] = v; renderCompare(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); }
   });
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-close]")) { closePostModal(); return; }
@@ -984,7 +999,7 @@
     var hn = e.target.closest("[data-hnode]"); if (hn) { ui.homeTopicNode = hn.getAttribute("data-hnode"); ui.homeTopicLimit = 12; var dm2 = document.getElementById("homeDiscussMain"); if (dm2) dm2.innerHTML = homeDiscussionsHtml(); return; }
     var hs = e.target.closest("[data-hsort]"); if (hs) { ui.homeTopicSort = hs.getAttribute("data-hsort"); var dm3 = document.getElementById("homeDiscussMain"); if (dm3) dm3.innerHTML = homeDiscussionsHtml(); return; }
     var mtp = e.target.closest("[data-more-topics]"); if (mtp) { ui.homeTopicLimit = (ui.homeTopicLimit || 12) + 12; var dm4 = document.getElementById("homeDiscussMain"); if (dm4) dm4.innerHTML = homeDiscussionsHtml(); return; }
-    var mmBtn = e.target.closest("[data-more-models]"); if (mmBtn) { ui.modelsLimit = (ui.modelsLimit || 16) + 16; var mc2 = document.getElementById("modelsContent"); if (mc2) mc2.innerHTML = modelsContentHtml(); return; }
+    var mmBtn = e.target.closest("[data-more-models]"); if (mmBtn) { ui.modelsLimit = (ui.modelsLimit || 18) + 18; var mc2 = document.getElementById("modelsContent"); if (mc2) { mc2.innerHTML = modelsContentHtml(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); } return; }
     var mvw = e.target.closest("[data-mview]"); if (mvw) { ui.modelsView = mvw.getAttribute("data-mview"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mds = e.target.closest("[data-mdisp]"); if (mds) { ui.modelsDisplay = mds.getAttribute("data-mdisp"); renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mr = e.target.closest("[data-mr]"); if (mr) { ui.modelsRegion = mr.getAttribute("data-mr"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
@@ -997,7 +1012,7 @@
     var mTab = e.target.closest("[data-mcp-tab]"); if (mTab) { ui.mcpTab = mTab.getAttribute("data-mcp-tab"); var tm = location.hash.match(/^#\/tool\/([^/?]+)/); if (tm) renderTool(tm[1]); return; }
     var ctBtn = e.target.closest("[data-copy-text]"); if (ctBtn) { copyText(ctBtn.getAttribute("data-copy-text") || "", "已复制到剪贴板"); return; }
     var cmBtn = e.target.closest("[data-copy-mcp]"); if (cmBtn) { var mt = toolById(cmBtn.getAttribute("data-copy-mcp")); if (mt && mt.mcpConfig) copyText(JSON.stringify(mt.mcpConfig, null, 2), "MCP JSON 已复制"); return; }
-    var cpBtn = e.target.closest("[data-cmp-preset]"); if (cpBtn) { ui.compareIds = cpBtn.getAttribute("data-cmp-preset").split(","); renderCompare(); return; }
+    var cpBtn = e.target.closest("[data-cmp-preset]"); if (cpBtn) { ui.compareIds = cpBtn.getAttribute("data-cmp-preset").split(","); renderCompare(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); return; }
     var jn = e.target.closest("[data-jump-node]"); if (jn) { ui.node = jn.getAttribute("data-jump-node"); }
     var pt = e.target.closest("[data-post-tool]"); if (pt) { openPostModal(pt.getAttribute("data-post-tool")); return; }
     var nd = e.target.closest("[data-node]"); if (nd) { ui.node = nd.getAttribute("data-node"); renderForum(); return; }

@@ -373,7 +373,7 @@
     }, { passive: true });
   }
 
-  function refresh() { mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); bindBorderGlow(); bindMagicBento(); }
+  function refresh() { mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); bindBorderGlow(); bindMagicBento(); if (window.RB_VERBATIM) window.RB_VERBATIM.mount(); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) mountHeroCanvas(); });
   window.RB_FX = { refresh: refresh };
 })();

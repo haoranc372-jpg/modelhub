@@ -22,7 +22,7 @@
 }
 .topbar-inner { height: 58px; padding: 0 24px; }
 .topbar::after { left: 0; right: 0; border-radius: 0; }
-.scroll-progress { left: 0; right: auto; border-radius: 0; max-width: 100%; background: linear-gradient(90deg, rgba(226,178,98,0.45), #e2b262); }
+.scroll-progress { left: 0; right: auto; border-radius: 0; max-width: 100%; background: linear-gradient(90deg, #c084fc, #f472b6, #38bdf8); }
 
 /* React Bits: ShinyText */
 .rb-shiny {
@@ -609,7 +609,7 @@
 .hf-tab.active { color: var(--text); }
 .hf-tab.active::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-  background: #e2b262;
+  background: linear-gradient(90deg, #c084fc, #f472b6, #38bdf8);
 }
 .hf-full-link {
   font-size: 12px; color: var(--muted); white-space: nowrap; flex-shrink: 0;
