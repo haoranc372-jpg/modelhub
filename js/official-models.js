@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-29T01:14:01.593Z",
+  "updatedAt": "2026-12-29T07:09:39.572Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -14,10 +14,10 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "url": "https://www.deepseek.com",
       "created": 1797250980,
       "context": 1048576,
-      "maxOut": 943718,
-      "inputPerM": 0.02,
-      "outputPerM": 0.1,
-      "cacheReadPerM": 0.018,
+      "maxOut": 393216,
+      "inputPerM": 0.015,
+      "outputPerM": 0.06,
+      "cacheReadPerM": 0,
       "isOpenWeight": true,
       "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "modalities": [
@@ -3621,10 +3621,10 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "vendor": "DeepSeek",
       "created": 1797250980,
       "context": 1048576,
-      "maxOut": 943718,
-      "inputPerM": 0.02,
-      "outputPerM": 0.1,
-      "cacheReadPerM": 0.018,
+      "maxOut": 393216,
+      "inputPerM": 0.015,
+      "outputPerM": 0.06,
+      "cacheReadPerM": 0,
       "isOpenWeight": true,
       "hfId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "modalities": [
