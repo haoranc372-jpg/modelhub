@@ -1,30 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T12:09:41.288Z",
+  "updatedAt": "2026-12-29T13:31:25.791Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-2cd60f540c",
+      "id": "n-269722a0ff",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T12:02:47.000Z",
+      "publishedAt": "2026-12-29T13:27:20.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-3d29652483",
+      "id": "n-aed2e5078c",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T12:02:09.000Z",
+      "publishedAt": "2026-12-29T13:23:21.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-6c39107df5",
+      "kind": "oss",
+      "vendor": "DeepSeek",
+      "source": "GitHub 官方组织",
+      "title": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-29T13:05:22.000Z",
+      "isRelease": false,
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
+      "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
+    },
+    {
+      "id": "n-4a94a7b6ba",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-29T12:34:15.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-20031dd657",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-29T12:29:15.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-f9509d6e1d",
@@ -39,18 +75,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
     },
     {
-      "id": "n-e4d9d93259",
-      "kind": "oss",
-      "vendor": "DeepSeek",
-      "source": "GitHub 官方组织",
-      "title": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
-      "url": "https://github.com/deepseek-ai/deepseek-harness",
-      "publishedAt": "2026-12-29T11:28:13.000Z",
-      "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
-      "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
-    },
-    {
       "id": "n-a05fe85993",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -61,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "QwenLM/open-computer-use：基于 MCP 的计算机使用服务，适用于 Qwen Code 和任何 AI 代理 — 控制 macOS、Linux 和 Windows",
       "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
-    },
-    {
-      "id": "n-88e1111061",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-29T11:05:56.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-44ed40b7e6",
@@ -145,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
-    },
-    {
-      "id": "n-6a0af7e884",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
-      "publishedAt": "2026-12-29T08:27:34.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
-      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
     },
     {
       "id": "n-4c58e9753e",
