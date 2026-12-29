@@ -45,7 +45,9 @@
         outputPerM: m.outputPerM != null ? m.outputPerM : null, desc: m.desc || m.summary || ""
       });
     });
-    return base;
+    return base.concat((window.MEDIA_MODELS || []).map(function (m) {
+      return Object.assign({}, m, { cat: m.mediaType === "video" ? "video" : "image" });
+    }));
   }
   function allTools() {
     var base = (window.TOOLS || []).slice(), seen = {};
@@ -70,6 +72,9 @@
   var CAT_LABEL = { coding: "AI 编程", mcp: "MCP", browser: "浏览器插件", client: "客户端/工作流", image: "AI 绘图", video: "AI 视频", audio: "语音/音乐" };
   var PRICE_LABEL = { free: "免费", freemium: "免费+付费", paid: "付费", open: "开源" };
   function itemMetaLine(x) {
+    if (x.mediaType) {
+      return (x.mediaType === "video" ? "视频" : "生图") + " · " + (x.resolution || "") + (x.isOpenWeight ? " · 开源" : "");
+    }
     if (x.cat === "llm-cn" || x.cat === "llm-global") {
       var ctx = x.context >= 1000000 ? Math.round(x.context / 1048576) + "M" : (x.context ? Math.round(x.context / 1024) + "K" : "—");
       var pr = (x.inputPerM === 0 && x.outputPerM === 0) ? "免费" : (x.inputPerM != null ? "$" + x.inputPerM + "/M" : "未公布");

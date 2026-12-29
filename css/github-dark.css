@@ -751,6 +751,7 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
 .chat-rule-note a { color: #58a6ff; text-decoration: none; }
 .chat-rule-note a:hover { text-decoration: underline; }
 .msg-report:hover { color: #58a6ff; }
+.ml-tag.media, .cc-chip.media-chip { border-color: rgba(88, 166, 255, 0.42); color: #79c0ff; background: rgba(56, 139, 253, 0.1); }
 
 @media (max-width: 1080px) {
   .chat-channels { border-right: 0; border-bottom: 1px solid #21262d; }
