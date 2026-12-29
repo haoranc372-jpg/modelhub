@@ -171,6 +171,7 @@
       return tok === undefined ? "" : " " + tok + " ";
     }).replace(/\s+([，。！？；：、）》”’,.!?;:)\]])/g, "$1")
       .replace(/([（《“‘(\[])\s+/g, "$1")
+      .replace(/([，。！？；：、])\s+([A-Za-z0-9])/g, "$1$2")
       .replace(/([\u4e00-\u9fff])\s+([\u4e00-\u9fff])/g, "$1$2")
       .replace(/\s{2,}/g, " ").trim();
   }

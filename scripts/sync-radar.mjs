@@ -62,6 +62,18 @@ function toIso(raw) {
   return Number.isNaN(d.getTime()) ? "" : d.toISOString();
 }
 
+function smartCut(raw, maxLen) {
+  const s = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!s || s.length <= maxLen) return s;
+  const sub = s.slice(0, maxLen);
+  const sp = Math.max(sub.lastIndexOf(" "), sub.lastIndexOf("。"), sub.lastIndexOf("，"), sub.lastIndexOf("—"), sub.lastIndexOf(";"));
+  let out = (sp > maxLen * 0.55 ? sub.slice(0, sp) : sub).trim();
+  out = out.replace(/[,;:\-—(\/、，；：\s]+$/, "").trim();
+  out = out.replace(/\b(?:and|or|with|for|of|to|in|on|at|by|from|via|a|an|the|your|our|its)\s*$/i, "").trim();
+  out = out.replace(/[,;:\-—(\/、，；：\s]+$/, "").trim();
+  return out || sub.trim();
+}
+
 function makeId(url, title) {
   return "n-" + crypto.createHash("sha1").update(url + "|" + title).digest("hex").slice(0, 10);
 }
@@ -137,7 +149,7 @@ for (const feed of OFFICIAL_FEEDS) {
         kind: "official",
         vendor: feed.vendor,
         source: feed.source,
-        title: it.title.slice(0, 140),
+        title: smartCut(it.title, 140),
         url: it.url,
         publishedAt: it.publishedAt || NOW_ISO,
         isRelease: RELEASE_RE.test(it.title)
@@ -160,9 +172,10 @@ for (const g of GH_ORGS) {
       okSources++;
       for (const r of repos) {
         if (!r.full_name || !r.html_url || r.fork || r.archived) continue;
-        const desc = decodeEntities(r.description || "仓库近期更新");
-        const title = `${r.full_name}：${desc}`.slice(0, 130);
-        ossList.push({
+        const hasDesc = Boolean(r.description && String(r.description).trim());
+        const desc = hasDesc ? smartCut(decodeEntities(r.description), Math.max(40, 128 - r.full_name.length)) : "仓库近期更新";
+        const title = `${r.full_name}：${desc}`;
+        const entry = {
           id: makeId(r.html_url, r.pushed_at || r.updated_at || r.full_name),
           kind: "oss",
           vendor: g.vendor,
@@ -171,7 +184,12 @@ for (const g of GH_ORGS) {
           url: r.html_url,
           publishedAt: toIso(r.pushed_at || r.updated_at) || NOW_ISO,
           isRelease: RELEASE_RE.test(r.full_name + " " + desc)
-        });
+        };
+        if (!hasDesc) {
+          entry.titleZh = `${r.full_name}：仓库近期更新`;
+          entry.titleEn = `${r.full_name}: Recent repository updates`;
+        }
+        ossList.push(entry);
       }
       console.log(`GH ORG OK [${g.org}]: ${repos.length}`);
     }
@@ -198,7 +216,7 @@ try {
       kind: "leader",
       vendor: guessVendor(title),
       source: src,
-      title: title.slice(0, 140),
+      title: smartCut(title, 140),
       url: it.url,
       publishedAt: it.publishedAt || NOW_ISO,
       isRelease: RELEASE_RE.test(title)
@@ -228,6 +246,8 @@ if (dedup.length >= 10) {
   const prevMap = new Map();
   for (const old of (prev.items || [])) {
     if (old && old.title && (old.titleZh || old.titleEn)) {
+      if (/Warehouse recent updates/i.test(old.titleEn || "")) continue;
+      if (old.title.length >= 129 && !/[.!?。！？)]$/.test(old.title)) continue;
       prevMap.set(old.title.trim(), { titleZh: old.titleZh || "", titleEn: old.titleEn || "" });
     }
   }

@@ -17,9 +17,8 @@
   T("lovart", "Lovart", "image", "Lovart", "freemium", "海外", "https://www.lovart.ai", "面向设计全流程的 AI 设计 Agent，自动拆解视觉需求。", "对话式设计画布|品牌全套物料生成|图层可编辑|灵感延伸");
   T("kolors", "可图 Kolors", "image", "快手", "open", "国产", "https://kolors.kuaishou.com", "快手开源的中文生图模型，人像光影和中文语义表现突出。", "中文提示词精准|开源可部署|东方审美优化|人像质感自然");
 
-  // AI 视频 (9)
+  // AI 视频 (8)
   T("kling", "可灵 AI", "video", "快手", "freemium", "国产", "https://klingai.com", "快手出品的国产顶尖 AI 视频生成平台，物理运动自然。", "文生视频与图生视频|首尾帧精准控制|大师运镜与口型同步|中文场景出色", true);
-  T("sora", "Sora", "video", "OpenAI", "paid", "海外", "https://sora.com", "OpenAI 推出的 AI 视频生成模型，支持分镜故事板编辑。", "电影级画面质感|Storyboard 分镜控制|Remix 视频重混|风格预设");
   T("runway", "Runway", "video", "Runway", "freemium", "海外", "https://runwayml.com", "老牌专业 AI 视频创作平台，影视级运镜与后期工具齐全。", "Gen-4 高一致性视频|运动笔刷控制|绿幕抠像与修复|团队协作");
   T("pika", "Pika", "video", "Pika Labs", "freemium", "海外", "https://pika.art", "主打创意特效与轻量化短视频生成的 AI 视频工具。", "Pikaffects 创意特效|局部修改|音效自动匹配|上手门槛低");
   T("vidu", "Vidu", "video", "生数科技", "freemium", "国产", "https://www.vidu.cn", "生数科技与清华团队打造的国产视频模型，多主体一致性强。", "多主体参考图生视频|动漫与二次元出色|生成速度快|国内直连");

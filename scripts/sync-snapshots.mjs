@@ -31,12 +31,30 @@ const EXTRA_VENDORS = {
 function perM(v) { const n = Number(v); return (!Number.isFinite(n) || n <= 0) ? 0 : Number((n * 1e6).toFixed(3)); }
 function cleanName(n) { return String(n || "").replace(/^[^:]+:\s*/, "").trim(); }
 function slugId(mid) { return "llm-" + String(mid).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function finishSentence(s) {
+  if (!/(\.{2,}|…)$/.test(s)) return s;
+  const body = s.replace(/(\.{2,}|…)+$/, "").trim();
+  let lastEnd = -1;
+  const re = /[.!?](?=\s|$)/g;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    if (m.index >= 40) lastEnd = m.index;
+  }
+  if (lastEnd !== -1) return body.slice(0, lastEnd + 1).trim();
+  const cleaned = body
+    .replace(/[,;:\-—(\s]+$/, "")
+    .replace(/\b(and|or|with|for|of|to|in|on|at|by|from|that|which|the|a|an|its|their|as|is|are|can|will|such)\s*$/i, "")
+    .replace(/[,;:\-—(\s]+$/, "")
+    .trim();
+  return cleaned ? (/[.!?]$/.test(cleaned) ? cleaned : cleaned + ".") : body;
+}
 function cleanDesc(raw) {
-  return String(raw || "")
+  const s = String(raw || "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]*$/g, "$1")
     .replace(/[`*_#]+/g, "")
     .replace(/\s+/g, " ").trim();
+  return finishSentence(s);
 }
 function extraMeta(m) {
   const arch = m.architecture || {}, pr = m.pricing || {}, tp = m.top_provider || {};
@@ -195,8 +213,10 @@ const allToTr = [
 let newlyTr = 0;
 await mapLimit(allToTr, 4, async (it) => {
   if (!it || !it.desc) return;
+  const cleaned = cleanDesc(it.desc);
+  if (cleaned !== it.desc) { it.desc = cleaned; it.descZh = ""; updatedAny = true; }
   const cached = prevDescMap.get(String(it.desc).trim());
-  if (cached) { if (it.descZh !== cached) { it.descZh = cached; updatedAny = true; } return; }
+  if (cached && !/(\.{2,}|…)$/.test(cached)) { if (it.descZh !== cached) { it.descZh = cached; updatedAny = true; } return; }
   const zh = await translateDesc(it.desc, prevDescMap);
   if (zh) { it.descZh = zh; prevDescMap.set(String(it.desc).trim(), zh); newlyTr++; updatedAny = true; }
 });

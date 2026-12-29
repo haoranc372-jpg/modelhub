@@ -64,6 +64,7 @@ export function restoreEntities(text, tokens) {
   return out
     .replace(/\s+([，。！？；：、）》”’,.!?;:)\]])/g, "$1")
     .replace(/([（《“‘(\[])\s+/g, "$1")
+    .replace(/([，。！？；：、])\s+([A-Za-z0-9])/g, "$1$2")
     .replace(/([\u4e00-\u9fff])\s+([\u4e00-\u9fff])/g, "$1$2")
     .replace(/\s{2,}/g, " ")
     .trim();
@@ -115,6 +116,7 @@ export async function translateText(text, sl = "en", tl = "zh-CN") {
 export async function translateNewsItem(item, cacheMap) {
   const title = String(item?.title || "").trim();
   if (!title) return item;
+  if (item.titleZh && item.titleEn) return item;
   const prev = cacheMap?.get(title);
   if (prev && prev.titleZh && prev.titleEn) {
     item.titleZh = prev.titleZh;
