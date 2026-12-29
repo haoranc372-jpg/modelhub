@@ -289,7 +289,7 @@
       }).join("") + '</div><div class="gh-head-right"><div class="gh-reg-group" role="group" aria-label="地区筛选">' + regs.map(function (r) {
         return '<button type="button" class="gh-reg-btn' + ((ui.homeModelRegion || "all") === r[0] ? " active" : "") + '" data-hmreg="' + r[0] + '">' + r[1] + '</button>';
       }).join("") + '</div><input id="homeModelFilter" class="gh-filter-input" type="search" value="' + esc(ui.homeModelFilter || "") + '" placeholder="筛选模型..." autocomplete="off"></div></div>' +
-      '<div class="model-ledger" id="homeModelTableBody">' + homeModelRowsHtml() + '</div>' +
+      '<div class="model-ledger' + (curTab === "image" || curTab === "video" ? " is-media" : "") + '" id="homeModelTableBody">' + homeModelRowsHtml() + '</div>' +
       '<div class="gh-box-foot"><span>三大分类 · 语言 ' + llmCnt + ' / 生图 ' + imgCnt + ' / 视频 ' + vidCnt + '</span><a href="#/models?view=' + curTab + '">查看全部 →</a></div></section>';
   }
   function homeCnSnapshotHtml() {
@@ -592,8 +592,8 @@
     var wt = m.isOpenWeight ? '<span class="ml-tag open">开源</span>' : '<span class="ml-tag">闭源</span>';
     return '<a class="ml-row" href="#/tool/' + esc(m.id) + '">' +
       '<div class="ml-main">' + logo(m, "sm") + '<div class="ml-info"><div class="ml-title"><b>' + esc(m.name) + '</b><code>' + esc(m.modelId) + '</code></div><div class="ml-brief">' + esc(m.maker) + ' · ' + esc(m.desc) + '</div></div></div>' +
-      '<span class="ml-cell mono-val">' + esc(spec) + '</span>' +
-      '<span class="ml-cell">' + esc(m.pricingText || "详见官网") + '</span>' +
+      '<span class="ml-cell mono-val" title="' + esc(spec) + '">' + esc(spec) + '</span>' +
+      '<span class="ml-cell" title="' + esc(m.pricingText || "详见官网") + '">' + esc(m.pricingText || "详见官网") + '</span>' +
       '<span class="ml-cell ml-right">' + audioTag + wt + '<button type="button" class="ml-cmp-btn' + (inCmp ? " on" : "") + '" data-cmp-toggle="' + esc(m.id) + '" data-cmp-kind="' + esc(m.mediaType) + '" aria-label="加入或移除对比">' + (inCmp ? "已选" : "+ 对比") + '</button></span></a>';
   }
   function modelLedgerRow(m) {
@@ -633,7 +633,7 @@
       if (!mItems.length) return '<div class="empty-line"><span>当前筛选下暂无匹配的' + (ui.modelsView === "video" ? "视频" : "生图") + '模型。</span></div>' + compareTrayHtml();
       var mHead = '<div class="ml-head"><span>模型版本</span><span>' + (ui.modelsView === "video" ? "分辨率 / 时长" : "输出分辨率") + '</span><span>计费方式</span><span style="text-align:right">权重 / 对比</span></div>';
       return (isTable
-        ? '<div class="model-ledger">' + mHead + mItems.map(mediaLedgerRow).join("") + '</div>'
+        ? '<div class="model-ledger is-media">' + mHead + mItems.map(mediaLedgerRow).join("") + '</div>'
         : chromaWrap(mItems.map(mediaModelCard).join(""), 3)) + compareTrayHtml();
     }
     var head = '<div class="ml-head"><span>模型版本</span><span>上下文</span><span>输入 / 输出 (1M)</span><span style="text-align:right">权重 / 对比</span></div>';
@@ -989,7 +989,7 @@
   });
   document.addEventListener("click", function (e) {
     var sl = e.target.closest("[data-sync-live]"); if (sl && window.LIVE_SYNC) { toast("正在同步 OpenRouter 模型与 GitHub 开源..."); window.LIVE_SYNC.refresh(true).then(function () { toast("数据已同步"); }); return; }
-    var hmt = e.target.closest("[data-hmtab]"); if (hmt) { ui.homeModelTab = hmt.getAttribute("data-hmtab"); document.querySelectorAll("[data-hmtab]").forEach(function (x) { x.classList.toggle("active", x === hmt); }); var hb2 = document.getElementById("homeModelTableBody"); if (hb2) hb2.innerHTML = homeModelRowsHtml(); return; }
+    var hmt = e.target.closest("[data-hmtab]"); if (hmt) { ui.homeModelTab = hmt.getAttribute("data-hmtab"); document.querySelectorAll("[data-hmtab]").forEach(function (x) { x.classList.toggle("active", x === hmt); }); var hb2 = document.getElementById("homeModelTableBody"); if (hb2) { hb2.classList.toggle("is-media", ui.homeModelTab === "image" || ui.homeModelTab === "video"); hb2.innerHTML = homeModelRowsHtml(); } return; }
     var hmr = e.target.closest("[data-hmreg]"); if (hmr) { ui.homeModelRegion = hmr.getAttribute("data-hmreg"); document.querySelectorAll("[data-hmreg]").forEach(function (x) { x.classList.toggle("active", x === hmr); }); var hbR = document.getElementById("homeModelTableBody"); if (hbR) hbR.innerHTML = homeModelRowsHtml(); return; }
     var mlBtn = e.target.closest("[data-mlatest]"); if (mlBtn) { ui.modelsLatestOnly = !ui.modelsLatestOnly; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var hch = e.target.closest("[data-hchat-ch]"); if (hch) { ui.homeChatCh = hch.getAttribute("data-hchat-ch"); var hfEl = document.getElementById("homeLiveFeed"); if (hfEl) { hfEl.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); } return; }
