@@ -74,7 +74,7 @@ window.SITE_CONFIG = {
     repoId: "R_kgDOWipJrA",
     category: "General",
     categoryId: "DIC_kwDOWipJrM4DObPa",
-    theme: "light",
+    theme: "dark_dimmed",
     lang: "zh-CN",
     discussionsUrl: "https://github.com/haoranc372-jpg/modelhub/discussions"
   },
