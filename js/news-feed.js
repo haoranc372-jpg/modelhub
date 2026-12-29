@@ -1,30 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T13:31:25.791Z",
+  "updatedAt": "2026-12-29T14:42:22.802Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-269722a0ff",
+      "id": "n-8beceb7f4a",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T13:27:20.000Z",
+      "publishedAt": "2026-12-29T14:39:57.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-aed2e5078c",
+      "id": "n-dbc0fe8e27",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T13:23:21.000Z",
+      "publishedAt": "2026-12-29T14:38:25.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-2ae64ef27a",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-29T14:32:31.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-065c567b71",
+      "kind": "leader",
+      "vendor": "腾讯混元",
+      "source": "21财经",
+      "title": "最新周榜：腾讯新模型冲进第三，智谱调用量下降29%",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTEswbXpHcTNia3dlVjRCT0ZlOVc2SlVoTVJSVFg4dUhYQlROVENSMmYwVUdrT0VvUzZ4ek1WYVMtRnZUVnd1QzNxYU1hb2hsd3lsTHgzaGpFdmo2emdlbWNpTFo0Q1pkNzZmMWZHMk1DTHFadS00cUp5eDI3RzhvMTZUNU5RVDBMM0lyWg?oc=5",
+      "publishedAt": "2026-12-29T13:42:00.000Z",
+      "isRelease": true,
+      "titleZh": "最新周榜：腾讯新模型冲进第三，智谱调用量下降29%",
+      "titleEn": "Latest weekly list: Tencent’s new model rushes into third place, and the number of smart spectrum calls drops by 29%"
+    },
+    {
+      "id": "n-8636f5de83",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "上观",
+      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE51UzZhQVhENFRpZ2M5Y1hPTDZBVlVBNjhkWUZEa0N1aVBWallGNkRIUFh4SjBVcG1yU0dCOW5XRC1EelJRUk1hM3p1RHJzOTJfaHpSQ3ZMYW43QQ?oc=5",
+      "publishedAt": "2026-12-29T13:27:00.000Z",
+      "isRelease": false,
+      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
     },
     {
       "id": "n-6c39107df5",
@@ -49,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
-      "id": "n-20031dd657",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-29T12:29:15.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-f9509d6e1d",
@@ -171,12 +195,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)"
     },
     {
-      "id": "n-831cb5f2df",
+      "id": "n-323bd525c4",
       "kind": "leader",
       "vendor": "快手可灵",
       "source": "北京日报",
       "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU0FpaG5TaUlpdGpiWmZwRjlySklieTBLOTd6elVDbDBZX0ZJVXZyQ1NtbFFpS3ZXX3dUSFRwaFBzeDExcmNqTEZFMTgwMlg5N2RhaWtHR19ST1dhT3E0NlNfQXhVSGFpbUZsMU5lekRGamRST09YSFZDT3BtXzVoV1A1VUFjNk9xdVgyUUlHTmVHWlZvNGs0bHR3QklmaVhwbjI3anlXdGZWUGRfcEE?oc=5",
       "publishedAt": "2026-12-29T06:51:06.000Z",
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
@@ -301,30 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "通过搜索坚持 2027 年决心的 6 种方法",
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
-    },
-    {
-      "id": "n-eb1600542d",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "ThePaper.cn",
-      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNkowcHZTZUJPV2x4eFdLenFISWIwN1ozZnBaeFNqLUNKZ0NwSmVieWJrYi1vbUpJSVJfUXlpSTZtcmdmMVQwazE5X3RJVzJIOVRfQ2NJc2NLUFBjTzBHeA?oc=5",
-      "publishedAt": "2026-12-28T15:06:26.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "titleEn": "DeepSeek researcher: By the end of next year, AI will be so powerful that it’s “unimaginable” and we can’t just “sleep” and wait for the model’s capabilities to improve."
-    },
-    {
-      "id": "n-8e799b94e8",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "36Kr",
-      "title": "苦等三个月，DeepSeek Harness官方Linux桌面端终于来了，免配环境，支持多模型分工",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9CbnZFNVdXaTRYSzR3VFdQYldQMWpXQUsxQVpNTlNoNWk2SjVoQjBVSlNYX1hOV2lNMlR3QmpQUzQyYlE2TE5jOEFXOGtpQQ?oc=5",
-      "publishedAt": "2026-12-28T15:00:00.000Z",
-      "isRelease": true,
-      "titleZh": "苦等三个月，DeepSeek Harness官方Linux桌面端终于来了，免配环境，支持多模型分工",
-      "titleEn": "After waiting for three months, the official Linux desktop version of DeepSeek Harness is finally here. It is a configuration-free environment and supports multi-model division of labor."
     },
     {
       "id": "n-bf75b16639",
