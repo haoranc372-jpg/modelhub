@@ -71,7 +71,7 @@
       bodyHtml = '<div class="cn-vendor-grid">' + vRows.map(function (v, idx) {
         var scoreHtml = v.avg != null ? ('<div class="score-big">' + v.avg.toFixed(1) + '<small>/5</small></div><div class="mini-bar"><i style="width:' + (v.avg / 5 * 100) + '%"></i></div><span class="metric-sub">' + v.count + ' 人评分</span>') : ('<div class="score-empty">暂无评分</div><span class="metric-sub">0 人投票</span>');
         var tagsHtml = v.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
-        return '<div class="vendor-rank-card card-stagger"><div class="vr-rank">' + String(idx + 1).padStart(2, "0") + '</div>' +
+        return '<div class="vendor-rank-card card-stagger"><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
           '<img class="vr-logo" src="' + esc(v.logo) + '" alt="' + esc(v.maker) + '" width="36" height="36">' +
           '<div class="vr-info"><h3>' + esc(v.maker) + '</h3><small>收录 ' + v.models.length + ' 个在售版本' + (v.bestModel ? (' · 代表：' + esc(v.bestModel.name)) : '') + '</small>' + (tagsHtml ? '<div class="vr-tags">' + tagsHtml + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
@@ -90,7 +90,7 @@
       bodyHtml = '<div class="tabs">' + vSet.map(function (v) { return '<button type="button" class="tab' + (st.vendor === v.k ? " active" : "") + '" data-cn-v="' + esc(v.k) + '">' + esc(v.n) + '</button>'; }).join("") + '</div>' +
         '<div class="cn-model-list">' + list.map(function (item, idx) {
           var m = item.m, s = item.s, open = st.rateTarget === m.modelId;
-          return '<div class="cn-model-row card-stagger"><div class="vr-rank">' + String(idx + 1).padStart(2, "0") + '</div>' +
+          return '<div class="cn-model-row card-stagger"><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
             '<img class="vr-logo" src="' + esc(m.logo) + '" alt="' + esc(m.maker) + '" width="32" height="32">' +
             '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
             '<div class="vr-score">' + (s.avg != null ? ('<div class="score-big">' + s.avg.toFixed(1) + '<small>/5</small></div><span class="metric-sub">' + s.count + ' 票</span>') : '<div class="score-empty">暂无评分</div><span class="metric-sub">投出第一票</span>') + '</div>' +

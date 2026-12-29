@@ -161,3 +161,122 @@ body.is-chat .rb-dock { display: none; }
 @media (max-width: 860px) { .rb-dock { display: none; } .footer { padding-bottom: 32px; } }
 @media (max-width: 760px) { .topbar { top: 0; margin: 0; border-radius: 0; border-left: 0; border-right: 0; } .hero-band { margin-top: 0; padding-top: 0; } .chat-bento-card, .chat-bento-card.featured { grid-column: span 6; } }
 @media (prefers-reduced-motion: reduce) { .rb-shiny, .rb-grad-text, .rb-star-border::before { animation: none; } .rb-blur-word { opacity: 1; filter: none; transform: none; animation: none; } .rb-hero-canvas { display: none; } }
+
+/* === Site-Wide Architectural Craft Overhaul === */
+.sec-kicker {
+  display: block; font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.16em; color: rgba(148,163,184,0.72); margin-bottom: 4px;
+}
+
+/* Photorealistic Hero Hardware Stage */
+.hero-band {
+  background-color: #000000;
+  background-image: radial-gradient(rgba(255,255,255,0.038) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero-stage-3d { mix-blend-mode: normal; animation: floatSlow 9s ease-in-out infinite; }
+.hero-visual img {
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 52%, rgba(0,0,0,0.74) 74%, transparent 96%);
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 52%, rgba(0,0,0,0.74) 74%, transparent 96%);
+  filter: contrast(1.06) brightness(1.02) saturate(0.96);
+}
+.hero-float {
+  background: rgba(12, 14, 19, 0.78);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 14px 36px rgba(0,0,0,0.62);
+}
+
+/* Unified Workbench Toolbar (#/models & #/plugins) */
+.wb-toolbar {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; padding: 14px 16px;
+  border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(19,22,29,0.86), rgba(11,13,18,0.9));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 14px 32px rgba(0,0,0,0.36);
+}
+.wb-toolbar .inline-search { margin-bottom: 0; }
+.wb-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+/* Unified Raycast/Linear Chat Workbench (#/chat) */
+.chat-shell {
+  gap: 0; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1);
+  background: linear-gradient(180deg, rgba(14,16,22,0.94), rgba(9,11,15,0.97));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 60px rgba(0,0,0,0.52);
+  overflow: hidden;
+}
+.chat-channels, .chat-rail { position: static; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.chat-channels { padding: 16px 10px; border-right: 1px solid var(--line); background: rgba(255,255,255,0.012); }
+.chat-ch-btn { position: relative; border-radius: 8px; }
+.chat-ch-btn.active { background: rgba(255,255,255,0.08); }
+.chat-ch-btn.active::before {
+  content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2.5px;
+  border-radius: 99px; background: linear-gradient(180deg, #f8fafc, #93c5fd);
+}
+.chat-main { border: 0; border-radius: 0; background: transparent; min-height: 640px; max-height: calc(100vh - 150px); }
+.chat-head { background: rgba(255,255,255,0.016); padding: 15px 20px; }
+.chat-compose-wrap { background: rgba(8,10,14,0.92); padding: 12px 18px; }
+.chat-rail { padding: 14px; gap: 12px; border-left: 1px solid var(--line); background: rgba(255,255,255,0.01); }
+.chat-rail .rail-panel { background: rgba(255,255,255,0.025); box-shadow: none; }
+.chat-msg-acts {
+  padding: 2px 6px; border-radius: 7px; border: 1px solid var(--line-2);
+  background: rgba(12,14,20,0.92); box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* 「国模之光」 Podium Medals (#/cn-light) */
+.cn-light-hero {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 22px 48px rgba(0,0,0,0.46);
+  background: radial-gradient(ellipse 46% 80% at 88% 12%, rgba(251,191,36,0.12), transparent 60%), linear-gradient(180deg, #161820 0%, #0d0f14 100%);
+}
+.vr-rank {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px;
+  border: 1px solid transparent; font-size: 13.5px;
+}
+.vr-rank.r1 { color: #fde68a; border-color: rgba(251,191,36,0.46); background: linear-gradient(145deg, rgba(251,191,36,0.2), rgba(217,119,6,0.08)); }
+.vr-rank.r2 { color: #f1f5f9; border-color: rgba(226,232,240,0.42); background: linear-gradient(145deg, rgba(226,232,240,0.16), rgba(148,163,184,0.06)); }
+.vr-rank.r3 { color: #fed7aa; border-color: rgba(217,119,6,0.4); background: linear-gradient(145deg, rgba(180,83,9,0.2), rgba(120,53,15,0.08)); }
+
+/* Hardware Spec-Sheet Detail Page (#/tool/:id) */
+.detail-hero {
+  padding: 24px 26px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1);
+  background: radial-gradient(ellipse 45% 70% at 96% 12%, rgba(148,163,184,0.1), transparent 62%), linear-gradient(180deg, #151820 0%, #0c0e13 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 18px 42px rgba(0,0,0,0.42);
+}
+.metric-strip {
+  gap: 1px !important; padding: 0 !important; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--line-2); background: var(--line) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.metric-strip > div {
+  border: 0 !important; border-radius: 0 !important; padding: 16px 18px;
+  background: linear-gradient(180deg, #12151c 0%, #0c0e13 100%) !important;
+}
+.ver-table-wrap { border-radius: 12px; border: 1px solid var(--line); overflow-x: auto; }
+.ver-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.014); }
+.ver-table tbody tr.is-cur td { background: rgba(147,197,253,0.07); }
+
+/* Comparator Best-Value Highlight (#/compare) */
+.cmp-bar {
+  padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(19,22,29,0.88), rgba(11,13,18,0.92));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.cmp-table tbody tr:nth-child(even) td, .cmp-table tbody tr:nth-child(even) th { background: rgba(255,255,255,0.014); }
+.cmp-best {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 7px;
+  color: #6ee7b7; border: 1px solid rgba(52,211,153,0.34); background: rgba(16,185,129,0.1);
+}
+
+/* Tactile Logo Ring & Architectural Footer */
+.logo-tile {
+  background: rgba(235, 240, 248, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(15,23,42,0.12), 0 0 0 1px rgba(255,255,255,0.06), 0 4px 12px rgba(0,0,0,0.42);
+}
+.footer { position: relative; border-top: 1px solid transparent; }
+.footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+@media (max-width: 1080px) {
+  .chat-channels { border-right: 0; border-bottom: 1px solid var(--line); }
+  .chat-rail { border-left: 0; border-top: 1px solid var(--line); }
+}
