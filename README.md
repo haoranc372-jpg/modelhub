@@ -25,7 +25,7 @@
 
 ## 数据同步与自动保鲜
 
-- 仓库内置 **GitHub Actions 每 30 分钟自动同步工作流**（`.github/workflows/daily-sync.yml`），自动聚合大厂与掌舵人动态、同步 OpenRouter 模型目录、GitHub 开源项目并核验 Hugging Face 上全部 **14 款开源生图/视频模型仓库**存活状态，同时刷新 `sitemap.xml`。
+- 仓库内置 **GitHub Actions 每 30 分钟自动同步工作流**（`.github/workflows/daily-sync.yml`），自动聚合消息速递、同步 OpenRouter 模型目录、GitHub 开源项目并核验 Hugging Face 上全部 **14 款开源生图/视频模型仓库**存活状态，同时刷新 `sitemap.xml`。
 - 前端 `live-sync.js` 采用分级缓存 TTL（OpenRouter 10 分钟 / GitHub Search 45 分钟），避免触发 API 限流，并在国内无法直连海外接口时自动平滑回退到仓库最新静态快照。
 
 ---

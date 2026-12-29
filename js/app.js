@@ -306,7 +306,7 @@
         '<div class="gh-news-top"><span class="news-badge ' + esc(it.kind) + '">' + newsKindLabel(it.kind) + '</span>' + rel + '<span class="gh-news-vendor">' + esc(VND(it.vendor)) + '</span><time>' + esc(ts) + '</time></div>' +
         '<div class="gh-news-title">' + N_TITLE(it) + '</div></a>';
     }).join("") : '<div class="empty-line" style="border:0;border-radius:0">' + T("暂无动态，等待自动同步。", "No updates yet.") + '</div>';
-    return '<section class="gh-box"><div class="gh-box-head"><span>' + T("大厂与掌舵人动态", "AI Lab & Leader Radar") + '</span><a href="#/news">' + T("全部 →", "All →") + '</a></div>' + rows +
+    return '<section class="gh-box"><div class="gh-box-head"><span>' + T("消息速递", "News Feed") + '</span><a href="#/news">' + T("全部 →", "All →") + '</a></div>' + rows +
       '<div class="gh-box-foot"><span>' + T("每 30 分钟自动同步 · ", "Auto-synced every 30m · ") + fmtDateTime(nf.updatedAt) + '</span><a href="#/news">' + T("查看 " + (nf.items || []).length + " 条 →", "View " + (nf.items || []).length + " →") + '</a></div></section>';
   }
   function newsItemsHtml() {
@@ -331,7 +331,7 @@
     var nf = newsFeed();
     var kinds = [["all", T("全部", "All")], ["official", T("官方公告", "Official")], ["oss", T("开源发布", "OSS")], ["leader", T("掌舵人动态", "Leaders")]];
     app.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><div class="crumb"><a href="#/">' + T("首页", "Home") + '</a> / ' + T("大厂动态", "AI Radar") + '</div><h1>' + T("大厂与掌舵人动态", "AI Lab & Leader Radar") + '</h1><p>' + T("每 30 分钟自动聚合官方博客 RSS、官方 GitHub 组织与公开报道（仅展示标题与原站直达链接）", "Auto-aggregated every 30m from official blogs, GitHub orgs & public news (direct links only)") + '</p></div>' +
+      '<header class="sub-head"><div><div class="crumb"><a href="#/">' + T("首页", "Home") + '</a> / ' + T("消息速递", "News Feed") + '</div><h1>' + T("消息速递", "News Feed") + '</h1><p>' + T("每 30 分钟自动聚合官方博客 RSS、官方 GitHub 组织与公开报道（仅展示标题与原站直达链接）", "Auto-aggregated every 30m from official blogs, GitHub orgs & public news (direct links only)") + '</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val" id="newsSyncTime">' + T("最近同步 ", "Synced ") + fmtDateTime(nf.updatedAt) + ' · ' + T((nf.sourcesCount || 0) + ' 个源', (nf.sourcesCount || 0) + ' sources') + '</span><button type="button" class="sub-sync-btn" data-sync-news>' + T("刷新", "Refresh") + '</button></div></header>' +
       '<div class="sub-bar"><div class="sub-bar-row">' +
         '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="newsSearch" type="search" value="' + esc(ui.newsQuery || "") + '" placeholder="' + T("搜索厂商、掌舵人或版本关键词...", "Search labs, leaders or releases...") + '" autocomplete="off"></div>' +
@@ -939,7 +939,7 @@
         '<div class="crumb"><a href="#/">Home</a> / Legal</div>' +
         '<header class="sub-head"><div><h1>Legal Notice & Compliance</h1><p>Intellectual property, takedown channel, community rules & disclaimer</p></div></header>' +
         '<div class="legal-stack">' +
-          '<section class="panel legal-card"><h2>1. Intellectual Property & Sources</h2><p>Model specs and pricing are synced from OpenRouter public catalogs; open-source repos come from GitHub public APIs. For reference only — verify on official sites. All trademarks, logos, model weights, and video copyrights belong to their respective owners.</p><p>Tutorials Index and AI Radar only link to official RSS feeds, GitHub org updates, and public original videos with brief summaries. <strong>No players are embedded, and no full articles or video files are stored or rehosted.</strong></p></section>' +
+          '<section class="panel legal-card"><h2>1. Intellectual Property & Sources</h2><p>Model specs and pricing are synced from OpenRouter public catalogs; open-source repos come from GitHub public APIs. For reference only — verify on official sites. All trademarks, logos, model weights, and video copyrights belong to their respective owners.</p><p>Tutorials Index and News Feed only link to official RSS feeds, GitHub org updates, and public original videos with brief summaries. <strong>No players are embedded, and no full articles or video files are stored or rehosted.</strong></p></section>' +
           '<section class="panel legal-card"><h2>2. Notice & Takedown (24h SLA)</h2><p>If you are a rights holder and wish to remove or delist any link or information, please email <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> with the source URL. Verified requests are processed within <strong>24 hours</strong>.</p></section>' +
           '<section class="panel legal-card"><h2>3. Community Rules</h2><p>Do not post cracks, bypass proxies, unauthorized/pirated API keys, illegal content, spam, or infringing material in Chat or Ratings. Every chat message includes a Report button. Tutorial Index entries are manually curated (no anonymous public submissions).</p></section>' +
           '<section class="panel legal-card"><h2>4. Advertising & Independence</h2><p>All sponsored slots are clearly labeled and strictly separated from model parameters, open-source rankings, and community ratings.</p></section>' +
@@ -952,7 +952,7 @@
       '<div class="crumb"><a href="#/">首页</a> / 版权与合规</div>' +
       '<header class="sub-head"><div><h1>版权声明与合规规范</h1><p>依据《著作权法》《信息网络传播权保护条例》《广告法》及平台服务条款制定</p></div></header>' +
       '<div class="legal-stack">' +
-        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」与「大厂与掌舵人动态」栏目仅聚合公开官方 RSS、GitHub 发布记录及教程原站直达链接与标题简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不转载任何视频或文章全文</strong>，点击均跳转原站支持创作者。</p></section>' +
+        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」与「消息速递」栏目仅聚合公开官方 RSS、GitHub 发布记录及教程原站直达链接与标题简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不转载任何视频或文章全文</strong>，点击均跳转原站支持创作者。</p></section>' +
         '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如创作者、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
         '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场及「国模之光」评分功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。每条聊天消息旁均提供「举报」入口，核实后将在 <strong>24 小时内</strong>处理。「教程索引」栏目全部条目均由站长人工核验收录，不开放用户匿名自助添加外链；如需推荐优质公开教程或申请下架，请联系 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>。</p></section>' +
         '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
@@ -1014,7 +1014,7 @@
     if (segs[0] === "submit") { location.hash = "#/plugins"; return; }
     if (segs[0] === "forum" || segs[0] === "topic") { location.hash = "#/chat"; return; }
     if (segs[0] === "search") { var m = qs.match(/(?:^|&)q=([^&]*)/), sq = m ? decodeURIComponent(m[1]) : ""; setNav(""); setPageMeta("搜索：" + (sq || "全部"), "搜索模型版本与插件。"); renderSearch(sq); return; }
-    if (segs[0] === "news") { setNav(""); setPageMeta("大厂与掌舵人动态", "实时聚合 OpenAI、Google、DeepSeek、Qwen、Kimi、智谱、MiniMax、混元等官方公告与开源发布动态。"); renderNewsPage(); return; }
+    if (segs[0] === "news") { setNav(""); setPageMeta(T("消息速递", "News Feed"), T("实时聚合 OpenAI、Google、DeepSeek、Qwen、Kimi、智谱、MiniMax、混元等官方公告与开源发布动态。", "Live official blog RSS, GitHub org updates & AI release news.")); renderNewsPage(); return; }
     if (segs[0] === "ads") { setNav(""); setPageMeta("合作与联系", "赞助位、模型数据勘误与插件收录联系入口。"); renderAds(); return; }
     if (segs[0] === "legal") { setNav(""); setPageMeta("版权声明与合规规范", "模界 ModelHub 版权声明、侵权下架通道、社区规范与隐私说明。"); renderLegal(); return; }
     setNav("home"); setPageMeta("", "围绕国内外主流 AI 大模型版本展开实时讨论、参数对比与插件索引。"); renderHome();
