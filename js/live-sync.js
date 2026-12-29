@@ -182,14 +182,15 @@
     return Promise.allSettled([pOr, pGh]).then(function (res) {
       syncing = false;
       var next = Object.assign({}, state), ok = false;
+      var pd = (window.MJ_I18N && window.MJ_I18N.preserveDescZh) || function (a) { return a; };
       if (res[0].status === "fulfilled" && res[0].value && res[0].value.officialModels.length) {
-        next.officialModels = res[0].value.officialModels;
-        next.latestModels = res[0].value.latestModels;
+        next.officialModels = pd(res[0].value.officialModels, snap.officialModels);
+        next.latestModels = pd(res[0].value.latestModels, snap.latestModels);
         next.updatedAt = new Date().toISOString();
         ok = true;
       }
       if (res[1].status === "fulfilled" && res[1].value && res[1].value.length) {
-        next.ossProjects = res[1].value;
+        next.ossProjects = pd(res[1].value, snap.ossProjects);
         next.ghUpdatedAt = new Date().toISOString();
         ok = true;
       }

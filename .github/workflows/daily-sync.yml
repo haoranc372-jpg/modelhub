@@ -24,6 +24,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          node --check scripts/lib-translate.mjs
           node scripts/sync-radar.mjs
           node scripts/sync-snapshots.mjs
           node --check js/news-feed.js

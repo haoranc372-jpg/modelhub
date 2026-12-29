@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { translateNewsItem, mapLimit } from "./lib-translate.mjs";
 
 const NOW_ISO = new Date().toISOString();
 const RELEASE_RE = /\b(release[sd]?|launch(?:es|ed|ing)?|introduc(?:e|es|ing)|announc(?:e|es|ing)|open[- ]?sourc(?:e|es|ed|ing)|weights?|preview|checkpoint|api|v\d+(?:\.\d+)*)\b|发布|开源|推出|上线|公测|升级|模型/i;
@@ -224,10 +225,18 @@ for (const it of pick.sort(byDateDesc)) {
 }
 
 if (dedup.length >= 10) {
+  const prevMap = new Map();
+  for (const old of (prev.items || [])) {
+    if (old && old.title && (old.titleZh || old.titleEn)) {
+      prevMap.set(old.title.trim(), { titleZh: old.titleZh || "", titleEn: old.titleEn || "" });
+    }
+  }
+  const finalItems = dedup.slice(0, 45);
+  await mapLimit(finalItems, 4, async (it) => { await translateNewsItem(it, prevMap); });
   const payload = {
     updatedAt: NOW_ISO,
     sourcesCount: okSources,
-    items: dedup.slice(0, 45)
+    items: finalItems
   };
   fs.writeFileSync("js/news-feed.js", "window.MODELHUB_NEWS = " + JSON.stringify(payload, null, 2) + ";\n", "utf8");
   console.log(`WROTE js/news-feed.js: items=${payload.items.length}, sources=${okSources}`);

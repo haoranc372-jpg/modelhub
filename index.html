@@ -35,30 +35,34 @@
   <link rel="icon" type="image/svg+xml" href="./assets/brand/modelhub-icon.svg?v=20261229v" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/modelhub-icon-180.png?v=20261229v" />
   <link rel="stylesheet" href="./css/style.css?v=20261229x" />
-  <link rel="stylesheet" href="./css/github-dark.css?v=20261229ab" />
+  <link rel="stylesheet" href="./css/github-dark.css?v=20261229ad" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="logo" href="#/">
         <img class="logo-img" src="./assets/brand/modelhub-icon.svg?v=20261229v" alt="模界" width="28" height="28" decoding="sync" />
-        <span class="logo-name">模界</span>
+        <span class="logo-name" data-i18n="brand.name">模界</span>
       </a>
       <nav class="topnav" id="topNav">
-        <a href="#/" data-nav="home">首页</a>
-        <a href="#/chat" data-nav="chat">聊天广场</a>
-        <a href="#/models" data-nav="models">模型库</a>
-        <a href="#/cn-light" data-nav="cn-light">国模之光</a>
-        <a href="#/plugins" data-nav="plugins">插件开源</a>
-        <a href="#/videos" data-nav="videos">教程索引</a>
+        <a href="#/" data-nav="home" data-i18n="nav.home">首页</a>
+        <a href="#/chat" data-nav="chat" data-i18n="nav.chat">聊天广场</a>
+        <a href="#/models" data-nav="models" data-i18n="nav.models">模型库</a>
+        <a href="#/cn-light" data-nav="cn-light" data-i18n="nav.cnlight">国模之光</a>
+        <a href="#/plugins" data-nav="plugins" data-i18n="nav.plugins">插件开源</a>
+        <a href="#/videos" data-nav="videos" data-i18n="nav.videos">教程索引</a>
       </nav>
       <form class="top-search" id="topSearchForm" role="search">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="topSearchInput" type="search" aria-label="搜索模型、插件、教程" placeholder="搜索模型、插件、教程... (/)" autocomplete="off" />
+        <input id="topSearchInput" type="search" data-i18n-aria="nav.search_aria" data-i18n-placeholder="nav.search_ph" aria-label="搜索模型、插件、教程" placeholder="搜索模型、插件、教程... (/)" autocomplete="off" />
         <kbd class="kbd-hint">/</kbd>
       </form>
+      <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+        <button type="button" class="lang-btn active" data-set-lang="zh" aria-pressed="true">中</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
       <div class="auth-wrap" id="authWrap">
-        <button class="btn btn-ghost btn-sm auth-nav-btn" id="authNavBtn" type="button" data-open-auth>登录</button>
+        <button class="btn btn-ghost btn-sm auth-nav-btn" id="authNavBtn" type="button" data-open-auth data-i18n="nav.login">登录</button>
         <div class="account-menu" id="accountMenu" aria-hidden="true"></div>
       </div>
     </div>
@@ -69,22 +73,22 @@
 
   <footer class="footer">
     <div class="footer-row">
-      <div class="logo"><img class="logo-img" src="./assets/brand/modelhub-icon.svg?v=20261229v" alt="模界" width="24" height="24" loading="lazy" /><span class="logo-name">模界</span></div>
+      <div class="logo"><img class="logo-img" src="./assets/brand/modelhub-icon.svg?v=20261229v" alt="模界" width="24" height="24" loading="lazy" /><span class="logo-name" data-i18n="brand.name">模界</span></div>
       <div class="footer-links">
-        <a href="#/">首页</a>
-        <a href="#/chat">聊天广场</a>
-        <a href="#/models">模型库</a>
-        <a href="#/cn-light">国模之光</a>
-        <a href="#/plugins">插件开源</a>
-        <a href="#/videos">教程索引</a>
-        <a href="#/ads">商务合作</a>
-        <a href="#/legal">版权与合规</a>
+        <a href="#/" data-i18n="nav.home">首页</a>
+        <a href="#/chat" data-i18n="nav.chat">聊天广场</a>
+        <a href="#/models" data-i18n="nav.models">模型库</a>
+        <a href="#/cn-light" data-i18n="nav.cnlight">国模之光</a>
+        <a href="#/plugins" data-i18n="nav.plugins">插件开源</a>
+        <a href="#/videos" data-i18n="nav.videos">教程索引</a>
+        <a href="#/ads" data-i18n="footer.ads">商务合作</a>
+        <a href="#/legal" data-i18n="footer.legal">版权与合规</a>
         <a href="https://github.com/haoranc372-jpg/modelhub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
     <div class="footer-legal">
-      <p>数据同步自 OpenRouter 与 GitHub 公开接口，仅供参考，以厂商官网为准。</p>
-      <p>OAuth 登录仅显示公开昵称与头像；推广均标注赞助，与评分独立。联系：<a href="mailto:haoranc372@gmail.com">haoranc372@gmail.com</a> · <a href="#/legal">完整版权与合规声明 / 侵权下架通道 →</a></p>
+      <p data-i18n="footer.note1">数据同步自 OpenRouter 与 GitHub 公开接口，仅供参考，以厂商官网为准。</p>
+      <p><span data-i18n="footer.note2">OAuth 登录仅显示公开昵称与头像；推广均标注赞助，与评分独立。</span> <span data-i18n="footer.contact">联系：</span><a href="mailto:haoranc372@gmail.com">haoranc372@gmail.com</a> · <a href="#/legal" data-i18n="footer.legal_link">完整版权与合规声明 / 侵权下架通道 →</a></p>
     </div>
     <div class="footer-bottom">© 2026 模界 ModelHub</div>
   </footer>
@@ -92,50 +96,51 @@
   <div class="modal" id="authModal" aria-hidden="true">
     <div class="modal-mask" data-auth-close></div>
     <div class="modal-box auth-modal-box">
-      <div class="modal-head"><h3>登录模界账号</h3><button type="button" class="icon-btn" data-auth-close aria-label="关闭">&times;</button></div>
-      <p class="auth-sub">GitHub / Google 登录，参与实时聊天与评分。</p>
+      <div class="modal-head"><h3 data-i18n="auth.title">登录模界账号</h3><button type="button" class="icon-btn" data-auth-close aria-label="关闭">&times;</button></div>
+      <p class="auth-sub" data-i18n="auth.sub">GitHub / Google 登录，参与实时聊天与评分。</p>
       <div class="oauth-btns">
-        <button type="button" class="oauth-btn github" data-oauth="github"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg> 使用 GitHub 账号登录</button>
-        <button type="button" class="oauth-btn google" data-oauth="google"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg> 使用 Google 账号登录</button>
+        <button type="button" class="oauth-btn github" data-oauth="github"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg> <span data-i18n="auth.gh">使用 GitHub 账号登录</span></button>
+        <button type="button" class="oauth-btn google" data-oauth="google"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg> <span data-i18n="auth.google">使用 Google 账号登录</span></button>
       </div>
-      <div class="auth-divider"><span>或先免密昵称体验</span></div>
-      <form id="guestLoginForm" class="guest-form"><input id="guestNameInput" maxlength="20" required placeholder="输入昵称" /><button type="submit" class="btn btn-primary btn-sm">进入</button></form>
-      <p class="auth-hint" id="authCloudHint">仅读取公开昵称与头像，发言与评分全网同步。</p>
+      <div class="auth-divider"><span data-i18n="auth.or">或先免密昵称体验</span></div>
+      <form id="guestLoginForm" class="guest-form"><input id="guestNameInput" maxlength="20" required data-i18n-placeholder="auth.nick_ph" placeholder="输入昵称" /><button type="submit" class="btn btn-primary btn-sm" data-i18n="auth.enter">进入</button></form>
+      <p class="auth-hint" id="authCloudHint" data-i18n="auth.hint">仅读取公开昵称与头像，发言与评分全网同步。</p>
     </div>
   </div>
   <div class="modal" id="feedbackModal" aria-hidden="true">
     <div class="modal-mask" data-fb-close></div>
     <div class="modal-box fb-modal-box">
-      <div class="modal-head"><h3 id="fbModalTitle">数据勘误与内容举报</h3><button type="button" class="icon-btn" data-fb-close aria-label="关闭">&times;</button></div>
-      <p class="auth-sub">无需配置本地邮件客户端：可一键复制反馈模板发送至 <b>haoranc372@gmail.com</b>，或直接提交 GitHub Issue，核实后 24 小时内处理。</p>
-      <label class="fb-label" for="fbSubject">主题</label>
+      <div class="modal-head"><h3 id="fbModalTitle" data-i18n="fb.title">数据勘误与内容举报</h3><button type="button" class="icon-btn" data-fb-close aria-label="关闭">&times;</button></div>
+      <p class="auth-sub"><span data-i18n="fb.sub_pre">无需配置本地邮件客户端：可一键复制反馈模板发送至 </span><b>haoranc372@gmail.com</b><span data-i18n="fb.sub_post">，或直接提交 GitHub Issue，核实后 24 小时内处理。</span></p>
+      <label class="fb-label" for="fbSubject" data-i18n="fb.subj">主题</label>
       <input id="fbSubject" class="fb-input" type="text" maxlength="120" />
-      <label class="fb-label" for="fbBody">详情（可补充官方链接或原因）</label>
+      <label class="fb-label" for="fbBody" data-i18n="fb.body">详情（可补充官方链接或原因）</label>
       <textarea id="fbBody" class="fb-textarea" rows="6"></textarea>
       <div class="fb-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-fb-copy>一键复制内容与邮箱</button>
-        <a id="fbIssueBtn" class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/issues/new" target="_blank" rel="noopener noreferrer">提交 GitHub Issue ↗</a>
-        <a id="fbMailtoBtn" class="btn btn-ghost btn-sm" href="mailto:haoranc372@gmail.com">唤起邮件客户端</a>
+        <button type="button" class="btn btn-primary btn-sm" data-fb-copy data-i18n="fb.copy">一键复制内容与邮箱</button>
+        <a id="fbIssueBtn" class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="fb.issue">提交 GitHub Issue ↗</a>
+        <a id="fbMailtoBtn" class="btn btn-ghost btn-sm" href="mailto:haoranc372@gmail.com" data-i18n="fb.mail">唤起邮件客户端</a>
       </div>
     </div>
   </div>
   <div class="toast" id="toast"></div>
 
   <script src="./js/config.js?v=20261229x"></script>
+  <script src="./js/i18n.js?v=20261229ad"></script>
   <script src="./js/official-models.js?v=20261229x"></script>
   <script src="./js/media-models.js?v=20261229x"></script>
   <script src="./js/news-feed.js?v=20261229ab"></script>
   <script src="./js/data.js?v=20261229x"></script>
   <script src="./js/data-extra.js?v=20261229x"></script>
   <script src="./js/tool-logos.js?v=20261229x"></script>
-  <script src="./js/live-sync.js?v=20261229x"></script>
+  <script src="./js/live-sync.js?v=20261229ad"></script>
   <script src="./js/model-specs.js?v=20261229x"></script>
   <script src="./js/vendor/supabase.js?v=20261229x"></script>
   <script src="./js/auth-service.js?v=20261229x"></script>
-  <script src="./js/chat-ui.js?v=20261229aa"></script>
-  <script src="./js/cn-light-ui.js?v=20261229aa"></script>
+  <script src="./js/chat-ui.js?v=20261229ad"></script>
+  <script src="./js/cn-light-ui.js?v=20261229ad"></script>
   <script src="./js/react-bits-fx.js?v=20261229x"></script>
-  <script src="./js/videos.js?v=20261229aa"></script>
-  <script src="./js/app.js?v=20261229ac"></script>
+  <script src="./js/videos.js?v=20261229ad"></script>
+  <script src="./js/app.js?v=20261229ad"></script>
 </body>
 </html>

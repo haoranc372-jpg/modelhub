@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { translateDesc, mapLimit } from "./lib-translate.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
 const NOW_ISO = new Date().toISOString();
@@ -75,6 +76,12 @@ async function fetchJson(url, headers = {}, timeoutMs = 15000) {
 const existingWin = {};
 new Function("window", fs.readFileSync("js/official-models.js", "utf8"))(existingWin);
 const snap = existingWin.OFFICIAL_MODELS_SNAPSHOT || { updatedAt: NOW_ISO, officialModels: [], latestModels: [], ossProjects: [] };
+const prevDescMap = new Map();
+for (const arr of [snap.officialModels, snap.latestModels, snap.ossProjects]) {
+  for (const it of (arr || [])) {
+    if (it && it.desc && it.descZh) prevDescMap.set(String(it.desc).trim(), it.descZh);
+  }
+}
 let updatedAny = false;
 
 try {
@@ -179,6 +186,21 @@ try {
 } catch (err) {
   console.warn("GitHub sync skipped:", err.message);
 }
+
+const allToTr = [
+  ...(snap.officialModels || []),
+  ...(snap.latestModels || []),
+  ...(snap.ossProjects || [])
+];
+let newlyTr = 0;
+await mapLimit(allToTr, 4, async (it) => {
+  if (!it || !it.desc) return;
+  const cached = prevDescMap.get(String(it.desc).trim());
+  if (cached) { if (it.descZh !== cached) { it.descZh = cached; updatedAny = true; } return; }
+  const zh = await translateDesc(it.desc, prevDescMap);
+  if (zh) { it.descZh = zh; prevDescMap.set(String(it.desc).trim(), zh); newlyTr++; updatedAny = true; }
+});
+if (newlyTr > 0) console.log(`Descriptions translated: newlyTr=${newlyTr}`);
 
 if (updatedAny) {
   fs.writeFileSync("js/official-models.js", "window.OFFICIAL_MODELS_SNAPSHOT = " + JSON.stringify(snap) + ";\n", "utf8");
