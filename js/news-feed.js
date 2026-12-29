@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T22:28:11.197Z",
+  "updatedAt": "2026-12-29T23:03:15.097Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-55a3a54cdb",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "凤凰网科技",
-      "title": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1UczdaZHZqY1Y1SGFGMW1zRzJEcjJGell2cmhXT25ibmVvR19DMlhZVThXZWl2UDZWZFVxWnBGWFo0enEyWTB5V0dIU3A?oc=5",
-      "publishedAt": "2026-12-29T22:15:09.000Z",
-      "isRelease": false,
-      "titleZh": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
-      "titleEn": "The U.S. Congress will hold a hearing on the regulation of AI, and five technology CEOs including Musk, Altman, and Zuckerberg will testify collectively."
-    },
-    {
-      "id": "n-9e030bc09d",
+      "id": "n-cae4825f85",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T22:09:25.000Z",
+      "publishedAt": "2026-12-29T23:00:35.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-34eb340ed9",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-for-legal：A suite of plugins for legal workflows",
+      "url": "https://github.com/anthropics/claude-for-legal",
+      "publishedAt": "2026-12-29T22:32:29.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-for-legal：适用于法律工作流程的一套插件",
+      "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
     },
     {
       "id": "n-4e611ebe60",
@@ -63,18 +63,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-feaff440d1",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-29T21:04:48.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
       "id": "n-ff735572f8",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -85,6 +73,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
+    },
+    {
+      "id": "n-582fa52891",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "美国众议院将就AI安全举行听证会 马斯克等五大科技公司CEO出席",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZEFGZi0waFc3ejdVLXVRS3FTNkhVYWRyRnJZaHdIXzVxaXRTZ0EtRVQ4MVlZSnVLSkpKd1ZiYlhuczM3eTBxS0s4RGgzaTQ1b0xtVXliai1TYjJodUtyQ204VTgwYTBSTmJoaFdxT2todW1RZEZfTDJkQ01zbDJyOVhkWW1YNUt1RmtBTA?oc=5",
+      "publishedAt": "2026-12-29T16:44:27.000Z",
+      "isRelease": false,
+      "titleZh": "美国众议院将就AI安全举行听证会 马斯克等五大科技公司CEO出席",
+      "titleEn": "The U.S. House of Representatives will hold a hearing on AI safety, with the CEOs of five major tech companies, including Musk, in attendance."
     },
     {
       "id": "n-0d9f209bff",
@@ -303,18 +303,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk refuted the \"winner takes all\" theory, saying that the speed of light limit will spawn massive AI super intelligence"
     },
     {
-      "id": "n-e96bc91479",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "昆明信息港",
-      "title": "从一段画面到一条产线，影像生成式AI加速嵌入影视工业",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBzOERaY2k3bmRFQzZPVFBnOVg5ckVndTlVUUdIVTduV29VZlRveTdzWkdIR3JGN01Kc281eGVDWi1TLUk0WlJYOVFLWURqXzlsTldBX2pjX0E3XzlPSzB4YXAwX0FrUQ?oc=5",
-      "publishedAt": "2026-12-29T01:39:24.000Z",
-      "isRelease": false,
-      "titleZh": "从一段画面到一条产线，影像生成式AI加速嵌入影视工业",
-      "titleEn": "From a picture to a production line, the image generation method AI accelerates the integration into the film and television industry"
-    },
-    {
       "id": "n-e553404c44",
       "kind": "official",
       "vendor": "Google AI",
@@ -337,6 +325,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
       "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
+    },
+    {
+      "id": "n-9b3040b33e",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "东方财富",
+      "title": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE16N21YbjlNU0hTdnlBdWxfLUl0NkZ2b2x6MFdGVWNyblZ0czRCLWxvT1d0QWtUVGtYMktwTXpKSmxHZWJ5czlFOHFaNzh3dndwaDVHSTNVZm9YbWJPeTVKNmxiYUpmUQ?oc=5",
+      "publishedAt": "2026-12-28T10:46:05.000Z",
+      "isRelease": false,
+      "titleZh": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
+      "titleEn": "DeepSeek Researcher: No \"long sleep\" this year. A lot of Huawei cards have arrived."
     },
     {
       "id": "n-6759ee2e79",
