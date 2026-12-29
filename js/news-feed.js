@@ -1,30 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T16:41:21.565Z",
+  "updatedAt": "2026-12-29T17:38:03.276Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-30f8f106a5",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T16:40:38.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-c8c0e12f67",
+      "id": "n-17f0e7dd8f",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T16:38:21.000Z",
+      "publishedAt": "2026-12-29T17:32:47.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-5edc625f3b",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-29T17:32:15.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-6a8819c513",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-29T17:31:30.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-ff735572f8",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "publishedAt": "2026-12-29T17:03:19.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
+    },
+    {
+      "id": "n-b6976ffe02",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "新浪财经",
+      "title": "2026办公Agent模型搭配榜出炉，DeepSeek与智谱GLM成“黄金搭档”",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE10WkdBQ2RWUnlwLVl0YndFanhFcVE3Vm83d1hGR0x0MHZMTXFETUlVVEhXaGNGQmZzTk9VN2RXYmhSUWhZcjlzX29mVUdVeWUtM3ZaRlp2UUhEc3hLMm5OVktYWFFpVFRYVy1VSFlzTHlaNzFyWFVrUUY2b2VUT1E?oc=5",
+      "publishedAt": "2026-12-29T15:07:43.000Z",
+      "isRelease": true,
+      "titleZh": "2026办公Agent模型搭配榜出炉，DeepSeek与智谱GLM成“黄金搭档”",
+      "titleEn": "The 2026 office Agent model matching list is released, DeepSeek and GLM become the \"golden partner\""
     },
     {
       "id": "n-d8c59c46f5",
@@ -49,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "black-forest-labs/flux-action：FLUX 3 操作：从 Black Forest Labs 打开 70 亿参数的世界行动模型权重。训练、微调和运行",
       "titleEn": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run"
-    },
-    {
-      "id": "n-2ae64ef27a",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-29T14:32:31.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-065c567b71",
@@ -111,18 +135,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-f9509d6e1d",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2026-12-29T11:45:21.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
       "id": "n-a05fe85993",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -135,13 +147,13 @@ window.MODELHUB_NEWS = {
       "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
     },
     {
-      "id": "n-44ed40b7e6",
+      "id": "n-a0d6cf0287",
       "kind": "leader",
       "vendor": "DeepSeek",
-      "source": "驱动之家",
+      "source": "凤凰网",
       "title": "中国博士生给AI开发减肥药 能帮DeepSeek省出10万块1TB硬盘",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBuY2FkX0QxN1pRN29jS0RxSjRDZjZPc3BwcmF3RGJmMER1Q3h3eG11enNHTTV1Wkw1SzZ5TmgzenRnNUVuQlNjU2x0MHpFUi1Nb1pZYnJDNXo?oc=5",
-      "publishedAt": "2026-12-29T10:51:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE05ZHExQUY0cm5aN01SZk15ZGl1QWFqME1ERmdxSHpoLS1MYy1TQURzQXVYcjViNS1SYTM0a3dvckRUXzZLbmUzejZXcE4?oc=5",
+      "publishedAt": "2026-12-29T10:51:05.000Z",
       "isRelease": false,
       "titleZh": "中国博士生给AI开发减肥药 能帮DeepSeek省出10万块1TB硬盘",
       "titleEn": "Chinese PhD student develops weight-loss drug for AI, which can help DeepSeek save 100,000 1TB hard drives"
@@ -241,18 +253,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克预言手机将消失，AI抢芯致手机涨价",
       "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
-    },
-    {
-      "id": "n-e97134db55",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "凤凰网科技",
-      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1RcTVva3R3SzdlZkRrOVdNNlhkTGc2VjJkN1A2dDNiNUN4RUZaZEF3X0NvbFN0eGxfOVJEaUhxRERGV2oyUGJUN0hzQXY?oc=5",
-      "publishedAt": "2026-12-29T03:58:26.000Z",
-      "isRelease": false,
-      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
-      "titleEn": "Chinese AI companies rally around Huawei's semiconductors: DeepSeek uses Ascend for training, SMIC's capacity utilization rate reaches 97%"
     },
     {
       "id": "n-534823b1ac",
