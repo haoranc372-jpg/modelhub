@@ -123,7 +123,6 @@ window.VIDEO_GUIDES = [
 ];
 
 (function () {
-  var K_CUSTOM = "mj_custom_videos_v1";
   var VID_CATS = [
     ["all", "全部"],
     ["coding", "AI 编程"],
@@ -146,48 +145,14 @@ window.VIDEO_GUIDES = [
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  function loadCustom() {
-    try { var r = localStorage.getItem(K_CUSTOM); var a = r ? JSON.parse(r) : []; return Array.isArray(a) ? a : []; }
-    catch (e) { return []; }
-  }
-  function saveCustom(list) {
-    try { localStorage.setItem(K_CUSTOM, JSON.stringify(list)); } catch (e) {}
-  }
   function allVideos() {
-    return (window.VIDEO_GUIDES || []).map(function (v) { return Object.assign({ isCustom: false }, v); })
-      .concat(loadCustom().map(function (v) { return Object.assign({ isCustom: true }, v); }));
-  }
-  function toastMsg(msg) {
-    var el = document.getElementById("toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove("show"); }, 2200);
+    return (window.VIDEO_GUIDES || []).slice();
   }
   function fmtPlay(n) {
     n = Number(n) || 0;
     if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + "万播放";
     if (n > 0) return n + "播放";
     return "";
-  }
-  function parseVideoUrl(raw) {
-    var s = String(raw || "").trim();
-    if (!s) return null;
-    var bv = s.match(/(BV[0-9A-Za-z]{10})/);
-    if (bv) return { platform: "bilibili", bvid: bv[1] };
-    var yt = s.match(/(?:youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtu\.be\/)([0-9A-Za-z_-]{11})/);
-    if (yt) return { platform: "youtube", ytId: yt[1] };
-    if (/^[0-9A-Za-z_-]{11}$/.test(s)) return { platform: "youtube", ytId: s };
-    return null;
-  }
-  function extractShareMeta(raw) {
-    var base = parseVideoUrl(raw);
-    if (!base) return null;
-    var s = String(raw || "");
-    var m = s.match(/[【《「]([^】》」]{4,72})[】》」]/);
-    var title = m ? m[1].replace(/\s+/g, " ").trim() : "";
-    return Object.assign({ title: title }, base);
   }
   function watchUrl(v) {
     if (v.platform === "youtube" && v.ytId) {
@@ -312,10 +277,6 @@ window.VIDEO_GUIDES = [
     var link = showMeta ? resolveToolLink(v.targets) : null;
     var avChar = esc((v.up || "U").charAt(0).toUpperCase());
     var stats = [v.dur, fmtPlay(v.play)].filter(Boolean).join(" · ");
-    var customBtns = v.isCustom
-      ? '<button type="button" class="btn btn-ghost btn-sm" data-vid-copy="' + esc(v.id) + '">复制</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-vid-del="' + esc(v.id) + '">移除</button>'
-      : '';
     return '<article class="vid-card">' +
       '<div class="vid-card-top">' +
         '<div class="vid-badges">' +
@@ -332,34 +293,8 @@ window.VIDEO_GUIDES = [
         '<div class="vid-up-meta"><b>' + esc(v.up || "创作者推荐") + '</b><time>' + esc(v.date || "") + '</time></div>' +
         '<a class="vid-ext-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (isBili ? "去 B站观看 ↗" : "去 YouTube ↗") + '</a>' +
       '</div>' +
-      ((link || customBtns) ? '<div class="vid-foot">' +
-        (link ? '<a class="vid-ref-chip" href="' + esc(link.href) + '">' + esc(link.label) + ' →</a>' : '<span></span>') +
-        (customBtns ? '<div class="vid-foot-acts">' + customBtns + '</div>' : '') +
-      '</div>' : '') +
+      (link ? '<div class="vid-foot"><a class="vid-ref-chip" href="' + esc(link.href) + '">' + esc(link.label) + ' →</a></div>' : '') +
     '</article>';
-  }
-
-  function addFormHtml(isPage) {
-    var catOpts = VID_CATS.filter(function (c) { return c[0] !== "all"; }).map(function (c) {
-      return '<option value="' + c[0] + '">' + c[1] + '</option>';
-    }).join("");
-    return '<div class="vid-add-wrap" id="vidAddWrap" hidden>' +
-      '<div class="vid-add-head"><span>添加原站教程链接</span><button type="button" class="icon-btn" data-vid-toggle-add aria-label="关闭">&times;</button></div>' +
-      '<form class="vid-add-form' + (isPage ? " vid-add-form-page" : "") + '" id="vidAddForm" data-vid-mode="' + (isPage ? "page" : "detail") + '">' +
-        '<div class="vid-add-fields">' +
-          '<input id="vidUrlInput" type="text" required placeholder="粘贴 B站/YouTube 链接或 BV 号" autocomplete="off" />' +
-          '<input id="vidTitleInput" type="text" required maxlength="80" placeholder="视频标题" autocomplete="off" />' +
-          '<input id="vidNoteInput" type="text" maxlength="100" placeholder="一句话内容介绍（选填）" autocomplete="off" />' +
-          '<input id="vidUpInput" type="text" maxlength="32" placeholder="作者 / 频道（选填）" autocomplete="off" />' +
-          (isPage ? '<select id="vidCatInput" aria-label="视频分类">' + catOpts + '</select><input id="vidTargetInput" type="text" maxlength="40" placeholder="关联 ID（选填）" autocomplete="off" />' : '') +
-        '</div>' +
-        '<div class="vid-add-foot">' +
-          '<label class="vid-agree"><input id="vidAgreeChk" type="checkbox" required /><span>我确认仅填写合法公开的原站链接，不含盗版搬运或违法违规内容（仅本地浏览器显示）</span></label>' +
-          '<div class="vid-add-btns"><button type="button" class="btn btn-ghost btn-sm" data-vid-toggle-add>取消</button><button type="submit" class="btn btn-primary btn-sm">添加链接</button></div>' +
-        '</div>' +
-      '</form>' +
-      '<div class="vid-parse-hint" id="vidParseHint">纯本地解析 B站分享口令（识别 BV 号与【标题】）或 YouTube 链接，不调用第三方代理。</div>' +
-    '</div>';
   }
 
   function innerDetailHtml(ctx) {
@@ -369,16 +304,15 @@ window.VIDEO_GUIDES = [
     var ytSearch = "https://www.youtube.com/results?search_query=" + kw;
     var body = list.length
       ? '<div class="vid-grid">' + list.map(function (v) { return cardHtml(v, false); }).join("") + '</div>'
-      : '<div class="vid-empty">暂无相关视频链接，可搜 B站 / YouTube 或点「+ 添加链接」。</div>';
+      : '<div class="vid-empty">暂无站内收录教程，可点击右上角直达 B站 / YouTube 检索。</div>';
     return '<div class="vid-head">' +
         '<h2 style="margin:0">相关教程索引</h2>' +
         '<div class="vid-head-acts">' +
           '<a class="btn btn-ghost btn-sm" href="' + biliSearch + '" target="_blank" rel="noopener noreferrer">B站搜 ↗</a>' +
           '<a class="btn btn-ghost btn-sm" href="' + ytSearch + '" target="_blank" rel="noopener noreferrer">YouTube 搜 ↗</a>' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-vid-toggle-add>+ 添加链接</button>' +
         '</div>' +
-      '</div>' + addFormHtml(false) + body +
-      '<p class="vid-detail-legal">仅提供原站链接与简介，不嵌入播放器，著作权归原作者与原平台 · <a href="#/legal">版权与下架声明 →</a></p>';
+      '</div>' + body +
+      '<p class="vid-detail-legal">仅提供人工核验的原站链接与简介，不嵌入播放器，著作权归原作者与原平台 · <a href="#/legal">版权与下架声明 →</a></p>';
   }
 
   function panelHtml(t) {
@@ -412,7 +346,7 @@ window.VIDEO_GUIDES = [
     var filtered = pageFiltered(all || allVideos());
     var localHtml = filtered.length
       ? '<div class="vid-grid vid-page-grid">' + filtered.map(function (v) { return cardHtml(v, true); }).join("") + '</div>'
-      : (q ? '' : '<div class="vid-empty">当前筛选下暂无视频链接，可切换条件或点右上角「+ 添加链接」。</div>');
+      : (q ? '' : '<div class="vid-empty">当前筛选下暂无站内收录，可在上方搜索任意关键词自动生成原站链接。</div>');
     return localHtml + (q ? externalCardsHtml(q, filtered.length > 0) : '');
   }
 
@@ -433,9 +367,7 @@ window.VIDEO_GUIDES = [
       '<header class="sub-head"><div><h1>教程索引</h1><p>' + all.length + ' 条收录 · 搜索任意 AI 主题自动弹出原站教程链接</p></div>' +
       '<div class="sub-meta-row">' +
         '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("AI 编程 大模型 实测") + '" target="_blank" rel="noopener noreferrer">B站更多 ↗</a>' +
-        '<button type="button" class="btn btn-primary btn-sm" data-vid-toggle-add>+ 添加链接</button>' +
       '</div></header>' +
-      addFormHtml(true) +
       '<div class="sub-bar">' +
         '<div class="sub-bar-row">' +
           '<div class="vid-search-wrap">' +
@@ -474,17 +406,6 @@ window.VIDEO_GUIDES = [
       '</div></div>';
   }
 
-  function refreshActiveView() {
-    if (document.getElementById("videosContent")) { renderPage(); return; }
-    var el = document.getElementById("vidPanel");
-    if (el && lastCtx.id) el.innerHTML = innerDetailHtml(lastCtx);
-  }
-  function copyJson(txt) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { toastMsg("配置已复制，可粘入 js/videos.js"); }, function () { toastMsg("复制失败"); });
-    } else toastMsg("当前环境不支持一键复制");
-  }
-
   function updateSuggestPop(val) {
     var pop = document.getElementById("vidSuggestPop");
     if (!pop) return;
@@ -501,19 +422,6 @@ window.VIDEO_GUIDES = [
       var vc = document.getElementById("videosContent");
       if (vc) vc.innerHTML = pageContentHtml();
       return;
-    }
-    if (e.target.id === "vidUrlInput") {
-      var hint = document.getElementById("vidParseHint");
-      var meta = extractShareMeta(e.target.value);
-      if (!hint) return;
-      if (!e.target.value.trim()) {
-        hint.textContent = "纯本地解析 B站分享口令（识别 BV 号与【标题】）或 YouTube 链接，不调用第三方代理。";
-        return;
-      }
-      if (!meta) { hint.textContent = "未识别到有效的 B站 BV 号或 YouTube 视频 ID。"; return; }
-      var tInp = document.getElementById("vidTitleInput");
-      if (meta.title && tInp && !tInp.value.trim()) tInp.value = meta.title;
-      hint.textContent = "已识别：" + (meta.platform === "bilibili" ? ("B站 " + meta.bvid) : ("YouTube " + meta.ytId)) + (meta.title ? " · 已本地提取标题" : " · 请补填原视频标题与简介");
     }
   });
 
@@ -554,69 +462,11 @@ window.VIDEO_GUIDES = [
     if (vs) { pageSt.sort = vs.getAttribute("data-vid-sort"); renderPage(); return; }
     var vc = e.target.closest("[data-vid-cat]");
     if (vc) { pageSt.cat = vc.getAttribute("data-vid-cat"); renderPage(); return; }
-    var tog = e.target.closest("[data-vid-toggle-add]");
-    if (tog) {
-      var wrap = document.getElementById("vidAddWrap");
-      if (wrap) { wrap.hidden = !wrap.hidden; if (!wrap.hidden) { var inp = document.getElementById("vidUrlInput"); if (inp) inp.focus(); } }
-      return;
-    }
-    var cp = e.target.closest("[data-vid-copy]");
-    if (cp) {
-      var found = loadCustom().find(function (x) { return x.id === cp.getAttribute("data-vid-copy"); });
-      if (found) copyJson(JSON.stringify(found, null, 2));
-      return;
-    }
-    var dl = e.target.closest("[data-vid-del]");
-    if (dl) {
-      var did = dl.getAttribute("data-vid-del");
-      saveCustom(loadCustom().filter(function (x) { return x.id !== did; }));
-      refreshActiveView();
-      toastMsg("已移除本地视频链接");
-    }
-  });
-
-  document.addEventListener("submit", function (e) {
-    if (e.target.id !== "vidAddForm") return;
-    e.preventDefault();
-    var chk = document.getElementById("vidAgreeChk");
-    if (chk && !chk.checked) { toastMsg("请先勾选版权与合规确认"); return; }
-    var mode = e.target.getAttribute("data-vid-mode") || "detail";
-    var meta = extractShareMeta((document.getElementById("vidUrlInput") || {}).value || "");
-    if (!meta) { toastMsg("请输入有效的 B站 BV 号或 YouTube 链接"); return; }
-    var title = ((document.getElementById("vidTitleInput") || {}).value || "").trim() || meta.title;
-    if (!title) { toastMsg("请输入视频标题"); return; }
-    var note = ((document.getElementById("vidNoteInput") || {}).value || "").trim();
-    var up = ((document.getElementById("vidUpInput") || {}).value || "").trim();
-    var cat = "coding", targets = [];
-    if (mode === "page") {
-      cat = ((document.getElementById("vidCatInput") || {}).value) || "coding";
-      var rawTg = ((document.getElementById("vidTargetInput") || {}).value || "").trim();
-      if (rawTg) targets = rawTg.split(/[,，\s]+/).filter(Boolean);
-    } else {
-      cat = lastCtx.cat === "mcp" ? "mcp" : (lastCtx.modelId ? "model" : "coding");
-      if (lastCtx.id) targets = [lastCtx.id];
-    }
-    var now = new Date();
-    var entry = {
-      id: "custom-" + Date.now(), platform: meta.platform, cat: cat, fmt: "链接收录",
-      title: title, note: note, up: up || "创作者推荐", dur: "", play: 0,
-      date: now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0"),
-      targets: targets
-    };
-    if (meta.bvid) entry.bvid = meta.bvid;
-    if (meta.ytId) entry.ytId = meta.ytId;
-    var list = loadCustom();
-    list.unshift(entry);
-    saveCustom(list);
-    refreshActiveView();
-    toastMsg("已添加原站链接，可点「复制」固化到站点");
   });
 
   window.VIDEO_UI = {
     panelHtml: panelHtml,
     renderPage: renderPage,
-    parseVideoUrl: parseVideoUrl,
-    extractShareMeta: extractShareMeta,
     watchUrl: watchUrl,
     buildExternalLinks: buildExternalLinks,
     searchSectionHtml: searchSectionHtml,

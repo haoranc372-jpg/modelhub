@@ -30,6 +30,12 @@
     return llms.concat(medias);
   }
   function mTypeLabel(m) { return m.mediaType === "video" ? "视频" : (m.mediaType === "image" ? "生图" : "语言"); }
+  function logoImgHtml(src, alt) {
+    var ch = esc(String(alt || "?").charAt(0));
+    if (!src) return '<span class="vr-logo vr-logo-fb" aria-hidden="true">' + ch + '</span>';
+    var fb = "this.outerHTML='<span class=&quot;vr-logo vr-logo-fb&quot; aria-hidden=&quot;true&quot;>" + ch + "</span>'";
+    return '<img class="vr-logo" src="' + esc(src) + '" alt="' + esc(alt) + '" width="34" height="34" loading="lazy" onerror="' + fb + '">';
+  }
   function allRatings() { return window.AUTH_HUB ? window.AUTH_HUB.getRatings() : []; }
   function topTags(list) {
     var cnt = {};
@@ -151,7 +157,7 @@
         var scoreHtml = v.avg != null ? ('<b class="score-num">' + v.avg.toFixed(1) + '</b><small>/5 · ' + v.count + ' 票</small>' + (v.lowSample ? '<span class="cn-low-sample">样本较少，仅供参考</span>' : '')) : ('<span class="score-none">暂无评分</span>');
         var tagsHtml = v.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
         return '<div class="rank-row">' + rankBadgeHtml(idx) +
-          '<img class="vr-logo" src="' + esc(v.logo) + '" alt="' + esc(v.maker) + '" width="34" height="34">' +
+          logoImgHtml(v.logo, v.maker) +
           '<div class="vr-info"><h3>' + esc(v.maker) + '</h3><small>' + v.models.length + ' 个版本' + (v.bestModel ? (' · ' + esc(v.bestModel.name)) : '') + '</small>' + (tagsHtml ? '<div class="vr-tags">' + tagsHtml + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
           '<div class="vr-act"><button type="button" class="btn btn-ghost btn-sm" data-cn-goto-vendor="' + esc(v.vendorKey) + '">查看模型 →</button></div></div>';
@@ -175,7 +181,7 @@
         var m = item.m, s = item.s, open = st.rateTarget === m.modelId;
         var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>' + (s.lowSample ? '<span class="cn-low-sample">样本较少，仅供参考</span>' : '')) : ('<span class="score-none">暂无评分</span>');
         return '<div class="rank-row">' + rankBadgeHtml(idx) +
-          '<img class="vr-logo" src="' + esc(m.logo) + '" alt="' + esc(m.maker) + '" width="34" height="34">' +
+          logoImgHtml(m.logo, m.maker) +
           '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a> <span class="chip cn-mtype">' + mTypeLabel(m) + '</span></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
           '<div class="vr-act"><button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' btn-sm" data-cn-open-rate="' + esc(m.modelId) + '">' + (open ? "收起" : "评分") + '</button></div>' +

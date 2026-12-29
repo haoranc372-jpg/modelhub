@@ -167,6 +167,9 @@
       src = window.TOOL_LOGOS[t.id] || window.TOOL_LOGOS[m[1]];
       isData = true;
     }
+    if (!src) {
+      return '<span class="' + cls + ' fallback" style="background:' + colorOf(t.name) + '">' + esc(String(t.name || "?").charAt(0)) + '</span>';
+    }
     var fb = "this.parentNode.classList.add('fallback');this.parentNode.style.background='" + colorOf(t.name) + "';this.parentNode.textContent='" + esc(t.name.charAt(0)) + "'";
     var attrs = isData ? 'decoding="sync"' : 'loading="lazy" decoding="async"';
     return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(t.name) + '" width="36" height="36" ' + attrs + ' onerror="' + fb + '"></span>';
@@ -211,20 +214,6 @@
     }
     return out;
   }
-  function homeLiveStripHtml() {
-    var lv = getLive(), mList = (lv.latestModels || []).slice(0, 5), oList = (lv.ossProjects || []).slice(0, 5);
-    return '<div class="section-head" style="align-items:center;flex-wrap:wrap;gap:10px"><h2>实时动态<small>OpenRouter 官方模型目录与 GitHub 高星开源项目</small></h2>' +
-      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' + liveBadgeHtml() + '<a href="#/radar">查看全部 →</a></div></div>' +
-      '<div class="live-split"><div class="live-card-panel"><div class="section-head" style="margin-bottom:6px"><h2 style="font-size:15px">最新官方模型发布</h2><a href="#/radar">更多 →</a></div><div class="live-mini-list">' +
-      mList.map(function (m) {
-        var price = m.inputPerM === 0 && m.outputPerM === 0 ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
-        return '<a class="live-mini-item" href="#/radar"><div class="live-mini-left"><b>' + esc(m.name) + '</b><small>' + esc(m.vendor) + ' · ' + fmtCtx(m.context) + ' · ' + fmtDate(m.created) + '</small></div><div class="live-mini-right"><strong>' + price + '</strong><span>' + esc(m.id.split("/")[0]) + '</span></div></a>';
-      }).join("") + '</div></div><div class="live-card-panel"><div class="section-head" style="margin-bottom:6px"><h2 style="font-size:15px">高星 AI 开源项目</h2><a href="#/radar">更多 →</a></div><div class="live-mini-list">' +
-      oList.map(function (r) {
-        return '<a class="live-mini-item" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="live-mini-left"><b>' + esc(r.fullName) + '</b><small>' + esc(r.desc) + '</small></div><div class="live-mini-right"><strong style="color:var(--amber)">★ ' + fmtStars(r.stars) + '</strong><span>' + esc(r.language) + '</span></div></a>';
-      }).join("") + '</div></div></div>';
-  }
-
   function homeLiveFeedHtml() {
     var hub = window.AUTH_HUB;
     var chs = hub ? hub.getChannels() : (cfg.chatChannels || []);
@@ -306,7 +295,8 @@
       : '<div class="gh-sponsor-line">赞助与商务合作 · <a href="mailto:' + esc(cfg.ads.contact) + '">' + esc(cfg.ads.contact) + '</a> · <a href="#/ads">说明</a></div>';
     return '<section class="gh-box"><div class="gh-box-head"><span>国模之光 · 厂家概览</span><a href="#/cn-light">去评分 →</a></div>' +
       rows.map(function (v) {
-        return '<a class="gh-cn-row" href="#/cn-light"><div class="gh-cn-l"><img src="' + esc(v.logo) + '" alt="" width="20" height="20"><b>' + esc(v.maker) + '</b></div>' +
+        var vAv = v.logo ? '<img src="' + esc(v.logo) + '" alt="" width="20" height="20">' : '<span class="vr-logo-fb" style="width:20px;height:20px;border-radius:4px;font-size:10px" aria-hidden="true">' + esc(String(v.maker || "?").charAt(0)) + '</span>';
+        return '<a class="gh-cn-row" href="#/cn-light"><div class="gh-cn-l">' + vAv + '<b>' + esc(v.maker) + '</b></div>' +
           '<span class="gh-cn-r">' + (v.avg ? (v.avg + '/5 (' + v.cnt + ')') : (v.vers + ' 版本')) + '</span></a>';
       }).join("") +
       '<div class="gh-box-foot"><span>' + rs.length + ' 条真实评分</span><a href="#/cn-light">查看完整榜 →</a></div></section>' + sponsor;
@@ -489,8 +479,10 @@
             '<a class="deploy-link-btn bili" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent(t.name + " ComfyUI 本地部署") + '" target="_blank" rel="noopener noreferrer">B站搜部署教程 ↗</a>' +
             '<a class="deploy-link-btn yt" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.name + " ComfyUI workflow tutorial") + '" target="_blank" rel="noopener noreferrer">YouTube 教程 ↗</a>' +
           '</div></div></div>' : "";
+      var mPeer = mediaModels().find(function (x) { return x.mediaType === t.mediaType && x.id !== t.id; });
+      var mCmpUrl = "#/compare?ids=" + encodeURIComponent(mPeer ? (t.id + "," + mPeer.id) : t.id);
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(t.desc) + '</p>' +
-        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><a class="btn btn-ghost" href="#/chat?ch=prompts&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a></div></div></div>' +
+        '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><a class="btn btn-ghost" href="' + mCmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=prompts&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a></div></div></div>' +
         mMetrics +
         '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>架构与规模</span><b>' + esc(t.arch || "未公开") + '</b></div><div><span>开源权重 / HF</span><b>' + hfLink + '</b></div></div>' +
         mVerify +
@@ -900,7 +892,7 @@
       '<div class="legal-stack">' +
         '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」栏目仅提供公开教程的原站直达链接与内容简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不搬运任何视频文件</strong>，点击均跳转原站支持创作者。</p></section>' +
         '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如创作者、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
-        '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场、「国模之光」评分及自定义视频添加功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。每条聊天消息旁均提供「举报」入口，核实后将在 <strong>24 小时内</strong>处理。用户通过「+ 添加视频」录入的链接仅保存在其本地浏览器，不自动向其他访客公开发布。</p></section>' +
+        '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场及「国模之光」评分功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。每条聊天消息旁均提供「举报」入口，核实后将在 <strong>24 小时内</strong>处理。「教程索引」栏目全部条目均由站长人工核验收录，不开放用户匿名自助添加外链；如需推荐优质公开教程或申请下架，请联系 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>。</p></section>' +
         '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
         '<section class="panel legal-card"><h2>5. 隐私与数据保护</h2><p>本站托管于 GitHub Pages。通过 GitHub / Google OAuth 登录时，仅在您授权范围内读取公开昵称与头像，用于展示聊天与评分身份，不收集手机号、身份证号等敏感个人信息。您可随时退出登录，或发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 申请删除历史发言与评分记录。</p></section>' +
         '<section class="panel legal-card"><h2>6. 免责声明</h2><p>本站展示的模型版本号、上下文长度、API 定价与第三方基准指数均来源于公开渠道，仅供技术调研与选型参考，<strong>一切以各厂商官方最新文档及计费页面为准</strong>。</p><p>聊天广场发言、「国模之光」多维评分与评价标签均由用户自主发布，仅代表发布者个人观点与特定场景体验，<strong>不代表本站立场，也不构成企业采购或生产环境 SLA 依据</strong>。样本量较少时评分波动较大，请结合实际测试审慎决策。</p></section>' +
@@ -947,8 +939,15 @@
     }
     if (segs[0] === "compare") {
       var cm = qs.match(/(?:^|&)ids=([^&]*)/);
-      if (cm && cm[1]) { var arr = decodeURIComponent(cm[1]).split(",").filter(Boolean).slice(0, 3); if (arr.length >= 2) ui.compareIds = arr; }
-      ui.modelsView = "compare"; setNav("models"); setPageMeta("版本对比 · 模型库", "同屏对比 2–3 个具体模型版本的上下文、输出上限、OpenRouter 定价与 AA 第三方指数。"); renderModelsPage(); return;
+      if (cm && cm[1]) {
+        var arr = decodeURIComponent(cm[1]).split(",").filter(Boolean).slice(0, 3);
+        if (arr.length >= 1) {
+          var firstObj = toolById(arr[0]);
+          ui.compareType = (firstObj && firstObj.mediaType) ? firstObj.mediaType : "llm";
+          ui.compareIds = arr;
+        }
+      }
+      ui.modelsView = "compare"; setNav("models"); setPageMeta("版本对比 · 模型库", "同屏对比 2–3 个语言、生图或视频模型版本的规格、定价与特性。"); renderModelsPage(); return;
     }
     if (segs[0] === "submit") { location.hash = "#/plugins"; return; }
     if (segs[0] === "forum" || segs[0] === "topic") { location.hash = "#/chat"; return; }
@@ -1145,14 +1144,6 @@
     document.addEventListener("pointermove", function (e) {
       var card = e.target.closest && e.target.closest(".tool-card,.quick-card,.ad-banner,.ad-side");
       if (card) { var r = card.getBoundingClientRect(); card.style.setProperty("--mx", (e.clientX - r.left) + "px"); card.style.setProperty("--my", (e.clientY - r.top) + "px"); }
-      var hb = e.target.closest && e.target.closest("#heroBand"), st = document.getElementById("heroStage3d");
-      if (hb && st) {
-        var hr = hb.getBoundingClientRect(), nx = ((e.clientX - hr.left) / hr.width - 0.5) * 2, ny = ((e.clientY - hr.top) / hr.height - 0.5) * 2;
-        st.style.animation = "none"; st.style.transform = "rotateY(" + (nx * 5.5).toFixed(2) + "deg) rotateX(" + (-ny * 4.5).toFixed(2) + "deg) translateY(-4px)";
-        var f1 = hb.querySelector(".hero-float.f1"), f2 = hb.querySelector(".hero-float.f2");
-        if (f1) f1.style.transform = "translate3d(" + (-nx * 10).toFixed(1) + "px," + (-ny * 7).toFixed(1) + "px,0)";
-        if (f2) f2.style.transform = "translate3d(" + (nx * 12).toFixed(1) + "px," + (ny * 8).toFixed(1) + "px,0)";
-      }
     }, { passive: true });
   }
   window.addEventListener("mj:chat-updated", function () {

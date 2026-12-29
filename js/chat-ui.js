@@ -92,13 +92,14 @@
   function matchSub(x, sub) {
     if (!sub || sub === "all") return true;
     if (sub.indexOf("mk:") === 0) return (x.maker || "其他") === sub.slice(3);
-    if (sub === "llm-cn" || sub === "llm-global") return x.cat === sub;
+    if (sub === "llm-cn") return x.cat === "llm-cn" || (!!x.mediaType && x.region === "国产");
+    if (sub === "llm-global") return x.cat === "llm-global" || (!!x.mediaType && x.region === "海外");
     if (sub === "wf") return ["client"].indexOf(x.cat) !== -1;
-    if (sub === "mm") return ["image", "video", "audio"].indexOf(x.cat) !== -1;
+    if (sub === "mm") return !!x.mediaType || ["image", "video", "audio"].indexOf(x.cat) !== -1;
     return x.cat === sub;
   }
   function channelCardSpec(chId) {
-    var ms = allModels(), cn = ms.filter(function (m) { return m.cat === "llm-cn"; }), gl = ms.filter(function (m) { return m.cat === "llm-global"; });
+    var ms = allModels(), cn = ms.filter(function (m) { return m.cat === "llm-cn" || (!!m.mediaType && m.region === "国产"); }), gl = ms.filter(function (m) { return m.cat === "llm-global" || (!!m.mediaType && m.region === "海外"); });
     var ts = allTools(), byMaker = function (x) { return x.maker || x.id; };
     if (chId === "cn-models") return {
       items: cn, subs: makerSubs(cn, "全部国模"),
@@ -131,11 +132,11 @@
     if (chId === "prompts") {
       var pref = ["dify", "coze", "n8n", "cherry", "openrouter"];
       var wf = ts.filter(function (t) { return t.cat === "client"; }).sort(function (a, b) { var ia = pref.indexOf(a.id), ib = pref.indexOf(b.id); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib); });
-      var mm = ts.filter(function (t) { return ["image", "video", "audio"].indexOf(t.cat) !== -1; });
-      var all = wf.concat(mm, ms);
+      var mm = ms.filter(function (m) { return !!m.mediaType; });
+      var all = wf.concat(ms);
       return {
         items: all,
-        subs: [{ k: "all", n: "全部 (" + all.length + ")" }, { k: "wf", n: "工作流/客户端 (" + wf.length + ")" }, { k: "mm", n: "绘图/视频/语音 (" + mm.length + ")" }, { k: "llm-cn", n: "国产模型 (" + cn.length + ")" }, { k: "llm-global", n: "海外模型 (" + gl.length + ")" }],
+        subs: [{ k: "all", n: "全部 (" + all.length + ")" }, { k: "wf", n: "工作流/客户端 (" + wf.length + ")" }, { k: "mm", n: "生图/视频 (" + mm.length + ")" }, { k: "llm-cn", n: "国产模型 (" + cn.length + ")" }, { k: "llm-global", n: "海外模型 (" + gl.length + ")" }],
         btnLabel: "＋ 工作流/模型卡", searchPlaceholder: "搜索工作流、多模态工具或大模型...",
         railTitle: "快捷插入工作流/模型卡", railLinkHref: "#/plugins", railLinkText: "插件库 →",
         quickItems: wf.slice(0, 2).concat(mm.slice(0, 1), pickDiverse(cn, 1, byMaker), pickDiverse(gl, 2, byMaker)),
@@ -164,8 +165,8 @@
     var mc = "";
     if (m.modelCard) {
       var cActs = "";
-      if (m.modelCard.cat === "llm-cn") cActs += '<a href="#/cn-light">去打分</a>';
-      if (m.modelCard.cat === "llm-cn" || m.modelCard.cat === "llm-global") cActs += '<a href="#/compare?ids=' + esc(m.modelCard.id) + '">去对比</a>';
+      if (m.modelCard.cat === "llm-cn" || (m.modelCard.mediaType && m.modelCard.region === "国产")) cActs += '<a href="#/cn-light">去打分</a>';
+      if (m.modelCard.cat === "llm-cn" || m.modelCard.cat === "llm-global" || m.modelCard.mediaType) cActs += '<a href="#/compare?ids=' + esc(m.modelCard.id) + '">去对比</a>';
       mc = '<div class="chat-embed-row"><a class="chat-model-embed" href="#/tool/' + esc(m.modelCard.id) + '">' + (m.modelCard.logo ? '<img src="' + esc(m.modelCard.logo) + '" alt="" width="24" height="24">' : '') + '<div><b>' + esc(m.modelCard.name) + '</b><small>' + esc(m.modelCard.maker) + ' · ' + esc(m.modelCard.meta) + '</small></div><span>查看详情 →</span></a>' + (cActs ? '<div class="chat-embed-acts">' + cActs + '</div>' : "") + '</div>';
     }
     var rMap = m.reactions || {};
@@ -210,7 +211,7 @@
       if (opts.ch && chs.some(function (c) { return c.id === opts.ch; })) { st.channel = opts.ch; st.pickerOpen = false; st.pickerQuery = ""; st.pickerSub = "all"; st.forceScroll = true; }
       if (opts.card) {
         var found = allModels().concat(allTools()).find(function (x) { return x.id === opts.card; });
-        if (found) st.modelCard = { id: found.id, name: found.name, maker: found.maker, logo: found.logo, meta: itemMetaLine(found), cat: found.cat };
+        if (found) st.modelCard = { id: found.id, name: found.name, maker: found.maker, logo: found.logo, meta: itemMetaLine(found), cat: found.cat, region: found.region || "", mediaType: found.mediaType || "" };
       }
     }
     var curCh = chs.find(function (c) { return c.id === st.channel; }) || chs[0];
@@ -294,7 +295,7 @@
       var ps = e.target.closest("[data-chat-psub]"); if (ps) { st.pickerSub = ps.getAttribute("data-chat-psub"); updatePickerPop(); return; }
       var pm = e.target.closest("[data-chat-pick-model]"); if (pm) {
         var m = allModels().concat(allTools()).find(function (x) { return x.id === pm.getAttribute("data-chat-pick-model"); });
-        if (m) { st.modelCard = { id: m.id, name: m.name, maker: m.maker, logo: m.logo, meta: itemMetaLine(m), cat: m.cat }; st.pickerOpen = false; render(); var ci = document.getElementById("chatInput"); if (ci) ci.focus(); }
+        if (m) { st.modelCard = { id: m.id, name: m.name, maker: m.maker, logo: m.logo, meta: itemMetaLine(m), cat: m.cat, region: m.region || "", mediaType: m.mediaType || "" }; st.pickerOpen = false; render(); var ci = document.getElementById("chatInput"); if (ci) ci.focus(); }
         return;
       }
       var mt = e.target.closest("[data-chat-mention]"); if (mt) {
