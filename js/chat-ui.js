@@ -244,7 +244,7 @@
       '<aside class="chat-channels"><div class="side-title">聊天频道</div>' + chs.map(function (c) {
         var cnt = hub.getMessages(c.id).length;
         return '<button type="button" class="chat-ch-btn' + (c.id === curCh.id ? " active" : "") + '" data-chat-ch="' + esc(c.id) + '"><span># ' + esc(c.name) + '</span><small>' + cnt + '</small></button>';
-      }).join("") + '<a class="chat-ch-link" href="#/cn-light">国模之光评分 →</a></aside>' +
+      }).join("") + '<a class="chat-ch-link" href="#/cn-light">🏆 国模之光评分 →</a></aside>' +
       '<section class="chat-main"><div class="chat-head"><div><h1># ' + esc(curCh.name) + '</h1><p>' + esc(curCh.desc || "") + ' <span class="chat-ch-meta">· ' + esc(chStats) + '</span></p></div><div class="chat-head-r">' + modePill + '<input id="chatSearchInput" type="search" placeholder="筛选当前频道消息..." value="' + esc(st.query) + '"></div></div>' +
       '<div class="chat-stream" id="chatStream">' + streamHtml + '</div>' +
       '<div class="chat-compose-wrap">' + pickerHtml() +
