@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T15:40:55.061Z",
+  "updatedAt": "2026-12-29T16:41:21.565Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-cfe02b33ce",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T15:38:26.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-3f39d47b61",
+      "id": "n-30f8f106a5",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T15:38:03.000Z",
+      "publishedAt": "2026-12-29T16:40:38.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-c8c0e12f67",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-29T16:38:21.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-d8c59c46f5",
@@ -195,18 +195,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
     },
     {
-      "id": "n-79ce1f4265",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "cnBeta.COM",
-      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾 中芯国际开工率97%",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zQk1UckEwVzBwMm5WMEs1d3RKcGVxUTRhdW8tSlhlZWJNUDRnZi02QlBKQkpEWjBxeG1MNnNDcld4eW9Nc0NBMjBleHB0ZmVpak16T1ZmaS1VQ3NTaGd0QQ?oc=5",
-      "publishedAt": "2026-12-29T09:07:00.000Z",
-      "isRelease": false,
-      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾 中芯国际开工率97%",
-      "titleEn": "Chinese AI Enterprises Unite Around Huawei Semiconductors: DeepSeek Training with Ascend; SMIC's Utilization Rate Reaches 97%"
-    },
-    {
       "id": "n-a7dd386b20",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -253,6 +241,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克预言手机将消失，AI抢芯致手机涨价",
       "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
+    },
+    {
+      "id": "n-e97134db55",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "凤凰网科技",
+      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1RcTVva3R3SzdlZkRrOVdNNlhkTGc2VjJkN1A2dDNiNUN4RUZaZEF3X0NvbFN0eGxfOVJEaUhxRERGV2oyUGJUN0hzQXY?oc=5",
+      "publishedAt": "2026-12-29T03:58:26.000Z",
+      "isRelease": false,
+      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
+      "titleEn": "Chinese AI companies rally around Huawei's semiconductors: DeepSeek uses Ascend for training, SMIC's capacity utilization rate reaches 97%"
     },
     {
       "id": "n-534823b1ac",
