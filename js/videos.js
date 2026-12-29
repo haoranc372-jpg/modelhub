@@ -137,6 +137,7 @@ window.VIDEO_GUIDES = [
     anthropic: "Claude", google: "Gemini", "z-ai": "智谱", minimax: "MiniMax",
     tencent: "混元", "bytedance-seed": "豆包", baidu: "文心", stepfun: "阶跃"
   };
+  var VID_HOT_TOPICS = ["Cursor", "Claude Code", "DeepSeek", "Ollama 本地部署", "ComfyUI", "MCP", "n8n", "Prompt 提示词"];
   var lastCtx = {};
   var pageSt = { q: "", plat: "all", cat: "all", up: "all", sort: "featured", root: null };
 
@@ -193,6 +194,77 @@ window.VIDEO_GUIDES = [
       return "https://www.youtube.com/watch?v=" + encodeURIComponent(v.ytId);
     }
     return "https://www.bilibili.com/video/" + encodeURIComponent(v.bvid || "");
+  }
+  function buildExternalLinks(rawQuery) {
+    var q = String(rawQuery || "").trim();
+    if (!q) return [];
+    var hasZhTut = /教程|入门|教学|实战|部署|指南|怎么用/.test(q);
+    var hasEnTut = /tutorial|guide|course|setup/i.test(q);
+    var qBiliTut = hasZhTut ? q : (q + " 教程");
+    var qBiliHot = /实战|实操|项目/.test(q) ? q : (q + " 实战");
+    var qYtTut = hasEnTut ? q : (q + " AI tutorial");
+    return [
+      { plat: "B站", cls: "bili", label: "综合教程", title: "在 B站搜索「" + qBiliTut + "」", desc: "按综合相关度直达 B站教程视频", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(qBiliTut) },
+      { plat: "B站", cls: "bili", label: "最高播放", title: "B站高播放「" + qBiliHot + "」", desc: "按播放量排序，快速找高口碑 UP 主实操", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(qBiliHot) + "&order=click" },
+      { plat: "B站", cls: "bili", label: "最新发布", title: "B站最新「" + q + "」视频", desc: "按发布时间排序，查看近期新版演示", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(q) + "&order=pubdate" },
+      { plat: "YouTube", cls: "yt", label: "英文教程", title: "在 YouTube 搜「" + qYtTut + "」", desc: "查看海外官方频道与开发者实测教程", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(qYtTut) },
+      { plat: "GitHub", cls: "gh", label: "开源项目", title: "在 GitHub 搜「" + q + "」仓库", desc: "查找配套开源代码、文档与配置示例", url: "https://github.com/search?q=" + encodeURIComponent(q) + "&type=repositories" }
+    ];
+  }
+  function localHitsForQuery(rawQuery) {
+    var q = String(rawQuery || "").trim().toLowerCase();
+    if (!q) return [];
+    return allVideos().filter(function (v) {
+      return [v.title, v.note || "", v.up || "", v.bvid || "", v.ytId || "", (v.targets || []).join(" ")].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+  }
+  function suggestPopHtml(rawQuery) {
+    var q = String(rawQuery || "").trim();
+    if (!q) return "";
+    var hits = localHitsForQuery(q).slice(0, 3);
+    var links = buildExternalLinks(q);
+    var localSec = hits.length
+      ? '<div class="vid-sug-sec"><div class="vid-sug-head"><span>站内已收录</span><small>' + hits.length + ' 条</small></div>' +
+        hits.map(function (v) {
+          var isBili = v.platform !== "youtube";
+          return '<a class="vid-sug-item" href="' + esc(watchUrl(v)) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="vid-plat ' + (isBili ? "bili" : "yt") + '">' + (isBili ? "B站" : "YouTube") + '</span>' +
+            '<span class="vid-sug-main"><b>' + esc(v.title) + '</b><small>' + esc(v.up || "") + (v.dur ? ' · ' + esc(v.dur) : '') + '</small></span>' +
+            '<span class="vid-sug-arrow">↗</span></a>';
+        }).join("") + '</div>'
+      : '';
+    var extHead = hits.length ? "全网教程直达 · 自动生成" : "站内暂未收录该主题，已为你自动生成原站教程直达链接";
+    var extSec = '<div class="vid-sug-sec"><div class="vid-sug-head"><span>' + extHead + '</span></div>' +
+      links.map(function (lk) {
+        return '<a class="vid-sug-item" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="vid-plat ' + lk.cls + '">' + lk.plat + '</span>' +
+          '<span class="vid-sug-main"><b>' + esc(lk.title) + '</b><small>' + esc(lk.label + " · " + lk.desc) + '</small></span>' +
+          '<span class="vid-sug-arrow">↗</span></a>';
+      }).join("") + '</div>';
+    return localSec + extSec;
+  }
+  function externalCardsHtml(rawQuery, hasLocal) {
+    var q = String(rawQuery || "").trim();
+    if (!q) return "";
+    var links = buildExternalLinks(q);
+    var headTitle = hasLocal ? ("更多「" + esc(q) + "」全网教程直达") : ("站内暂未收录「" + esc(q) + "」，已自动生成教程链接");
+    return '<section class="vid-ext-box">' +
+      '<div class="vid-ext-head"><h3>' + headTitle + '</h3><small>点击直达原站搜索结果，零搬运 · 尊重原创作者</small></div>' +
+      '<div class="vid-ext-grid">' + links.map(function (lk) {
+        return '<a class="vid-ext-card" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="vid-card-top"><div class="vid-badges"><span class="vid-plat ' + lk.cls + '">' + lk.plat + '</span><span class="vid-cat-chip">' + esc(lk.label) + '</span></div><span class="vid-sug-arrow">↗</span></div>' +
+          '<b>' + esc(lk.title) + '</b><small>' + esc(lk.desc) + '</small></a>';
+      }).join("") + '</div></section>';
+  }
+  function searchSectionHtml(rawQuery) {
+    var q = String(rawQuery || "").trim();
+    if (!q) return "";
+    var hits = localHitsForQuery(q).slice(0, 6);
+    var localBlock = hits.length
+      ? '<div class="vid-grid vid-page-grid" style="margin-bottom:12px">' + hits.map(function (v) { return cardHtml(v, true); }).join("") + '</div>'
+      : '';
+    return '<section class="vid-search-sec"><div class="section-head"><h2>AI 教程与 UP 主视频<small>' + (hits.length ? (hits.length + ' 条站内 + 全网直达') : '自动匹配全网原站链接') + '</small></h2><a href="#/videos">进入 UP主视频 →</a></div>' +
+      localBlock + externalCardsHtml(q, hits.length > 0) + '</section>';
   }
   function resolveToolLink(targets) {
     if (!targets || !targets.length) return null;
@@ -331,9 +403,12 @@ window.VIDEO_GUIDES = [
   }
 
   function pageContentHtml(all) {
+    var q = pageSt.q.trim();
     var filtered = pageFiltered(all || allVideos());
-    if (!filtered.length) return '<div class="vid-empty">当前筛选下暂无视频链接，可切换条件或点右上角「+ 添加链接」。</div>';
-    return '<div class="vid-grid vid-page-grid">' + filtered.map(function (v) { return cardHtml(v, true); }).join("") + '</div>';
+    var localHtml = filtered.length
+      ? '<div class="vid-grid vid-page-grid">' + filtered.map(function (v) { return cardHtml(v, true); }).join("") + '</div>'
+      : (q ? '' : '<div class="vid-empty">当前筛选下暂无视频链接，可切换条件或点右上角「+ 添加链接」。</div>');
+    return localHtml + (q ? externalCardsHtml(q, filtered.length > 0) : '');
   }
 
   function renderPage(container) {
@@ -346,8 +421,11 @@ window.VIDEO_GUIDES = [
       var cnt = all.filter(function (v) { return matchesCat(v, c[0]); }).length;
       return '<button type="button" class="tab' + (pageSt.cat === c[0] ? " active" : "") + '" data-vid-cat="' + c[0] + '">' + c[1] + ' (' + cnt + ')</button>';
     }).join("");
+    var hotChips = VID_HOT_TOPICS.map(function (kw) {
+      return '<button type="button" class="vid-hot-chip" data-vid-hot="' + esc(kw) + '">' + esc(kw) + '</button>';
+    }).join("");
     pageSt.root.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>UP主视频</h1><p>' + all.length + ' 条原站教程链接与内容介绍 · ' + ups.length + ' 位创作者</p></div>' +
+      '<header class="sub-head"><div><h1>UP主视频</h1><p>' + all.length + ' 条收录 · 搜索任意 AI 主题自动弹出原站教程链接</p></div>' +
       '<div class="sub-meta-row">' +
         '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("AI 编程 大模型 实测") + '" target="_blank" rel="noopener noreferrer">B站更多 ↗</a>' +
         '<button type="button" class="btn btn-primary btn-sm" data-vid-toggle-add>+ 添加链接</button>' +
@@ -355,8 +433,11 @@ window.VIDEO_GUIDES = [
       addFormHtml(true) +
       '<div class="sub-bar">' +
         '<div class="sub-bar-row">' +
-          '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-          '<input id="videosSearch" type="search" aria-label="搜索视频标题、简介或 UP 主" value="' + esc(pageSt.q) + '" placeholder="搜索标题、内容简介或 UP 主..." autocomplete="off"></div>' +
+          '<div class="vid-search-wrap">' +
+            '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+            '<input id="videosSearch" type="search" aria-label="搜索任意 AI 教程（站内没有也会自动弹出原站链接）" value="' + esc(pageSt.q) + '" placeholder="搜任意 AI 教程（如 ComfyUI、Sora、MCP）自动弹链接..." autocomplete="off"></div>' +
+            '<div class="vid-suggest-pop" id="vidSuggestPop" hidden></div>' +
+          '</div>' +
           '<div class="vid-ctrl-group">' +
             '<div class="lb-tabs">' + [["featured", "精选"], ["play", "播放最高"], ["date", "最新"]].map(function (s) {
               return '<button type="button" class="lb-tab' + (pageSt.sort === s[0] ? " active" : "") + '" data-vid-sort="' + s[0] + '">' + s[1] + '</button>';
@@ -366,6 +447,7 @@ window.VIDEO_GUIDES = [
             }).join("") + '</div>' +
           '</div>' +
         '</div>' +
+        '<div class="vid-hot-row"><span>热门搜教程：</span>' + hotChips + '</div>' +
         '<div class="sub-bar-row">' +
           '<div class="tabs" style="margin:0">' + catTabs + '</div>' +
           '<select id="vidUpSel" class="sub-select" aria-label="筛选 UP 主"><option value="all">全部 UP 主</option>' +
@@ -398,9 +480,19 @@ window.VIDEO_GUIDES = [
     } else toastMsg("当前环境不支持一键复制");
   }
 
+  function updateSuggestPop(val) {
+    var pop = document.getElementById("vidSuggestPop");
+    if (!pop) return;
+    var q = String(val || "").trim();
+    if (!q) { pop.innerHTML = ""; pop.hidden = true; return; }
+    pop.innerHTML = suggestPopHtml(q);
+    pop.hidden = false;
+  }
+
   document.addEventListener("input", function (e) {
     if (e.target.id === "videosSearch") {
       pageSt.q = e.target.value;
+      updateSuggestPop(e.target.value);
       var vc = document.getElementById("videosContent");
       if (vc) vc.innerHTML = pageContentHtml();
       return;
@@ -424,7 +516,33 @@ window.VIDEO_GUIDES = [
     if (e.target.id === "vidUpSel") { pageSt.up = e.target.value; renderPage(); }
   });
 
+  document.addEventListener("focusin", function (e) {
+    if (e.target.id === "videosSearch" && e.target.value.trim()) updateSuggestPop(e.target.value);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var pop = document.getElementById("vidSuggestPop");
+      if (pop) pop.hidden = true;
+    }
+  });
+
   document.addEventListener("click", function (e) {
+    var pop = document.getElementById("vidSuggestPop");
+    if (pop && !pop.hidden && !e.target.closest(".vid-search-wrap") && !e.target.closest("[data-vid-hot]")) {
+      pop.hidden = true;
+    }
+    var hot = e.target.closest("[data-vid-hot]");
+    if (hot) {
+      var kw = hot.getAttribute("data-vid-hot") || "";
+      pageSt.q = kw;
+      var sInp = document.getElementById("videosSearch");
+      if (sInp) { sInp.value = kw; sInp.focus(); }
+      var vcH = document.getElementById("videosContent");
+      if (vcH) vcH.innerHTML = pageContentHtml();
+      updateSuggestPop(kw);
+      return;
+    }
     var vp = e.target.closest("[data-vid-plat]");
     if (vp) { pageSt.plat = vp.getAttribute("data-vid-plat"); renderPage(); return; }
     var vs = e.target.closest("[data-vid-sort]");
@@ -495,6 +613,8 @@ window.VIDEO_GUIDES = [
     parseVideoUrl: parseVideoUrl,
     extractShareMeta: extractShareMeta,
     watchUrl: watchUrl,
+    buildExternalLinks: buildExternalLinks,
+    searchSectionHtml: searchSectionHtml,
     matchVideos: matchVideos,
     VID_CATS: VID_CATS
   };

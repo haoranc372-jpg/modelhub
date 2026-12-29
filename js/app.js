@@ -341,8 +341,9 @@
     var kw = (q || "").trim().toLowerCase(), list = allTools();
     var hitTools = kw ? list.filter(function (t) { return [t.name, t.modelId || "", t.maker, t.desc, t.region, catById(t.cat).name].concat(t.features || []).join(" ").toLowerCase().indexOf(kw) !== -1; }) : list;
     var cards = hitTools.map(function (t) { return t.modelId ? chromaModelCard(t) : chromaToolCard(t); }).join("");
-    app.innerHTML = '<div class="wrap sub-page"><header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 搜索</div><h1>搜索：' + esc(q || "全部") + '</h1><p>共 ' + hitTools.length + ' 条结果</p></div></header>' +
-      (hitTools.length ? '<div class="model-grid">' + cards + '</div>' : '<div class="empty-line"><span>暂无匹配结果。</span></div>') + '</div>';
+    var vidSec = (q && window.VIDEO_UI && window.VIDEO_UI.searchSectionHtml) ? window.VIDEO_UI.searchSectionHtml(q) : "";
+    app.innerHTML = '<div class="wrap sub-page"><header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 搜索</div><h1>搜索：' + esc(q || "全部") + '</h1><p>共 ' + hitTools.length + ' 条站内结果</p></div></header>' +
+      (hitTools.length ? '<div class="model-grid">' + cards + '</div>' : '<div class="empty-line"><span>站内暂无匹配模型或插件，已为你匹配下方教程链接。</span></div>') + vidSec + '</div>';
   }
 
   function modelDossierHtml(t) {
