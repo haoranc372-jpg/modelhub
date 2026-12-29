@@ -402,7 +402,9 @@
       '<a class="bento-kpi" href="#/chat"><span>实时聊天频道 <i>→</i></span><b data-countup="' + chatChCount + '">' + chatChCount + '</b><small>全量对应模型/插件卡片</small></a>' +
     '</div>';
     app.innerHTML =
-      '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><div class="wrap"><section class="hero-split">' +
+      '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><div class="wrap">' +
+        '<div class="hero-sky-bar"><div class="sky-legend"><span><i class="star-dot cn"></i>暖金星轨 · 国产加速追赶</span><span><i class="star-dot gl"></i>银蓝星轨 · 海外前沿梯队</span></div><span class="sky-note">OpenRouter 目录同步 · 实时追踪全球模型代际演进</span></div>' +
+        '<section class="hero-split">' +
         '<div class="hero-copy"><span class="hero-eyebrow"><span class="rb-shiny">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span></span>' +
           '<h1><span class="rb-blur-word" style="--d:0ms">聊聊真正好用的</span><br><em class="rb-blur-word rb-grad-text" style="--d:140ms">AI 模型与版本</em></h1>' +
           '<p>围绕 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek V4.1、Qwen4、Kimi K3.2 等具体版本展开讨论、参数对比与插件分享。</p>' +

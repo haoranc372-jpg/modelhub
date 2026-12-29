@@ -8,11 +8,35 @@
   function stopCanvas() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
   function mountHeroCanvas() {
     var next = document.getElementById("rbHeroCanvas");
-    if (!next || REDUCED) { stopCanvas(); canvasEl = null; return; }
+    if (!next) { stopCanvas(); canvasEl = null; return; }
     if (canvasEl === next && rafId) return;
     stopCanvas(); canvasEl = next;
     var ctx = next.getContext("2d"); if (!ctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0, t = 0;
+    function rand(seed) { var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    var stars = Array.from({ length: 68 }, function (_, i) {
+      var upper = i < 48;
+      return {
+        x: rand(i * 3.1),
+        y: upper ? (0.02 + rand(i * 7.3) * 0.44) : (0.44 + rand(i * 5.7) * 0.52),
+        r: i < 6 ? (1.45 + rand(i * 2.3) * 0.55) : (0.5 + rand(i * 9.1) * 1.05),
+        ph: rand(i * 11.4) * Math.PI * 2,
+        sp: 0.7 + rand(i * 4.9) * 1.6,
+        warm: i % 5 === 0,
+        anchor: i < 6
+      };
+    });
+    var glStreams = [
+      { y0: 0.14, y1: 0.18, x0: 0.04, x1: 0.96, spd: 0.00145, off: 0.0, tail: 0.17, color: [186, 230, 253] },
+      { y0: 0.21, y1: 0.25, x0: 0.02, x1: 0.98, spd: 0.00118, off: 0.52, tail: 0.14, color: [224, 242, 254] }
+    ];
+    var cnStreams = [
+      { x0: 0.02, y0: 0.44, cx: 0.42, cy: 0.26, x1: 0.88, y1: 0.17, spd: 0.00182, off: 0.14, tail: 0.2, color: [253, 230, 138] },
+      { x0: 0.08, y0: 0.5, cx: 0.48, cy: 0.3, x1: 0.93, y1: 0.21, spd: 0.00166, off: 0.48, tail: 0.18, color: [251, 191, 36] },
+      { x0: 0.0, y0: 0.38, cx: 0.36, cy: 0.21, x1: 0.79, y1: 0.155, spd: 0.00195, off: 0.78, tail: 0.16, color: [254, 243, 199] }
+    ];
+    function bez(p0, p1, p2, u) { var m = 1 - u; return m * m * p0 + 2 * m * u * p1 + u * u * p2; }
+    function easePursuit(u) { return u < 0.75 ? Math.pow(u / 0.75, 1.45) * 0.78 : (0.78 + (u - 0.75) / 0.25 * 0.22); }
     function resize() {
       if (!canvasEl || !canvasEl.parentNode) return;
       var rect = canvasEl.parentNode.getBoundingClientRect();
@@ -21,7 +45,98 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    if (!window._rbResizeBound) { window._rbResizeBound = true; window.addEventListener("resize", resize, { passive: true }); }
+    if (!window._rbResizeBound) { window._rbResizeBound = true; window.addEventListener("resize", function () { resize(); if (REDUCED) renderFrame(0.62); }, { passive: true }); }
+    function drawTrail(ptAt, u, tailLen, rgb, alphaMul) {
+      var segs = 26;
+      for (var s = 0; s < segs; s++) {
+        var uA = Math.max(0, u - tailLen * (1 - s / segs));
+        var uB = Math.max(0, u - tailLen * (1 - (s + 1) / segs));
+        if (uB <= uA) continue;
+        var a = ptAt(uA), b = ptAt(uB), f = (s + 1) / segs;
+        ctx.strokeStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (f * f * 0.78 * alphaMul).toFixed(3) + ")";
+        ctx.lineWidth = 0.6 + f * 1.55;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      var head = ptAt(u);
+      var glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 16);
+      glow.addColorStop(0, "rgba(255,255,255," + (0.92 * alphaMul).toFixed(3) + ")");
+      glow.addColorStop(0.28, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (0.62 * alphaMul).toFixed(3) + ")");
+      glow.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(head.x, head.y, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255," + (0.95 * alphaMul).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(head.x, head.y, 1.85, 0, Math.PI * 2); ctx.fill();
+      return head;
+    }
+    function renderFrame(phase) {
+      ctx.clearRect(0, 0, w, h);
+      // Soft atmospheric horizon glow
+      var haze = ctx.createRadialGradient(w * 0.56, h * 0.16, 10, w * 0.56, h * 0.16, Math.max(w * 0.5, 420));
+      haze.addColorStop(0, "rgba(186,230,253,0.065)");
+      haze.addColorStop(0.42, "rgba(251,191,36,0.025)");
+      haze.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = haze; ctx.fillRect(0, 0, w, h);
+      // Subtle constellation hairlines in upper sky
+      ctx.strokeStyle = "rgba(226,232,240,0.055)"; ctx.lineWidth = 0.65;
+      for (var i = 0; i < 20; i++) {
+        for (var j = i + 1; j < 22; j++) {
+          var dx = (stars[i].x - stars[j].x) * w, dy = (stars[i].y - stars[j].y) * h;
+          if (dx * dx + dy * dy < 15000) {
+            ctx.beginPath(); ctx.moveTo(stars[i].x * w, stars[i].y * h); ctx.lineTo(stars[j].x * w, stars[j].y * h); ctx.stroke();
+          }
+        }
+      }
+      // Twinkling stars & delicate optical cross-flares
+      stars.forEach(function (st) {
+        var tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(phase * st.sp * 6.2 + st.ph));
+        var sx = st.x * w, sy = st.y * h;
+        var col = st.warm ? "253,230,138" : "226,232,240";
+        ctx.fillStyle = "rgba(" + col + "," + (tw * (st.anchor ? 0.92 : 0.62)).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(sx, sy, st.r, 0, Math.PI * 2); ctx.fill();
+        if (st.anchor) {
+          var arm = 5 + tw * 5;
+          ctx.strokeStyle = "rgba(" + col + "," + (tw * 0.34).toFixed(3) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(sx - arm, sy); ctx.lineTo(sx + arm, sy); ctx.moveTo(sx, sy - arm); ctx.lineTo(sx, sy + arm); ctx.stroke();
+        }
+      });
+      // Faint guide arcs for overseas frontier & Chinese pursuit trajectories
+      ctx.setLineDash([2, 9]); ctx.lineWidth = 0.75;
+      glStreams.forEach(function (tr) {
+        ctx.strokeStyle = "rgba(186,230,253,0.11)";
+        ctx.beginPath(); ctx.moveTo(tr.x0 * w, tr.y0 * h); ctx.quadraticCurveTo(0.5 * w, (tr.y0 - 0.05) * h, tr.x1 * w, tr.y1 * h); ctx.stroke();
+      });
+      cnStreams.forEach(function (tr) {
+        ctx.strokeStyle = "rgba(253,230,138,0.11)";
+        ctx.beginPath(); ctx.moveTo(tr.x0 * w, tr.y0 * h); ctx.quadraticCurveTo(tr.cx * w, tr.cy * h, tr.x1 * w, tr.y1 * h); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      // Animated comets: cool silver frontier stream
+      glStreams.forEach(function (tr) {
+        var u = (phase * (tr.spd / 0.00145) + tr.off) % 1;
+        var fade = u < 0.08 ? u / 0.08 : (u > 0.9 ? (1 - u) / 0.1 : 1);
+        drawTrail(function (uu) {
+          return { x: bez(tr.x0, 0.5, tr.x1, uu) * w, y: bez(tr.y0, tr.y0 - 0.05, tr.y1, uu) * h };
+        }, u, tr.tail, tr.color, fade * 0.88);
+      });
+      // Animated comets: accelerating warm dawn-gold catch-up stream + convergence bloom
+      cnStreams.forEach(function (tr) {
+        var raw = (phase * (tr.spd / 0.00145) + tr.off) % 1;
+        var u = easePursuit(raw);
+        var fade = raw < 0.08 ? raw / 0.08 : (raw > 0.88 ? (1 - raw) / 0.12 : 1);
+        var head = drawTrail(function (uu) {
+          return { x: bez(tr.x0, tr.cx, tr.x1, uu) * w, y: bez(tr.y0, tr.cy, tr.y1, uu) * h };
+        }, u, tr.tail, tr.color, fade);
+        if (u > 0.72) {
+          var burst = Math.sin(Math.min(1, (u - 0.72) / 0.28) * Math.PI);
+          var bg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 34);
+          bg.addColorStop(0, "rgba(255,251,235," + (0.28 * burst).toFixed(3) + ")");
+          bg.addColorStop(0.5, "rgba(251,191,36," + (0.14 * burst).toFixed(3) + ")");
+          bg.addColorStop(1, "rgba(186,230,253,0)");
+          ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(head.x, head.y, 34, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+    }
+    if (REDUCED) { renderFrame(0.62); return; }
     if ("IntersectionObserver" in window) {
       if (heroIO) heroIO.disconnect();
       heroIO = new IntersectionObserver(function (es) { canvasVis = es[0].isIntersecting; if (canvasVis && !rafId && !document.hidden) draw(); });
@@ -29,13 +144,8 @@
     }
     function draw() {
       if (!canvasEl || !canvasEl.isConnected || !canvasVis || document.hidden) { rafId = 0; return; }
-      t += 0.0045; ctx.clearRect(0, 0, w, h);
-      var cx = w * 0.72 + Math.sin(t * 0.9) * 18, cy = h * 0.44 + Math.cos(t * 0.7) * 12;
-      var g = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.46);
-      g.addColorStop(0, "rgba(219,234,254,0.065)");
-      g.addColorStop(0.45, "rgba(148,163,184,0.025)");
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      t += 0.0024;
+      renderFrame(t);
       rafId = requestAnimationFrame(draw);
     }
     draw();
