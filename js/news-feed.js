@@ -1,18 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T21:32:40.521Z",
+  "updatedAt": "2026-12-29T22:28:11.197Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-b830604731",
+      "id": "n-55a3a54cdb",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网科技",
+      "title": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1UczdaZHZqY1Y1SGFGMW1zRzJEcjJGell2cmhXT25ibmVvR19DMlhZVThXZWl2UDZWZFVxWnBGWFo0enEyWTB5V0dIU3A?oc=5",
+      "publishedAt": "2026-12-29T22:15:09.000Z",
+      "isRelease": false,
+      "titleZh": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
+      "titleEn": "The U.S. Congress will hold a hearing on the regulation of AI, and five technology CEOs including Musk, Altman, and Zuckerberg will testify collectively."
+    },
+    {
+      "id": "n-9e030bc09d",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T21:10:46.000Z",
+      "publishedAt": "2026-12-29T22:09:25.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-4e611ebe60",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-29T21:43:52.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-cc1ff27940",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "RFI",
+      "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
+      "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNS2VNdFlXc01LY1p1cW5RTmowR2hpTmcyTVNjazBsZk00SEJ2c0FiMlRVUlo1TEZiZnlTYktFMGl3Ukx0RXNfa1JrWWJraUxJbzAySm1iSEhQdmpEdVM0MkVjdzBOR3NHQ0NobV9UQTgtSXo3QkFsTWdNOE9fcEZEZzdTRnFUNVhSOWlQNy1SRWdDTTZqUERRSjMzaXpEcXBTaV8xZU1CZmRKTXJMam5WQmNpOE1FeXE3dlFLN0h2OHEyNDFhYnZ0R25BY1VQMlZkbzJQUUduaWV6Y0FRUk5YVVJKRVNYYjk4T3c4WW13TlhsWEdxSW80YnVBSWsyTzlwZWNHVG5kcW9ONngxU2pXbEZYdHZxMTZ1dkNtSXRwRUV2Vkt6VV9xaEN5V3JBUTRUR3NXRVpWZldWNjRPUFpWLWFMdGRQSGs2MXVtYjFEcWlqTzJtUEFkSjluUmduTkdsRXVuMFdZLTlYdHoxU0tkeWZ5N3NzeGtvdFJRUWlzXzBDa09TN2pmaE5JR2YzLU1TSWw5QjdyX0ZMMGhVWGtrSGpoelRFTTR2V0hLTzFtc2FsalFIWWdnanFRR0dtWWJHM0kwMElSbkRid1R3MDF4Y0FKbnh3WEk?oc=5",
+      "publishedAt": "2026-12-29T21:36:29.000Z",
+      "isRelease": false,
+      "titleZh": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
+      "titleEn": "The U.S. Democratic Party plans to strengthen the supervision of AI. Musk and other five major technology giants will attend a congressional hearing"
     },
     {
       "id": "n-b94c0cc9e5",
@@ -39,18 +75,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
-      "id": "n-a773e43291",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-29T18:04:03.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
       "id": "n-ff735572f8",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -61,6 +85,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
+    },
+    {
+      "id": "n-0d9f209bff",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "2500亿美元AI芯片采购传闻，马斯克只否认了价格",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaExQbEVsNWQ5VlhDZFBzTDZjODRwc3dwazVYSFlrNzBvMktRMlR3SHlKeUxBcFpsRUplVjhDaTJabDg3ZnpBUUVneEM4TlJKY2NNVEJhV1h5ckpXSlhqdmc2czJMQXJ5RUFybjhodlNLRjRHUDEzUVNkamlic3pyVno2WEJ1TmdV?oc=5",
+      "publishedAt": "2026-12-29T15:50:45.000Z",
+      "isRelease": false,
+      "titleZh": "2500亿美元AI芯片采购传闻，马斯克只否认了价格",
+      "titleEn": "Rumors of US$250 billion AI chip procurement, Musk only denied the price"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -121,6 +157,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "最新周榜：腾讯新模型冲进第三，智谱调用量下降29%",
       "titleEn": "Latest weekly list: Tencent’s new model rushes into third place, and the number of smart spectrum calls drops by 29%"
+    },
+    {
+      "id": "n-6188771b3c",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "东方财富",
+      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
+      "publishedAt": "2026-12-29T13:36:57.000Z",
+      "isRelease": false,
+      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
     },
     {
       "id": "n-6c39107df5",
@@ -231,18 +279,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
     },
     {
-      "id": "n-6188771b3c",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "东方财富",
-      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
-      "publishedAt": "2026-12-29T02:52:48.000Z",
-      "isRelease": false,
-      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
-    },
-    {
       "id": "n-534823b1ac",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -279,30 +315,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "From a picture to a production line, the image generation method AI accelerates the integration into the film and television industry"
     },
     {
-      "id": "n-49918772e3",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "Jiemian.com",
-      "title": "AI早报 | 马斯克：Grok 1.8T在芯片设计方面已达到或超越所有公开前沿模型；谷歌将更新生成式AI禁止使用政策",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1LTlhnUmlEUlpsOGdfUm84ekZKTHpmN05fRjkyUjB2WXFIYzcxWWptMjV4eTVmZHFpem8wZFJ5T2hOaUcyVzJJSDlLekFCc2tiVzdJbE1xblA?oc=5",
-      "publishedAt": "2026-12-29T00:26:40.000Z",
-      "isRelease": true,
-      "titleZh": "AI早报 | 马斯克：Grok 1.8T在芯片设计方面已达到或超越所有公开前沿模型；谷歌将更新生成式AI禁止使用政策",
-      "titleEn": "AI Morning Post | Musk: Grok 1.8T has reached or surpassed all public cutting-edge models in chip design; Google will update the generative AI prohibition policy"
-    },
-    {
-      "id": "n-c7d0a76c55",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "驱动之家",
-      "title": "DeepSeek大神：明年AI将强到无法想象 顶尖程序员也在教AI替代自己",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBWNjZTOU1WdGpqSHpydEVuZlhuc21OMmFUTnE1Rjh0aVQ5SkJXYjd6VllGdEh4bExOa3Y4TjNBNks4aE9BWFB3YVhiTGV3WmlrT1R0dzFfZkg?oc=5",
-      "publishedAt": "2026-12-28T23:45:00.000Z",
-      "isRelease": false,
-      "titleZh": "DeepSeek大神：明年AI将强到无法想象 顶尖程序员也在教AI替代自己",
-      "titleEn": "DeepSeek master: Next year AI will be unimaginably powerful. Top programmers are also teaching AI to replace themselves."
-    },
-    {
       "id": "n-e553404c44",
       "kind": "official",
       "vendor": "Google AI",
@@ -325,18 +337,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
       "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
-    },
-    {
-      "id": "n-9b3040b33e",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "东方财富",
-      "title": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE16N21YbjlNU0hTdnlBdWxfLUl0NkZ2b2x6MFdGVWNyblZ0czRCLWxvT1d0QWtUVGtYMktwTXpKSmxHZWJ5czlFOHFaNzh3dndwaDVHSTNVZm9YbWJPeTVKNmxiYUpmUQ?oc=5",
-      "publishedAt": "2026-12-28T10:46:05.000Z",
-      "isRelease": false,
-      "titleZh": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
-      "titleEn": "DeepSeek Researcher: No \"long sleep\" this year. A lot of Huawei cards have arrived."
     },
     {
       "id": "n-6759ee2e79",
