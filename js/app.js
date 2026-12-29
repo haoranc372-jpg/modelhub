@@ -278,17 +278,17 @@
     var banners = realBanners.length ? '<div class="ad-banners">' + realBanners.map(adBanner).join("") + '</div>' : "";
     // 3-tier inclined 3D solar-system orbits around the Sun core (all ry > sun radius 62.4 in 520 viewBox)
     var tiers = [
-      { rx: 128, ry: 66, tilt: -18, backOp: 0.24, frontOp: 0.50 },
-      { rx: 178, ry: 90, tilt: -8, backOp: 0.20, frontOp: 0.44 },
-      { rx: 226, ry: 114, tilt: 4, backOp: 0.16, frontOp: 0.38 }
+      { rx: 128, ry: 66, tilt: -18, backOp: 0.28, frontOp: 0.56 },
+      { rx: 178, ry: 90, tilt: -8, backOp: 0.23, frontOp: 0.50 },
+      { rx: 226, ry: 114, tilt: 4, backOp: 0.19, frontOp: 0.44 }
     ];
     var backPaths = "", frontPaths = "";
     tiers.forEach(function (tr) {
       var tf = ' transform="rotate(' + tr.tilt + ' 260 260)"';
       var bD = "M " + (260 - tr.rx) + " 260 A " + tr.rx + " " + tr.ry + " 0 0 1 " + (260 + tr.rx) + " 260";
       var fD = "M " + (260 - tr.rx) + " 260 A " + tr.rx + " " + tr.ry + " 0 0 0 " + (260 + tr.rx) + " 260";
-      backPaths += '<path d="' + bD + '"' + tf + ' stroke="rgba(226,232,240,' + tr.backOp + ')" stroke-width="0.9" stroke-dasharray="2 5"/>';
-      frontPaths += '<path d="' + fD + '"' + tf + ' stroke="url(#orreryFrontGrad)" stroke-width="1.15" opacity="' + (tr.frontOp * 1.9).toFixed(2) + '"/>';
+      backPaths += '<path d="' + bD + '"' + tf + ' stroke="rgba(226,232,240,' + tr.backOp + ')" stroke-width="1" stroke-dasharray="2 5"/>';
+      frontPaths += '<path d="' + fD + '"' + tf + ' stroke="url(#orreryFrontGrad)" stroke-width="1.3" opacity="' + (tr.frontOp * 1.9).toFixed(2) + '"/>';
     });
     var defs = '<defs><linearGradient id="orreryFrontGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.72"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.52"/></linearGradient></defs>';
     var backSvg = '<svg class="orrery-svg orrery-rings-back" viewBox="0 0 520 520" fill="none" aria-hidden="true">' + backPaths + '</svg>';
@@ -322,12 +322,15 @@
           '<span class="planet-tag">' + esc(v.label) + '</span></a>';
       }).join("") + '</div>';
     var lvNow = getLive();
+    var cnCount = officialModels().filter(function (m) { return m.region === "国产"; }).length;
+    var glCount = officialModels().filter(function (m) { return m.region === "海外"; }).length;
     app.innerHTML =
       '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><canvas id="rbHeroFgCanvas" class="rb-hero-fg-canvas" aria-hidden="true"></canvas><div class="wrap">' +
         '<section class="hero-split">' +
         '<div class="wb-hero-left">' +
           '<div class="wb-head"><div class="wb-repo-id">模界<span class="wb-slash">/</span>模型讨论与索引<span class="wb-tag">实时同步</span></div>' +
             '<div class="wb-sync-meta"><span>快照 ' + fmtDateTime(lvNow.updatedAt) + '</span><button type="button" class="wb-sync-btn" data-sync-live>刷新</button></div></div>' +
+          '<p class="wb-sub">收录 ' + offCount + ' 个在售模型（国产 ' + cnCount + ' / 海外 ' + glCount + '），同步 OpenRouter 目录 · 支持带模型卡实时聊天与同屏参数对比</p>' +
           homeLiveFeedHtml() + '</div>' +
         '<div class="hero-visual">' + orbitStageHtml + '<div class="orrery-legend"><span><i class="ol-dot cn"></i>国产模型</span><span><i class="ol-dot gl"></i>海外模型</span><span>悬停轨道暂停预览</span></div></div></section></div></div>' +
       '<div class="wrap">' +
