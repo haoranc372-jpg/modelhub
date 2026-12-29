@@ -253,12 +253,16 @@
         var ct = Math.cos(n.tilt), st = Math.sin(n.tilt);
         var dx = x0 * ct - y0 * st, dy = x0 * st + y0 * ct;
         var depth = sa;
-        var sc = 0.72 + (depth + 1) * 0.25;
-        var op = 0.52 + (depth + 1) * 0.24;
+        var sc = 0.78 + (depth + 1) * 0.17;
+        var op = 0.56 + (depth + 1) * 0.22;
+        var z3d = n.rx * sa;
+        var zIdx = sa < 0
+          ? Math.max(3, Math.min(9, Math.round(4 + (0.5 + z3d) * 8)))
+          : Math.max(14, Math.min(24, Math.round(14 + z3d * 20)));
         n.x = cx + dx; n.y = cy + dy; n.depth = depth;
-        n.el.style.transform = "translate(-50%,-50%) translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+        n.el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
         n.el.style.opacity = op.toFixed(3);
-        n.el.style.zIndex = depth >= 0 ? "16" : "6";
+        n.el.style.zIndex = String(zIdx);
         n.el.classList.toggle("is-front", depth > 0.25);
       }
     }
