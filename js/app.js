@@ -5,7 +5,8 @@
     homeChatCh: "general", homeModelTab: "llm", homeModelRegion: "all", homeModelFilter: "",
     modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsLatestOnly: false, modelsView: "llm", modelsDisplay: "table", modelsLimit: 18,
     pluginsQuery: "", pluginCuratedTab: "all", pluginMode: "practical", ossFilter: "all", ossSort: "practical",
-    mcpTab: "cursor", compareIds: [], compareType: "llm"
+    mcpTab: "cursor", compareIds: [], compareType: "llm",
+    newsKind: "all", newsReleaseOnly: false, newsQuery: ""
   };
   var PLUGIN_CATS = ["coding", "mcp", "browser", "client"];
 
@@ -281,6 +282,53 @@
       '<div class="model-ledger' + (curTab === "image" || curTab === "video" ? " is-media" : "") + '" id="homeModelTableBody">' + homeModelRowsHtml() + '</div>' +
       '<div class="gh-box-foot"><span>三大分类 · 语言 ' + llmCnt + ' / 生图 ' + imgCnt + ' / 视频 ' + vidCnt + '</span><a href="#/models?view=' + curTab + '">查看全部 →</a></div></section>';
   }
+  function newsFeed() { return window.MODELHUB_NEWS || { updatedAt: "", sourcesCount: 0, items: [] }; }
+  function newsKindLabel(k) { return k === "official" ? "官方" : (k === "oss" ? "开源" : "掌舵人"); }
+  function homeNewsRailHtml() {
+    var nf = newsFeed(), list = (nf.items || []).slice(0, 6);
+    var rows = list.length ? list.map(function (it) {
+      var ts = it.publishedAt ? ago(new Date(it.publishedAt).getTime()) : "";
+      var rel = it.isRelease ? '<span class="news-badge rel">新版本</span>' : "";
+      return '<a class="gh-news-row" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="gh-news-top"><span class="news-badge ' + esc(it.kind) + '">' + newsKindLabel(it.kind) + '</span>' + rel + '<span class="gh-news-vendor">' + esc(it.vendor) + '</span><time>' + esc(ts) + '</time></div>' +
+        '<div class="gh-news-title">' + esc(it.title) + '</div></a>';
+    }).join("") : '<div class="empty-line" style="border:0;border-radius:0">暂无动态，等待自动同步。</div>';
+    return '<section class="gh-box"><div class="gh-box-head"><span>大厂与掌舵人动态</span><a href="#/news">全部 →</a></div>' + rows +
+      '<div class="gh-box-foot"><span>每 2 小时自动同步 · ' + fmtDateTime(nf.updatedAt) + '</span><a href="#/news">查看 ' + (nf.items || []).length + ' 条 →</a></div></section>';
+  }
+  function newsItemsHtml() {
+    var nf = newsFeed(), q = (ui.newsQuery || "").trim().toLowerCase();
+    var list = (nf.items || []).filter(function (it) {
+      if (ui.newsKind !== "all" && it.kind !== ui.newsKind) return false;
+      if (ui.newsReleaseOnly && !it.isRelease) return false;
+      if (!q) return true;
+      return [it.title, it.vendor, it.source].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (!list.length) return '<div class="empty-line"><span>当前筛选下暂无匹配的动态。</span></div>';
+    return '<div class="news-list">' + list.map(function (it) {
+      var ts = it.publishedAt ? fmtDateTime(it.publishedAt) : "";
+      var rel = it.isRelease ? '<span class="news-badge rel">疑似新版本</span>' : "";
+      return '<article class="news-item">' +
+        '<div class="news-item-meta"><span class="news-badge ' + esc(it.kind) + '">' + newsKindLabel(it.kind) + '</span>' + rel + '<b>' + esc(it.vendor) + '</b><span class="news-src">' + esc(it.source) + '</span><time class="mono-val">' + esc(ts) + '</time></div>' +
+        '<div class="news-item-main"><a class="news-item-title" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + ' ↗</a><a class="btn btn-ghost btn-sm" href="#/chat?ch=general">讨论</a></div>' +
+      '</article>';
+    }).join("") + '</div>';
+  }
+  function renderNewsPage() {
+    var nf = newsFeed();
+    var kinds = [["all", "全部"], ["official", "官方公告"], ["oss", "开源发布"], ["leader", "掌舵人动态"]];
+    app.innerHTML = '<div class="wrap sub-page">' +
+      '<header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 大厂动态</div><h1>大厂与掌舵人动态</h1><p>每 2 小时自动聚合官方博客 RSS、官方 GitHub 组织与公开报道（仅展示标题与原站直达链接）</p></div>' +
+      '<div class="sub-meta-row"><span class="mono-val">最近同步 ' + fmtDateTime(nf.updatedAt) + ' · ' + (nf.sourcesCount || 0) + ' 个源</span></div></header>' +
+      '<div class="sub-bar"><div class="sub-bar-row">' +
+        '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="newsSearch" type="search" value="' + esc(ui.newsQuery || "") + '" placeholder="搜索厂商、掌舵人或版本关键词..." autocomplete="off"></div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<div class="lb-tabs">' + kinds.map(function (k) { return '<button type="button" class="lb-tab' + (ui.newsKind === k[0] ? " active" : "") + '" data-nkind="' + k[0] + '">' + k[1] + '</button>'; }).join("") + '</div>' +
+          '<button type="button" class="tab' + (ui.newsReleaseOnly ? " active" : "") + '" data-nrel>仅看版本发布</button>' +
+        '</div>' +
+      '</div></div>' +
+      '<div id="newsContent">' + newsItemsHtml() + '</div></div>';
+  }
   function homeCnSnapshotHtml() {
     var cns = officialModels().filter(function (m) { return m.cat === "llm-cn"; });
     var rs = (window.AUTH_HUB && window.AUTH_HUB.getRatings) ? window.AUTH_HUB.getRatings() : [];
@@ -299,7 +347,7 @@
         return '<a class="gh-cn-row" href="#/cn-light"><div class="gh-cn-l">' + vAv + '<b>' + esc(v.maker) + '</b></div>' +
           '<span class="gh-cn-r">' + (v.avg ? (v.avg + '/5 (' + v.cnt + ')') : (v.vers + ' 版本')) + '</span></a>';
       }).join("") +
-      '<div class="gh-box-foot"><span>' + rs.length + ' 条真实评分</span><a href="#/cn-light">查看完整榜 →</a></div></section>' + sponsor;
+      '<div class="gh-box-foot"><span>' + rs.length + ' 条真实评分</span><a href="#/cn-light">查看完整榜 →</a></div></section>' + homeNewsRailHtml() + sponsor;
   }
   function renderHome() {
     var offCount = officialModels().length;
@@ -890,7 +938,7 @@
       '<div class="crumb"><a href="#/">首页</a> / 版权与合规</div>' +
       '<header class="sub-head"><div><h1>版权声明与合规规范</h1><p>依据《著作权法》《信息网络传播权保护条例》《广告法》及平台服务条款制定</p></div></header>' +
       '<div class="legal-stack">' +
-        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」栏目仅提供公开教程的原站直达链接与内容简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不搬运任何视频文件</strong>，点击均跳转原站支持创作者。</p></section>' +
+        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」与「大厂与掌舵人动态」栏目仅聚合公开官方 RSS、GitHub 发布记录及教程原站直达链接与标题简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不转载任何视频或文章全文</strong>，点击均跳转原站支持创作者。</p></section>' +
         '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如创作者、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
         '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场及「国模之光」评分功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。每条聊天消息旁均提供「举报」入口，核实后将在 <strong>24 小时内</strong>处理。「教程索引」栏目全部条目均由站长人工核验收录，不开放用户匿名自助添加外链；如需推荐优质公开教程或申请下架，请联系 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>。</p></section>' +
         '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
@@ -952,6 +1000,7 @@
     if (segs[0] === "submit") { location.hash = "#/plugins"; return; }
     if (segs[0] === "forum" || segs[0] === "topic") { location.hash = "#/chat"; return; }
     if (segs[0] === "search") { var m = qs.match(/(?:^|&)q=([^&]*)/), sq = m ? decodeURIComponent(m[1]) : ""; setNav(""); setPageMeta("搜索：" + (sq || "全部"), "搜索模型版本与插件。"); renderSearch(sq); return; }
+    if (segs[0] === "news") { setNav(""); setPageMeta("大厂与掌舵人动态", "实时聚合 OpenAI、Google、DeepSeek、Qwen、Kimi、智谱、MiniMax、混元等官方公告与开源发布动态。"); renderNewsPage(); return; }
     if (segs[0] === "ads") { setNav(""); setPageMeta("合作与联系", "赞助位、模型数据勘误与插件收录联系入口。"); renderAds(); return; }
     if (segs[0] === "legal") { setNav(""); setPageMeta("版权声明与合规规范", "模界 ModelHub 版权声明、侵权下架通道、社区规范与隐私说明。"); renderLegal(); return; }
     setNav("home"); setPageMeta("", "围绕国内外主流 AI 大模型版本展开实时讨论、参数对比与插件索引。"); renderHome();
@@ -981,6 +1030,7 @@
     if (e.target.id === "homeModelFilter") { ui.homeModelFilter = e.target.value; var hb = document.getElementById("homeModelTableBody"); if (hb) hb.innerHTML = homeModelRowsHtml(); return; }
     if (e.target.id === "modelsSearch") { ui.modelsQuery = e.target.value; ui.modelsLimit = 18; var mc = document.getElementById("modelsContent"); if (mc) mc.innerHTML = modelsContentHtml(); }
     if (e.target.id === "pluginsSearch") { ui.pluginsQuery = e.target.value; var pc = document.getElementById("pluginsContent"); if (pc) pc.innerHTML = pluginsContentHtml(); }
+    if (e.target.id === "newsSearch") { ui.newsQuery = e.target.value; var nc = document.getElementById("newsContent"); if (nc) nc.innerHTML = newsItemsHtml(); }
   });
   document.addEventListener("change", function (e) {
     if (e.target.id === "modelsVendorSel") { ui.modelsVendor = e.target.value; ui.modelsLimit = 18; var mcV = document.getElementById("modelsContent"); if (mcV) mcV.innerHTML = modelsContentHtml(); return; }
@@ -990,6 +1040,8 @@
     var sl = e.target.closest("[data-sync-live]"); if (sl && window.LIVE_SYNC) { toast("正在同步 OpenRouter 模型与 GitHub 开源..."); window.LIVE_SYNC.refresh(true).then(function () { toast("数据已同步"); }); return; }
     var hmt = e.target.closest("[data-hmtab]"); if (hmt) { ui.homeModelTab = hmt.getAttribute("data-hmtab"); document.querySelectorAll("[data-hmtab]").forEach(function (x) { x.classList.toggle("active", x === hmt); }); var hb2 = document.getElementById("homeModelTableBody"); if (hb2) { hb2.classList.toggle("is-media", ui.homeModelTab === "image" || ui.homeModelTab === "video"); hb2.innerHTML = homeModelRowsHtml(); } return; }
     var hmr = e.target.closest("[data-hmreg]"); if (hmr) { ui.homeModelRegion = hmr.getAttribute("data-hmreg"); document.querySelectorAll("[data-hmreg]").forEach(function (x) { x.classList.toggle("active", x === hmr); }); var hbR = document.getElementById("homeModelTableBody"); if (hbR) hbR.innerHTML = homeModelRowsHtml(); return; }
+    var nk = e.target.closest("[data-nkind]"); if (nk) { ui.newsKind = nk.getAttribute("data-nkind"); renderNewsPage(); return; }
+    var nr = e.target.closest("[data-nrel]"); if (nr) { ui.newsReleaseOnly = !ui.newsReleaseOnly; renderNewsPage(); return; }
     var mlBtn = e.target.closest("[data-mlatest]"); if (mlBtn) { ui.modelsLatestOnly = !ui.modelsLatestOnly; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var hch = e.target.closest("[data-hchat-ch]"); if (hch) { ui.homeChatCh = hch.getAttribute("data-hchat-ch"); var hfEl = document.getElementById("homeLiveFeed"); if (hfEl) { hfEl.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); } return; }
     var mmBtn = e.target.closest("[data-more-models]"); if (mmBtn) { ui.modelsLimit = (ui.modelsLimit || 18) + 18; var mc2 = document.getElementById("modelsContent"); if (mc2) mc2.innerHTML = modelsContentHtml(); return; }

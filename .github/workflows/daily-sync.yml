@@ -2,7 +2,7 @@ name: Daily ModelHub Snapshot Sync
 
 on:
   schedule:
-    - cron: "30 2 * * *"
+    - cron: "15 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,22 +20,24 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Sync OpenRouter, GitHub OSS & Hugging Face snapshots
+      - name: Sync AI lab/leader radar & model snapshots
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          node scripts/sync-radar.mjs
           node scripts/sync-snapshots.mjs
+          node --check js/news-feed.js
           node --check js/official-models.js
           node --check js/media-models.js
 
-      - name: Commit updated snapshots if changed
+      - name: Commit updated feeds & snapshots if changed
         run: |
-          if git diff --quiet -- js/official-models.js js/media-models.js sitemap.xml; then
+          if git diff --quiet -- js/news-feed.js js/official-models.js js/media-models.js sitemap.xml; then
             echo "No snapshot changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/official-models.js js/media-models.js sitemap.xml
-          git commit -m "chore(data): daily automated snapshot sync"
+          git add js/news-feed.js js/official-models.js js/media-models.js sitemap.xml
+          git commit -m "chore(data): automated 2h radar & snapshot sync"
           git push origin HEAD:main
