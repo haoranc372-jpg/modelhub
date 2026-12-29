@@ -135,6 +135,46 @@
           ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(head.x, head.y, 34, 0, Math.PI * 2); ctx.fill();
         }
       });
+      if (canvasEl && canvasEl.parentNode) {
+        var fg = document.getElementById("rbHeroFgCanvas");
+        if (fg) {
+          var fCtx = fg.getContext("2d");
+          if (fCtx) {
+            if (fg.width !== canvasEl.width || fg.height !== canvasEl.height) {
+              fg.width = canvasEl.width; fg.height = canvasEl.height;
+              fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            fCtx.clearRect(0, 0, w, h);
+            var fgStreams = [
+              { x0: 0.14, y0: 0.72, cx: 0.54, cy: 0.28, x1: 0.96, y1: 0.24, spd: 1.24, off: 0.18, tail: 0.22, rgb: [253, 230, 138] },
+              { x0: 0.36, y0: 0.86, cx: 0.68, cy: 0.44, x1: 0.99, y1: 0.54, spd: 1.06, off: 0.64, tail: 0.19, rgb: [186, 230, 253] }
+            ];
+            fgStreams.forEach(function (fs) {
+              var raw = (phase * fs.spd + fs.off) % 1;
+              var u = easePursuit(raw);
+              var alpha = (raw < 0.08 ? raw / 0.08 : (raw > 0.86 ? (1 - raw) / 0.14 : 1)) * 0.92;
+              var ptAt = function (uu) { return { x: bez(fs.x0, fs.cx, fs.x1, uu) * w, y: bez(fs.y0, fs.cy, fs.y1, uu) * h }; };
+              for (var s = 0; s < 24; s++) {
+                var uA = Math.max(0, u - fs.tail * (1 - s / 24));
+                var uB = Math.max(0, u - fs.tail * (1 - (s + 1) / 24));
+                if (uB <= uA) continue;
+                var a = ptAt(uA), b = ptAt(uB), f = (s + 1) / 24;
+                fCtx.strokeStyle = "rgba(" + fs.rgb[0] + "," + fs.rgb[1] + "," + fs.rgb[2] + "," + (f * f * 0.85 * alpha).toFixed(3) + ")";
+                fCtx.lineWidth = 0.7 + f * 1.9;
+                fCtx.beginPath(); fCtx.moveTo(a.x, a.y); fCtx.lineTo(b.x, b.y); fCtx.stroke();
+              }
+              var hd = ptAt(u);
+              var hg = fCtx.createRadialGradient(hd.x, hd.y, 0, hd.x, hd.y, 20);
+              hg.addColorStop(0, "rgba(255,255,255," + (0.95 * alpha).toFixed(3) + ")");
+              hg.addColorStop(0.32, "rgba(" + fs.rgb[0] + "," + fs.rgb[1] + "," + fs.rgb[2] + "," + (0.65 * alpha).toFixed(3) + ")");
+              hg.addColorStop(1, "rgba(" + fs.rgb[0] + "," + fs.rgb[1] + "," + fs.rgb[2] + ",0)");
+              fCtx.fillStyle = hg; fCtx.beginPath(); fCtx.arc(hd.x, hd.y, 20, 0, Math.PI * 2); fCtx.fill();
+              fCtx.fillStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+              fCtx.beginPath(); fCtx.arc(hd.x, hd.y, 2.0, 0, Math.PI * 2); fCtx.fill();
+            });
+          }
+        }
+      }
     }
     if (REDUCED) { renderFrame(0.62); return; }
     if ("IntersectionObserver" in window) {
@@ -172,8 +212,62 @@
     els.forEach(function (el) { countIO.observe(el); });
   }
 
+  var orreryRaf = 0, orreryEl = null;
+  function mountOrrery() {
+    var stage = document.getElementById("heroOrrery");
+    if (!stage) { if (orreryRaf) { cancelAnimationFrame(orreryRaf); orreryRaf = 0; } orreryEl = null; return; }
+    if (orreryEl === stage && orreryRaf) return;
+    if (orreryRaf) { cancelAnimationFrame(orreryRaf); orreryRaf = 0; }
+    orreryEl = stage;
+    var nodes = Array.prototype.slice.call(stage.querySelectorAll(".planet-node")).map(function (el) {
+      return {
+        el: el,
+        rx: parseFloat(el.getAttribute("data-rx")) || 0.35,
+        ry: parseFloat(el.getAttribute("data-ry")) || 0.14,
+        tilt: (parseFloat(el.getAttribute("data-tilt")) || 0) * Math.PI / 180,
+        speed: parseFloat(el.getAttribute("data-speed")) || 0.35,
+        angle: parseFloat(el.getAttribute("data-phase")) || 0
+      };
+    });
+    var paused = false, speedMul = 1, lastTs = 0;
+    stage.addEventListener("pointerenter", function () { paused = true; });
+    stage.addEventListener("pointerleave", function () { paused = false; });
+    function place() {
+      var rect = stage.getBoundingClientRect();
+      var sz = Math.max(1, rect.width);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i], ca = Math.cos(n.angle), sa = Math.sin(n.angle);
+        var x0 = n.rx * sz * ca, y0 = n.ry * sz * sa;
+        var ct = Math.cos(n.tilt), st = Math.sin(n.tilt);
+        var dx = x0 * ct - y0 * st, dy = x0 * st + y0 * ct;
+        var depth = sa; // -1 back (behind Sun), +1 front (in front of Sun)
+        var sc = 0.72 + (depth + 1) * 0.25;
+        var op = 0.52 + (depth + 1) * 0.24;
+        n.el.style.transform = "translate(-50%,-50%) translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+        n.el.style.opacity = op.toFixed(3);
+        n.el.style.zIndex = depth >= 0 ? "16" : "6";
+        n.el.classList.toggle("is-front", depth > 0.25);
+      }
+    }
+    place();
+    if (REDUCED) return;
+    function tick(ts) {
+      if (!orreryEl || !orreryEl.isConnected) { orreryRaf = 0; return; }
+      var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+      lastTs = ts;
+      var target = (paused || document.hidden) ? 0 : 1;
+      speedMul += (target - speedMul) * 0.08;
+      if (speedMul > 0.002) {
+        for (var i = 0; i < nodes.length; i++) nodes[i].angle += nodes[i].speed * dt * speedMul;
+      }
+      place();
+      orreryRaf = requestAnimationFrame(tick);
+    }
+    orreryRaf = requestAnimationFrame(tick);
+  }
+
   function bindHeroOrbitLens() {
-    var stage = document.querySelector(".hero-nexus-stage");
+    var stage = document.getElementById("heroOrrery") || document.querySelector(".hero-nexus-stage");
     if (!stage || stage.getAttribute("data-lens-bound") === "1") return;
     stage.setAttribute("data-lens-bound", "1");
     var core = document.getElementById("heroCoreLens"), body = document.getElementById("heroLensBody");
@@ -247,7 +341,7 @@
     });
   }
 
-  function refresh() { tagSpotCards(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); }
+  function refresh() { tagSpotCards(); mountHeroCanvas(); mountOrrery(); runCountUp(); bindHeroOrbitLens(); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) mountHeroCanvas(); });
   bindPointerFx();
   window.RB_FX = { refresh: refresh };

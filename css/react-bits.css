@@ -315,3 +315,74 @@
   .chat-channels { border-right: 0; border-bottom: 1px solid var(--line); }
   .chat-rail { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+/* === 3D Solar-System Orbital Orrery & Foreground Crossing Starlight === */
+.rb-hero-fg-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 5; mix-blend-mode: screen; opacity: 0.92;
+}
+.hero-split { position: relative; z-index: 3; }
+.hero-orrery {
+  position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1;
+  display: grid; place-items: center; margin: -18px auto;
+}
+.orrery-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.orrery-rings-back { z-index: 2; }
+.orrery-rings-front { z-index: 12; }
+.hero-sun {
+  position: relative; z-index: 10; width: 32%; aspect-ratio: 1 / 1;
+  border-radius: 50%; display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255,251,235,0.22), transparent 36%),
+    radial-gradient(circle at 68% 72%, rgba(217,119,6,0.18), transparent 45%),
+    radial-gradient(circle at 42% 38%, rgba(42,46,58,0.96), rgba(9,11,16,0.99) 72%);
+  border: 1px solid rgba(253,230,138,0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 -16px 32px rgba(0,0,0,0.78),
+    0 0 38px rgba(251,191,36,0.18),
+    0 0 88px rgba(186,230,253,0.1),
+    0 24px 64px rgba(0,0,0,0.88);
+}
+.sun-corona {
+  position: absolute; inset: -24%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(253,230,138,0.16) 0%, rgba(186,230,253,0.08) 42%, transparent 72%);
+  animation: sunPulse 5.4s ease-in-out infinite alternate;
+}
+@keyframes sunPulse { 0% { opacity: 0.65; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
+.planet-node {
+  position: absolute; left: 50%; top: 50%;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  text-decoration: none; will-change: transform, opacity;
+  transition: filter .18s ease;
+}
+.planet-orb {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 26%, rgba(48,54,68,0.95), rgba(10,12,18,0.98) 72%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), 0 10px 24px rgba(0,0,0,0.72);
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.planet-node.cn .planet-orb { border-color: rgba(253,230,138,0.52); box-shadow: inset 0 1px 0 rgba(255,251,235,0.34), 0 0 18px rgba(251,191,36,0.24), 0 10px 24px rgba(0,0,0,0.72); }
+.planet-node.gl .planet-orb { border-color: rgba(186,230,253,0.52); box-shadow: inset 0 1px 0 rgba(240,249,255,0.34), 0 0 18px rgba(147,197,253,0.24), 0 10px 24px rgba(0,0,0,0.72); }
+.planet-core {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: #f8fafc; box-shadow: inset 0 1px 0 #ffffff;
+}
+.planet-core img { width: 20px; height: 20px; object-fit: contain; display: block; mask-image: none; -webkit-mask-image: none; }
+.planet-tag {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em;
+  padding: 1px 6px; border-radius: 99px; white-space: nowrap;
+  background: rgba(9,11,16,0.82); border: 1px solid rgba(255,255,255,0.12); color: rgba(241,245,249,0.86);
+  opacity: 0; transform: translateY(-2px); transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+}
+.planet-node.is-front .planet-tag, .planet-node:hover .planet-tag, .planet-node:focus-visible .planet-tag { opacity: 1; transform: translateY(0); }
+.planet-node:hover .planet-orb { border-color: #ffffff; filter: brightness(1.08); }
+.planet-node.cn:hover .planet-orb { box-shadow: 0 0 28px rgba(251,191,36,0.55), 0 10px 26px rgba(0,0,0,0.78); }
+.planet-node.gl:hover .planet-orb { box-shadow: 0 0 28px rgba(147,197,253,0.55), 0 10px 26px rgba(0,0,0,0.78); }
+.hero-sun .nexus-monogram { width: 38px; height: 38px; font-size: 19px; border-radius: 11px; }
+.hero-sun .nexus-title { font-size: 10px; letter-spacing: 0.18em; }
+.hero-sun .nexus-meta { font-size: 9.5px; }
+@media (max-width: 1180px) { .hero-orrery { max-width: 440px; } .planet-orb { width: 38px; height: 38px; } .planet-core { width: 26px; height: 26px; } .planet-core img { width: 17px; height: 17px; } }
+@media (max-width: 760px) { .hero-orrery { max-width: 330px; margin: 8px auto 0; } .hero-sun { width: 38%; } .planet-orb { width: 34px; height: 34px; } .planet-core { width: 24px; height: 24px; } .planet-core img { width: 15px; height: 15px; } }

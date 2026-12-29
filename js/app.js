@@ -344,54 +344,51 @@
       var pr = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
       return '<a class="ticker-pill" href="#/tool/' + esc(m.id) + '"><i class="ticker-dot"></i><b>' + esc(m.name) + '</b><span>' + fmtCtx(m.context) + '</span><span>' + pr + '</span></a>';
     }).join("");
-    var ticks = "", spokes = "";
-    for (var ti = 0; ti < 36; ti++) {
-      var ta = ti * 10 * Math.PI / 180;
-      var maj = ti % 9 === 0, mid = ti % 3 === 0;
-      var x1 = (230 + 184 * Math.sin(ta)).toFixed(1), y1 = (230 - 184 * Math.cos(ta)).toFixed(1);
-      var rOut = maj ? 198 : (mid ? 193 : 189);
-      var x2 = (230 + rOut * Math.sin(ta)).toFixed(1), y2 = (230 - rOut * Math.cos(ta)).toFixed(1);
-      ticks += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(226,232,240,' + (maj ? '0.38' : (mid ? '0.2' : '0.09')) + ')" stroke-width="' + (maj ? '1.1' : '0.75') + '"/>';
-    }
-    for (var si = 0; si < 6; si++) {
-      var sa = si * 60 * Math.PI / 180;
-      spokes += '<line x1="' + (230 + 96 * Math.sin(sa)).toFixed(1) + '" y1="' + (230 - 96 * Math.cos(sa)).toFixed(1) + '" x2="' + (230 + 172 * Math.sin(sa)).toFixed(1) + '" y2="' + (230 - 172 * Math.cos(sa)).toFixed(1) + '" stroke="rgba(226,232,240,0.065)" stroke-width="0.8"/>';
-    }
-    var orbitSvg = '<svg class="hero-orbit-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">' +
-      '<circle cx="230" cy="230" r="172" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>' +
-      '<circle cx="230" cy="230" r="184" stroke="rgba(255,255,255,0.06)" stroke-width="0.7"/>' +
-      '<circle cx="230" cy="230" r="132" stroke="rgba(255,255,255,0.055)" stroke-width="0.75" stroke-dasharray="2 8"/>' +
-      ticks +
-      '<g class="orbit-ring-1">' + spokes + '<circle cx="230" cy="230" r="172" stroke="rgba(226,232,240,0.26)" stroke-width="1" stroke-dasharray="1 13"/></g>' +
-      '</svg>';
-    var orbitVendors = [
-      ["openai", "OpenAI", "chatgpt"],
-      ["anthropic", "Claude", "claude"],
-      ["google", "Gemini", "gemini"],
-      ["deepseek", "DeepSeek", "deepseek"],
-      ["qwen", "通义千问", "qwen"],
-      ["moonshotai", "Kimi", "kimi"]
+    // 3-tier inclined 3D solar-system orbits around the Sun core
+    var tiers = [
+      { rx: 148, ry: 56, tilt: -14, backOp: 0.22, frontOp: 0.48 },
+      { rx: 198, ry: 78, tilt: -6, backOp: 0.19, frontOp: 0.42 },
+      { rx: 240, ry: 98, tilt: 4, backOp: 0.16, frontOp: 0.36 }
     ];
-    var nexusDefault = '<div class="nexus-default"><span class="nexus-monogram">模</span><span class="nexus-title">MODELHUB</span><span class="nexus-meta"><i class="live-dot"></i>' + offCount + ' 在售版本 · 实时同步</span></div>';
-    var orbitStageHtml = '<div class="hero-nexus-stage" aria-label="主流大模型生态轨道">' + orbitSvg +
-      '<div class="orbit-ring-track">' +
-      orbitVendors.map(function (v, idx) {
-        var hit = officialModels().find(function (m) { return m.vendorKey === v[0] && !/cyber/i.test(m.modelId || ""); }) || officialModels().find(function (m) { return m.vendorKey === v[0]; });
-        var href = hit ? ("#/tool/" + esc(hit.id)) : "#/models";
-        var lbl = hit ? (v[1] + " · " + hit.name) : v[1];
-        var meta = hit ? (fmtCtx(hit.context) + " · " + ((hit.inputPerM === 0 && hit.outputPerM === 0) ? "免费" : (hit.inputPerM != null ? "$" + hit.inputPerM + "/M" : "待公布"))) : "查看全部版本";
-        var rad = (idx * 60) * Math.PI / 180;
-        var lx = (50 + 50 * Math.sin(rad)).toFixed(3);
-        var ty = (50 - 50 * Math.cos(rad)).toFixed(3);
-        return '<a class="orbit-node" style="left:' + lx + '%;top:' + ty + '%" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"' +
-          ' data-orbit-vendor="' + esc(v[1]) + '" data-orbit-model="' + esc(hit ? hit.name : v[1]) + '" data-orbit-meta="' + esc(meta) + '" data-orbit-logo="./assets/logos-svg/' + v[2] + '.svg">' +
-          '<span class="orbit-icon"><span class="orbit-core"><img src="./assets/logos-svg/' + v[2] + '.svg" alt="' + esc(v[1]) + '" width="20" height="20" decoding="sync"></span></span></a>';
-      }).join("") + '</div>' +
-      '<div class="hero-nexus" id="heroCoreLens" data-default-count="' + offCount + '">' +
+    var backPaths = "", frontPaths = "";
+    tiers.forEach(function (tr) {
+      var tf = ' transform="rotate(' + tr.tilt + ' 260 260)"';
+      var bD = "M " + (260 - tr.rx) + " 260 A " + tr.rx + " " + tr.ry + " 0 0 1 " + (260 + tr.rx) + " 260";
+      var fD = "M " + (260 - tr.rx) + " 260 A " + tr.rx + " " + tr.ry + " 0 0 0 " + (260 + tr.rx) + " 260";
+      backPaths += '<path d="' + bD + '"' + tf + ' stroke="rgba(226,232,240,' + tr.backOp + ')" stroke-width="0.9" stroke-dasharray="2 5"/>';
+      frontPaths += '<path d="' + fD + '"' + tf + ' stroke="url(#orreryFrontGrad)" stroke-width="1.15" opacity="' + (tr.frontOp * 1.9).toFixed(2) + '"/>';
+    });
+    var defs = '<defs><linearGradient id="orreryFrontGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.72"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.52"/></linearGradient></defs>';
+    var backSvg = '<svg class="orrery-svg orrery-rings-back" viewBox="0 0 520 520" fill="none" aria-hidden="true">' + backPaths + '</svg>';
+    var frontSvg = '<svg class="orrery-svg orrery-rings-front" viewBox="0 0 520 520" fill="none" aria-hidden="true">' + defs + frontPaths + '</svg>';
+    var orbitVendors = [
+      { key: "deepseek", label: "DeepSeek", icon: "deepseek", region: "cn", rx: 0.285, ry: 0.108, tilt: -14, speed: 0.52, phase: 0.35 },
+      { key: "openai", label: "OpenAI", icon: "chatgpt", region: "gl", rx: 0.285, ry: 0.108, tilt: -14, speed: 0.52, phase: 3.49 },
+      { key: "qwen", label: "通义千问", icon: "qwen", region: "cn", rx: 0.381, ry: 0.15, tilt: -6, speed: 0.34, phase: 1.55 },
+      { key: "anthropic", label: "Claude", icon: "claude", region: "gl", rx: 0.381, ry: 0.15, tilt: -6, speed: 0.34, phase: 4.69 },
+      { key: "moonshotai", label: "Kimi", icon: "kimi", region: "cn", rx: 0.462, ry: 0.188, tilt: 4, speed: 0.22, phase: 2.55 },
+      { key: "google", label: "Gemini", icon: "gemini", region: "gl", rx: 0.462, ry: 0.188, tilt: 4, speed: 0.22, phase: 5.69 }
+    ];
+    var nexusDefault = '<div class="nexus-default"><span class="nexus-monogram">模</span><span class="nexus-title">MODELHUB</span><span class="nexus-meta"><i class="live-dot"></i>' + offCount + ' 在售版本</span></div>';
+    var orbitStageHtml = '<div class="hero-orrery" id="heroOrrery" aria-label="主流大模型 3D 行星轨道">' +
+      backSvg +
+      '<div class="hero-sun hero-nexus" id="heroCoreLens" data-default-count="' + offCount + '">' +
+        '<span class="sun-corona" aria-hidden="true"></span>' +
         '<span class="nexus-ring r-outer" aria-hidden="true"></span>' +
-        '<span class="nexus-ring r-inner" aria-hidden="true"></span>' +
         '<div class="nexus-lens" id="heroLensBody">' + nexusDefault + '</div>' +
-      '</div></div>';
+      '</div>' +
+      frontSvg +
+      orbitVendors.map(function (v) {
+        var hit = officialModels().find(function (m) { return m.vendorKey === v.key && !/cyber/i.test(m.modelId || ""); }) || officialModels().find(function (m) { return m.vendorKey === v.key; });
+        var href = hit ? ("#/tool/" + esc(hit.id)) : "#/models";
+        var lbl = hit ? (v.label + " · " + hit.name) : v.label;
+        var meta = hit ? (fmtCtx(hit.context) + " · " + ((hit.inputPerM === 0 && hit.outputPerM === 0) ? "免费" : (hit.inputPerM != null ? "$" + hit.inputPerM + "/M" : "待公布"))) : "查看全部版本";
+        return '<a class="planet-node orbit-node ' + v.region + '" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"' +
+          ' data-orbit-vendor="' + esc(v.label) + '" data-orbit-model="' + esc(hit ? hit.name : v.label) + '" data-orbit-meta="' + esc(meta) + '" data-orbit-logo="./assets/logos-svg/' + v.icon + '.svg"' +
+          ' data-rx="' + v.rx + '" data-ry="' + v.ry + '" data-tilt="' + v.tilt + '" data-speed="' + v.speed + '" data-phase="' + v.phase + '">' +
+          '<span class="planet-orb"><span class="planet-core"><img src="./assets/logos-svg/' + v.icon + '.svg" alt="' + esc(v.label) + '" width="20" height="20" decoding="sync"></span></span>' +
+          '<span class="planet-tag">' + esc(v.label) + '</span></a>';
+      }).join("") + '</div>';
     var openCount = officialModels().filter(function (m) { return m.isOpenWeight || m.hfId; }).length;
     var pluginCount = TOOLS.length + userTools.length;
     var chatChCount = (cfg.chatChannels || []).length || 5;
@@ -402,7 +399,7 @@
       '<a class="bento-kpi" href="#/chat"><span>实时聊天频道 <i>→</i></span><b data-countup="' + chatChCount + '">' + chatChCount + '</b><small>全量对应模型/插件卡片</small></a>' +
     '</div>';
     app.innerHTML =
-      '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><div class="wrap">' +
+      '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><canvas id="rbHeroFgCanvas" class="rb-hero-fg-canvas" aria-hidden="true"></canvas><div class="wrap">' +
         '<div class="hero-sky-bar"><div class="sky-legend"><span><i class="star-dot cn"></i>暖金星轨 · 国产加速追赶</span><span><i class="star-dot gl"></i>银蓝星轨 · 海外前沿梯队</span></div><span class="sky-note">OpenRouter 目录同步 · 实时追踪全球模型代际演进</span></div>' +
         '<section class="hero-split">' +
         '<div class="hero-copy"><span class="hero-eyebrow"><span class="rb-shiny">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span></span>' +
