@@ -315,7 +315,6 @@
   }
   function bindPointerFx() {
     if (REDUCED) return;
-    var activeTilt = null, activeMag = null;
     document.addEventListener("pointermove", function (e) {
       var x = e.clientX, y = e.clientY;
       var spots = document.querySelectorAll(".rb-spot");
@@ -331,29 +330,7 @@
           el.style.setProperty("--rop", "0");
         }
       }
-      var tilt = e.target.closest && e.target.closest(TILT_SEL);
-      if (activeTilt && activeTilt !== tilt) { activeTilt.style.transform = ""; activeTilt = null; }
-      if (tilt) {
-        activeTilt = tilt;
-        var tr = tilt.getBoundingClientRect();
-        var nx = ((x - tr.left) / Math.max(1, tr.width) - 0.5) * 2;
-        var ny = ((y - tr.top) / Math.max(1, tr.height) - 0.5) * 2;
-        tilt.style.transform = "perspective(1000px) rotateX(" + (-ny * 1.5).toFixed(2) + "deg) rotateY(" + (nx * 1.6).toFixed(2) + "deg) translateY(-1.5px)";
-      }
-      var mag = e.target.closest && e.target.closest(".btn-primary,[data-rb-magnet]");
-      if (activeMag && activeMag !== mag) { activeMag.style.transform = ""; activeMag = null; }
-      if (mag) {
-        activeMag = mag;
-        var mr = mag.getBoundingClientRect();
-        var dx = ((x - mr.left) / Math.max(1, mr.width) - 0.5) * 4;
-        var dy = ((y - mr.top) / Math.max(1, mr.height) - 0.5) * 3;
-        mag.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
-      }
     }, { passive: true });
-    document.addEventListener("pointerleave", function () {
-      if (activeTilt) { activeTilt.style.transform = ""; activeTilt = null; }
-      if (activeMag) { activeMag.style.transform = ""; activeMag = null; }
-    });
   }
 
   function refresh() { tagSpotCards(); mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); }

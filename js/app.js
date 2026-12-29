@@ -160,13 +160,13 @@
       return '<a class="tool-card" href="#/tool/' + esc(t.id) + '">' +
         '<div class="tool-top">' + logo(t) + '<div style="min-width:0;flex:1"><h3 class="tool-name">' + esc(t.name) + '</h3><div class="tool-maker">' + esc(t.maker) + '</div><div class="model-ver-id">' + esc(t.modelId) + '</div></div></div>' +
         '<p class="tool-desc">' + esc(modelZhBrief(t)) + '</p>' +
-        '<div class="tool-foot"><span class="chip mono-val">' + esc(fmtCtx(t.context)) + '</span>' + pf + ow + '</div></a>';
+        '<div class="tool-foot"><span class="chip mono-val">' + esc(fmtCtx(t.context)) + '</span>' + pf + ow + '<span class="card-arrow">→</span></div></a>';
     }
     var n = postsOfTool(t).length;
     return '<a class="tool-card" href="#/tool/' + esc(t.id) + '">' +
       '<div class="tool-top">' + logo(t) + '<div style="min-width:0;flex:1"><h3 class="tool-name">' + esc(t.name) + '</h3><div class="tool-maker">' + esc(t.maker) + '</div></div></div>' +
       '<p class="tool-desc">' + esc(t.desc) + '</p>' +
-      '<div class="tool-foot">' + priceChip(t.price) + '<span class="chip">' + esc(t.region) + '</span>' + (n ? '<span class="discuss" title="共 ' + n + ' 条社区讨论">' + icon(I_CHAT, 13) + ' ' + n + ' 条讨论</span>' : "") + '</div></a>';
+      '<div class="tool-foot">' + priceChip(t.price) + '<span class="chip">' + esc(t.region) + '</span>' + (n ? '<span class="discuss" title="共 ' + n + ' 条社区讨论">' + icon(I_CHAT, 13) + ' ' + n + ' 条</span>' : '<span class="card-arrow">→</span>') + '</div></a>';
   }
   function adGridCard() {
     var a = cfg.ads.gridCard; if (!cfg.ads.enabled || !a || !a.enabled) return "";
@@ -299,7 +299,9 @@
       return html;
     });
     var moreBtn = remain > 0 ? '<div style="margin-top:14px;text-align:center"><button type="button" class="btn btn-ghost" data-more-topics>展开更多讨论（还有 ' + remain + ' 篇）</button></div>' : "";
-    var emptyBar = '<div class="empty-compact"><div><h3>社区长帖讨论区 · 等待第一篇实测帖</h3><p>本站已清空所有预置内容，聊天、讨论与「国模之光」评分均由真实用户产生。</p></div><div class="empty-compact-acts"><a class="btn btn-primary btn-sm" href="#/chat">进入实时聊天</a><button type="button" class="btn btn-ghost btn-sm" data-open-post>发布第一篇讨论</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">GitHub 公开帖 ↗</a></div></div>';
+    var emptyBar = '<section class="section" style="margin:6px 0 0"><div class="section-head" style="margin-bottom:10px"><div><span class="sec-kicker">02 / COMMUNITY</span><h2>长帖讨论区<small>当前无预置演示帖 · 等待真实用户首发</small></h2></div><a href="#/forum">全部讨论 →</a></div>' +
+      '<div class="empty-compact"><div><h3>分享你的实测体验与插件配置</h3><p>本站已清空所有预置内容，聊天、讨论与「国模之光」评分均由真实用户产生。</p></div><div class="empty-compact-acts"><button type="button" class="btn btn-primary btn-sm" data-open-post>发布第一篇讨论</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">GitHub 公开帖 ↗</a></div></div></section>';
+    if (!posts.length) return homeChatBentoHtml() + emptyBar;
     return homeChatBentoHtml() + '<div class="discuss-toolbar">' +
       '<div class="discuss-bar-top"><div><span class="sec-kicker">02 / COMMUNITY</span><h2>模型讨论主广场<small>' + filtered.length + ' 篇讨论</small></h2></div>' +
         '<div style="display:flex;gap:8px;align-items:center"><div class="lb-tabs">' +
@@ -312,7 +314,7 @@
       '<div class="tabs" style="margin-bottom:0">' + cfg.nodes.map(function (n) {
         return '<button type="button" class="tab' + (ui.homeTopicNode === n.id ? " active" : "") + '" data-hnode="' + n.id + '">' + esc(n.name) + '</button>';
       }).join("") + '</div></div>' +
-      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : emptyBar);
+      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : '<div class="empty-compact"><p>当前筛选下暂无对应讨论。</p></div>');
   }
   function homeRailHtml() {
     var lv = getLive(), lm = (lv.latestModels || []).slice(0, 5);
@@ -400,25 +402,17 @@
     '</div>';
     app.innerHTML =
       '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><canvas id="rbHeroFgCanvas" class="rb-hero-fg-canvas" aria-hidden="true"></canvas><div class="wrap">' +
-        '<div class="hero-sky-bar"><div class="sky-legend"><span><i class="star-dot cn"></i>暖金星轨 · 国产加速追赶</span><span><i class="star-dot gl"></i>银蓝星轨 · 海外前沿梯队</span></div><span class="sky-note">OpenRouter 目录同步 · 实时追踪全球模型代际演进</span></div>' +
         '<section class="hero-split">' +
-        '<div class="hero-copy"><span class="hero-eyebrow"><span class="rb-shiny">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span></span>' +
+        '<div class="hero-copy"><span class="hero-eyebrow"><span class="eyebrow-stars"><i class="star-dot cn"></i>暖金 · 国产追赶</span><span class="eyebrow-stars"><i class="star-dot gl"></i>银蓝 · 海外前沿</span><span class="eyebrow-sep">·</span><span class="rb-shiny">' + offCount + ' 个在售版本</span></span>' +
           '<h1><span class="rb-blur-word" style="--d:0ms">聊聊真正好用的</span><br><em class="rb-blur-word rb-grad-text" style="--d:140ms">AI 模型与版本</em></h1>' +
           '<p>围绕 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek V4.1、Qwen4、Kimi K3.2 等具体版本展开讨论、参数对比与插件分享。</p>' +
           '<form class="hero-search" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-            '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
-          '<div class="hot-words"><span>快捷直达：</span><a href="#/chat">聊天广场</a><a href="#/cn-light">国模之光评分</a><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件</a></div></div>' +
+            '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form></div>' +
         '<div class="hero-visual">' + orbitStageHtml + '</div></section>' + heroKpis + '</div></div>' +
-      (tickerHtml ? '<div class="model-ticker" aria-label="最新模型速览滚动带"><div class="ticker-track">' + tickerHtml + tickerHtml + '</div></div>' : '') +
       '<div class="wrap">' +
         '<div class="discuss-stage"><main id="homeDiscussMain">' + homeDiscussionsHtml() + '</main><aside class="discuss-rail" id="homeDiscussRail">' + homeRailHtml() + '</aside></div>' +
         '<section class="section reveal"><div class="section-head"><div><span class="sec-kicker">03 / REPRESENTATIVE MODELS</span><h2>代表模型速览<small>中外各选 2 个主流厂商版本 · 完整目录请进模型库</small></h2></div><a href="#/models">查看全部 ' + offCount + ' 个版本 →</a></div><div class="grid">' + repFour.map(toolCard).join("") + '</div></section>' +
-        banners +
-        '<div class="section-head reveal" style="margin-bottom:12px"><div><span class="sec-kicker">04 / WORKBENCH</span><h2>核心工具工作台</h2></div></div><div class="action-strip reveal">' +
-          '<a class="quick-card" href="#/models" style="--qc:rgba(255,255,255,0.12)"><div class="quick-badges"><span class="mono-badge">M</span></div><div class="quick-body"><h3>最新模型库（独立页面）</h3><p>按发布时间、厂商与开源权重独立搜索全部 ' + offCount + ' 个版本</p></div><span class="quick-arrow">→</span></a>' +
-          '<a class="quick-card" href="#/plugins" style="--qc:rgba(52,211,153,0.14)"><div class="quick-badges"><span class="mono-badge">{ }</span></div><div class="quick-body"><h3>插件与开源库（独立页面）</h3><p>高频实用插件、' + mcpCount + ' 款 MCP JSON、潜力新星与高星开源</p></div><span class="quick-arrow">→</span></a>' +
-          '<a class="quick-card" href="#/compare" style="--qc:rgba(147,197,253,0.14)"><div class="quick-badges"><span class="mono-badge">VS</span></div><div class="quick-body"><h3>模型版本对比器</h3><p>2–3 个具体版本同屏对比原生上下文与 OpenRouter 定价</p></div><span class="quick-arrow">→</span></a>' +
-        '</div></div>';
+        banners + '</div>';
   }
   function sideNav(activeId) {
     var list = allTools();
