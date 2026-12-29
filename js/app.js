@@ -14,6 +14,7 @@
   var ui = {
     catFilter: "all", catVendor: "all", node: "all", forumSort: "latest",
     homeTopicModel: "all", homeTopicNode: "all", homeTopicSort: "latest", homeTopicLimit: 12,
+    homeChatCh: "general",
     modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsView: "all", modelsDisplay: "cards", modelsLimit: 18,
     pluginsQuery: "", pluginCuratedTab: "all", pluginMode: "practical", ossFilter: "all", ossSort: "practical",
     mcpTab: "cursor", homeCat: "overview", homeFilter: "all", compareIds: [], lastSubmitted: null
@@ -24,46 +25,12 @@
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   var PALETTE = ["#52525b", "#3f3f46", "#334155", "#0f766e", "#1d4ed8", "#6d28d9"];
   function colorOf(s) { var h = 0; s = String(s || "?"); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return PALETTE[h % PALETTE.length]; }
-  var VENDOR_ACCENTS = {
-    deepseek: ["#60a5fa", "#38bdf8", "#818cf8"],
-    openai: ["#5eead4", "#34d399", "#93c5fd"],
-    anthropic: ["#f59e0b", "#fb923c", "#fde68a"],
-    google: ["#60a5fa", "#a78bfa", "#34d399"],
-    qwen: ["#a78bfa", "#c084fc", "#60a5fa"],
-    moonshotai: ["#fde68a", "#fbbf24", "#bae6fd"],
-    "z-ai": ["#38bdf8", "#818cf8", "#bae6fd"],
-    minimax: ["#fb7185", "#f472b6", "#fdba74"],
-    tencent: ["#38bdf8", "#60a5fa", "#5eead4"],
-    "meta-llama": ["#818cf8", "#60a5fa", "#c4b5fd"],
-    mistralai: ["#fb923c", "#f97316", "#fde68a"],
-    "x-ai": ["#e2e8f0", "#94a3b8", "#bae6fd"],
-    "bytedance-seed": ["#22d3ee", "#60a5fa", "#818cf8"],
-    baidu: ["#60a5fa", "#3b82f6", "#bae6fd"],
-    stepfun: ["#6ee7b7", "#38bdf8", "#a78bfa"],
-    perplexity: ["#2dd4bf", "#38bdf8", "#e2e8f0"]
-  };
-  var CAT_ACCENTS = {
-    coding: ["#38bdf8", "#818cf8", "#5eead4"],
-    mcp: ["#a78bfa", "#c084fc", "#60a5fa"],
-    browser: ["#34d399", "#60a5fa", "#fde68a"],
-    client: ["#93c5fd", "#cbd5e1", "#c4b5fd"],
-    image: ["#f472b6", "#fb7185", "#fde68a"],
-    video: ["#fb923c", "#f59e0b", "#c084fc"],
-    audio: ["#2dd4bf", "#34d399", "#93c5fd"],
-    engine: ["#60a5fa", "#38bdf8", "#c4b5fd"],
-    agent: ["#a78bfa", "#f472b6", "#60a5fa"],
-    plugin: ["#34d399", "#2dd4bf", "#93c5fd"],
-    app: ["#93c5fd", "#fde68a", "#c4b5fd"]
-  };
+  var CN_VENDORS = ["deepseek", "qwen", "moonshotai", "z-ai", "minimax", "tencent", "bytedance-seed", "baidu", "stepfun", "inclusionai"];
   function accentOf(item) {
-    if (!item) return ["#93c5fd", "#c4b5fd", "#fde68a"];
-    if (item.vendorKey && VENDOR_ACCENTS[item.vendorKey]) return VENDOR_ACCENTS[item.vendorKey];
-    if (item.cat && CAT_ACCENTS[item.cat]) return CAT_ACCENTS[item.cat];
-    var lang = String(item.language || "").toLowerCase();
-    if (lang === "python") return ["#60a5fa", "#fde68a", "#38bdf8"];
-    if (lang === "typescript" || lang === "javascript") return ["#38bdf8", "#818cf8", "#bae6fd"];
-    if (lang === "rust" || lang === "go") return ["#fb923c", "#f59e0b", "#5eead4"];
-    return ["#93c5fd", "#c4b5fd", "#fde68a"];
+    if (item && (item.region === "国产" || (item.vendorKey && CN_VENDORS.indexOf(item.vendorKey) !== -1))) {
+      return ["rgba(226,178,98,0.68)", "rgba(242,239,233,0.38)", "rgba(168,162,158,0.28)"];
+    }
+    return ["rgba(214,211,209,0.58)", "rgba(242,239,233,0.36)", "rgba(226,178,98,0.34)"];
   }
   function accentStyle(item) {
     var a = accentOf(item);
@@ -309,35 +276,46 @@
       }).join("") + '</div></div></div>';
   }
 
-  function homeChatBentoHtml() {
+  function homeLiveFeedHtml() {
     var hub = window.AUTH_HUB;
     var chs = hub ? hub.getChannels() : (cfg.chatChannels || []);
-    var chAcc = {
-      general: ["#93c5fd", "#c4b5fd", "#fde68a"],
-      "cn-models": ["#fde68a", "#fb923c", "#fbbf24"],
-      "global-models": ["#60a5fa", "#38bdf8", "#a78bfa"],
-      "coding-mcp": ["#5eead4", "#34d399", "#93c5fd"],
-      prompts: ["#f472b6", "#c084fc", "#fde68a"]
-    };
-    var chIcons = {
-      general: "M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z",
-      "cn-models": "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z",
-      "global-models": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c3 3 3 17 0 20M2 12h20",
-      "coding-mcp": "M8 6l-6 6 6 6M16 6l6 6-6 6",
-      prompts: "M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3z"
-    };
-    return '<section class="home-sec" id="homeChatBento"><div class="section-head" style="margin-bottom:12px"><h2>实时聊天频道</h2><a href="#/chat">进入聊天广场 →</a></div><div class="mb-chat-grid">' +
-      chs.map(function (c, idx) {
-        var list = hub ? hub.getMessages(c.id) : [];
-        var last = list.length ? list[list.length - 1] : null;
-        var a = chAcc[c.id] || ["#93c5fd", "#c4b5fd", "#fde68a"];
-        var desc = last ? ((last.userName || "开发者") + "：" + String(last.content || (last.modelCard ? ("分享了 " + last.modelCard.name) : "")).slice(0, 68)) : (c.desc || "");
-        var pill = list.length ? ('<span class="mb-ch-pill live">' + list.length + ' 条消息</span>') : '<span class="mb-ch-pill">实时频道</span>';
-        var foot = last ? ('<span>最近 · ' + ago(last.createdAt) + '</span><span>进入讨论 →</span>') : ('<span>支持嵌入模型与插件卡片</span><span>进入 →</span>');
-        return '<a class="mb-chat-card rb-bento-card rb-glow-card rb-glare' + (idx < 2 ? " featured" : "") + '" href="#/chat?ch=' + esc(c.id) + '" style="--c1:' + a[0] + ';--c2:' + a[1] + ';--c3:' + a[2] + '">' +
-          '<span class="glare-bar" aria-hidden="true"></span>' +
-          '<div class="mb-ch-head"><span class="mb-ch-ico">' + icon(chIcons[c.id] || I_CHAT, 15) + '</span><b>' + esc(c.name) + '</b>' + pill + '</div>' +
-          '<p>' + esc(desc) + '</p><div class="mb-ch-foot">' + foot + '</div></a>';
+    var cur = chs.find(function (c) { return c.id === ui.homeChatCh; }) || chs[0] || { id: "general", name: "综合闲聊" };
+    ui.homeChatCh = cur.id;
+    var list = hub ? (hub.getMessages(cur.id) || []).slice(-12) : [];
+    var u = hub ? hub.getUser() : null;
+    var tabs = chs.map(function (c) {
+      return '<button type="button" class="hf-tab' + (c.id === cur.id ? " active" : "") + '" data-hchat-ch="' + esc(c.id) + '">' + esc(c.name) + '</button>';
+    }).join("");
+    var streamHtml = list.length ? list.map(function (m) {
+      var av = m.userAvatar
+        ? '<img class="hf-av" src="' + esc(m.userAvatar) + '" alt="" width="28" height="28">'
+        : '<span class="hf-av" aria-hidden="true">' + esc((m.userName || "访").charAt(0).toUpperCase()) + '</span>';
+      var ref = m.modelCard
+        ? '<a class="hf-card-ref" href="#/tool/' + esc(m.modelCard.id || "") + '"><span>' + esc(m.modelCard.name || "") + '</span><small>' + esc(m.modelCard.modelId || m.modelCard.maker || "") + '</small></a>'
+        : "";
+      return '<div class="hf-msg">' + av + '<div class="hf-msg-body"><div class="hf-msg-meta"><b>' + esc(m.userName || "开发者") + '</b><time>' + ago(m.createdAt) + '</time></div>' +
+        (m.content ? '<div class="hf-msg-text">' + esc(m.content) + '</div>' : "") + ref + '</div></div>';
+    }).join("") : '<div class="hf-empty"><p>这个频道还没有新发言。</p><p class="hf-empty-sub">直接发一条今天测过的模型体验，或去 <a href="#/chat?ch=' + esc(cur.id) + '">完整聊天室</a> 附带模型与插件卡片。</p></div>';
+    var ph = u ? ("在「" + cur.name + "」说点什么...") : "输入你想聊的内容，发送前可一键登录或填昵称";
+    return '<section class="home-feed-panel rb-glass rb-glow-card" id="homeLiveFeed">' +
+      '<div class="hf-head"><div class="hf-tabs" role="tablist" aria-label="聊天频道">' + tabs + '</div>' +
+      '<a class="hf-full-link" href="#/chat?ch=' + esc(cur.id) + '">完整聊天室 ↗</a></div>' +
+      '<div class="hf-stream" id="homeFeedStream">' + streamHtml + '</div>' +
+      '<form class="hf-compose" id="homeChatForm">' +
+        '<input id="homeChatInput" type="text" maxlength="500" autocomplete="off" placeholder="' + esc(ph) + '">' +
+        '<button type="submit" class="btn btn-primary btn-sm">发送</button>' +
+      '</form></section>';
+  }
+  function homeQuickModelsHtml() {
+    var cnRep = pickDistinctVendors(officialModels().filter(function (t) { return t.cat === "llm-cn"; }), 3);
+    var glRep = pickDistinctVendors(officialModels().filter(function (t) { return t.cat === "llm-global"; }), 3);
+    var mix = glRep.concat(cnRep);
+    return '<section class="hm-sec"><div class="section-head" style="margin-bottom:10px"><h2>常用模型速查</h2><a href="#/models">全部 ' + officialModels().length + ' 个版本 →</a></div>' +
+      '<div class="hm-grid">' + mix.map(function (m) {
+        var pr = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : (fmtPricePair(m));
+        return '<a class="hm-cell" href="#/tool/' + esc(m.id) + '">' + logo(m, "sm") +
+          '<div class="hm-info"><b>' + esc(m.name) + '</b><small>' + esc(m.modelId) + '</small></div>' +
+          '<div class="hm-meta"><span>' + esc(pr) + '</span><small>' + esc(fmtCtx(m.context)) + '</small></div></a>';
       }).join("") + '</div></section>';
   }
   function homeDiscussionsHtml() {
@@ -361,10 +339,8 @@
       return html;
     });
     var moreBtn = remain > 0 ? '<div style="margin-top:14px;text-align:center"><button type="button" class="btn btn-ghost" data-more-topics>展开更多讨论（还有 ' + remain + ' 篇）</button></div>' : "";
-    var emptyBar = '<section class="home-sec"><div class="section-head" style="margin-bottom:8px"><h2>社区长帖</h2><a href="#/forum">全部讨论 →</a></div>' +
-      '<div class="empty-line"><span>暂无预置演示帖，发布你的第一篇实测体验或插件配置</span><div class="empty-line-acts"><button type="button" class="btn btn-primary btn-sm" data-open-post>发帖</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>';
-    if (!posts.length) return homeChatBentoHtml() + emptyBar;
-    return homeChatBentoHtml() + '<div class="discuss-toolbar">' +
+    if (!posts.length) return homeLiveFeedHtml() + homeQuickModelsHtml();
+    return homeLiveFeedHtml() + '<div class="discuss-toolbar" style="margin-top:28px">' +
       '<div class="discuss-bar-top"><h2>社区长帖<small>' + filtered.length + ' 篇</small></h2>' +
         '<div style="display:flex;gap:8px;align-items:center"><div class="lb-tabs">' +
           '<button type="button" class="lb-tab' + (ui.homeTopicSort === "latest" ? " active" : "") + '" data-hsort="latest">最新</button>' +
@@ -376,33 +352,31 @@
       '<div class="tabs" style="margin-bottom:0">' + cfg.nodes.map(function (n) {
         return '<button type="button" class="tab' + (ui.homeTopicNode === n.id ? " active" : "") + '" data-hnode="' + n.id + '">' + esc(n.name) + '</button>';
       }).join("") + '</div></div>' +
-      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : '<div class="empty-compact"><p>当前筛选下暂无对应讨论。</p></div>');
+      (rows.length ? '<div class="topic-list">' + rows.join("") + '</div>' + moreBtn : '<div class="empty-line"><span>当前筛选下暂无对应讨论。</span></div>') + homeQuickModelsHtml();
   }
   function homeRailHtml() {
-    var lv = getLive(), lm = (lv.latestModels || []).slice(0, 5);
-    var rising = (lv.ossProjects || []).filter(function (r) { return r.tier === "rising"; }).sort(function (a, b) { return (b.starsPerDay || 0) - (a.starsPerDay || 0); }).slice(0, 2);
-    var prac = (lv.ossProjects || []).filter(function (r) { return r.tier === "practical"; }).slice(0, 2);
-    var mix = rising.concat(prac);
+    var lv = getLive(), lm = (lv.latestModels || []).slice(0, 6);
     var rCnt = (window.AUTH_HUB && window.AUTH_HUB.getRatings) ? window.AUTH_HUB.getRatings().length : 0;
-    return '<div class="rail-card rb-glass rb-glow-card" style="--c1:#fde68a;--c2:#fb923c;--c3:#bae6fd"><div class="rail-head"><h3>国模之光</h3><a href="#/cn-light">评分 →</a></div><p class="rail-note">累计 <b class="mono-val">' + rCnt + '</b> 条真实用户评分 · 厂家榜与模型榜由社区投票算出</p><div class="rail-btns"><button type="button" class="btn btn-primary btn-sm" data-open-post>发布话题</button><a class="btn btn-ghost btn-sm" href="#/submit">提交插件</a></div></div>' +
-      '<div class="rail-card rb-glass rb-glow-card" style="--c1:#60a5fa;--c2:#a78bfa;--c3:#5eead4"><div class="rail-head"><h3>最新官方模型</h3><a href="#/models">全部 ' + officialModels().length + ' →</a></div><div class="live-mini-list">' +
+    var sbAd = cfg.ads && cfg.ads.sidebar;
+    var sponsorHtml = (cfg.ads && cfg.ads.enabled && sbAd && sbAd.enabled && (sbAd.image || sbAd.html))
+      ? adSide()
+      : '<div class="hr-sponsor"><span class="hr-sponsor-label">赞助与合作</span><br>支持原生图文或 AdSense 接入 · <a href="mailto:' + esc(cfg.ads.contact) + '">' + esc(cfg.ads.contact) + '</a> · <a href="#/ads">说明</a></div>';
+    return '<div class="hr-block"><div class="hr-head"><h3>近期收录</h3><a href="#/models">全部 ' + officialModels().length + ' →</a></div><div class="hr-model-list">' +
       lm.map(function (m) {
         var price = m.inputPerM === 0 && m.outputPerM === 0 ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "—");
         var tgt = resolveLatestTarget(m);
-        return '<a class="live-mini-item" href="#/tool/' + esc(tgt.id) + '"><div class="live-mini-left"><b>' + esc(m.name) + '</b><small>' + esc(m.vendor) + ' · ' + fmtCtx(m.context) + '</small></div><div class="live-mini-right"><strong>' + price + '</strong><span>' + fmtDate(m.created) + '</span></div></a>';
-      }).join("") + '</div></div>' + adSide() +
-      '<div class="rail-card rb-glass rb-glow-card" style="--c1:#34d399;--c2:#38bdf8;--c3:#a78bfa"><div class="rail-head"><h3>开源项目</h3><a href="#/plugins">全部 →</a></div><div class="live-mini-list">' +
-      mix.map(function (r) {
-        var stat = r.tier === "rising" ? ('+' + (r.starsPerDay || 0) + '/天') : ('★ ' + fmtStars(r.stars));
-        return '<a class="live-mini-item" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="live-mini-left"><b>' + esc(r.fullName) + '</b><small>' + esc(r.desc) + '</small></div><div class="live-mini-right"><strong>' + stat + '</strong><span>' + esc(r.language || "开源") + '</span></div></a>';
-      }).join("") + '</div></div>';
+        return '<a class="hr-model-row" href="#/tool/' + esc(tgt.id) + '"><div class="hr-mr-left"><b>' + esc(m.name) + '</b><small>' + esc(m.id) + '</small></div><span class="hr-mr-price">' + price + '</span></a>';
+      }).join("") + '</div>' +
+      '<div class="hr-sync-foot"><span>OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="hr-sync-btn" data-sync-live>刷新</button></div></div>' +
+      '<div class="hr-block"><div class="hr-head"><h3>国模之光</h3><span>' + rCnt + ' 条评分</span></div>' +
+      '<p class="hr-note">对用过的国产大模型打分写评，排序随真实投票实时更新。</p>' +
+      '<div class="hr-actions"><a class="btn btn-primary btn-sm" href="#/cn-light">进入评分</a><a class="btn btn-ghost btn-sm" href="#/submit">提交工具</a></div>' +
+      sponsorHtml + '</div>';
   }
   function renderHome() {
     var list = allTools(), offCount = officialModels().length, mcpCount = list.filter(function (t) { return t.cat === "mcp"; }).length;
-    var cnRep = pickDistinctVendors(officialModels().filter(function (t) { return t.cat === "llm-cn"; }), 2);
-    var glRep = pickDistinctVendors(officialModels().filter(function (t) { return t.cat === "llm-global"; }), 2);
-    var repFour = glRep.concat(cnRep);
-    var banners = (cfg.ads.enabled && cfg.ads.homeBanners && cfg.ads.homeBanners.length > 1) ? '<div class="ad-banners">' + cfg.ads.homeBanners.map(adBanner).join("") + '</div>' : "";
+    var realBanners = (cfg.ads.enabled && cfg.ads.homeBanners) ? cfg.ads.homeBanners.filter(function (a) { return a.image || a.html; }) : [];
+    var banners = realBanners.length ? '<div class="ad-banners">' + realBanners.map(adBanner).join("") + '</div>' : "";
     var tickerModels = pickDistinctVendors(officialModels(), 10);
     var tickerHtml = tickerModels.map(function (m) {
       var pr = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
@@ -453,34 +427,17 @@
           '<span class="planet-orb"><span class="planet-core"><img src="./assets/logos-svg/' + v.icon + '.svg" alt="' + esc(v.label) + '" width="20" height="20" decoding="sync"></span></span>' +
           '<span class="planet-tag">' + esc(v.label) + '</span></a>';
       }).join("") + '</div>';
-    var openCount = officialModels().filter(function (m) { return m.isOpenWeight || m.hfId; }).length;
-    var pluginCount = TOOLS.length + userTools.length;
-    var chatChCount = (cfg.chatChannels || []).length || 5;
-    var kpiDefs = [
-      { href: "#/models", num: offCount, title: "在售模型版本", sub: "国内外厂商目录同步", c: ["#60a5fa", "#38bdf8", "#a78bfa"], ico: "M4 6h16M4 12h16M4 18h10" },
-      { href: "#/models", num: openCount, title: "开源可本地部署", sub: "含显存估算与教程", c: ["#34d399", "#5eead4", "#93c5fd"], ico: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" },
-      { href: "#/plugins", num: pluginCount, title: "实用插件与工具", sub: "含 MCP 一键配置", c: ["#c084fc", "#818cf8", "#f472b6"], ico: "M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" },
-      { href: "#/chat", num: chatChCount, title: "实时聊天频道", sub: "可嵌入全部模型卡片", c: ["#fde68a", "#fb923c", "#93c5fd"], ico: I_CHAT }
-    ];
-    var heroKpis = '<div class="mb-kpi-grid">' + kpiDefs.map(function (k) {
-      return '<a class="mb-kpi-card rb-bento-card rb-glow-card rb-glare" href="' + k.href + '" style="--c1:' + k.c[0] + ';--c2:' + k.c[1] + ';--c3:' + k.c[2] + '">' +
-        '<span class="glare-bar" aria-hidden="true"></span>' +
-        '<div class="mb-kpi-top"><span class="mb-kpi-ico">' + icon(k.ico, 15) + '</span><span class="mb-kpi-arr">→</span></div>' +
-        '<b data-countup="' + k.num + '">' + k.num + '</b>' +
-        '<span class="mb-kpi-title">' + k.title + '</span><span class="mb-kpi-sub">' + k.sub + '</span></a>';
-    }).join("") + '</div>';
     app.innerHTML =
       '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><canvas id="rbHeroFgCanvas" class="rb-hero-fg-canvas" aria-hidden="true"></canvas><div class="wrap">' +
         '<section class="hero-split">' +
-        '<div class="hero-copy"><span class="hero-eyebrow"><span class="eyebrow-stars"><i class="star-dot cn"></i>暖金 · 国产追赶</span><span class="eyebrow-stars"><i class="star-dot gl"></i>银蓝 · 海外前沿</span><span class="eyebrow-sep">·</span><span class="rb-shiny">' + offCount + ' 个在售版本</span></span>' +
+        '<div class="hero-copy"><div class="hero-kicker-line"><i class="live-dot"></i>OPENROUTER 实时目录 · ' + offCount + ' 个版本</div>' +
           '<h1><span class="rb-blur-word" style="--d:0ms">聊聊真正好用的</span><br><em class="rb-blur-word rb-grad-text" style="--d:140ms">AI 模型与版本</em></h1>' +
-          '<p>围绕 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek V4.1、Qwen4、Kimi K3.2 等具体版本展开讨论、参数对比与插件分享。</p>' +
+          '<p>围绕国内外具体模型版本交流实测体验、对比价格与上下文，并沉淀好用的 MCP 与开源工具。</p>' +
           '<form class="hero-search rb-glass" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-            '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form></div>' +
-        '<div class="hero-visual">' + orbitStageHtml + '</div></section>' + heroKpis + '</div></div>' +
+            '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索模型版本、插件或讨论...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form></div>' +
+        '<div class="hero-visual">' + orbitStageHtml + '</div></section></div></div>' +
       '<div class="wrap">' +
-        '<div class="discuss-stage"><main id="homeDiscussMain">' + homeDiscussionsHtml() + '</main><aside class="discuss-rail" id="homeDiscussRail">' + homeRailHtml() + '</aside></div>' +
-        '<section class="section"><div class="section-head"><h2>代表模型速览<small>中外各 2 个主流版本</small></h2><a href="#/models">全部 ' + offCount + ' 个版本 →</a></div><div class="chroma-grid cols-4">' + repFour.map(chromaModelCard).join("") + '</div></section>' +
+        '<div class="home-workspace"><main id="homeDiscussMain">' + homeDiscussionsHtml() + '</main><aside class="home-rail" id="homeDiscussRail">' + homeRailHtml() + '</aside></div>' +
         banners + '</div>';
   }
   function sideNav(activeId) {
@@ -667,7 +624,7 @@
       '<span class="glare-bar" aria-hidden="true"></span>' +
       '<div class="cc-head">' + logo(m, "sm") + '<div class="cc-title"><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small></div></div>' +
       '<p class="cc-desc">' + esc(modelZhBrief(m)) + '</p>' +
-      '<div class="cc-foot"><span class="cc-chip mono-val">' + esc(fmtCtx(m.context)) + '</span>' + pf + wt + '<span class="card-arrow">→</span></div></a>';
+      '<div class="cc-foot"><span class="cc-chip mono-val">' + esc(fmtCtx(m.context)) + '</span>' + pf + wt + '</div></a>';
   }
   function chromaToolCard(t) {
     var pCls = t.price === "free" ? " free" : (t.price === "open" ? " open" : "");
@@ -675,7 +632,7 @@
       '<span class="glare-bar" aria-hidden="true"></span>' +
       '<div class="cc-head">' + logo(t, "sm") + '<div class="cc-title"><b>' + esc(t.name) + '</b><small>' + esc(t.maker) + '</small></div></div>' +
       '<p class="cc-desc">' + esc(t.desc) + '</p>' +
-      '<div class="cc-foot"><span class="cc-chip' + pCls + '">' + esc(PRICE[t.price] ? PRICE[t.price][0] : "工具") + '</span><span class="cc-chip">' + esc(t.region) + '</span><span class="card-arrow">→</span></div></a>';
+      '<div class="cc-foot"><span class="cc-chip' + pCls + '">' + esc(PRICE[t.price] ? PRICE[t.price][0] : "工具") + '</span><span class="cc-chip">' + esc(t.region) + '</span></div></a>';
   }
   function modelLedgerRow(m) {
     var pf = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : esc(fmtPricePair(m));
@@ -839,7 +796,7 @@
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>模型对比</h1><p>同屏对比上下文窗口、API 定价与开源规格</p></div>' +
       '<div class="cmp-presets-inline">' + presets.map(function (p) { return '<button type="button" class="tab" data-cmp-preset="' + esc(p[0].join(",")) + '">' + esc(p[1]) + '</button>'; }).join("") + '</div></header>' +
-      '<div class="cmp-sheet rb-glass rb-glow-card" style="--c1:#60a5fa;--c2:#a78bfa;--c3:#fde68a"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">规格项</th>' + picked.map(function (m, idx) {
+      '<div class="cmp-sheet rb-glass rb-glow-card"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">规格项</th>' + picked.map(function (m, idx) {
         return '<th><div class="cmp-col-head"><span class="cmp-col-accent" style="--c1:' + accentOf(m)[0] + '"></span><select class="cmp-col-sel" data-cmp-slot="' + idx + '" aria-label="选择对比模型 ' + (idx + 1) + '">' + opts(m.id, idx === 2) + '</select><div class="cmp-model-meta">' + logo(m, "sm") + '<div><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + '</small></div></div></div></th>';
       }).join("") + (showAddCol ? '<th><select class="cmp-col-sel" data-cmp-slot="2" aria-label="添加第 3 个对比模型"><option value="">＋ 添加对比模型</option>' + ms.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.maker + " · " + m.name) + '</option>'; }).join("") + '</select></th>' : "") + '</tr></thead><tbody>' +
         row("Model ID", function (m) { return '<code>' + esc(m.modelId) + '</code>'; }) +
@@ -977,6 +934,24 @@
   });
   document.addEventListener("submit", function (e) {
     if (e.target.id === "heroSearchForm") { e.preventDefault(); var v = document.getElementById("heroSearchInput").value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); }
+    if (e.target.id === "homeChatForm") {
+      e.preventDefault();
+      var inp = document.getElementById("homeChatInput"), txt = inp ? inp.value.trim() : "";
+      if (!txt) return;
+      if (!window.AUTH_HUB || !window.AUTH_HUB.getUser()) {
+        var amH = document.getElementById("authModal"); if (amH) { amH.classList.add("open"); amH.setAttribute("aria-hidden", "false"); }
+        toast("请先登录或输入昵称再发言");
+        return;
+      }
+      window.AUTH_HUB.sendMessage(ui.homeChatCh, { content: txt }).then(function (res) {
+        if (res && res.ok) {
+          if (inp) inp.value = "";
+          var feed = document.getElementById("homeLiveFeed");
+          if (feed) { feed.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); var st = document.getElementById("homeFeedStream"); if (st) st.scrollTop = st.scrollHeight; }
+        } else toast("发送失败：" + ((res && res.error && res.error.message) || "请稍后重试"));
+      });
+      return;
+    }
     if (e.target.id === "replyForm") { e.preventDefault(); var id = e.target.getAttribute("data-topic"), p = posts.find(function (x) { return x.id === id; }); if (!p) return; var txt = document.getElementById("rfText").value.trim(); if (!txt) return; p.replies = p.replies || []; p.replies.push({ author: document.getElementById("rfAuthor").value.trim() || "匿名用户", text: txt, t: Date.now() }); save(); toast("回复已提交"); renderThread(id); }
     if (e.target.id === "submitToolForm") {
       e.preventDefault(); var name = document.getElementById("stName").value.trim(), url = document.getElementById("stUrl").value.trim(), desc = document.getElementById("stDesc").value.trim(); if (!name || !url || !desc) return;
@@ -1005,6 +980,7 @@
     var cv = e.target.closest("[data-cat-vendor]"); if (cv) { ui.catVendor = cv.getAttribute("data-cat-vendor"); var m1 = location.hash.match(/^#\/cat\/([^/?]+)/); if (m1) renderCat(m1[1]); return; }
     var cf = e.target.closest("[data-cat-filter]"); if (cf) { ui.catFilter = cf.getAttribute("data-cat-filter"); var m2 = location.hash.match(/^#\/cat\/([^/?]+)/); if (m2) renderCat(m2[1]); return; }
     var hm = e.target.closest("[data-hmodel]"); if (hm) { ui.homeTopicModel = hm.getAttribute("data-hmodel"); ui.homeTopicLimit = 12; var dm = document.getElementById("homeDiscussMain"); if (dm) dm.innerHTML = homeDiscussionsHtml(); return; }
+    var hch = e.target.closest("[data-hchat-ch]"); if (hch) { ui.homeChatCh = hch.getAttribute("data-hchat-ch"); var hfEl = document.getElementById("homeLiveFeed"); if (hfEl) { hfEl.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); } return; }
     var hn = e.target.closest("[data-hnode]"); if (hn) { ui.homeTopicNode = hn.getAttribute("data-hnode"); ui.homeTopicLimit = 12; var dm2 = document.getElementById("homeDiscussMain"); if (dm2) dm2.innerHTML = homeDiscussionsHtml(); return; }
     var hs = e.target.closest("[data-hsort]"); if (hs) { ui.homeTopicSort = hs.getAttribute("data-hsort"); var dm3 = document.getElementById("homeDiscussMain"); if (dm3) dm3.innerHTML = homeDiscussionsHtml(); return; }
     var mtp = e.target.closest("[data-more-topics]"); if (mtp) { ui.homeTopicLimit = (ui.homeTopicLimit || 12) + 12; var dm4 = document.getElementById("homeDiscussMain"); if (dm4) dm4.innerHTML = homeDiscussionsHtml(); return; }
@@ -1129,8 +1105,8 @@
     }, { passive: true });
   }
   window.addEventListener("mj:chat-updated", function () {
-    var cb = document.getElementById("homeChatBento");
-    if (cb) { cb.outerHTML = homeChatBentoHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
+    var cb = document.getElementById("homeLiveFeed");
+    if (cb) { cb.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
   });
   window.addEventListener("mj:live-updated", function () {
     var raw = location.hash || "#/";

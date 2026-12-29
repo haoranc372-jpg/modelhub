@@ -51,17 +51,17 @@ window.SITE_CONFIG = {
         html: ""
       }
     ],
-    // 首页工具网格中的原生广告卡片（插入在第一个分类的第 N 个位置）
-    gridCard: { enabled: true, position: 4, name: "你的工具名称", desc: "原生卡片广告位，与工具卡片同材质对齐展示，点击率更高。", url: "#/ads", logoText: "荐", logoBg: "#27272a" },
-    // 首页 Bento 右栏与详情页 / 讨论区右侧广告
+    // 首页工具网格中的原生广告卡片（仅在启用图片/自定义投放时使用）
+    gridCard: { enabled: false, position: 4, name: "", desc: "", url: "#/ads", logoText: "荐", logoBg: "#27272a" },
+    // 首页右栏与详情页 / 讨论区右侧赞助位
     sidebar: {
       enabled: true,
-      title: "侧边栏精选赞助位",
-      desc: "覆盖首页快捷栏、全部官方模型版本与工具详情页、以及社区讨论区，推荐 300×250。",
-      cta: "投放咨询",
+      title: "商务合作与赞助",
+      desc: "支持原生图文或 AdSense 接入，联系 haoranc372@gmail.com。",
+      cta: "查看说明",
       url: "#/ads",
       monogram: "合",
-      accent: "#a1a1aa",
+      accent: "#e2b262",
       image: "",
       html: ""
     },
@@ -80,11 +80,11 @@ window.SITE_CONFIG = {
   },
   // 聊天广场频道定义
   chatChannels: [
-    { id: "general", name: "综合闲聊广场", desc: "国内外大模型日常交流、体验吐槽与动态速报" },
-    { id: "cn-models", name: "国模实测与打分", desc: "DeepSeek、千问、Kimi、智谱、MiniMax、混元等国产模型实战对比" },
-    { id: "global-models", name: "海外模型讨论", desc: "GPT、Claude、Gemini、Llama、Mistral、Grok 等版本实测" },
-    { id: "coding-mcp", name: "编程与 MCP 互助", desc: "Cursor、Claude Code、MCP Server 接入排坑与配置分享" },
-    { id: "prompts", name: "提示词与工作流", desc: "高效 Prompt 模板、Agent 编排与省钱调用技巧" }
+    { id: "general", name: "综合闲聊", desc: "日常交流、踩坑吐槽与版本快讯" },
+    { id: "cn-models", name: "国模实测", desc: "DeepSeek、千问、Kimi、智谱、MiniMax、混元实战反馈" },
+    { id: "global-models", name: "海外模型", desc: "GPT、Claude、Gemini、Llama、Mistral、Grok 实测" },
+    { id: "coding-mcp", name: "编程与 MCP", desc: "Cursor、Claude Code 与 MCP Server 接入排坑" },
+    { id: "prompts", name: "提示词", desc: "好用 Prompt、Agent 工作流与调用省钱经验" }
   ],
   // 已连接 Supabase 云端项目（启用全网真实 GitHub / Google 登录、实时跨用户聊天与「国模之光」共享评分）
   supabase: {
