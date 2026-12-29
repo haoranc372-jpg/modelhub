@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T11:51:29.584Z",
+  "updatedAt": "2026-12-29T12:09:41.288Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-4da89c85c6",
+      "id": "n-2cd60f540c",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T11:50:39.000Z",
+      "publishedAt": "2026-12-29T12:02:47.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-3d29652483",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-29T12:02:09.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-f9509d6e1d",
@@ -25,18 +37,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
-      "id": "n-96601e9c2f",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T11:44:10.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-e4d9d93259",
@@ -87,6 +87,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "Chinese PhD student develops weight-loss drug for AI, which can help DeepSeek save 100,000 1TB hard drives"
     },
     {
+      "id": "n-b67e9b7c02",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "新浪财经",
+      "title": "DeepSeek又崩了！三大服务突发异常 官方紧急修复 本月第9次故障",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0wMklTdC1xd21XU0YxV0lUWE5ERGZVQ0xiS1ExVnZpeHpsWUlRSXNLZWxMY1BGbWVaclM1UE5HOENZTkEwcFJfdzJmSVN4SE9kaDFOa0k2TVE2ZDdEczFUQ0VCcGgyUzJVWk5QTVFJakNjRFgzN0Q2Qg?oc=5",
+      "publishedAt": "2026-12-29T10:14:50.000Z",
+      "isRelease": false,
+      "titleZh": "DeepSeek又崩了！三大服务突发异常 官方紧急修复 本月第9次故障",
+      "titleEn": "DeepSeek has crashed again! Three major services experience sudden outages. Official emergency fixes are underway. This is the 9th outage this month."
+    },
+    {
       "id": "n-8b96eb19e8",
       "kind": "oss",
       "vendor": "智谱 GLM",
@@ -121,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "LLaDA3.0-Live 对比 Qwen 4 Max：语音前端 vs 2.4T 大脑",
       "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
-    },
-    {
-      "id": "n-9a2d77f048",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "新浪财经",
-      "title": "DeepSeek又崩了",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1rUWJ5aFl0Q1lOUDQzWkZ4aUVET21sZm1CV3c3anBQV0xCR1hLS3RvRzU5bnpoN3BwY05IYy1NcXNyM0tDN0drYUJkNTN6US1iZmpBRWJEX3E3aFpRT0hadHZLS1lhdFBIeGo4ZXBiUWQwQQ?oc=5",
-      "publishedAt": "2026-12-29T09:36:04.000Z",
-      "isRelease": false,
-      "titleZh": "DeepSeek又崩了",
-      "titleEn": "DeepSeek crashed again"
     },
     {
       "id": "n-a7dd386b20",
@@ -171,12 +171,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)"
     },
     {
-      "id": "n-323bd525c4",
+      "id": "n-831cb5f2df",
       "kind": "leader",
       "vendor": "快手可灵",
       "source": "北京日报",
       "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU0FpaG5TaUlpdGpiWmZwRjlySklieTBLOTd6elVDbDBZX0ZJVXZyQ1NtbFFpS3ZXX3dUSFRwaFBzeDExcmNqTEZFMTgwMlg5N2RhaWtHR19ST1dhT3E0NlNfQXhVSGFpbUZsMU5lekRGamRST09YSFZDT3BtXzVoV1A1VUFjNk9xdVgyUUlHTmVHWlZvNGs0bHR3QklmaVhwbjI3anlXdGZWUGRfcEE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
       "publishedAt": "2026-12-29T06:51:06.000Z",
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
