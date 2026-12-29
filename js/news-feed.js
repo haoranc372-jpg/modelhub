@@ -1,27 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T18:40:53.981Z",
+  "updatedAt": "2026-12-29T19:43:30.566Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-95bfd0509c",
+      "id": "n-8001b82e85",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T18:39:05.000Z",
+      "publishedAt": "2026-12-29T19:42:00.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-58b515ad40",
+      "id": "n-37db9865d3",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T18:20:07.000Z",
+      "publishedAt": "2026-12-29T19:19:58.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -123,18 +123,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Latest weekly list: Tencent’s new model rushes into third place, and the number of smart spectrum calls drops by 29%"
     },
     {
-      "id": "n-8636f5de83",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "上观",
-      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE51UzZhQVhENFRpZ2M5Y1hPTDZBVlVBNjhkWUZEa0N1aVBWallGNkRIUFh4SjBVcG1yU0dCOW5XRC1EelJRUk1hM3p1RHJzOTJfaHpSQ3ZMYW43QQ?oc=5",
-      "publishedAt": "2026-12-29T13:27:00.000Z",
-      "isRelease": false,
-      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
-    },
-    {
       "id": "n-6c39107df5",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -169,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "QwenLM/open-computer-use：基于 MCP 的计算机使用服务，适用于 Qwen Code 和任何 AI 代理 — 控制 macOS、Linux 和 Windows",
       "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
-    },
-    {
-      "id": "n-a0d6cf0287",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "凤凰网",
-      "title": "中国博士生给AI开发减肥药 能帮DeepSeek省出10万块1TB硬盘",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE05ZHExQUY0cm5aN01SZk15ZGl1QWFqME1ERmdxSHpoLS1MYy1TQURzQXVYcjViNS1SYTM0a3dvckRUXzZLbmUzejZXcE4?oc=5",
-      "publishedAt": "2026-12-29T10:51:05.000Z",
-      "isRelease": false,
-      "titleZh": "中国博士生给AI开发减肥药 能帮DeepSeek省出10万块1TB硬盘",
-      "titleEn": "Chinese PhD student develops weight-loss drug for AI, which can help DeepSeek save 100,000 1TB hard drives"
     },
     {
       "id": "n-b67e9b7c02",
@@ -255,12 +231,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)"
     },
     {
-      "id": "n-831cb5f2df",
+      "id": "n-323bd525c4",
       "kind": "leader",
       "vendor": "快手可灵",
       "source": "北京日报",
       "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU0FpaG5TaUlpdGpiWmZwRjlySklieTBLOTd6elVDbDBZX0ZJVXZyQ1NtbFFpS3ZXX3dUSFRwaFBzeDExcmNqTEZFMTgwMlg5N2RhaWtHR19ST1dhT3E0NlNfQXhVSGFpbUZsMU5lekRGamRST09YSFZDT3BtXzVoV1A1VUFjNk9xdVgyUUlHTmVHWlZvNGs0bHR3QklmaVhwbjI3anlXdGZWUGRfcEE?oc=5",
       "publishedAt": "2026-12-29T06:51:06.000Z",
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
@@ -279,16 +255,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
     },
     {
-      "id": "n-e97134db55",
+      "id": "n-6188771b3c",
       "kind": "leader",
       "vendor": "DeepSeek",
-      "source": "凤凰网科技",
-      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1RcTVva3R3SzdlZkRrOVdNNlhkTGc2VjJkN1A2dDNiNUN4RUZaZEF3X0NvbFN0eGxfOVJEaUhxRERGV2oyUGJUN0hzQXY?oc=5",
-      "publishedAt": "2026-12-29T03:58:26.000Z",
+      "source": "东方财富",
+      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
+      "publishedAt": "2026-12-29T02:52:48.000Z",
       "isRelease": false,
-      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
-      "titleEn": "Chinese AI Companies Rally Around Huawei Semiconductors: DeepSeek Uses Ascend for Training, SMIC's Capacity Utilization Reaches 97%"
+      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
     },
     {
       "id": "n-534823b1ac",
@@ -351,6 +327,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "DeepSeek master: Next year AI will be unimaginably powerful. Top programmers are also teaching AI to replace themselves."
     },
     {
+      "id": "n-86be7b4c11",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "上观",
+      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QWGFWdWFrTXlqRHNaS3hYb0RRWkFsWkJBeDdZNEI0Tk1uX3E0M3dJdTVZTjJfcXVaTXhmckZMenRHeExfNE5pSFk2b19JZ1ZHZnM2SU5HVVZzeDI5OHFF?oc=5",
+      "publishedAt": "2026-12-28T22:20:00.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
+      "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
+    },
+    {
       "id": "n-e553404c44",
       "kind": "official",
       "vendor": "Google AI",
@@ -361,6 +349,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "通过搜索坚持 2027 年决心的 6 种方法",
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
+    },
+    {
+      "id": "n-6759ee2e79",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36Kr",
+      "title": "「马斯克」的 AI 致富逻辑：2027，普通人的机会窗口",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSdTRlX19Gd3Y2LVhWdDZJODZJcTFPWnpQMkVYWVNyOFBNSk5UR1VVZzZKSGJpazRCYUg4eF9kUEs5Y3FxQUFKZ3ZVRm16QQ?oc=5",
+      "publishedAt": "2026-12-28T08:41:00.000Z",
+      "isRelease": false,
+      "titleZh": "「马斯克」的 AI 致富逻辑：2027，普通人的机会窗口",
+      "titleEn": "\"Musk's\" AI Wealth-Building Logic: The Window of Opportunity for Ordinary People in 2027"
     },
     {
       "id": "n-02aaa5108d",
