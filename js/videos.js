@@ -1,9 +1,10 @@
-/* 模界 ModelHub — Lightweight UP Creator Tutorial Video Module */
+/* 模界 ModelHub — Lightweight UP Creator Tutorial Video Module & #/videos Page */
 window.VIDEO_GUIDES = [
   {
     id: "v-cline-1",
     platform: "bilibili",
     bvid: "BV1DdcgeuEK5",
+    cat: "coding",
     title: "VSCode AI 插件 Cline 实操教程",
     up: "程序员寒山",
     dur: "11:33",
@@ -14,6 +15,7 @@ window.VIDEO_GUIDES = [
     id: "v-qwen-1",
     platform: "bilibili",
     bvid: "BV1mnpp6qEYn",
+    cat: "model",
     title: "Qwen 编程版本实测与速度对比",
     up: "AI观模者",
     dur: "13:33",
@@ -24,7 +26,17 @@ window.VIDEO_GUIDES = [
 
 (function () {
   var K_CUSTOM = "mj_custom_videos_v1";
+  var VID_CATS = [
+    ["all", "全部"],
+    ["coding", "AI 编程"],
+    ["model", "大模型实测"],
+    ["mcp", "MCP 插件"],
+    ["deploy", "本地部署"],
+    ["workflow", "工作流"]
+  ];
+  var CAT_MAP = { coding: "AI 编程", model: "大模型实测", mcp: "MCP 插件", deploy: "本地部署", workflow: "工作流" };
   var lastCtx = {};
+  var pageSt = { q: "", plat: "all", cat: "all", root: null };
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -37,6 +49,10 @@ window.VIDEO_GUIDES = [
   }
   function saveCustom(list) {
     try { localStorage.setItem(K_CUSTOM, JSON.stringify(list)); } catch (e) {}
+  }
+  function allVideos() {
+    return (window.VIDEO_GUIDES || []).map(function (v) { return Object.assign({ isCustom: false }, v); })
+      .concat(loadCustom().map(function (v) { return Object.assign({ isCustom: true }, v); }));
   }
   function toastMsg(msg) {
     var el = document.getElementById("toast");
@@ -82,8 +98,7 @@ window.VIDEO_GUIDES = [
   }
 
   function matchVideos(ctx) {
-    var all = (window.VIDEO_GUIDES || []).map(function (v) { return Object.assign({ isCustom: false }, v); })
-      .concat(loadCustom().map(function (v) { return Object.assign({ isCustom: true }, v); }));
+    var all = allVideos();
     var exact = [], broad = [], seen = {};
     var exactKeys = [ctx.id, ctx.modelId, ctx.vendorKey].filter(Boolean);
     all.forEach(function (v) {
@@ -99,7 +114,7 @@ window.VIDEO_GUIDES = [
     return exact.concat(broad).slice(0, 4);
   }
 
-  function cardHtml(v) {
+  function cardHtml(v, showMetaTags) {
     var u = videoUrls(v);
     var isBili = v.platform !== "youtube";
     var platCls = isBili ? "bili" : "yt";
@@ -108,12 +123,18 @@ window.VIDEO_GUIDES = [
     if (v.up) metaBits.push(esc(v.up));
     if (v.dur) metaBits.push(esc(v.dur));
     if (v.date) metaBits.push(esc(v.date));
+    var extraTags = "";
+    if (showMetaTags) {
+      if (v.cat && CAT_MAP[v.cat]) extraTags += '<span class="vid-cat-chip">' + esc(CAT_MAP[v.cat]) + '</span>';
+      if (v.targets && v.targets[0]) extraTags += '<span class="vid-cat-chip">' + esc(v.targets[0]) + '</span>';
+    }
     var customBtns = v.isCustom
       ? '<button type="button" class="btn btn-ghost btn-sm" data-vid-copy="' + esc(v.id) + '">复制配置</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-vid-del="' + esc(v.id) + '">移除</button>'
       : '';
     return '<article class="vid-card" data-vid-id="' + esc(v.id) + '" data-vid-embed="' + esc(u.embed) + '" data-vid-plat="' + platCls + '">' +
       '<div class="vid-meta"><span class="vid-plat ' + platCls + '">' + platTxt + '</span>' +
+        extraTags +
         (metaBits.length ? '<span>' + metaBits.join(" · ") + '</span>' : '') +
         (v.isCustom ? '<span class="vid-local-tag">本地预览</span>' : '') +
       '</div>' +
@@ -133,7 +154,7 @@ window.VIDEO_GUIDES = [
     var biliSearch = "https://search.bilibili.com/all?keyword=" + kw;
     var ytSearch = "https://www.youtube.com/results?search_query=" + kw;
     var body = list.length
-      ? '<div class="vid-grid">' + list.map(cardHtml).join("") + '</div>'
+      ? '<div class="vid-grid">' + list.map(function (v) { return cardHtml(v, false); }).join("") + '</div>'
       : '<div class="vid-empty">暂无精选视频，点右上角可搜 B站 / YouTube 或直接粘贴链接预览。</div>';
     return '<div class="vid-head">' +
         '<h2 style="margin:0">教程视频</h2>' +
@@ -143,10 +164,10 @@ window.VIDEO_GUIDES = [
           '<button type="button" class="btn btn-ghost btn-sm" data-vid-toggle-add>+ 添加视频</button>' +
         '</div>' +
       '</div>' +
-      '<form class="vid-add-form" id="vidAddForm" hidden>' +
+      '<form class="vid-add-form" id="vidAddForm" data-vid-mode="detail" hidden>' +
         '<input id="vidUrlInput" type="text" required placeholder="粘贴 B站/YouTube 链接或 BV 号" autocomplete="off" />' +
         '<input id="vidTitleInput" type="text" required maxlength="80" placeholder="视频标题" autocomplete="off" />' +
-        '<input id="vidUpInput" type="text" maxlength="32" placeholder="UP 主 / 作者（选填）" autocomplete="off" />' +
+        '<input id="vidUpInput" type="text" maxlength="32" placeholder="UP 主（选填）" autocomplete="off" />' +
         '<button type="submit" class="btn btn-primary btn-sm">添加并预览</button>' +
       '</form>' + body;
   }
@@ -158,10 +179,69 @@ window.VIDEO_GUIDES = [
     return '<section class="panel vid-panel" id="vidPanel" data-vid-target="' + esc(ctx.id) + '">' + innerHtml(ctx) + '</section>';
   }
 
-  function rerenderPanel() {
+  function pageContentHtml() {
+    var q = pageSt.q.trim().toLowerCase();
+    var filtered = allVideos().filter(function (v) {
+      if (pageSt.plat !== "all" && v.platform !== pageSt.plat) return false;
+      if (pageSt.cat !== "all" && v.cat !== pageSt.cat) return false;
+      if (!q) return true;
+      return [v.title, v.up, v.bvid || "", v.ytId || "", (v.targets || []).join(" ")].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (!filtered.length) {
+      return '<div class="vid-empty">当前筛选下暂无视频，可切换条件或点右上角「+ 添加视频」。</div>';
+    }
+    return '<div class="vid-grid vid-page-grid">' + filtered.map(function (v) { return cardHtml(v, true); }).join("") + '</div>';
+  }
+
+  function renderPage(container) {
+    pageSt.root = container || pageSt.root;
+    if (!pageSt.root) return;
+    var total = allVideos().length;
+    var catOpts = VID_CATS.filter(function (c) { return c[0] !== "all"; }).map(function (c) {
+      return '<option value="' + c[0] + '">' + c[1] + '</option>';
+    }).join("");
+    pageSt.root.innerHTML = '<div class="wrap sub-page">' +
+      '<header class="sub-head"><div><h1>UP主视频</h1><p>大模型实测、插件配置与本地部署教程</p></div>' +
+      '<div class="sub-meta-row"><span class="mono-val">' + total + ' 个视频</span>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-vid-toggle-add>+ 添加视频</button></div></header>' +
+      '<form class="vid-add-form vid-add-form-page" id="vidAddForm" data-vid-mode="page" hidden>' +
+        '<input id="vidUrlInput" type="text" required placeholder="粘贴 B站/YouTube 链接或 BV 号" autocomplete="off" />' +
+        '<input id="vidTitleInput" type="text" required maxlength="80" placeholder="视频标题" autocomplete="off" />' +
+        '<input id="vidUpInput" type="text" maxlength="32" placeholder="UP 主（选填）" autocomplete="off" />' +
+        '<select id="vidCatInput" aria-label="视频分类">' + catOpts + '</select>' +
+        '<input id="vidTargetInput" type="text" maxlength="40" placeholder="关联 ID（选填）" autocomplete="off" />' +
+        '<button type="submit" class="btn btn-primary btn-sm">添加并预览</button>' +
+      '</form>' +
+      '<div class="sub-bar">' +
+        '<div class="sub-bar-row">' +
+          '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+          '<input id="videosSearch" type="search" aria-label="搜索视频、UP 主或关键词" value="' + esc(pageSt.q) + '" placeholder="搜索视频、UP 主或关键词..." autocomplete="off"></div>' +
+          '<div class="lb-tabs">' +
+            [["all", "全部"], ["bilibili", "B站"], ["youtube", "YouTube"]].map(function (p) {
+              return '<button type="button" class="lb-tab' + (pageSt.plat === p[0] ? " active" : "") + '" data-vid-plat="' + p[0] + '">' + p[1] + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="sub-bar-row"><div class="tabs" style="margin:0">' +
+          VID_CATS.map(function (c) {
+            return '<button type="button" class="tab' + (pageSt.cat === c[0] ? " active" : "") + '" data-vid-cat="' + c[0] + '">' + c[1] + '</button>';
+          }).join("") +
+        '</div></div>' +
+      '</div>' +
+      '<div id="videosContent">' + pageContentHtml() + '</div>' +
+      '<div class="vid-quick-bar"><span>快捷检索</span><div class="vid-quick-links">' +
+        '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("大模型实测") + '" target="_blank" rel="noopener noreferrer">B站搜大模型教程 ↗</a>' +
+        '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("AI 编程 Cursor Claude Code") + '" target="_blank" rel="noopener noreferrer">B站搜 AI 编程 ↗</a>' +
+        '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("Ollama LM Studio 本地部署") + '" target="_blank" rel="noopener noreferrer">B站搜本地部署 ↗</a>' +
+        '<a class="btn btn-ghost btn-sm" href="https://www.youtube.com/results?search_query=' + encodeURIComponent("AI coding MCP tutorial") + '" target="_blank" rel="noopener noreferrer">YouTube 搜 AI 教程 ↗</a>' +
+      '</div></div></div>';
+  }
+
+  function refreshActiveView() {
+    var vc = document.getElementById("videosContent");
+    if (vc) { renderPage(); return; }
     var el = document.getElementById("vidPanel");
-    if (!el || !lastCtx.id) return;
-    el.innerHTML = innerHtml(lastCtx);
+    if (el && lastCtx.id) el.innerHTML = innerHtml(lastCtx);
   }
 
   function copyJson(txt) {
@@ -172,7 +252,19 @@ window.VIDEO_GUIDES = [
     }
   }
 
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "videosSearch") {
+      pageSt.q = e.target.value;
+      var vc = document.getElementById("videosContent");
+      if (vc) vc.innerHTML = pageContentHtml();
+    }
+  });
+
   document.addEventListener("click", function (e) {
+    var vp = e.target.closest("[data-vid-plat]");
+    if (vp) { pageSt.plat = vp.getAttribute("data-vid-plat"); renderPage(); return; }
+    var vc = e.target.closest("[data-vid-cat]");
+    if (vc) { pageSt.cat = vc.getAttribute("data-vid-cat"); renderPage(); return; }
     var tog = e.target.closest("[data-vid-toggle-add]");
     if (tog) {
       var fm = document.getElementById("vidAddForm");
@@ -214,7 +306,7 @@ window.VIDEO_GUIDES = [
     if (dl) {
       var did = dl.getAttribute("data-vid-del");
       saveCustom(loadCustom().filter(function (x) { return x.id !== did; }));
-      rerenderPanel();
+      refreshActiveView();
       toastMsg("已移除本地视频");
     }
   });
@@ -222,6 +314,7 @@ window.VIDEO_GUIDES = [
   document.addEventListener("submit", function (e) {
     if (e.target.id !== "vidAddForm") return;
     e.preventDefault();
+    var mode = e.target.getAttribute("data-vid-mode") || "detail";
     var uInp = document.getElementById("vidUrlInput");
     var tInp = document.getElementById("vidTitleInput");
     var aInp = document.getElementById("vidUpInput");
@@ -230,21 +323,39 @@ window.VIDEO_GUIDES = [
     var title = (tInp ? tInp.value : "").trim();
     if (!title) return;
     var up = (aInp ? aInp.value : "").trim();
+    var cat = "coding", targets = [];
+    if (mode === "page") {
+      var cSel = document.getElementById("vidCatInput");
+      var tgInp = document.getElementById("vidTargetInput");
+      cat = (cSel && cSel.value) || "coding";
+      var rawTg = (tgInp ? tgInp.value : "").trim();
+      if (rawTg) targets = rawTg.split(/[,，\s]+/).filter(Boolean);
+    } else {
+      cat = lastCtx.cat === "mcp" ? "mcp" : (lastCtx.modelId ? "model" : "coding");
+      if (lastCtx.id) targets = [lastCtx.id];
+    }
     var now = new Date();
     var entry = Object.assign({
       id: "custom-" + Date.now(),
+      cat: cat,
       title: title,
       up: up || "UP 主推荐",
       dur: "",
       date: now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0"),
-      targets: [lastCtx.id].filter(Boolean)
+      targets: targets
     }, parsed);
     var list = loadCustom();
     list.unshift(entry);
     saveCustom(list);
-    rerenderPanel();
+    refreshActiveView();
     toastMsg("已添加本地预览，可点「复制配置」固化到站点");
   });
 
-  window.VIDEO_UI = { panelHtml: panelHtml, parseVideoUrl: parseVideoUrl, matchVideos: matchVideos };
+  window.VIDEO_UI = {
+    panelHtml: panelHtml,
+    renderPage: renderPage,
+    parseVideoUrl: parseVideoUrl,
+    matchVideos: matchVideos,
+    VID_CATS: VID_CATS
+  };
 })();

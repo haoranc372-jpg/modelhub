@@ -758,6 +758,12 @@
       setNav("models"); setPageMeta("模型库", "按 OpenRouter 模型目录同步展示国内外在售模型版本、上下文窗口、API 定价与同屏对比。"); renderModelsPage(); return;
     }
     if (segs[0] === "plugins") { setNav("plugins"); setPageMeta("插件开源", "高频实用 AI 插件、MCP JSON 一键配置、潜力新星与高星开源项目。"); renderPluginsPage(); return; }
+    if (segs[0] === "videos") {
+      setNav("videos");
+      setPageMeta("UP主视频", "国内外大模型实测、MCP 插件配置与本地部署教程视频。");
+      if (window.VIDEO_UI && window.VIDEO_UI.renderPage) window.VIDEO_UI.renderPage(app);
+      return;
+    }
     if (segs[0] === "compare") {
       var cm = qs.match(/(?:^|&)ids=([^&]*)/);
       if (cm && cm[1]) { var arr = decodeURIComponent(cm[1]).split(",").filter(Boolean).slice(0, 3); if (arr.length >= 2) ui.compareIds = arr; }
