@@ -66,6 +66,7 @@ code {
   background: #0d1117; border: 1px solid #30363d; color: #e6edf3; font-size: 12.5px;
 }
 .top-search input:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.2); }
+body.is-home .top-search { visibility: visible; }
 .kbd-hint { border-radius: 4px; border-color: #30363d; color: #8b949e; background: #161b22; }
 .scroll-progress { background: #58a6ff; height: 1.5px; }
 
@@ -93,12 +94,12 @@ code {
 .rb-hero-fg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; mix-blend-mode: screen; opacity: 0.92; }
 .hero-split {
   position: relative; z-index: 3;
-  display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(290px, 370px);
-  gap: 28px; align-items: center; padding: 18px 0 20px;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 368px);
+  gap: 28px; align-items: center; padding: 18px 0 22px;
 }
 
-/* Top-Left Workbench (no marketing slogan Hero!) */
-.wb-hero-left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* Top-Left Workbench (embedded live chat stream + compact header) */
+.wb-hero-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .wb-head {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
@@ -120,50 +121,16 @@ code {
   background: #161b22; color: #c9d1d9; font-size: 11px; cursor: pointer;
 }
 .wb-sync-btn:hover { background: #21262d; border-color: #8b949e; }
-.wb-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.wb-search {
-  position: relative; flex: 1; min-width: 220px; max-width: 340px;
+.cmp-head-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 12px;
 }
-.wb-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #6e7681; pointer-events: none; }
-.wb-search input {
-  width: 100%; height: 32px; padding: 0 10px 0 32px; border-radius: 6px;
-  border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 12.5px; outline: none;
+.footer-row {
+  max-width: 1280px; margin: 0 auto; padding: 18px 24px 14px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
 }
-.wb-search input:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.18); }
-.wb-quick-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.wb-qlink {
-  display: inline-flex; align-items: center; height: 32px; padding: 0 10px;
-  border-radius: 6px; border: 1px solid #30363d; background: #161b22;
-  color: #c9d1d9; font-size: 12px; white-space: nowrap; transition: border-color .12s, background .12s;
-}
-.wb-qlink:hover { background: #21262d; border-color: #8b949e; color: #f0f6fc; }
-.wb-qlink.primary { border-color: rgba(56, 139, 253, 0.45); color: #79c0ff; background: rgba(56, 139, 253, 0.1); }
-.wb-qlink.primary:hover { background: rgba(56, 139, 253, 0.2); }
-
-/* Live 5-row OpenRouter Feed Table in Top-Left */
-.wb-live-box {
-  border: 1px solid #30363d; border-radius: 6px; overflow: hidden;
-  background: rgba(13, 17, 23, 0.9);
-}
-.wb-live-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 12px; background: #161b22; border-bottom: 1px solid #30363d;
-  font-size: 12px; color: #8b949e; font-family: var(--font-sans); font-weight: 500;
-}
-.wb-live-head a { color: #58a6ff; }
-.wb-live-row {
-  display: grid; grid-template-columns: 20px minmax(0, 1fr) 62px 96px 76px;
-  align-items: center; gap: 10px; padding: 7px 12px;
-  border-bottom: 1px solid #21262d; font-size: 12.2px; transition: background .12s;
-}
-.wb-live-row:last-child { border-bottom: 0; }
-.wb-live-row:hover { background: #161b22; }
-.wb-lr-logo { width: 18px; height: 18px; border-radius: 4px; background: #f8fafc; padding: 1.5px; object-fit: contain; }
-.wb-lr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e6edf3; }
-.wb-lr-name b { font-weight: 600; margin-right: 6px; }
-.wb-lr-name small { font-family: var(--mono); font-size: 10.5px; color: #6e7681; }
-.wb-lr-cell { font-family: var(--mono); font-size: 11.2px; color: #8b949e; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.wb-lr-price { color: #e6edf3; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8b949e; }
+.footer-links a:hover { color: #e6edf3; }
 
 /* Full Dark 3D Solar-System Orbital Orrery (mathematically locked ellipses) */
 .hero-visual { overflow: visible; display: flex; flex-direction: column; align-items: center; gap: 6px; }

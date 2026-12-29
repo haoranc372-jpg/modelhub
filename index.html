@@ -24,23 +24,21 @@
         <span class="logo-name">模界</span>
       </a>
       <nav class="topnav" id="topNav">
+        <a href="#/" data-nav="home">首页</a>
         <a href="#/chat" data-nav="chat">聊天广场</a>
-        <a href="#/" data-nav="home">模型讨论</a>
+        <a href="#/models" data-nav="models">模型库</a>
         <a href="#/cn-light" data-nav="cn-light">国模之光</a>
-        <a href="#/models" data-nav="models">最新模型</a>
-        <a href="#/plugins" data-nav="plugins">插件与开源</a>
-        <a href="#/compare" data-nav="compare">模型对比</a>
+        <a href="#/plugins" data-nav="plugins">插件开源</a>
       </nav>
       <form class="top-search" id="topSearchForm" role="search">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="topSearchInput" type="search" aria-label="搜索工具、模型或讨论" placeholder="搜索工具、模型或讨论" autocomplete="off" />
+        <input id="topSearchInput" type="search" aria-label="搜索模型、插件" placeholder="搜索模型、插件... (/)" autocomplete="off" />
         <kbd class="kbd-hint">/</kbd>
       </form>
       <div class="auth-wrap" id="authWrap">
         <button class="btn btn-ghost btn-sm auth-nav-btn" id="authNavBtn" type="button" data-open-auth>登录</button>
         <div class="account-menu" id="accountMenu" aria-hidden="true"></div>
       </div>
-      <button class="btn btn-primary btn-sm" id="newPostBtn" type="button">发帖</button>
     </div>
     <div class="scroll-progress" id="scrollProgress"></div>
   </header>
@@ -48,23 +46,15 @@
   <div id="app" class="app"></div>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="logo"><span class="logo-mark">模</span><span class="logo-name">模界</span></div>
-        <p>面向开发者的国内外 AI 大模型讨论、版本对比与 MCP 插件社区。</p>
-      </div>
-      <div class="footer-col">
-        <h4>探索导航</h4>
-        <a href="#/">模型讨论首页</a>
-        <a href="#/models">最新模型库</a>
-        <a href="#/plugins">插件与开源库</a>
-        <a href="#/compare">版本对比器</a>
-      </div>
-      <div class="footer-col">
-        <h4>社区与合作</h4>
-        <a href="#/forum">社区讨论区</a>
-        <a href="#/submit">提交新工具</a>
-        <a href="#/ads">广告投放说明</a>
+    <div class="footer-row">
+      <div class="logo"><span class="logo-mark">模</span><span class="logo-name">模界</span></div>
+      <div class="footer-links">
+        <a href="#/">首页</a>
+        <a href="#/chat">聊天广场</a>
+        <a href="#/models">模型库</a>
+        <a href="#/cn-light">国模之光</a>
+        <a href="#/plugins">插件开源</a>
+        <a href="#/ads">商务合作</a>
         <a href="https://github.com/haoranc372-jpg/modelhub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
@@ -75,16 +65,6 @@
     <div class="footer-bottom">© 2026 模界 ModelHub · 国内外大模型讨论、版本对比与实用插件社区</div>
   </footer>
 
-  <div class="modal" id="postModal" aria-hidden="true">
-    <div class="modal-mask" data-close></div>
-    <form class="modal-box" id="postForm">
-      <div class="modal-head"><h3>发布新话题</h3><button type="button" class="icon-btn" data-close aria-label="关闭">&times;</button></div>
-      <input id="pfTitle" maxlength="80" required placeholder="标题：一句话说清楚你想讨论什么" />
-      <div class="row2"><select id="pfNode"></select><input id="pfAuthor" maxlength="20" placeholder="昵称（选填）" /></div>
-      <textarea id="pfBody" rows="7" maxlength="4000" required placeholder="正文：客观分享实测体验、问题描述或配置方法（请遵守社区规范，勿发布违法违规或未经授权内容）……"></textarea>
-      <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" type="submit">发布</button></div>
-    </form>
-  </div>
   <div class="modal" id="authModal" aria-hidden="true">
     <div class="modal-mask" data-auth-close></div>
     <div class="modal-box auth-modal-box">
