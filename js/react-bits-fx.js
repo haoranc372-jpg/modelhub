@@ -308,7 +308,72 @@
     stage.addEventListener("focusout", function (e) { if (!stage.contains(e.relatedTarget)) reset(); });
   }
 
-  function refresh() { mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); }
+  function bindBorderGlow() {
+    if (REDUCED || window._rbGlowBound) return;
+    window._rbGlowBound = true;
+    var lastT = 0;
+    document.addEventListener("pointermove", function (e) {
+      var now = performance.now(); if (now - lastT < 16) return; lastT = now;
+      var els = document.querySelectorAll(".rb-glow-card"); if (!els.length) return;
+      var px = e.clientX, py = e.clientY;
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], r = el.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > window.innerHeight + 120) continue;
+        var dx = Math.max(r.left - px, 0, px - r.right), dy = Math.max(r.top - py, 0, py - r.bottom);
+        var outDist = Math.hypot(dx, dy);
+        if (outDist > 140) { if (el.getAttribute("data-bg-on")) { el.removeAttribute("data-bg-on"); el.style.setProperty("--bg-edge", "0"); } continue; }
+        var cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5;
+        var rx = px - cx, ry = py - cy;
+        var ang = Math.atan2(ry, rx) * 180 / Math.PI + 90;
+        var edge = 0;
+        if (outDist > 0) edge = Math.max(0, 1 - outDist / 140) * 0.55;
+        else {
+          var kx = r.width ? Math.abs(rx) / (r.width * 0.5) : 0;
+          var ky = r.height ? Math.abs(ry) / (r.height * 0.5) : 0;
+          edge = Math.min(1, Math.max(0, (Math.max(kx, ky) - 0.35) / 0.65));
+        }
+        el.setAttribute("data-bg-on", "1");
+        el.style.setProperty("--bg-angle", ang.toFixed(1) + "deg");
+        el.style.setProperty("--bg-edge", edge.toFixed(3));
+        el.style.setProperty("--bg-x", (((px - r.left) / Math.max(1, r.width)) * 100).toFixed(1) + "%");
+        el.style.setProperty("--bg-y", (((py - r.top) / Math.max(1, r.height)) * 100).toFixed(1) + "%");
+      }
+    }, { passive: true });
+  }
+
+  function bindMagicBento() {
+    if (REDUCED || window._rbBentoBound) return;
+    window._rbBentoBound = true;
+    document.addEventListener("pointerenter", function (e) {
+      var card = e.target && e.target.closest && e.target.closest(".rb-bento-card");
+      if (!card || card._rbSpecks) return;
+      var box = document.createElement("span"); box.className = "rb-specks"; box.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 5; i++) {
+        var sp = document.createElement("i"); sp.className = "rb-speck";
+        sp.style.left = (12 + Math.random() * 76).toFixed(1) + "%";
+        sp.style.top = (25 + Math.random() * 62).toFixed(1) + "%";
+        sp.style.animationDelay = (i * 0.14).toFixed(2) + "s";
+        box.appendChild(sp);
+      }
+      card.appendChild(box); card._rbSpecks = box;
+    }, true);
+    document.addEventListener("pointerleave", function (e) {
+      var card = e.target && e.target.closest && e.target.closest(".rb-bento-card");
+      if (!card || !card._rbSpecks || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+      card._rbSpecks.remove(); card._rbSpecks = null;
+    }, true);
+    document.addEventListener("pointerdown", function (e) {
+      var card = e.target && e.target.closest && e.target.closest(".rb-bento-card");
+      if (!card) return;
+      var r = card.getBoundingClientRect(), rp = document.createElement("span");
+      rp.className = "rb-ripple"; rp.setAttribute("aria-hidden", "true");
+      rp.style.left = (e.clientX - r.left).toFixed(1) + "px";
+      rp.style.top = (e.clientY - r.top).toFixed(1) + "px";
+      card.appendChild(rp); setTimeout(function () { rp.remove(); }, 580);
+    }, { passive: true });
+  }
+
+  function refresh() { mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); bindBorderGlow(); bindMagicBento(); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) mountHeroCanvas(); });
   window.RB_FX = { refresh: refresh };
 })();

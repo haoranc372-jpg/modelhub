@@ -1,6 +1,11 @@
 (function () {
   var st = { tab: "vendor", vendor: "all", rateTarget: "", draftScore: 5, draftTags: [], draftComment: "", root: null };
   var TAG_POOL = ["代码能打", "性价比高", "中文自然", "响应飞快", "长文稳健", "工具调用强", "偶有幻觉", "高峰限流"];
+  var CN_ACCENTS = {
+    deepseek: "#60a5fa", qwen: "#a78bfa", moonshotai: "#fde68a", "z-ai": "#38bdf8",
+    minimax: "#fb7185", tencent: "#60a5fa", "bytedance-seed": "#22d3ee", baidu: "#3b82f6", stepfun: "#6ee7b7"
+  };
+  function vColor(vk) { return CN_ACCENTS[vk] || "#fde68a"; }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function cnModels() { var lv = window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || {}); return (lv.officialModels || []).filter(function (m) { return m.cat === "llm-cn"; }); }
   function allRatings() { return window.AUTH_HUB ? window.AUTH_HUB.getRatings() : []; }
@@ -67,10 +72,10 @@
     var cns = cnModels(), bodyHtml = "", vendorSelHtml = "";
     if (st.tab === "vendor") {
       var vRows = vendorRows();
-      bodyHtml = '<div class="rank-sheet">' + vRows.map(function (v, idx) {
+      bodyHtml = '<div class="rank-sheet rb-glass rb-glow-card" style="--c1:#fde68a;--c2:#fb923c;--c3:#93c5fd">' + vRows.map(function (v, idx) {
         var scoreHtml = v.avg != null ? ('<b class="score-num">' + v.avg.toFixed(1) + '</b><small>/5 · ' + v.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
         var tagsHtml = v.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
-        return '<div class="rank-row"><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
+        return '<div class="rank-row rb-glare" style="--c1:' + vColor(v.vendorKey) + '"><span class="glare-bar" aria-hidden="true"></span><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
           '<img class="vr-logo" src="' + esc(v.logo) + '" alt="' + esc(v.maker) + '" width="34" height="34">' +
           '<div class="vr-info"><h3>' + esc(v.maker) + '</h3><small>' + v.models.length + ' 个版本' + (v.bestModel ? (' · ' + esc(v.bestModel.name)) : '') + '</small>' + (tagsHtml ? '<div class="vr-tags">' + tagsHtml + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
@@ -87,10 +92,10 @@
         if (b.s.count !== a.s.count) return b.s.count - a.s.count;
         return (b.m.created || 0) - (a.m.created || 0);
       });
-      bodyHtml = '<div class="rank-sheet">' + list.map(function (item, idx) {
+      bodyHtml = '<div class="rank-sheet rb-glass rb-glow-card" style="--c1:#fde68a;--c2:#fb923c;--c3:#93c5fd">' + list.map(function (item, idx) {
         var m = item.m, s = item.s, open = st.rateTarget === m.modelId;
         var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
-        return '<div class="rank-row"><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
+        return '<div class="rank-row rb-glare" style="--c1:' + vColor(m.vendorKey) + '"><span class="glare-bar" aria-hidden="true"></span><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
           '<img class="vr-logo" src="' + esc(m.logo) + '" alt="' + esc(m.maker) + '" width="34" height="34">' +
           '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
@@ -101,7 +106,7 @@
     st.root.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>国模之光</h1><p>真实用户对国产大模型厂商与在售版本的实测评分</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val">' + rs.length + ' 条评分</span><span class="eyebrow-sep">·</span><span class="mono-val">' + cns.length + ' 个版本</span>' + (u ? '' : '<button type="button" class="btn btn-primary btn-sm" data-open-auth>登录评分</button>') + '</div></header>' +
-      '<div class="sub-bar"><div class="sub-bar-row"><div class="lb-tabs">' +
+      '<div class="sub-bar rb-glass"><div class="sub-bar-row"><div class="lb-tabs">' +
         '<button type="button" class="lb-tab' + (st.tab === "vendor" ? " active" : "") + '" data-cn-tab="vendor">厂家榜</button>' +
         '<button type="button" class="lb-tab' + (st.tab === "model" ? " active" : "") + '" data-cn-tab="model">模型榜</button></div>' +
         vendorSelHtml +
