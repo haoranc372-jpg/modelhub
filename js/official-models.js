@@ -1,5 +1,5 @@
 window.OFFICIAL_MODELS_SNAPSHOT = {
-  "updatedAt": "2026-12-28T18:42:24.845Z",
+  "updatedAt": "2026-12-29T01:14:01.593Z",
   "source": "openrouter+github",
   "officialModels": [
     {
@@ -919,9 +919,9 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "created": 1792379569,
       "context": 1048576,
       "maxOut": 524288,
-      "inputPerM": 0.075,
-      "outputPerM": 0.3,
-      "cacheReadPerM": 0.007,
+      "inputPerM": 0.15,
+      "outputPerM": 0.6,
+      "cacheReadPerM": 0.015,
       "isOpenWeight": true,
       "hfId": "MiniMaxAI/MiniMax-M3.1-Flash",
       "modalities": [
@@ -1519,7 +1519,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "url": "https://yuewen.cn",
       "created": 1796019325,
       "context": 1048576,
-      "maxOut": 64000,
+      "maxOut": 943718,
       "inputPerM": 1,
       "outputPerM": 2.7,
       "cacheReadPerM": 0.1,
@@ -3876,7 +3876,7 @@ window.OFFICIAL_MODELS_SNAPSHOT = {
       "vendor": "阶跃星辰",
       "created": 1796019325,
       "context": 1048576,
-      "maxOut": 64000,
+      "maxOut": 943718,
       "inputPerM": 1,
       "outputPerM": 2.7,
       "cacheReadPerM": 0.1,
