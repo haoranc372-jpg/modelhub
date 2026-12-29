@@ -51,7 +51,7 @@
     return '<form class="rate-panel' + (inline ? " inline" : "") + '" data-cn-rate-form="' + esc(model.modelId) + '" data-cn-vk="' + esc(model.vendorKey) + '">' +
       '<div class="rate-row"><span>为 <b>' + esc(model.name) + '</b> 打分：</span><div class="star-picks">' + stars + '</div><strong class="rate-val">' + st.draftScore + ' / 5</strong></div>' +
       '<div class="tag-picks">' + tags + '</div>' +
-      '<div class="rate-submit-row"><input id="cnRateComment" maxlength="140" value="' + esc(st.draftComment) + '" placeholder="一句话实测理由（选填，例如：写 Go/Python 很稳，价格便宜）">' +
+      '<div class="rate-submit-row"><input id="cnRateComment" maxlength="140" value="' + esc(st.draftComment) + '" placeholder="一句话评价（选填）">' +
       '<button type="submit" class="btn btn-primary btn-sm">提交真实评分</button>' +
       (inline ? '<button type="button" class="btn btn-ghost btn-sm" data-cn-cancel>取消</button>' : '') + '</div></form>';
   }
@@ -63,7 +63,7 @@
     var recent = list.slice(0, 4).map(function (r) {
       return '<div class="cn-rev-item"><b>' + esc(r.userName) + '</b><span class="cn-rev-star">' + "★".repeat(r.score) + "☆".repeat(5 - r.score) + '</span>' + (r.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + (r.comment ? '<p>' + esc(r.comment) + '</p>' : '') + '</div>';
     }).join("");
-    return '<div class="panel cn-detail-widget"><div class="section-head" style="margin-bottom:8px"><h2 style="margin:0">国模之光 · 用户评分</h2><a href="#/cn-light">查看完整厂家榜/模型榜 →</a></div>' +
+    return '<div class="panel cn-detail-widget"><div class="section-head" style="margin-bottom:8px"><h2 style="margin:0">国模之光 · 用户评分</h2><a href="#/cn-light">完整榜单 →</a></div>' +
       '<p class="official-note">' + summary + '</p>' + rateFormHtml(model, false) + (recent ? '<div class="cn-rev-list">' + recent + '</div>' : '') + '</div>';
   }
   function render(container) {
@@ -104,7 +104,7 @@
       }).join("") + '</div>';
     }
     st.root.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>国模之光</h1><p>社区成员对国产模型的实测打分</p></div>' +
+      '<header class="sub-head"><div><h1>国模之光</h1><p>国产模型真实用户评分</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val">' + rs.length + ' 条评分</span><span class="eyebrow-sep">·</span><span class="mono-val">' + cns.length + ' 个版本</span>' + (u ? '' : '<button type="button" class="btn btn-primary btn-sm" data-open-auth>登录评分</button>') + '</div></header>' +
       '<div class="sub-bar"><div class="sub-bar-row"><div class="lb-tabs">' +
         '<button type="button" class="lb-tab' + (st.tab === "vendor" ? " active" : "") + '" data-cn-tab="vendor">厂家榜</button>' +

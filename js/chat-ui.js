@@ -218,7 +218,7 @@
     var modePill = hub.isCloudReady() ? '<span class="live-badge"><i class="live-dot"></i>全网实时在线</span>' : '<span class="live-badge"><i class="live-dot syncing"></i>离线预览模式</span>';
     var accCard = u
       ? '<div class="chat-acc">' + avatarHtml(u.name, u.avatar) + '<div><b>' + esc(u.name) + '</b>' + provBadge(u.provider) + '</div></div><button type="button" class="btn btn-ghost btn-sm" style="width:100%" data-auth-logout>退出登录</button>'
-      : '<p style="font-size:12.5px;color:var(--sub);margin:0 0 10px">登录后可发送消息、表情回应与引用回复，支持 GitHub / Google 登录。</p><button type="button" class="btn btn-primary btn-sm" style="width:100%" data-open-auth>登录 / 昵称体验</button>';
+      : '<p style="font-size:12.5px;color:var(--sub);margin:0 0 10px">登录后可发言、回应与引用。</p><button type="button" class="btn btn-primary btn-sm" style="width:100%" data-open-auth>登录 / 昵称体验</button>';
     var spec = channelCardSpec(curCh.id);
     var streamHtml = "", prevDay = "";
     if (list.length) {
@@ -230,7 +230,7 @@
     } else if (q) {
       streamHtml = '<div class="empty">没有匹配「' + esc(st.query) + '」的消息</div>';
     } else {
-      streamHtml = '<div class="empty chat-empty-box"><p>这个频道还没有消息，发第一句话或点下面灵感开场吧。</p><div class="chat-starters">' +
+      streamHtml = '<div class="empty chat-empty-box"><p>暂无消息，发第一句话或选下方话题开场。</p><div class="chat-starters">' +
         (spec.starters || []).map(function (s) { return '<button type="button" class="starter-chip" data-chat-starter="' + esc(s) + '">' + esc(s) + '</button>'; }).join("") +
         '</div></div>';
     }
@@ -251,7 +251,7 @@
         (st.replyTo ? '<div class="compose-chip">回复 <b>' + esc(st.replyTo.userName) + '</b>：' + esc(st.replyTo.snippet) + '<button type="button" data-chat-unreply>&times;</button></div>' : "") +
         (st.modelCard ? '<div class="compose-chip">已附带卡片：<b>' + esc(st.modelCard.name) + '</b><button type="button" data-chat-unmodel>&times;</button></div>' : "") +
         '<form class="chat-composer" id="chatComposeForm"><button type="button" class="btn btn-ghost btn-sm" data-chat-picker title="插入对应频道全部卡片">' + esc(spec.btnLabel) + '</button>' +
-        '<textarea id="chatInput" rows="1" maxlength="1000" placeholder="' + (u ? ("在 #" + curCh.name + " 发消息…（Enter 发送，Shift+Enter 换行，支持 `代码` / ```代码块``` / @昵称）") : "点击右侧或此处登录后发言…") + '"></textarea>' +
+        '<textarea id="chatInput" rows="1" maxlength="1000" placeholder="' + (u ? ("在 #" + curCh.name + " 发消息…（Enter 发送）") : "登录后发言…") + '"></textarea>' +
         '<button type="submit" class="btn btn-primary btn-sm">发送</button></form></div></section>' +
       '<aside class="chat-rail"><div class="rail-panel"><div class="rail-head"><h3>当前账号</h3></div>' + accCard + '</div>' + hotPanel +
       '<div class="rail-panel"><div class="rail-head"><h3>' + esc(spec.railTitle) + '</h3><a href="' + esc(spec.railLinkHref) + '">' + esc(spec.railLinkText) + '</a></div><div class="chat-hot-models">' +

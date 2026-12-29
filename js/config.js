@@ -57,7 +57,7 @@ window.SITE_CONFIG = {
     sidebar: {
       enabled: true,
       title: "商务合作与赞助",
-      desc: "支持原生图文或 AdSense 接入，联系 haoranc372@gmail.com。",
+      desc: "联系 haoranc372@gmail.com",
       cta: "查看说明",
       url: "#/ads",
       monogram: "合",
@@ -80,11 +80,11 @@ window.SITE_CONFIG = {
   },
   // 聊天广场频道定义
   chatChannels: [
-    { id: "general", name: "综合闲聊", desc: "日常交流、踩坑吐槽与版本快讯" },
-    { id: "cn-models", name: "国模实测", desc: "DeepSeek、千问、Kimi、智谱、MiniMax、混元实战反馈" },
-    { id: "global-models", name: "海外模型", desc: "GPT、Claude、Gemini、Llama、Mistral、Grok 实测" },
-    { id: "coding-mcp", name: "编程与 MCP", desc: "Cursor、Claude Code 与 MCP Server 接入排坑" },
-    { id: "prompts", name: "提示词", desc: "好用 Prompt、Agent 工作流与调用省钱经验" }
+    { id: "general", name: "综合闲聊", desc: "日常交流与版本快讯" },
+    { id: "cn-models", name: "国模实测", desc: "DeepSeek、千问、Kimi、智谱等实测" },
+    { id: "global-models", name: "海外模型", desc: "GPT、Claude、Gemini、Llama 等实测" },
+    { id: "coding-mcp", name: "编程与 MCP", desc: "AI 编程工具与 MCP 配置" },
+    { id: "prompts", name: "提示词", desc: "Prompt 与工作流经验" }
   ],
   // 已连接 Supabase 云端项目（启用全网真实 GitHub / Google 登录、实时跨用户聊天与「国模之光」共享评分）
   supabase: {

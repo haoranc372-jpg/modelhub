@@ -219,8 +219,8 @@
         : "";
       return '<div class="hf-msg">' + av + '<div class="hf-msg-body"><div class="hf-msg-meta"><b>' + esc(m.userName || "开发者") + '</b><time>' + ago(m.createdAt) + '</time></div>' +
         (m.content ? '<div class="hf-msg-text">' + esc(m.content) + '</div>' : "") + ref + '</div></div>';
-    }).join("") : '<div class="hf-empty"><p>这个频道还没有新发言。</p><p class="hf-empty-sub">直接发一条今天测过的模型体验，或去 <a href="#/chat?ch=' + esc(cur.id) + '">完整聊天室</a> 附带模型与插件卡片。</p></div>';
-    var ph = u ? "客观分享你的模型实测或提问，请遵守社区规范..." : "输入内容发言（遵守社区规范，发送前可一键登录）";
+    }).join("") : '<div class="hf-empty"><p>暂无发言。</p><p class="hf-empty-sub">在下方发第一条，或去 <a href="#/chat?ch=' + esc(cur.id) + '">聊天广场</a> 发模型卡。</p></div>';
+    var ph = u ? "分享实测或提问..." : "输入发言，发送前登录";
     return '<section class="home-feed-panel" id="homeLiveFeed">' +
       '<div class="hf-head"><div class="hf-tabs" role="tablist" aria-label="聊天频道">' + tabs + '</div>' +
       '<a class="hf-full-link" href="#/chat?ch=' + esc(cur.id) + '">完整聊天室 ↗</a></div>' +
@@ -249,9 +249,9 @@
     return '<section class="gh-box">' +
       '<div class="gh-box-head"><div class="gh-tabs">' + tabs.map(function (t) {
         return '<button type="button" class="gh-tab' + (ui.homeModelTab === t[0] ? " active" : "") + '" data-hmtab="' + t[0] + '">' + t[1] + '</button>';
-      }).join("") + '</div><input id="homeModelFilter" class="gh-filter-input" type="search" value="' + esc(ui.homeModelFilter || "") + '" placeholder="筛选模型或厂商..." autocomplete="off"></div>' +
+      }).join("") + '</div><input id="homeModelFilter" class="gh-filter-input" type="search" value="' + esc(ui.homeModelFilter || "") + '" placeholder="筛选模型..." autocomplete="off"></div>' +
       '<div class="model-ledger" id="homeModelTableBody">' + homeModelRowsHtml() + '</div>' +
-      '<div class="gh-box-foot"><span>目录来源：OpenRouter · ' + officialModels().length + ' 个在售版本</span><a href="#/models">全部与对比 →</a></div></section>';
+      '<div class="gh-box-foot"><span>OpenRouter · ' + officialModels().length + ' 个版本</span><a href="#/models">全部与对比 →</a></div></section>';
   }
   function homeCnSnapshotHtml() {
     var cns = officialModels().filter(function (m) { return m.cat === "llm-cn"; });
@@ -330,9 +330,9 @@
         '<div class="wb-hero-left">' +
           '<div class="wb-head"><div class="wb-repo-id">模界<span class="wb-slash">/</span>模型讨论与索引<span class="wb-tag">实时同步</span></div>' +
             '<div class="wb-sync-meta"><span>快照 ' + fmtDateTime(lvNow.updatedAt) + '</span><button type="button" class="wb-sync-btn" data-sync-live>刷新</button></div></div>' +
-          '<p class="wb-sub">收录 ' + offCount + ' 个在售模型（国产 ' + cnCount + ' / 海外 ' + glCount + '），同步 OpenRouter 目录 · 支持带模型卡实时聊天与同屏参数对比</p>' +
+          '<p class="wb-sub">' + offCount + ' 个在售版本（国产 ' + cnCount + ' / 海外 ' + glCount + '）· OpenRouter 实时同步</p>' +
           homeLiveFeedHtml() + '</div>' +
-        '<div class="hero-visual">' + orbitStageHtml + '<div class="orrery-legend"><span><i class="ol-dot cn"></i>国产模型</span><span><i class="ol-dot gl"></i>海外模型</span><span>悬停轨道暂停预览</span></div></div></section></div></div>' +
+        '<div class="hero-visual">' + orbitStageHtml + '<div class="orrery-legend"><span><i class="ol-dot cn"></i>国产</span><span><i class="ol-dot gl"></i>海外</span><span>悬停预览</span></div></div></section></div></div>' +
       '<div class="wrap">' +
         '<div class="gh-home-grid"><main id="homeDiscussMain">' + homeModelTableHtml() + '</main><aside class="gh-side-stack" id="homeDiscussRail">' + homeCnSnapshotHtml() + '</aside></div>' +
         banners + '</div>';
@@ -341,18 +341,18 @@
     var kw = (q || "").trim().toLowerCase(), list = allTools();
     var hitTools = kw ? list.filter(function (t) { return [t.name, t.modelId || "", t.maker, t.desc, t.region, catById(t.cat).name].concat(t.features || []).join(" ").toLowerCase().indexOf(kw) !== -1; }) : list;
     var cards = hitTools.map(function (t) { return t.modelId ? chromaModelCard(t) : chromaToolCard(t); }).join("");
-    app.innerHTML = '<div class="wrap sub-page"><header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 搜索</div><h1>搜索：' + esc(q || "全部") + '</h1><p>共 ' + hitTools.length + ' 条匹配的模型或插件</p></div></header>' +
-      (hitTools.length ? '<div class="model-grid">' + cards + '</div>' : '<div class="empty-line"><span>没有匹配的模型或插件。</span></div>') + '</div>';
+    app.innerHTML = '<div class="wrap sub-page"><header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 搜索</div><h1>搜索：' + esc(q || "全部") + '</h1><p>共 ' + hitTools.length + ' 条结果</p></div></header>' +
+      (hitTools.length ? '<div class="model-grid">' + cards + '</div>' : '<div class="empty-line"><span>暂无匹配结果。</span></div>') + '</div>';
   }
 
   function modelDossierHtml(t) {
     var specs = window.MODEL_SPECS || { vendors: {}, models: {} };
     var vSpec = (specs.vendors && specs.vendors[t.vendorKey]) || {};
     var mSpec = (specs.models && specs.models[t.modelId]) || {};
-    var chipTxt = mSpec.chip || vSpec.chip || "官方未公开披露具体训练芯片与卡数";
+    var chipTxt = mSpec.chip || vSpec.chip || "厂商未公开";
     var chipStatus = mSpec.chip ? "公开披露" : (vSpec.chipStatus || "未公开");
     var chipBadgeCls = chipStatus === "公开披露" ? "open" : (chipStatus === "部分披露" ? "paid" : "");
-    var chipNote = vSpec.chipNote || "未查到该单版本训练硬件型号、卡数或训练时长的官方披露。";
+    var chipNote = vSpec.chipNote || "未查到公开硬件披露";
     var capLabel = { reasoning: "原生深度思考", reasoning_effort: "可调思考强度", tools: "工具调用 / MCP", structured_outputs: "结构化 JSON 输出", logprobs: "Logprobs 概率输出", web_search_options: "内置联网搜索选项" };
     var caps = (t.capabilities || []).map(function (c) { return '<span class="cap-pill">' + esc(capLabel[c] || c) + '</span>'; }).join("");
     var tiers = (t.tieredPricing || []).map(function (o) {
@@ -366,14 +366,14 @@
     var archTxt = mSpec.arch || "官方未公开总参数量 / 激活参数细节";
     var licTxt = mSpec.license || (t.isOpenWeight ? "开源权重（请以 Hugging Face 仓库协议为准）" : "商业闭源 API");
     var modDir = t.modality || (((t.modalities && t.modalities.length) ? t.modalities.join("+") : "text") + "->" + ((t.outModalities && t.outModalities.length) ? t.outModalities.join("+") : "text"));
-    return '<div class="panel dossier-panel"><h2>完整技术档案<span class="source-pill" style="margin-left:8px;vertical-align:middle">真实公开数据</span></h2>' +
-      '<p class="official-note">以下参数取自 OpenRouter 实时接口与厂商公开技术报告/基础设施披露；未公开细节均如实标注，绝不猜测或虚构。</p>' +
-      '<div class="dossier-pos"><span>产品定位与适用场景</span><p>' + esc(posTxt) + '</p></div>' +
+    return '<div class="panel dossier-panel"><h2>技术档案<span class="source-pill" style="margin-left:8px;vertical-align:middle">公开数据</span></h2>' +
+      '<p class="official-note">参数来自 OpenRouter 与厂商公开披露，未公开项如实标注。</p>' +
+      '<div class="dossier-pos"><span>产品定位</span><p>' + esc(posTxt) + '</p></div>' +
       '<div class="dossier-grid">' +
-        '<div class="dossier-item"><span>训练芯片 / 算力底座 <em class="chip ' + chipBadgeCls + '" style="margin-left:6px">' + esc(chipStatus) + '</em></span><b>' + esc(chipTxt) + '</b><small>' + esc(chipNote) + '</small></div>' +
-        '<div class="dossier-item"><span>模型架构与参数规模</span><b>' + esc(archTxt) + '</b><small>协议：' + esc(licTxt) + '</small></div>' +
-        '<div class="dossier-item"><span>模态方向 / 分词器</span><b>' + esc(modDir) + '</b><small>Tokenizer：' + esc(t.tokenizer || "未公布") + '</small></div>' +
-        '<div class="dossier-item"><span>知识截止 / 内容审核</span><b>' + esc(t.knowledgeCutoff || "官方未公布") + '</b><small>OpenRouter 审核过滤：' + (t.isModerated === true ? "开启" : (t.isModerated === false ? "关闭" : "未注明")) + '</small></div>' +
+        '<div class="dossier-item"><span>训练芯片 <em class="chip ' + chipBadgeCls + '" style="margin-left:6px">' + esc(chipStatus) + '</em></span><b>' + esc(chipTxt) + '</b><small>' + esc(chipNote) + '</small></div>' +
+        '<div class="dossier-item"><span>架构与规模</span><b>' + esc(archTxt) + '</b><small>协议：' + esc(licTxt) + '</small></div>' +
+        '<div class="dossier-item"><span>模态 / 分词</span><b>' + esc(modDir) + '</b><small>Tokenizer：' + esc(t.tokenizer || "未公布") + '</small></div>' +
+        '<div class="dossier-item"><span>知识截止 / 审核</span><b>' + esc(t.knowledgeCutoff || "未公布") + '</b><small>审核过滤：' + (t.isModerated === true ? "开启" : (t.isModerated === false ? "关闭" : "未注明")) + '</small></div>' +
       '</div>' +
       (caps ? '<div class="dossier-sub"><span>原生能力支持（OpenRouter supported_parameters）</span><div class="cap-pills">' + caps + '</div></div>' : "") +
       ((extraFee.length || tiers) ? '<div class="tier-price-note">' + (extraFee.length ? '<div><b>附加计费：</b>' + esc(extraFee.join(" · ")) + '</div>' : "") + (tiers ? '<div><b>长上下文阶梯价：</b>' + tiers + '</div>' : "") + '</div>' : "") +
@@ -403,12 +403,12 @@
     var msUrl = "https://modelscope.cn/models?name=" + encKw;
     var ollamaUrl = "https://ollama.com/search?q=" + encKw;
     return '<div class="panel deploy-panel">' +
-      '<div class="dossier-head"><h2 style="margin:0">本地部署与教学指南</h2><span class="deploy-tier ' + tier.tone + '">' + esc(tier.badge) + '</span></div>' +
-      '<p class="official-note" style="margin:6px 0 12px"><b>显存/内存估算：</b>' + esc(tier.vram) + ' · ' + esc(tier.fit) + '</p>' +
+      '<div class="dossier-head"><h2 style="margin:0">本地部署</h2><span class="deploy-tier ' + tier.tone + '">' + esc(tier.badge) + '</span></div>' +
+      '<p class="official-note" style="margin:6px 0 12px"><b>显存估算：</b>' + esc(tier.vram) + ' · ' + esc(tier.fit) + '</p>' +
       '<div class="deploy-grid">' +
-        '<div class="deploy-card"><h3>1. Ollama（命令行最快）</h3><p>装好 Ollama 后可尝试直接拉取 GGUF 权重（若官方仓库无现成 GGUF，点下方去 Ollama 搜索社区量化版）。</p><div class="deploy-cmd"><code>' + esc(ollamaCmd) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(ollamaCmd) + '">复制</button></div><a class="deploy-mini-link" href="' + ollamaUrl + '" target="_blank" rel="noopener noreferrer">在 Ollama 搜索该模型 ↗</a></div>' +
-        '<div class="deploy-card"><h3>2. LM Studio（图形化零命令行）</h3><p>打开 LM Studio → 搜索模型名 → 优先选 <b>Q4_K_M</b> 量化版，一键下载并自动匹配显卡/苹果芯片。</p><div class="deploy-cmd"><code>' + esc(kw) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(kw) + '">复制搜索词</button></div><a class="deploy-mini-link" href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer">下载 LM Studio 官网 ↗</a></div>' +
-        '<div class="deploy-card"><h3>3. 国内镜像与 vLLM 进阶</h3><p>国内下载权重建议走魔搭社区（ModelScope）高速源；Linux 多卡服务器可使用 vLLM 启动 OpenAI 兼容服务。</p><div class="deploy-cmd"><code>' + esc(vllmCmd) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(vllmCmd) + '">复制</button></div><div class="deploy-inline-links"><a href="' + msUrl + '" target="_blank" rel="noopener noreferrer">魔搭镜像 ↗</a><a href="' + esc(hfUrl) + '" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></div></div>' +
+        '<div class="deploy-card"><h3>1. Ollama</h3><p>装好 Ollama 后直接拉取运行。</p><div class="deploy-cmd"><code>' + esc(ollamaCmd) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(ollamaCmd) + '">复制</button></div><a class="deploy-mini-link" href="' + ollamaUrl + '" target="_blank" rel="noopener noreferrer">Ollama 搜索 ↗</a></div>' +
+        '<div class="deploy-card"><h3>2. LM Studio</h3><p>搜索模型名，优先选 <b>Q4_K_M</b> 量化版下载。</p><div class="deploy-cmd"><code>' + esc(kw) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(kw) + '">复制词</button></div><a class="deploy-mini-link" href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer">LM Studio ↗</a></div>' +
+        '<div class="deploy-card"><h3>3. 魔搭 / vLLM</h3><p>国内可用魔搭加速，多卡服务用 vLLM 启动。</p><div class="deploy-cmd"><code>' + esc(vllmCmd) + '</code><button type="button" class="copy-chip" data-copy-text="' + esc(vllmCmd) + '">复制</button></div><div class="deploy-inline-links"><a href="' + msUrl + '" target="_blank" rel="noopener noreferrer">魔搭镜像 ↗</a><a href="' + esc(hfUrl) + '" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></div></div>' +
       '</div>' +
       '<div class="deploy-tut"><span class="deploy-tut-lbl">实操视频教程（实时检索，避免失效死链）：</span><div class="deploy-links">' +
         '<a class="deploy-link-btn bili" href="' + biliModel + '" target="_blank" rel="noopener noreferrer">▶ B站搜该模型部署教程 ↗</a>' +
@@ -425,7 +425,7 @@
     if (t.mcpConfig) {
       var jsonStr = JSON.stringify(t.mcpConfig, null, 2), pathLabel = ui.mcpTab === "claude" ? "claude_desktop_config.json" : ".cursor/mcp.json";
       mcpHtml = '<div class="panel"><div class="mcp-head"><h2 style="margin:0">一键接入配置（MCP JSON）</h2><div class="lb-tabs"><button type="button" class="lb-tab' + (ui.mcpTab === "cursor" ? " active" : "") + '" data-mcp-tab="cursor">Cursor</button><button type="button" class="lb-tab' + (ui.mcpTab === "claude" ? " active" : "") + '" data-mcp-tab="claude">Claude Desktop</button></div></div>' +
-        '<p class="mcp-path">粘贴到 <code>' + pathLabel + '</code> 的配置中即可启用（若含 <code>&lt;YOUR_...&gt;</code> 请替换为你的密钥）。</p>' +
+        '<p class="mcp-path">粘贴到 <code>' + pathLabel + '</code> 即可启用。</p>' +
         '<div class="code-box"><div class="code-bar"><span>' + pathLabel + '</span><button type="button" class="copy-chip" data-copy-mcp="' + esc(t.id) + '">复制 JSON</button></div><pre class="code-pre">' + esc(jsonStr) + '</pre></div></div>';
     }
     var mainBlocks = "", sideList = [];
@@ -437,11 +437,11 @@
       var cmpUrl = "#/compare?ids=" + encodeURIComponent(cmpTarget ? (t.id + "," + cmpTarget) : t.id);
       var aaHtml = (t.aaIntelligence != null || t.aaCoding != null)
         ? '<div class="facts" style="grid-template-columns:repeat(2,1fr)"><div><span>Artificial Analysis 智能指数（第三方基准）</span><b>' + (t.aaIntelligence != null ? t.aaIntelligence : "未公布") + '</b></div><div><span>Artificial Analysis 编程代理指数（第三方基准）</span><b>' + (t.aaCoding != null ? t.aaCoding : "未公布") + '</b></div></div>'
-        : '<div class="panel"><p class="official-note" style="margin:0">第三方基准（Artificial Analysis）：该版本接口暂未公布对应指数。</p></div>';
+        : '<div class="panel"><p class="official-note" style="margin:0">Artificial Analysis：暂未收录该版本指数。</p></div>';
       var hfHtml = t.hfId ? '<a href="https://huggingface.co/' + esc(t.hfId) + '" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:underline">' + esc(t.hfId) + ' ↗</a>' : (t.isOpenWeight ? "开源权重" : "闭源");
       var modStr = (t.modalities && t.modalities.length) ? t.modalities.join(" / ") : "text";
-      var origHtml = t.desc ? '<details class="orig-desc"><summary>查看 OpenRouter 英文原文简介</summary><p>' + esc(cleanText(t.desc)) + ' <a href="https://openrouter.ai/' + esc(t.modelId) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand-2);white-space:nowrap">在 OpenRouter 查看完整文档 ↗</a></p></details>' : "";
-      var verTable = '<div class="panel"><h2>' + esc(t.maker) + ' 旗下版本（' + sibs.length + '）</h2><p class="official-note">数据来源：OpenRouter 模型目录接口（快照 ' + fmtDateTime(getLive().updatedAt) + '）；AA 指数来自 Artificial Analysis。</p><div class="ver-table-wrap"><table class="ver-table"><thead><tr><th>模型版本</th><th>Model ID</th><th>上下文</th><th>最大输出</th><th>输入/输出 (1M)</th><th>开源</th><th>操作</th></tr></thead><tbody>' +
+      var origHtml = t.desc ? '<details class="orig-desc"><summary>OpenRouter 原文简介</summary><p>' + esc(cleanText(t.desc)) + ' <a href="https://openrouter.ai/' + esc(t.modelId) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand-2);white-space:nowrap">OpenRouter ↗</a></p></details>' : "";
+      var verTable = '<div class="panel"><h2>' + esc(t.maker) + ' 旗下版本（' + sibs.length + '）</h2><p class="official-note">来源：OpenRouter（' + fmtDateTime(getLive().updatedAt) + '）</p><div class="ver-table-wrap"><table class="ver-table"><thead><tr><th>模型版本</th><th>Model ID</th><th>上下文</th><th>最大输出</th><th>输入/输出 (1M)</th><th>开源</th><th>操作</th></tr></thead><tbody>' +
         sibs.map(function (s) {
           var cmpAct = s.id === t.id ? '<span class="chip" style="opacity:.7">当前版本</span>' : '<a class="btn btn-ghost btn-sm" href="#/compare?ids=' + esc(t.id + "," + s.id) + '">对比</a>';
           return '<tr class="' + (s.id === t.id ? "is-cur" : "") + '"><td><a class="ver-name" href="#/tool/' + esc(s.id) + '">' + esc(s.name) + '</a></td><td class="model-ver-id">' + esc(s.modelId) + '</td><td class="mono-val">' + fmtCtx(s.context) + '</td><td class="mono-val">' + (s.maxOut ? fmtCtx(s.maxOut) : "—") + '</td><td class="mono-val">' + esc(fmtPricePair(s)) + '</td><td>' + (s.isOpenWeight ? '<span class="chip open">开源</span>' : '<span class="chip">闭源</span>') + '</td><td>' + cmpAct + '</td></tr>';
@@ -462,7 +462,7 @@
     }
     var backCrumb = isLlm ? '<a href="#/models">模型库</a>' : '<a href="#/plugins">插件开源</a>';
     app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / ' + backCrumb + ' / ' + esc(t.name) + '</div><div class="detail-grid"><div>' + mainBlocks +
-      giscusPanelHtml("tool-" + t.id + " · " + t.name, "发表关于 " + t.name + " 的实测评价，全网访客可见") + '</div>' +
+      giscusPanelHtml("tool-" + t.id + " · " + t.name, "讨论 " + t.name) + '</div>' +
       '<aside class="side-stack">' + adSide() + '<div class="panel"><h2>' + (isLlm ? "其他厂商代表版本" : "同类工具") + '</h2><div class="mini-list">' + sideList.map(function (s) {
         return '<a class="mini-item" href="#/tool/' + esc(s.id) + '">' + logo(s, "sm") + '<div><b>' + esc(s.name) + '</b><small>' + esc(s.modelId || s.desc) + '</small></div></a>';
       }).join("") + '</div></div></aside></div></div>';
@@ -551,9 +551,9 @@
       '<button type="button" class="lb-tab' + (ui.modelsView === "latest" ? " active" : "") + '" data-mview="latest">近期发布</button>' +
       '<button type="button" class="lb-tab' + (isCmp ? " active" : "") + '" data-mview="compare">版本对比</button></div>';
     var barHtml = isCmp
-      ? '<div class="sub-bar"><div class="sub-bar-row">' + navTabs + '<span class="sub-meta-row">同屏对比 2–3 个具体模型版本的上下文、报价与开源状态</span></div></div>'
+      ? '<div class="sub-bar"><div class="sub-bar-row">' + navTabs + '<span class="sub-meta-row">选择 2–3 个版本同屏对比</span></div></div>'
       : '<div class="sub-bar">' +
-        '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="modelsSearch" type="search" aria-label="搜索模型名称、Model ID 或厂商" value="' + esc(ui.modelsQuery) + '" placeholder="搜索模型名称、Model ID 或厂商..." autocomplete="off"></div>' +
+        '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="modelsSearch" type="search" aria-label="搜索模型或厂商" value="' + esc(ui.modelsQuery) + '" placeholder="搜索模型或厂商..." autocomplete="off"></div>' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + navTabs +
         '<div class="mdisp-tabs" role="group" aria-label="显示方式"><button type="button" class="mdisp-btn' + (isTable ? " active" : "") + '" data-mdisp="table">列表</button><button type="button" class="mdisp-btn' + (!isTable ? " active" : "") + '" data-mdisp="cards">网格</button></div></div></div>' +
         '<div class="sub-bar-row"><div class="tabs" style="margin:0">' +
@@ -562,7 +562,7 @@
           [["all", "全部权重"], ["open", "开源"], ["closed", "闭源"]].map(function (o) { return '<button type="button" class="tab' + (ui.modelsOpen === o[0] ? " active" : "") + '" data-mo="' + o[0] + '">' + o[1] + '</button>'; }).join("") +
         '</div><select id="modelsVendorSel" class="sub-select" aria-label="筛选厂商">' + vSet.map(function (v) { return '<option value="' + esc(v) + '"' + (ui.modelsVendor === v ? " selected" : "") + '>' + (v === "all" ? "全部厂商" : esc(v)) + '</option>'; }).join("") + '</select></div></div>';
     app.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>模型库</h1><p>国内外在售大模型版本、上下文窗口、API 定价与同屏对比</p></div>' +
+      '<header class="sub-head"><div><h1>模型库</h1><p>在售版本、上下文、定价与同屏对比</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val">OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="sub-sync-btn" data-sync-live>刷新</button></div></header>' +
       barHtml + '<div id="modelsContent">' + modelsContentHtml() + '</div></div>';
   }
@@ -641,9 +641,9 @@
           return '<button type="button" class="tab' + (ui.ossFilter === f[0] ? " active" : "") + '" data-of="' + f[0] + '">' + f[1] + '</button>';
         }).join("");
     app.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>插件开源</h1><p>AI 编程、MCP Server、桌面客户端与活跃开源项目</p></div></header>' +
+      '<header class="sub-head"><div><h1>插件开源</h1><p>实用插件、MCP 与高星开源项目</p></div></header>' +
       '<div class="sub-bar">' +
-        '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pluginsSearch" type="search" aria-label="搜索插件、MCP 或开源仓库" value="' + esc(ui.pluginsQuery) + '" placeholder="搜索插件、MCP 或 GitHub 仓库..." autocomplete="off"></div>' +
+        '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pluginsSearch" type="search" aria-label="搜索插件或仓库" value="' + esc(ui.pluginsQuery) + '" placeholder="搜索插件或仓库..." autocomplete="off"></div>' +
         '<div class="lb-tabs">' + modes.map(function (m) { return '<button type="button" class="lb-tab' + (mode === m[0] ? " active" : "") + '" data-pmode="' + m[0] + '">' + m[1] + '</button>'; }).join("") + '</div></div>' +
         '<div class="sub-bar-row"><div class="tabs" style="margin:0">' + subTabs + '</div></div>' +
       '</div><div id="pluginsContent">' + pluginsContentHtml() + '</div></div>';
@@ -659,7 +659,7 @@
     var picked = ui.compareIds.map(toolById).filter(Boolean);
     if (picked.length < 2) picked = ms.slice(0, 2);
     var opts = function (selId, allowEmpty) {
-      return (allowEmpty ? '<option value="">— 不选（仅对比 2 个版本）—</option>' : "") + ms.map(function (m) {
+      return (allowEmpty ? '<option value="">— 不选 —</option>' : "") + ms.map(function (m) {
         return '<option value="' + esc(m.id) + '"' + (m.id === selId ? " selected" : "") + '>' + esc(m.maker + " · " + m.name) + '</option>';
       }).join("");
     };
@@ -695,7 +695,7 @@
     var c = cfg.comments;
     if (!c || !c.enabled) return "";
     var discUrl = c.discussionsUrl || ("https://github.com/" + c.repo + "/discussions");
-    return '<section class="panel giscus-panel"><div class="giscus-head"><div><h2 style="margin:0">实时全网讨论区</h2><p class="giscus-note">' + esc(subtitle || "所有访客可见 · 使用 GitHub 账号即可评论与点赞") + '</p></div><a class="giscus-link" href="' + esc(discUrl) + '" target="_blank" rel="noopener noreferrer">在 GitHub Discussions 查看 ↗</a></div><div id="giscusHost" class="giscus-host" data-giscus-term="' + esc(term) + '"></div></section>';
+    return '<section class="panel giscus-panel"><div class="giscus-head"><div><h2 style="margin:0">实时全网讨论区</h2><p class="giscus-note">' + esc(subtitle || "GitHub 登录后评论") + '</p></div><a class="giscus-link" href="' + esc(discUrl) + '" target="_blank" rel="noopener noreferrer">在 GitHub Discussions 查看 ↗</a></div><div id="giscusHost" class="giscus-host" data-giscus-term="' + esc(term) + '"></div></section>';
   }
   function mountGiscus(term) {
     var c = cfg.comments, host = document.getElementById("giscusHost");
@@ -724,7 +724,7 @@
     host.appendChild(s);
   }
   function renderAds() {
-    app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px"><div class="crumb"><a href="#/">首页</a> / 合作与联系</div><header class="sub-head"><div><h1>合作与联系</h1><p>赞助位、模型数据勘误与插件收录联系入口</p></div></header><div class="panel"><p style="margin:0 0 12px;line-height:1.7">本站面向中文大模型开发者与工具用户。赞助合作、数据纠错、隐私询问或插件收录推荐，请直接发送邮件至：<strong><a href="mailto:' + esc(cfg.ads.contact) + '" style="color:var(--brand)">' + esc(cfg.ads.contact) + '</a></strong></p><p style="margin:0;color:var(--muted);font-size:13px">邮件注明仓库或模型 ID 可加快核对。</p></div></div>';
+    app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px"><div class="crumb"><a href="#/">首页</a> / 合作与联系</div><header class="sub-head"><div><h1>合作与联系</h1><p>赞助合作、数据勘误与收录推荐</p></div></header><div class="panel"><p style="margin:0;line-height:1.7">联系邮箱：<strong><a href="mailto:' + esc(cfg.ads.contact) + '" style="color:var(--brand)">' + esc(cfg.ads.contact) + '</a></strong>（注明仓库或模型 ID 可加快核对）</p></div></div>';
   }
   function setNav(key) {
     document.body.classList.toggle("is-home", key === "home");
