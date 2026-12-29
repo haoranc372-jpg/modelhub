@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T19:43:30.566Z",
+  "updatedAt": "2026-12-29T20:36:33.696Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-8001b82e85",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T19:42:00.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-37db9865d3",
+      "id": "n-4b229ffb4b",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T19:19:58.000Z",
+      "publishedAt": "2026-12-29T20:32:20.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-de1bf58462",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-29T20:20:28.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-a773e43291",
@@ -157,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "QwenLM/open-computer-use：基于 MCP 的计算机使用服务，适用于 Qwen Code 和任何 AI 代理 — 控制 macOS、Linux 和 Windows",
       "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
-    },
-    {
-      "id": "n-b67e9b7c02",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "新浪财经",
-      "title": "DeepSeek又崩了！三大服务突发异常 官方紧急修复 本月第9次故障",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0wMklTdC1xd21XU0YxV0lUWE5ERGZVQ0xiS1ExVnZpeHpsWUlRSXNLZWxMY1BGbWVaclM1UE5HOENZTkEwcFJfdzJmSVN4SE9kaDFOa0k2TVE2ZDdEczFUQ0VCcGgyUzJVWk5QTVFJakNjRFgzN0Q2Qg?oc=5",
-      "publishedAt": "2026-12-29T10:14:50.000Z",
-      "isRelease": false,
-      "titleZh": "DeepSeek又崩了！三大服务突发异常 官方紧急修复 本月第9次故障",
-      "titleEn": "DeepSeek has crashed again! Three major services experience sudden outages. Official emergency fixes are underway. This is the 9th outage this month."
     },
     {
       "id": "n-8b96eb19e8",
@@ -327,18 +315,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "DeepSeek master: Next year AI will be unimaginably powerful. Top programmers are also teaching AI to replace themselves."
     },
     {
-      "id": "n-86be7b4c11",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "上观",
-      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QWGFWdWFrTXlqRHNaS3hYb0RRWkFsWkJBeDdZNEI0Tk1uX3E0M3dJdTVZTjJfcXVaTXhmckZMenRHeExfNE5pSFk2b19JZ1ZHZnM2SU5HVVZzeDI5OHFF?oc=5",
-      "publishedAt": "2026-12-28T22:20:00.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
-    },
-    {
       "id": "n-e553404c44",
       "kind": "official",
       "vendor": "Google AI",
@@ -351,6 +327,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
     },
     {
+      "id": "n-eb1600542d",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "ThePaper.cn",
+      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNkowcHZTZUJPV2x4eFdLenFISWIwN1ozZnBaeFNqLUNKZ0NwSmVieWJrYi1vbUpJSVJfUXlpSTZtcmdmMVQwazE5X3RJVzJIOVRfQ2NJc2NLUFBjTzBHeA?oc=5",
+      "publishedAt": "2026-12-28T15:06:26.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
+      "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
+    },
+    {
       "id": "n-6759ee2e79",
       "kind": "leader",
       "vendor": "xAI",
@@ -361,6 +349,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "「马斯克」的 AI 致富逻辑：2027，普通人的机会窗口",
       "titleEn": "\"Musk's\" AI Wealth-Building Logic: The Window of Opportunity for Ordinary People in 2027"
+    },
+    {
+      "id": "n-407a080ffe",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "每日经济新闻",
+      "title": "全球AI大模型周调用量榜单出炉：TOP 5中国占四席！DeepSeek占调用量半壁江山，腾讯Hy4.1 flash冲进前三",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwNEFqRUFnNVNzQmtjSjlMRzQ5bWwzOUhTWTFSYVJwaGxTaVNkM1VSNmwzN0ZWeXRxeWlHbGxhMmZYSGNlZUJhSmUzYTN4UnZucy1oblBYMHAyLTBDQzNUcUJERjg3QQ?oc=5",
+      "publishedAt": "2026-12-28T02:28:00.000Z",
+      "isRelease": true,
+      "titleZh": "全球AI大模型周调用量榜单出炉：TOP 5中国占四席！DeepSeek占调用量半壁江山，腾讯Hy4.1 flash冲进前三",
+      "titleEn": "The global AI large model weekly call volume list is released: China accounts for four of the top 5! DeepSeek accounts for half of the calls, and Tencent Hy4.1 flash breaks into the top three"
     },
     {
       "id": "n-02aaa5108d",
