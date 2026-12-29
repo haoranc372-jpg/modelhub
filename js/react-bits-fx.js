@@ -15,17 +15,18 @@
     var ctx = next.getContext("2d"); if (!ctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0, t = 0, lastTs = 0;
     function rand(seed) { var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-    // Quiet, sparse upper sky: 22 crisp micro-stars (only 2 anchor cross-flares)
-    var stars = Array.from({ length: 22 }, function (_, i) {
-      var upper = i < 15;
+    // Uniform stratified 6x4 starfield: exact equal density (12 upper, 12 lower)
+    var stars = Array.from({ length: 24 }, function (_, i) {
+      var col = i % 6, row = Math.floor(i / 6);
+      var anchor = (i === 4 || i === 19); // 1 upper, 1 lower
       return {
-        x: rand(i * 3.7 + 1.2),
-        y: upper ? (0.04 + rand(i * 7.1) * 0.36) : (0.42 + rand(i * 5.9) * 0.52),
-        r: i < 2 ? 1.5 : (0.55 + rand(i * 9.3) * 0.8),
+        x: (col + 0.15 + rand(i * 3.7 + 1.2) * 0.7) / 6,
+        y: (row + 0.15 + rand(i * 7.1 + 2.3) * 0.7) / 4,
+        r: anchor ? 1.45 : (0.6 + rand(i * 9.3) * 0.75),
         ph: rand(i * 11.4) * Math.PI * 2,
         sp: 0.65 + rand(i * 4.9) * 1.1,
         warm: i % 4 === 0,
-        anchor: i < 2
+        anchor: anchor
       };
     });
     var glUpper = { x0: 0.06, y0: 0.14, cx: 0.5, cy: 0.1, x1: 0.92, y1: 0.17, off: 0.12, tail: 0.16, rgb: [186, 230, 253] };
