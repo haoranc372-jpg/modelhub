@@ -66,6 +66,26 @@
     return '<div class="panel cn-detail-widget"><div class="section-head" style="margin-bottom:8px"><h2 style="margin:0">国模之光 · 用户评分</h2><a href="#/cn-light">完整榜单 →</a></div>' +
       '<p class="official-note">' + summary + '</p>' + rateFormHtml(model, false) + (recent ? '<div class="cn-rev-list">' + recent + '</div>' : '') + '</div>';
   }
+  function rankBadgeHtml(idx) {
+    if (idx > 2) return '<div class="vr-rank">' + String(idx + 1).padStart(2, "0") + '</div>';
+    var palettes = [
+      { id: "mjMedalG1", label: "第 1 名 · 金牌", cls: "r1", num: "1", c0: "#fef08a", c1: "#eab308", c2: "#a16207", ring: "#fde047", rib: "#2563eb", rib2: "#1d4ed8", txt: "#422006" },
+      { id: "mjMedalG2", label: "第 2 名 · 银牌", cls: "r2", num: "2", c0: "#f8fafc", c1: "#cbd5e1", c2: "#64748b", ring: "#e2e8f0", rib: "#475569", rib2: "#334155", txt: "#1e293b" },
+      { id: "mjMedalG3", label: "第 3 名 · 铜牌", cls: "r3", num: "3", c0: "#f3c69f", c1: "#b87344", c2: "#6b3e20", ring: "#e2ad84", rib: "#52525b", rib2: "#3f3f46", txt: "#2b1407" }
+    ];
+    var p = palettes[idx];
+    return '<div class="vr-rank is-medal ' + p.cls + '" title="' + p.label + '" aria-label="' + p.label + '">' +
+      '<svg viewBox="0 0 30 32" fill="none" aria-hidden="true">' +
+        '<defs><linearGradient id="' + p.id + '" x1="5" y1="9" x2="25" y2="29" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0%" stop-color="' + p.c0 + '"/><stop offset="52%" stop-color="' + p.c1 + '"/><stop offset="100%" stop-color="' + p.c2 + '"/>' +
+        '</linearGradient></defs>' +
+        '<path d="M9 1h5.2L15 10.5h-3.4z" fill="' + p.rib + '"/>' +
+        '<path d="M21 1h-5.2L15 10.5h3.4z" fill="' + p.rib2 + '"/>' +
+        '<circle cx="15" cy="19.5" r="10.2" fill="url(#' + p.id + ')" stroke="' + p.ring + '" stroke-width="0.9"/>' +
+        '<circle cx="15" cy="19.5" r="7.4" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" fill="none"/>' +
+        '<text x="15" y="23.2" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Segoe UI, Microsoft YaHei UI, sans-serif" fill="' + p.txt + '">' + p.num + '</text>' +
+      '</svg></div>';
+  }
   function render(container) {
     st.root = container || st.root; if (!st.root) return;
     var rs = allRatings(), hub = window.AUTH_HUB, u = hub ? hub.getUser() : null;
@@ -75,7 +95,7 @@
       bodyHtml = '<div class="rank-sheet">' + vRows.map(function (v, idx) {
         var scoreHtml = v.avg != null ? ('<b class="score-num">' + v.avg.toFixed(1) + '</b><small>/5 · ' + v.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
         var tagsHtml = v.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
-        return '<div class="rank-row"><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
+        return '<div class="rank-row">' + rankBadgeHtml(idx) +
           '<img class="vr-logo" src="' + esc(v.logo) + '" alt="' + esc(v.maker) + '" width="34" height="34">' +
           '<div class="vr-info"><h3>' + esc(v.maker) + '</h3><small>' + v.models.length + ' 个版本' + (v.bestModel ? (' · ' + esc(v.bestModel.name)) : '') + '</small>' + (tagsHtml ? '<div class="vr-tags">' + tagsHtml + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
@@ -95,7 +115,7 @@
       bodyHtml = '<div class="rank-sheet">' + list.map(function (item, idx) {
         var m = item.m, s = item.s, open = st.rateTarget === m.modelId;
         var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
-        return '<div class="rank-row"><div class="vr-rank' + (idx < 3 ? (" r" + (idx + 1)) : "") + '">' + String(idx + 1).padStart(2, "0") + '</div>' +
+        return '<div class="rank-row">' + rankBadgeHtml(idx) +
           '<img class="vr-logo" src="' + esc(m.logo) + '" alt="' + esc(m.maker) + '" width="34" height="34">' +
           '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
