@@ -1,5 +1,5 @@
 (function () {
-  var st = { tab: "vendor", vendor: "all", rateTarget: "", draftScore: 5, draftTags: [], draftDims: { code: 0, zh: 0, doc: 0, agent: 0, value: 0 }, draftComment: "", root: null };
+  var st = { tab: "vendor", vendor: "all", mediaCat: "all", rateTarget: "", draftScore: 5, draftTags: [], draftDims: { code: 0, zh: 0, doc: 0, agent: 0, value: 0 }, draftComment: "", root: null };
   var DIMS = [["code", "代码"], ["zh", "中文"], ["doc", "长文档"], ["agent", "Agent"], ["value", "性价比"]];
   var TAG_POOL = ["代码能打", "性价比高", "中文自然", "响应飞快", "长文稳健", "工具调用强", "偶有幻觉", "高峰限流"];
   function emptyDims() { return { code: 0, zh: 0, doc: 0, agent: 0, value: 0 }; }
@@ -23,7 +23,13 @@
   };
   function vColor(vk) { return CN_ACCENTS[vk] || "#e2b262"; }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-  function cnModels() { var lv = window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || {}); return (lv.officialModels || []).filter(function (m) { return m.cat === "llm-cn"; }); }
+  function cnModels() {
+    var lv = window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || {});
+    var llms = (lv.officialModels || []).filter(function (m) { return m.cat === "llm-cn"; });
+    var medias = (window.MEDIA_MODELS || []).filter(function (m) { return m.region === "国产"; });
+    return llms.concat(medias);
+  }
+  function mTypeLabel(m) { return m.mediaType === "video" ? "视频" : (m.mediaType === "image" ? "生图" : "语言"); }
   function allRatings() { return window.AUTH_HUB ? window.AUTH_HUB.getRatings() : []; }
   function topTags(list) {
     var cnt = {};
@@ -102,7 +108,7 @@
       (inline ? '<button type="button" class="btn btn-ghost btn-sm" data-cn-cancel>取消</button>' : '') + '</div></form>';
   }
   function ratingWidgetHtml(model) {
-    if (!model || model.cat !== "llm-cn") return "";
+    if (!model || (model.cat !== "llm-cn" && model.region !== "国产")) return "";
     var list = allRatings().filter(function (r) { return r.modelId === model.modelId; });
     var s = calcStats(list);
     var lowBadge = s.lowSample ? ' <span class="cn-low-sample">样本较少，仅供参考</span>' : '';
@@ -154,7 +160,11 @@
       var vSet = [{ k: "all", n: "全部厂商" }], seen = {};
       cns.forEach(function (m) { if (!seen[m.vendorKey]) { seen[m.vendorKey] = true; vSet.push({ k: m.vendorKey, n: m.maker }); } });
       vendorSelHtml = '<select id="cnVendorSel" class="sub-select" aria-label="筛选国产厂商">' + vSet.map(function (v) { return '<option value="' + esc(v.k) + '"' + (st.vendor === v.k ? " selected" : "") + '>' + esc(v.n) + '</option>'; }).join("") + '</select>';
-      var list = cns.filter(function (m) { return st.vendor === "all" || m.vendorKey === st.vendor; }).map(function (m) {
+      var list = cns.filter(function (m) {
+        if (st.vendor !== "all" && m.vendorKey !== st.vendor) return false;
+        if (st.mediaCat !== "all" && (m.mediaType || "llm") !== st.mediaCat) return false;
+        return true;
+      }).map(function (m) {
         return { m: m, s: calcStats(rs.filter(function (r) { return r.modelId === m.modelId; })) };
       }).sort(function (a, b) {
         if ((b.s.avg || 0) !== (a.s.avg || 0)) return (b.s.avg || 0) - (a.s.avg || 0);
@@ -166,7 +176,7 @@
         var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>' + (s.lowSample ? '<span class="cn-low-sample">样本较少，仅供参考</span>' : '')) : ('<span class="score-none">暂无评分</span>');
         return '<div class="rank-row">' + rankBadgeHtml(idx) +
           '<img class="vr-logo" src="' + esc(m.logo) + '" alt="' + esc(m.maker) + '" width="34" height="34">' +
-          '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
+          '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a> <span class="chip cn-mtype">' + mTypeLabel(m) + '</span></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
           '<div class="vr-act"><button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' btn-sm" data-cn-open-rate="' + esc(m.modelId) + '">' + (open ? "收起" : "评分") + '</button></div>' +
           (open ? '<div class="rank-row-inline">' + statsDetailHtml(s) + rateFormHtml(m, true) + '</div>' : '') + '</div>';
@@ -178,6 +188,7 @@
       '<div class="sub-bar"><div class="sub-bar-row"><div class="lb-tabs">' +
         '<button type="button" class="lb-tab' + (st.tab === "vendor" ? " active" : "") + '" data-cn-tab="vendor">厂家榜</button>' +
         '<button type="button" class="lb-tab' + (st.tab === "model" ? " active" : "") + '" data-cn-tab="model">模型榜</button></div>' +
+        (st.tab === "model" ? '<div class="tabs cn-mcat-bar" style="margin:0">' + [["all", "全部"], ["llm", "语言"], ["image", "生图"], ["video", "视频"]].map(function (c) { return '<button type="button" class="tab' + (st.mediaCat === c[0] ? " active" : "") + '" data-cn-mcat="' + c[0] + '">' + c[1] + '</button>'; }).join("") + '</div>' : '') +
         vendorSelHtml +
         '<a class="sub-right-link" href="#/chat?ch=cn-models">国模频道 →</a></div></div>' + bodyHtml + '</div>';
     if (window.RB_VERBATIM) window.RB_VERBATIM.mount();
@@ -185,6 +196,7 @@
   function bindEvents() {
     document.addEventListener("click", function (e) {
       var tb = e.target.closest("[data-cn-tab]"); if (tb) { st.tab = tb.getAttribute("data-cn-tab"); st.rateTarget = ""; render(); return; }
+      var mc = e.target.closest("[data-cn-mcat]"); if (mc) { st.mediaCat = mc.getAttribute("data-cn-mcat"); st.rateTarget = ""; render(); return; }
       var vf = e.target.closest("[data-cn-v]"); if (vf) { st.vendor = vf.getAttribute("data-cn-v"); render(); return; }
       var gv = e.target.closest("[data-cn-goto-vendor]"); if (gv) { st.tab = "model"; st.vendor = gv.getAttribute("data-cn-goto-vendor"); render(); return; }
       var or = e.target.closest("[data-cn-open-rate]"); if (or) {

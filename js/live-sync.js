@@ -1,6 +1,7 @@
 (function () {
   var CACHE_KEY = "mj_live_cache_v7";
-  var TTL = 10 * 60 * 1000;
+  var OR_TTL = 10 * 60 * 1000;
+  var GH_TTL = 45 * 60 * 1000;
   var VENDORS = {
     deepseek:         { cat: "llm-cn",     maker: "DeepSeek",      region: "国产", logo: "deepseek", url: "https://www.deepseek.com" },
     qwen:             { cat: "llm-cn",     maker: "通义千问 Qwen",  region: "国产", logo: "qwen",     url: "https://tongyi.aliyun.com" },
@@ -98,11 +99,18 @@
   function refresh(force) {
     if (syncing) return Promise.resolve(state);
     var cached = readCache();
-    var fresh = cached && cached.officialModels && cached.officialModels.length && cached.updatedAt && (Date.now() - new Date(cached.updatedAt).getTime() < TTL);
-    if (!force && fresh) { state = Object.assign({}, cached, { status: "cached" }); emit(); return Promise.resolve(state); }
+    var baseData = (cached && cached.officialModels && cached.officialModels.length) ? cached : state;
+    var orAge = baseData.updatedAt ? (Date.now() - new Date(baseData.updatedAt).getTime()) : Infinity;
+    var ghAge = baseData.ghUpdatedAt ? (Date.now() - new Date(baseData.ghUpdatedAt).getTime()) : Infinity;
+    var needOr = force || orAge >= OR_TTL || !(baseData.officialModels && baseData.officialModels.length);
+    var needGh = (ghAge >= GH_TTL) || (force && ghAge >= 5 * 60 * 1000) || !(baseData.ossProjects && baseData.ossProjects.length);
+    if (!needOr && !needGh) {
+      if (cached && cached.officialModels && cached.officialModels.length) state = Object.assign({}, cached, { status: "cached" });
+      emit(); return Promise.resolve(state);
+    }
     syncing = true; emit();
 
-    var pOr = fetchJson("https://openrouter.ai/api/v1/models", {}, 10000).then(function (json) {
+    var pOr = !needOr ? Promise.resolve(null) : fetchJson("https://openrouter.ai/api/v1/models", {}, 10000).then(function (json) {
       var raw = (json && Array.isArray(json.data)) ? json.data : [];
       var valid = raw.filter(function (m) {
         return m.id && m.name && m.id.charAt(0) !== "~" &&
@@ -154,7 +162,7 @@
     });
 
     var since = new Date(Date.now() - 180 * 86400000).toISOString().slice(0, 10);
-    var pGh = Promise.all([
+    var pGh = !needGh ? Promise.resolve(null) : Promise.all([
       fetchJson("https://api.github.com/search/repositories?q=" + encodeURIComponent("(topic:llm OR topic:large-language-models OR topic:mcp OR topic:ai-agent) stars:>5000 fork:false archived:false") + "&sort=stars&order=desc&per_page=18", { headers: { Accept: "application/vnd.github+json" } }, 10000),
       fetchJson("https://api.github.com/search/repositories?q=" + encodeURIComponent("(topic:mcp-server OR topic:obsidian-plugin OR topic:vscode-extension OR topic:chrome-extension OR \"ai plugin\") stars:300..5000 fork:false archived:false") + "&sort=updated&order=desc&per_page=20", { headers: { Accept: "application/vnd.github+json" } }, 10000),
       fetchJson("https://api.github.com/search/repositories?q=" + encodeURIComponent("(topic:mcp OR topic:mcp-server OR topic:ai-agent OR topic:claude-code OR \"ai plugin\") created:>" + since + " stars:150..15000 fork:false archived:false") + "&sort=stars&order=desc&per_page=16", { headers: { Accept: "application/vnd.github+json" } }, 10000)
@@ -174,18 +182,23 @@
     return Promise.allSettled([pOr, pGh]).then(function (res) {
       syncing = false;
       var next = Object.assign({}, state), ok = false;
-      if (res[0].status === "fulfilled" && res[0].value.officialModels.length) {
+      if (res[0].status === "fulfilled" && res[0].value && res[0].value.officialModels.length) {
         next.officialModels = res[0].value.officialModels;
         next.latestModels = res[0].value.latestModels;
+        next.updatedAt = new Date().toISOString();
         ok = true;
       }
-      if (res[1].status === "fulfilled" && res[1].value.length) { next.ossProjects = res[1].value; ok = true; }
-      if (ok) { next.updatedAt = new Date().toISOString(); next.status = "live"; state = next; writeCache(state); }
+      if (res[1].status === "fulfilled" && res[1].value && res[1].value.length) {
+        next.ossProjects = res[1].value;
+        next.ghUpdatedAt = new Date().toISOString();
+        ok = true;
+      }
+      if (ok) { next.status = "live"; state = next; writeCache(state); }
       emit(); return state;
     });
   }
 
   window.LIVE_SYNC = { getData: function () { return Object.assign({}, state, { syncing: syncing }); }, refresh: refresh };
   setTimeout(function () { refresh(false); }, 180);
-  setInterval(function () { if (document.visibilityState === "visible") refresh(true); }, 5 * 60 * 1000);
+  setInterval(function () { if (document.visibilityState === "visible") refresh(false); }, 5 * 60 * 1000);
 })();

@@ -50,7 +50,8 @@
     }));
   }
   function allTools() {
-    var base = (window.TOOLS || []).slice(), seen = {};
+    var allow = ["coding", "mcp", "browser", "client"];
+    var base = (window.TOOLS || []).filter(function (t) { return allow.indexOf(t.cat) !== -1; }).slice(), seen = {};
     base.forEach(function (t) { seen[t.id] = true; });
     try {
       var raw = localStorage.getItem("mj_user_tools_v1"), ut = raw ? JSON.parse(raw) : [];
@@ -153,7 +154,7 @@
   function provBadge(p) {
     if (p === "github") return '<span class="prov-pill github">GitHub</span>';
     if (p === "google") return '<span class="prov-pill google">Google</span>';
-    return '<span class="prov-pill">访客</span>';
+    return '<span class="prov-pill guest">访客 · 仅本机可见</span>';
   }
   function avatarHtml(uName, uAv) {
     return uAv ? '<img class="chat-av" src="' + esc(uAv) + '" alt="" width="34" height="34" loading="lazy">' : '<span class="chat-av chat-av-fb" style="background:' + colorOf(uName) + '">' + esc((uName || "?").charAt(0).toUpperCase()) + '</span>';
@@ -327,8 +328,12 @@
         var contact = (window.SITE_CONFIG && window.SITE_CONFIG.ads && window.SITE_CONFIG.ads.contact) || "haoranc372@gmail.com";
         var subj = "[聊天举报] #" + st.channel + " " + rMid;
         var body = "频道：#" + st.channel + "\n消息 ID：" + rMid + "\n发送者：" + (rItem ? rItem.userName : "未知") + "\n发送时间：" + (rItem ? fmtFullTime(rItem.createdAt) : "未知") + "\n消息摘要：" + (rItem ? String(rItem.content || (rItem.modelCard ? rItem.modelCard.name : "")).slice(0, 120) : "") + "\n\n【举报原因（破解/翻墙/违规API/盗版额度/广告引流等）】：\n";
-        window.location.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
-        if (window.MJ_TOAST) window.MJ_TOAST("已打开举报邮件，核实后 24 小时内处理");
+        if (window.MJ_FEEDBACK) {
+          window.MJ_FEEDBACK({ title: "举报聊天消息", subject: subj, body: body });
+        } else {
+          window.location.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+          if (window.MJ_TOAST) window.MJ_TOAST("已打开举报邮件，核实后 24 小时内处理");
+        }
         return;
       }
       var rc = e.target.closest("[data-chat-react]"); if (rc) { if (!ensureAuth()) return; window.AUTH_HUB.toggleReaction(st.channel, rc.getAttribute("data-mid"), rc.getAttribute("data-chat-react")); return; }

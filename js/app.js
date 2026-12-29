@@ -5,8 +5,9 @@
     homeChatCh: "general", homeModelTab: "llm", homeModelRegion: "all", homeModelFilter: "",
     modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsLatestOnly: false, modelsView: "llm", modelsDisplay: "table", modelsLimit: 18,
     pluginsQuery: "", pluginCuratedTab: "all", pluginMode: "practical", ossFilter: "all", ossSort: "practical",
-    mcpTab: "cursor", compareIds: []
+    mcpTab: "cursor", compareIds: [], compareType: "llm"
   };
+  var PLUGIN_CATS = ["coding", "mcp", "browser", "client"];
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   var PALETTE = ["#52525b", "#3f3f46", "#334155", "#0f766e", "#1d4ed8", "#6d28d9"];
@@ -35,7 +36,8 @@
   function getLive() { return window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || { updatedAt: "", status: "snapshot", syncing: false, officialModels: [], latestModels: [], ossProjects: [] }); }
   function officialModels() { return (getLive().officialModels || []); }
   function mediaModels() { return window.MEDIA_MODELS || []; }
-  function allTools() { return officialModels().concat(mediaModels()).concat(TOOLS); }
+  function pluginTools() { return TOOLS.filter(function (t) { return PLUGIN_CATS.indexOf(t.cat) !== -1; }); }
+  function allTools() { return officialModels().concat(mediaModels()).concat(pluginTools()); }
   function llmTools() { return officialModels(); }
   function latestModelToRecord(m) {
     var vKey = String(m.id || "").split("/")[0];
@@ -68,6 +70,8 @@
   function toolById(id) {
     var hit = allTools().find(function (t) { return t.id === id; });
     if (hit) return hit;
+    var oldHit = TOOLS.find(function (t) { return t.id === id; });
+    if (oldHit) return oldHit;
     var lm = (getLive().latestModels || []);
     for (var i = 0; i < lm.length; i++) { var rec = latestModelToRecord(lm[i]); if (rec.id === id) return rec; }
     return null;
@@ -126,6 +130,22 @@
   var toastTimer;
   function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600); }
   window.MJ_TOAST = toast;
+  function openFeedbackModal(opts) {
+    opts = opts || {};
+    var fm = document.getElementById("feedbackModal");
+    if (!fm) return;
+    var titleEl = document.getElementById("fbModalTitle"), subjEl = document.getElementById("fbSubject"), bodyEl = document.getElementById("fbBody"), mailEl = document.getElementById("fbMailtoBtn"), issEl = document.getElementById("fbIssueBtn");
+    var contact = (cfg.ads && cfg.ads.contact) || "haoranc372@gmail.com";
+    var subj = opts.subject || "[模界反馈]";
+    var body = opts.body || "";
+    if (titleEl) titleEl.textContent = opts.title || "数据勘误与内容举报";
+    if (subjEl) subjEl.value = subj;
+    if (bodyEl) bodyEl.value = body;
+    if (mailEl) mailEl.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    if (issEl) issEl.href = "https://github.com/haoranc372-jpg/modelhub/issues/new?title=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    fm.classList.add("open"); fm.setAttribute("aria-hidden", "false");
+  }
+  window.MJ_FEEDBACK = openFeedbackModal;
   function copyText(txt, okMsg) {
     function fb() { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(okMsg || "已复制"); } catch (e) {} document.body.removeChild(ta); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(okMsg || "已复制"); }).catch(fb); else fb();
@@ -348,7 +368,7 @@
         '<section class="hero-split">' +
         '<div class="wb-hero-left">' +
           '<div class="wb-head"><div class="wb-repo-id">模界<span class="wb-slash">/</span>模型讨论与索引<span class="wb-tag">实时同步</span></div>' +
-            '<div class="wb-sync-meta"><span>快照 ' + fmtDateTime(lvNow.updatedAt) + '</span><button type="button" class="wb-sync-btn" data-sync-live>刷新</button></div></div>' +
+            '<div class="wb-sync-meta"><span id="homeSyncTime">快照 ' + fmtDateTime(lvNow.updatedAt) + '</span><button type="button" class="wb-sync-btn" data-sync-live>刷新</button></div></div>' +
           '<p class="wb-sub">' + offCount + ' 个语言版本（国产 ' + cnCount + ' / 海外 ' + glCount + '）· ' + mediaModels().length + ' 款生图与视频模型</p>' +
           homeLiveFeedHtml() + '</div>' +
         '<div class="hero-visual">' + orbitStageHtml + '<div class="orrery-legend"><span><i class="ol-dot cn"></i>国产</span><span><i class="ol-dot gl"></i>海外</span><span>悬停预览</span></div></div></section></div></div>' +
@@ -452,8 +472,9 @@
     if (isMedia) {
       var isVid = t.mediaType === "video";
       var hfLink = t.hfId ? '<a href="https://huggingface.co/' + esc(t.hfId) + '" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:underline">' + esc(t.hfId) + ' ↗</a>' : "商业闭源";
-      var errM = "mailto:" + encodeURIComponent(cfg.ads.contact) + "?subject=" + encodeURIComponent("[数据勘误] " + t.name + " (" + t.modelId + ")") + "&body=" + encodeURIComponent("模型：" + t.name + "\nID：" + t.modelId + "\n当前规格：" + t.resolution + " / " + (t.duration || "") + "\n当前计费：" + (t.pricingText || "") + "\n核验日期：" + (t.verifiedAt || "2026-12-29") + "\n\n【有误项与官方正确信息】：\n");
-      var mVerify = '<div class="verify-bar"><div class="verify-meta"><span><b>数据来源：</b>官方公开文档 / Hugging Face</span><span><b>最近核验：</b>' + esc(t.verifiedAt || "2026-12-29") + '</span><span>价格与能力以官方为准</span></div><div class="verify-acts"><a href="' + esc(t.docsUrl || t.url) + '" target="_blank" rel="noopener noreferrer">官方来源核验 ↗</a><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">厂商官网 ↗</a><a class="verify-report" href="' + errM + '">数据有误反馈</a></div></div>';
+      var errSubj = "[数据勘误] " + t.name + " (" + t.modelId + ")";
+      var errBody = "模型：" + t.name + "\nID：" + t.modelId + "\n当前规格：" + t.resolution + " / " + (t.duration || "") + "\n当前计费：" + (t.pricingText || "") + "\n核验日期：" + (t.verifiedAt || "2026-12-29") + "\n\n【有误项与官方正确信息】：\n";
+      var mVerify = '<div class="verify-bar"><div class="verify-meta"><span><b>数据来源：</b>官方公开文档 / Hugging Face</span><span><b>最近核验：</b>' + esc(t.verifiedAt || "2026-12-29") + '</span><span>价格与能力以官方为准</span></div><div class="verify-acts"><a href="' + esc(t.docsUrl || t.url) + '" target="_blank" rel="noopener noreferrer">官方来源核验 ↗</a><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">厂商官网 ↗</a><button type="button" class="verify-report" data-open-feedback data-fb-title="模型数据勘误" data-fb-subj="' + esc(errSubj) + '" data-fb-body="' + esc(errBody) + '">数据有误反馈</button></div></div>';
       var mMetrics = isVid
         ? '<div class="metric-strip"><div><span>输出分辨率</span><b>' + esc(t.resolution) + '</b><small>公开标注最高规格</small></div><div><span>单次时长</span><b>' + esc(t.duration || "详见官网") + '</b><small>单次生成上限</small></div><div><span>原生音频</span><b>' + (t.nativeAudio ? "支持原生音频" : "无声 / 需配音") + '</b><small>音画联合生成</small></div><div><span>计费方式</span><b style="font-size:15px">' + esc(t.pricingText || "详见官网") + '</b><small>以厂商最新报价为准</small></div></div>'
         : '<div class="metric-strip"><div><span>输出分辨率</span><b>' + esc(t.resolution) + '</b><small>公开标注最高规格</small></div><div><span>画幅支持</span><b>' + esc(t.duration || "多画幅") + '</b><small>横竖屏比例</small></div><div><span>权重开放</span><b>' + (t.isOpenWeight ? "开源权重" : "商业闭源") + '</b><small>' + esc(t.license || "详见官网") + '</small></div><div><span>计费方式</span><b style="font-size:15px">' + esc(t.pricingText || "详见官网") + '</b><small>以厂商最新报价为准</small></div></div>';
@@ -474,7 +495,7 @@
         '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>架构与规模</span><b>' + esc(t.arch || "未公开") + '</b></div><div><span>开源权重 / HF</span><b>' + hfLink + '</b></div></div>' +
         mVerify +
         '<div class="panel"><h2>核心能力与许可</h2><div class="cap-pills" style="margin-bottom:10px">' + capHtml + '</div><p class="official-note" style="margin:0">许可协议：' + esc(t.license || "详见官网说明") + '</p></div>' +
-        mDeploy + (window.VIDEO_UI ? window.VIDEO_UI.panelHtml(t) : "");
+        mDeploy + (window.VIDEO_UI ? window.VIDEO_UI.panelHtml(t) : "") + ((t.region === "国产" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "");
       sideList = mediaModels().filter(function (x) { return x.mediaType === t.mediaType && x.id !== t.id; }).slice(0, 5);
     } else if (isLlm) {
       var sibs = officialModels().filter(function (x) { return x.vendorKey === t.vendorKey; });
@@ -495,8 +516,9 @@
         }).join("") + '</tbody></table></div></div>';
       var chatCh = t.cat === "llm-cn" ? "cn-models" : "global-models";
       var lvTime = fmtDateTime(getLive().updatedAt);
-      var errMail = "mailto:" + encodeURIComponent(cfg.ads.contact) + "?subject=" + encodeURIComponent("[数据勘误] " + t.name + " (" + t.modelId + ")") + "&body=" + encodeURIComponent("模型：" + t.name + "\nModel ID：" + t.modelId + "\n当前展示上下文：" + fmtCtx(t.context) + "\n当前展示价格：" + fmtPricePair(t) + "\n快照时间：" + lvTime + "\n\n【有误项与官方正确信息】：\n");
-      var verifyBar = '<div class="verify-bar"><div class="verify-meta"><span><b>数据来源：</b>OpenRouter 公开目录</span><span><b>最近核验：</b>' + esc(lvTime) + '</span><span>价格与版本以官方为准</span></div><div class="verify-acts"><a href="https://openrouter.ai/' + esc(t.modelId) + '" target="_blank" rel="noopener noreferrer">OpenRouter 原价核验 ↗</a><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">厂商官网 ↗</a><a class="verify-report" href="' + errMail + '">数据有误反馈</a></div></div>';
+      var llmSubj = "[数据勘误] " + t.name + " (" + t.modelId + ")";
+      var llmBody = "模型：" + t.name + "\nModel ID：" + t.modelId + "\n当前展示上下文：" + fmtCtx(t.context) + "\n当前展示价格：" + fmtPricePair(t) + "\n快照时间：" + lvTime + "\n\n【有误项与官方正确信息】：\n";
+      var verifyBar = '<div class="verify-bar"><div class="verify-meta"><span><b>数据来源：</b>OpenRouter 公开目录</span><span><b>最近核验：</b>' + esc(lvTime) + '</span><span>价格与版本以官方为准</span></div><div class="verify-acts"><a href="https://openrouter.ai/' + esc(t.modelId) + '" target="_blank" rel="noopener noreferrer">OpenRouter 原价核验 ↗</a><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">厂商官网 ↗</a><button type="button" class="verify-report" data-open-feedback data-fb-title="模型数据勘误" data-fb-subj="' + esc(llmSubj) + '" data-fb-body="' + esc(llmBody) + '">数据有误反馈</button></div></div>';
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
@@ -554,17 +576,17 @@
       '<div class="cc-foot"><span class="cc-chip' + pCls + '">' + esc(PRICE[t.price] ? PRICE[t.price][0] : "工具") + '</span><span class="cc-chip">' + esc(t.region) + '</span></div></a>';
   }
   function mediaModelCard(m) {
-    var isVid = m.mediaType === "video";
+    var isVid = m.mediaType === "video", inCmp = isInCompare(m.id);
     var typeTag = '<span class="cc-chip media-chip">' + (isVid ? "视频" : "生图") + (m.nativeAudio ? " · 原生音" : "") + '</span>';
     var wt = m.isOpenWeight ? '<span class="cc-chip open">开源权重</span>' : '<span class="cc-chip">闭源</span>';
     var spec = m.resolution + (isVid && m.duration ? (" · " + m.duration) : "");
     return '<a class="item-card" href="#/tool/' + esc(m.id) + '">' +
       '<div class="cc-head">' + logo(m, "sm") + '<div class="cc-title"><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small></div></div>' +
       '<p class="cc-desc">' + esc(m.desc) + '</p>' +
-      '<div class="cc-foot">' + typeTag + '<span class="cc-chip mono-val">' + esc(spec) + '</span>' + wt + '</div></a>';
+      '<div class="cc-foot">' + typeTag + '<span class="cc-chip mono-val">' + esc(spec) + '</span>' + wt + '<button type="button" class="ml-cmp-btn' + (inCmp ? " on" : "") + '" data-cmp-toggle="' + esc(m.id) + '" data-cmp-kind="' + esc(m.mediaType) + '" aria-label="加入或移除对比">' + (inCmp ? "已选" : "+ 对比") + '</button></div></a>';
   }
   function mediaLedgerRow(m) {
-    var isVid = m.mediaType === "video";
+    var isVid = m.mediaType === "video", inCmp = isInCompare(m.id);
     var spec = m.resolution + (isVid && m.duration ? (" · " + m.duration) : "");
     var audioTag = (isVid && m.nativeAudio) ? '<span class="ml-tag media">原生音</span>' : '';
     var wt = m.isOpenWeight ? '<span class="ml-tag open">开源</span>' : '<span class="ml-tag">闭源</span>';
@@ -572,7 +594,7 @@
       '<div class="ml-main">' + logo(m, "sm") + '<div class="ml-info"><div class="ml-title"><b>' + esc(m.name) + '</b><code>' + esc(m.modelId) + '</code></div><div class="ml-brief">' + esc(m.maker) + ' · ' + esc(m.desc) + '</div></div></div>' +
       '<span class="ml-cell mono-val">' + esc(spec) + '</span>' +
       '<span class="ml-cell">' + esc(m.pricingText || "详见官网") + '</span>' +
-      '<span class="ml-cell ml-right">' + audioTag + wt + '</span></a>';
+      '<span class="ml-cell ml-right">' + audioTag + wt + '<button type="button" class="ml-cmp-btn' + (inCmp ? " on" : "") + '" data-cmp-toggle="' + esc(m.id) + '" data-cmp-kind="' + esc(m.mediaType) + '" aria-label="加入或移除对比">' + (inCmp ? "已选" : "+ 对比") + '</button></span></a>';
   }
   function modelLedgerRow(m) {
     var pf = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : esc(fmtPricePair(m));
@@ -608,11 +630,11 @@
         if (!q) return true;
         return [m.name, m.modelId, m.maker, m.desc, (m.capabilities || []).join(" ")].join(" ").toLowerCase().indexOf(q) !== -1;
       });
-      if (!mItems.length) return '<div class="empty-line"><span>当前筛选下暂无匹配的' + (ui.modelsView === "video" ? "视频" : "生图") + '模型。</span></div>';
-      var mHead = '<div class="ml-head"><span>模型版本</span><span>' + (ui.modelsView === "video" ? "分辨率 / 时长" : "输出分辨率") + '</span><span>计费方式</span><span style="text-align:right">权重</span></div>';
-      return isTable
+      if (!mItems.length) return '<div class="empty-line"><span>当前筛选下暂无匹配的' + (ui.modelsView === "video" ? "视频" : "生图") + '模型。</span></div>' + compareTrayHtml();
+      var mHead = '<div class="ml-head"><span>模型版本</span><span>' + (ui.modelsView === "video" ? "分辨率 / 时长" : "输出分辨率") + '</span><span>计费方式</span><span style="text-align:right">权重 / 对比</span></div>';
+      return (isTable
         ? '<div class="model-ledger">' + mHead + mItems.map(mediaLedgerRow).join("") + '</div>'
-        : chromaWrap(mItems.map(mediaModelCard).join(""), 3);
+        : chromaWrap(mItems.map(mediaModelCard).join(""), 3)) + compareTrayHtml();
     }
     var head = '<div class="ml-head"><span>模型版本</span><span>上下文</span><span>输入 / 输出 (1M)</span><span style="text-align:right">权重 / 对比</span></div>';
     var llmSrc = ui.modelsLatestOnly ? (lv.latestModels || []).map(resolveLatestTarget) : officialModels();
@@ -669,7 +691,7 @@
         '</div><select id="modelsVendorSel" class="sub-select" aria-label="筛选厂商">' + vSet.map(function (v) { return '<option value="' + esc(v) + '"' + (ui.modelsVendor === v ? " selected" : "") + '>' + (v === "all" ? "全部厂商" : esc(v)) + '</option>'; }).join("") + '</select></div></div>';
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>模型库</h1><p>语言模型、生图与视频生成大模型版本、规格与定价</p></div>' +
-      '<div class="sub-meta-row"><span class="mono-val">OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="sub-sync-btn" data-sync-live>刷新</button></div></header>' +
+      '<div class="sub-meta-row"><span class="mono-val" id="modelsSyncTime">OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="sub-sync-btn" data-sync-live>刷新</button></div></header>' +
       barHtml + '<div id="modelsContent">' + modelsContentHtml() + '</div></div>';
   }
   function pluginRepoRow(t) {
@@ -697,7 +719,6 @@
     var fn = String(r.fullName || "").toLowerCase(), shortName = fn.split("/")[1] || fn;
     return !!curatedRepos[fn] || !!curatedRepos[shortName];
   }
-  var PLUGIN_CATS = ["coding", "mcp", "browser", "client"];
   function pluginsContentHtml() {
     var q = ui.pluginsQuery.trim().toLowerCase(), lv = getLive(), allOss = lv.ossProjects || [];
     var curatedRepos = { "cline/cline": true, "upstash/context7": true, "microsoft/playwright-mcp": true, "ollama/ollama": true, "langgenius/dify": true, "n8n-io/n8n": true, "open-webui/open-webui": true, "logancyang/obsidian-copilot": true, "pot-app/pot-desktop": true };
@@ -761,12 +782,22 @@
     var arr = [pick("openai"), pick("anthropic"), pick("deepseek")].filter(Boolean);
     return arr.length >= 2 ? arr : ms.slice(0, 3).map(function (m) { return m.id; });
   }
+  function defaultMediaCompareIds(type) {
+    return type === "video" ? ["kling-3-0", "seedance-2", "google-veo-3-1"] : ["qwen-image", "seedream-4", "flux-2-dev"];
+  }
+  function comparePool(type) {
+    return (type === "image" || type === "video") ? mediaModels().filter(function (m) { return m.mediaType === type; }) : officialModels();
+  }
   function buildCompareData() {
-    var ms = officialModels();
-    if (!ui.compareIds.length) ui.compareIds = defaultCompareIds();
-    var picked = ui.compareIds.map(toolById).filter(Boolean);
-    if (picked.length < 2) picked = ms.slice(0, 2);
-    var rows = [
+    var ct = ui.compareType || "llm", ms = comparePool(ct);
+    var validIds = ui.compareIds.map(function (id) { return ms.find(function (m) { return m.id === id; }); }).filter(Boolean);
+    if (validIds.length < 2) {
+      var defs = (ct === "llm") ? defaultCompareIds() : defaultMediaCompareIds(ct);
+      ui.compareIds = defs.slice();
+      validIds = ui.compareIds.map(function (id) { return ms.find(function (m) { return m.id === id; }); }).filter(Boolean);
+    }
+    var picked = validIds.length >= 2 ? validIds : ms.slice(0, 2);
+    var rows = (ct === "llm") ? [
       ["Model ID", function (m) { return m.modelId || ""; }],
       ["发布日期", function (m) { return fmtDate(m.created); }],
       ["上下文窗口", function (m) { return fmtCtx(m.context); }],
@@ -776,45 +807,55 @@
       ["输入模态", function (m) { return (m.modalities && m.modalities.length) ? m.modalities.join(" / ") : "text"; }],
       ["AA 智能指数", function (m) { return m.aaIntelligence != null ? String(m.aaIntelligence) : "未公布"; }],
       ["AA 编程代理", function (m) { return m.aaCoding != null ? String(m.aaCoding) : "未公布"; }]
+    ] : [
+      ["Model ID", function (m) { return m.modelId || ""; }],
+      ["地区 / 厂商", function (m) { return m.region + " · " + m.maker; }],
+      ["发布日期", function (m) { return fmtDate(m.created); }],
+      ["输出分辨率", function (m) { return m.resolution || "详见官网"; }],
+      [ct === "video" ? "单次时长" : "画幅支持", function (m) { return m.duration || "多画幅"; }],
+      [ct === "video" ? "原生音频" : "架构规模", function (m) { return ct === "video" ? (m.nativeAudio ? "支持原生音频" : "无声 / 需配音") : (m.arch || "未公开"); }],
+      ["计费方式", function (m) { return m.pricingText || "详见官网"; }],
+      ["权重 / 许可", function (m) { return (m.isOpenWeight ? "开源 · " : "闭源 · ") + (m.license || ""); }]
     ];
-    return { picked: picked, rows: rows };
+    return { type: ct, picked: picked, rows: rows };
   }
   function compareSheetHtml() {
-    var ms = officialModels();
-    var cmpData = buildCompareData(), picked = cmpData.picked;
+    var cmpData = buildCompareData(), ct = cmpData.type, ms = comparePool(ct), picked = cmpData.picked;
+    var typeSwitch = '<div class="lb-tabs" style="margin-right:8px">' + [["llm", "语言模型"], ["image", "生图模型"], ["video", "视频模型"]].map(function (t) {
+      return '<button type="button" class="lb-tab' + (ct === t[0] ? " active" : "") + '" data-cmptype="' + t[0] + '">' + t[1] + '</button>';
+    }).join("") + '</div>';
     var opts = function (selId, allowEmpty) {
       return (allowEmpty ? '<option value="">— 不选 —</option>' : "") + ms.map(function (m) {
         return '<option value="' + esc(m.id) + '"' + (m.id === selId ? " selected" : "") + '>' + esc(m.maker + " · " + m.name) + '</option>';
       }).join("");
     };
-    var findV = function (vk) { var x = ms.find(function (m) { return m.vendorKey === vk && !/cyber/i.test(m.modelId || ""); }) || ms.find(function (m) { return m.vendorKey === vk; }); return x ? x.id : ""; };
-    var presets = [
-      [[findV("openai"), findV("anthropic"), findV("google")].filter(Boolean), "OpenAI / Claude / Gemini"],
-      [[findV("deepseek"), findV("qwen"), findV("moonshotai")].filter(Boolean), "DeepSeek / Qwen / Kimi"],
-      [ms.filter(function (m) { return m.vendorKey === "openai"; }).slice(0, 3).map(function (m) { return m.id; }), "OpenAI 内部"]
-    ].filter(function (p) { return p[0].length >= 2; });
-    var maxCtx = Math.max.apply(null, picked.map(function (m) { return Number(m.context) || 0; }));
-    var priced = picked.map(function (m) { return m.inputPerM; }).filter(function (v) { return typeof v === "number" && !isNaN(v); });
-    var minIn = priced.length ? Math.min.apply(null, priced) : null;
+    var presets = [];
+    if (ct === "llm") {
+      var findV = function (vk) { var x = ms.find(function (m) { return m.vendorKey === vk && !/cyber/i.test(m.modelId || ""); }) || ms.find(function (m) { return m.vendorKey === vk; }); return x ? x.id : ""; };
+      presets = [
+        [[findV("openai"), findV("anthropic"), findV("google")].filter(Boolean), "OpenAI / Claude / Gemini"],
+        [[findV("deepseek"), findV("qwen"), findV("moonshotai")].filter(Boolean), "DeepSeek / Qwen / Kimi"]
+      ].filter(function (p) { return p[0].length >= 2; });
+    } else if (ct === "image") {
+      presets = [[["qwen-image", "seedream-4", "hunyuan-image-3"], "国产三强"], [["openai-gpt-image", "google-nano-banana", "flux-2-dev"], "海外旗舰"]];
+    } else {
+      presets = [[["kling-3-0", "seedance-2", "wan-2-2-t2v"], "国产主流"], [["google-veo-3-1", "runway-gen-4-5", "pika-2-2"], "海外主流"]];
+    }
     var showAddCol = picked.length < 3;
-    function row(lbl, fn) { return "<tr><th>" + lbl + "</th>" + picked.map(function (m) { return "<td>" + fn(m) + "</td>"; }).join("") + (showAddCol ? '<td class="cmp-empty-col"></td>' : "") + "</tr>"; }
-    return '<div class="cmp-head-bar"><div class="cmp-presets-inline"><span class="sub-meta-row" style="margin-right:4px">快捷组合</span>' + presets.map(function (p) { return '<button type="button" class="tab" data-cmp-preset="' + esc(p[0].join(",")) + '">' + esc(p[1]) + '</button>'; }).join("") + '</div>' +
+    var bodyRows = cmpData.rows.map(function (r) {
+      return "<tr><th>" + esc(r[0]) + "</th>" + picked.map(function (m) {
+        var v = r[1](m);
+        return "<td>" + (r[0] === "Model ID" ? ('<code>' + esc(v) + '</code>') : esc(v)) + "</td>";
+      }).join("") + (showAddCol ? '<td class="cmp-empty-col"></td>' : "") + "</tr>";
+    }).join("") + "<tr><th>快捷操作</th>" + picked.map(function (m) {
+      return '<td><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">官网 ↗</a><a class="btn btn-ghost btn-sm" href="#/tool/' + esc(m.id) + '">详情</a></div></td>';
+    }).join("") + (showAddCol ? '<td class="cmp-empty-col"></td>' : "") + "</tr>";
+    return '<div class="cmp-head-bar"><div class="cmp-presets-inline">' + typeSwitch + presets.map(function (p) { return '<button type="button" class="tab" data-cmp-preset="' + esc(p[0].join(",")) + '">' + esc(p[1]) + '</button>'; }).join("") + '</div>' +
       '<div class="cmp-export-acts"><button type="button" class="btn btn-ghost btn-sm" data-cmp-export="md">复制 Markdown</button><button type="button" class="btn btn-ghost btn-sm" data-cmp-export="csv">导出 CSV</button></div></div>' +
       '<div class="cmp-scroll-hint">← 左右滑动查看全部对比列 →</div>' +
       '<div class="cmp-sheet"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">规格项</th>' + picked.map(function (m, idx) {
         return '<th><div class="cmp-col-head"><select class="cmp-col-sel" data-cmp-slot="' + idx + '" aria-label="选择对比模型 ' + (idx + 1) + '">' + opts(m.id, idx === 2) + '</select><div class="cmp-model-meta">' + logo(m, "sm") + '<div><b>' + esc(m.name) + '</b><small>' + esc(m.maker) + '</small></div></div></div></th>';
-      }).join("") + (showAddCol ? '<th><select class="cmp-col-sel" data-cmp-slot="2" aria-label="添加第 3 个对比模型"><option value="">＋ 添加对比模型</option>' + ms.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.maker + " · " + m.name) + '</option>'; }).join("") + '</select></th>' : "") + '</tr></thead><tbody>' +
-        row("Model ID", function (m) { return '<code>' + esc(m.modelId) + '</code>'; }) +
-        row("发布日期", function (m) { return '<span class="mono-val">' + fmtDate(m.created) + '</span>'; }) +
-        row("上下文窗口", function (m) { var best = maxCtx > 0 && (Number(m.context) || 0) === maxCtx; return '<b class="mono-val' + (best ? " cmp-best" : "") + '">' + fmtCtx(m.context) + '</b>'; }) +
-        row("最大输出", function (m) { return '<span class="mono-val">' + (m.maxOut ? fmtCtx(m.maxOut) : "未公布") + '</span>'; }) +
-        row("输入 / 输出 (1M)", function (m) { var best = minIn != null && typeof m.inputPerM === "number" && m.inputPerM === minIn; return '<b class="mono-val' + (best ? " cmp-best" : "") + '">' + esc(fmtPricePair(m)) + '</b><div class="metric-sub">缓存读 ' + fmtPrice(m.cacheReadPerM) + '</div>'; }) +
-        row("开源权重", function (m) { return m.isOpenWeight ? '<span class="chip open">开源权重</span>' + (m.hfId ? '<div class="metric-sub">' + esc(m.hfId) + '</div>' : "") : '<span class="chip">闭源</span>'; }) +
-        row("输入模态", function (m) { return esc((m.modalities && m.modalities.length) ? m.modalities.join(" / ") : "text"); }) +
-        row("AA 智能指数", function (m) { return m.aaIntelligence != null ? '<b class="mono-val">' + m.aaIntelligence + '</b>' : '<span style="color:var(--muted)">未公布</span>'; }) +
-        row("AA 编程代理", function (m) { return m.aaCoding != null ? '<b class="mono-val">' + m.aaCoding + '</b>' : '<span style="color:var(--muted)">未公布</span>'; }) +
-        row("快捷操作", function (m) { return '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">官网 ↗</a><a class="btn btn-ghost btn-sm" href="#/tool/' + esc(m.id) + '">详情</a></div>'; }) +
-      '</tbody></table></div></div>';
+      }).join("") + (showAddCol ? '<th><select class="cmp-col-sel" data-cmp-slot="2" aria-label="添加第 3 个对比模型"><option value="">＋ 添加对比模型</option>' + ms.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.maker + " · " + m.name) + '</option>'; }).join("") + '</select></th>' : "") + '</tr></thead><tbody>' + bodyRows + '</tbody></table></div></div>';
   }
   function giscusPanelHtml(term, subtitle) {
     var c = cfg.comments;
@@ -966,13 +1007,29 @@
     var ctBtn = e.target.closest("[data-copy-text]"); if (ctBtn) { copyText(ctBtn.getAttribute("data-copy-text") || "", "已复制到剪贴板"); return; }
     var cmBtn = e.target.closest("[data-copy-mcp]"); if (cmBtn) { var mt = toolById(cmBtn.getAttribute("data-copy-mcp")); if (mt && mt.mcpConfig) copyText(JSON.stringify(mt.mcpConfig, null, 2), "MCP JSON 已复制"); return; }
     var cpBtn = e.target.closest("[data-cmp-preset]"); if (cpBtn) { ui.compareIds = cpBtn.getAttribute("data-cmp-preset").split(","); var mcP = document.getElementById("modelsContent"); if (mcP) mcP.innerHTML = modelsContentHtml(); return; }
+    var cmpt = e.target.closest("[data-cmptype]"); if (cmpt) { ui.compareType = cmpt.getAttribute("data-cmptype"); ui.compareIds = ui.compareType === "llm" ? defaultCompareIds() : defaultMediaCompareIds(ui.compareType); var mcTy = document.getElementById("modelsContent"); if (mcTy) mcTy.innerHTML = modelsContentHtml(); return; }
+    var fbOpen = e.target.closest("[data-open-feedback]"); if (fbOpen) {
+      openFeedbackModal({ title: fbOpen.getAttribute("data-fb-title"), subject: fbOpen.getAttribute("data-fb-subj"), body: fbOpen.getAttribute("data-fb-body") });
+      return;
+    }
+    if (e.target.closest("[data-fb-close]")) { var fmC = document.getElementById("feedbackModal"); if (fmC) { fmC.classList.remove("open"); fmC.setAttribute("aria-hidden", "true"); } return; }
+    if (e.target.closest("[data-fb-copy]")) {
+      var contactMail = (cfg.ads && cfg.ads.contact) || "haoranc372@gmail.com";
+      var fbTxt = "收件邮箱：" + contactMail + "\n主题：" + ((document.getElementById("fbSubject") || {}).value || "") + "\n\n" + ((document.getElementById("fbBody") || {}).value || "");
+      copyText(fbTxt, "已复制反馈内容与邮箱");
+      return;
+    }
     var ctgl = e.target.closest("[data-cmp-toggle]");
     if (ctgl) {
       e.preventDefault(); e.stopPropagation();
-      var cid = ctgl.getAttribute("data-cmp-toggle"), cIdx = ui.compareIds.indexOf(cid);
-      if (cIdx !== -1) ui.compareIds.splice(cIdx, 1);
-      else if (ui.compareIds.length < 3) ui.compareIds.push(cid);
-      else { toast("最多同时对比 3 个模型"); return; }
+      var cid = ctgl.getAttribute("data-cmp-toggle"), cKind = ctgl.getAttribute("data-cmp-kind") || "llm";
+      if (cKind !== ui.compareType) { ui.compareType = cKind; ui.compareIds = [cid]; toast("已切换到" + (cKind === "video" ? "视频模型" : (cKind === "image" ? "生图模型" : "语言模型")) + "对比"); }
+      else {
+        var cIdx = ui.compareIds.indexOf(cid);
+        if (cIdx !== -1) ui.compareIds.splice(cIdx, 1);
+        else if (ui.compareIds.length < 3) ui.compareIds.push(cid);
+        else { toast("最多同时对比 3 个模型"); return; }
+      }
       var mcT = document.getElementById("modelsContent"); if (mcT) mcT.innerHTML = modelsContentHtml();
       var hbT = document.getElementById("homeModelTableBody"); if (hbT) hbT.innerHTML = homeModelRowsHtml();
       return;
@@ -1072,7 +1129,7 @@
   window.addEventListener("mj:chat-updated", syncAuthNav);
   window.addEventListener("mj:ratings-updated", syncAuthNav);
   syncAuthNav();
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAcctMenu(); var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); } } var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAcctMenu(); var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); } var fm = document.getElementById("feedbackModal"); if (fm) { fm.classList.remove("open"); fm.setAttribute("aria-hidden", "true"); } } var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase(); if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") { var hs = document.getElementById("topSearchInput"); if (hs) { e.preventDefault(); hs.focus(); } } });
   var revealIO = null;
   function observeReveals() {
     if (window.RB_FX) window.RB_FX.refresh();
@@ -1103,7 +1160,9 @@
     if (cb) { cb.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
   });
   window.addEventListener("mj:live-updated", function () {
-    var raw = location.hash || "#/";
+    var lvNow = getLive(), raw = location.hash || "#/";
+    var hst = document.getElementById("homeSyncTime"); if (hst) hst.textContent = (lvNow.status === "live" ? "实时 " : "快照 ") + fmtDateTime(lvNow.updatedAt);
+    var mst = document.getElementById("modelsSyncTime"); if (mst) mst.textContent = "OpenRouter · " + fmtDateTime(lvNow.updatedAt);
     if (raw === "#/" || raw === "#" || raw === "") {
       var hb = document.getElementById("homeModelTableBody"); if (hb) hb.innerHTML = homeModelRowsHtml();
       var dr = document.getElementById("homeDiscussRail"); if (dr) dr.innerHTML = homeCnSnapshotHtml();

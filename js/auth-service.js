@@ -7,6 +7,9 @@
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
+  var lastSendAt = 0, chatDeb = null, rateDeb = null;
+  function debouncedChat() { clearTimeout(chatDeb); chatDeb = setTimeout(fetchCloudChat, 250); }
+  function debouncedRate() { clearTimeout(rateDeb); rateDeb = setTimeout(fetchCloudRatings, 250); }
   function isCloudAuthed() { return !!(cloudReady && sb && user && user.provider !== "guest"); }
   function isLocalId(id) { return String(id || "").indexOf("local-") === 0; }
 
@@ -65,9 +68,9 @@
       });
       try {
         sb.channel("mj-live")
-          .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, function () { fetchCloudChat(); })
-          .on("postgres_changes", { event: "*", schema: "public", table: "chat_reactions" }, function () { fetchCloudChat(); })
-          .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, function () { fetchCloudRatings(); })
+          .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, debouncedChat)
+          .on("postgres_changes", { event: "*", schema: "public", table: "chat_reactions" }, debouncedChat)
+          .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, debouncedRate)
           .subscribe();
       } catch (e) {}
       return Promise.all([fetchCloudChat(), fetchCloudRatings()]);
@@ -81,7 +84,7 @@
   function fetchCloudChat() {
     if (!sb) return Promise.resolve();
     return Promise.all([
-      sb.from("chat_messages").select("*").order("created_at", { ascending: true }).limit(200),
+      sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(300),
       sb.from("chat_reactions").select("message_id,user_id,emoji")
     ]).then(function (arr) {
       var mRes = arr[0], rRes = arr[1];
@@ -93,7 +96,7 @@
         rxMap[rx.message_id][rx.emoji].push(rx.user_id);
       });
       var grouped = {};
-      mRes.data.forEach(function (r) {
+      mRes.data.slice().reverse().forEach(function (r) {
         var ch = r.channel || "general"; grouped[ch] = grouped[ch] || [];
         grouped[ch].push({
           id: r.id, channel: ch, userId: r.user_id, userName: r.user_name,
@@ -152,6 +155,9 @@
   }
   function sendMessage(ch, payload) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var nowMs = Date.now();
+    if (nowMs - lastSendAt < 2000) return Promise.resolve({ ok: false, error: { message: "发言过快，请 2 秒后再试" } });
+    lastSendAt = nowMs;
     var row = {
       id: "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
       channel: ch, userId: user.id, userName: user.name, userAvatar: user.avatar || "",

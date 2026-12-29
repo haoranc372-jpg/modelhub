@@ -5,7 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="aK1qTqk6b4HUjL_wkexpkybhYFQ3YEFL81ikCtVBDCY" />
   <title>模界 · AI 大模型与插件导航社区</title>
-  <meta name="description" content="面向开发者的国内外 AI 大模型实测聊天、版本参数对比与 MCP 插件社区，模型目录同步自 OpenRouter。" />
+  <meta name="description" content="面向开发者的国内外 AI 大模型实测聊天、版本参数对比与 MCP 插件社区，覆盖语言模型、生图模型与视频模型。" />
+  <meta name="keywords" content="模界,ModelHub,AI大模型,国产大模型,DeepSeek,Qwen,Kimi,GPT,Claude,Gemini,可灵,即梦,FLUX,Veo,MCP插件" />
+  <link rel="canonical" href="https://haoranc372-jpg.github.io/modelhub/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "模界 ModelHub",
+    "alternateName": "ModelHub",
+    "url": "https://haoranc372-jpg.github.io/modelhub/",
+    "description": "面向中文开发者的国内外 AI 大模型讨论与版本索引，涵盖语言模型、生图模型、视频模型与 MCP 插件。",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://haoranc372-jpg.github.io/modelhub/#/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="模界 ModelHub · AI 大模型与插件社区" />
   <meta property="og:description" content="实时交流国内外大模型版本使用体验、对比上下文与定价，并查阅常用 MCP 与开源工具配置。" />
@@ -17,8 +34,8 @@
   <meta name="twitter:image" content="https://haoranc372-jpg.github.io/modelhub/assets/brand/modelhub-og.png?v=20261229v" />
   <link rel="icon" type="image/svg+xml" href="./assets/brand/modelhub-icon.svg?v=20261229v" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/modelhub-icon-180.png?v=20261229v" />
-  <link rel="stylesheet" href="./css/style.css?v=20261229p" />
-  <link rel="stylesheet" href="./css/github-dark.css?v=20261229w" />
+  <link rel="stylesheet" href="./css/style.css?v=20261229x" />
+  <link rel="stylesheet" href="./css/github-dark.css?v=20261229x" />
 </head>
 <body>
   <header class="topbar">
@@ -48,7 +65,7 @@
     <div class="scroll-progress" id="scrollProgress"></div>
   </header>
 
-  <div id="app" class="app"></div>
+  <div id="app" class="app"><noscript><main style="max-width:960px;margin:40px auto;padding:0 20px;color:#c9d1d9;line-height:1.8"><h1>模界 ModelHub — 国内外 AI 大模型与插件社区</h1><p>围绕语言模型、生图模型与视频生成大模型三大分类提供版本参数、定价核验、同屏对比、国模之光真实用户多维评分、实时聊天广场、MCP 插件开源与教程索引。</p><ul><li>语言模型：DeepSeek、通义千问 Qwen、Kimi、智谱 GLM、MiniMax、腾讯混元、豆包 Seed、OpenAI GPT、Claude、Gemini、Llama、Mistral、Grok</li><li>生图模型：Qwen-Image、HunyuanImage 3.0、即梦 Seedream 4.0、可图 Kolors、智谱 CogView4、OpenAI GPT Image、Nano Banana、FLUX.2、Imagen 4、Midjourney v7、Ideogram 3.0、Recraft V3</li><li>视频模型：可灵 Kling 3.0 / 2.6、即梦 Seedance 2.0、通义万相 Wan 2.2、HunyuanVideo 1.5、海螺 Hailuo 2.3、Vidu Q2、PixVerse V5、Google Veo 3.1、Runway Gen-4.5、Pika 2.2、Luma Ray 2、LTX-Video</li></ul></main></noscript></div>
 
   <footer class="footer">
     <div class="footer-row">
@@ -86,22 +103,38 @@
       <p class="auth-hint" id="authCloudHint">仅读取公开昵称与头像，发言与评分全网同步。</p>
     </div>
   </div>
+  <div class="modal" id="feedbackModal" aria-hidden="true">
+    <div class="modal-mask" data-fb-close></div>
+    <div class="modal-box fb-modal-box">
+      <div class="modal-head"><h3 id="fbModalTitle">数据勘误与内容举报</h3><button type="button" class="icon-btn" data-fb-close aria-label="关闭">&times;</button></div>
+      <p class="auth-sub">无需配置本地邮件客户端：可一键复制反馈模板发送至 <b>haoranc372@gmail.com</b>，或直接提交 GitHub Issue，核实后 24 小时内处理。</p>
+      <label class="fb-label" for="fbSubject">主题</label>
+      <input id="fbSubject" class="fb-input" type="text" maxlength="120" />
+      <label class="fb-label" for="fbBody">详情（可补充官方链接或原因）</label>
+      <textarea id="fbBody" class="fb-textarea" rows="6"></textarea>
+      <div class="fb-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-fb-copy>一键复制内容与邮箱</button>
+        <a id="fbIssueBtn" class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/issues/new" target="_blank" rel="noopener noreferrer">提交 GitHub Issue ↗</a>
+        <a id="fbMailtoBtn" class="btn btn-ghost btn-sm" href="mailto:haoranc372@gmail.com">唤起邮件客户端</a>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 
-  <script src="./js/config.js?v=20261229f"></script>
-  <script src="./js/official-models.js"></script>
-  <script src="./js/media-models.js?v=20261229u"></script>
-  <script src="./js/data.js"></script>
-  <script src="./js/data-extra.js"></script>
-  <script src="./js/tool-logos.js"></script>
-  <script src="./js/live-sync.js"></script>
-  <script src="./js/model-specs.js"></script>
-  <script src="./js/vendor/supabase.js"></script>
-  <script src="./js/auth-service.js"></script>
-  <script src="./js/chat-ui.js?v=20261229t"></script>
-  <script src="./js/cn-light-ui.js?v=20261229r"></script>
-  <script src="./js/react-bits-fx.js?v=20261229e"></script>
-  <script src="./js/videos.js?v=20261229s"></script>
-  <script src="./js/app.js?v=20261229w"></script>
+  <script src="./js/config.js?v=20261229x"></script>
+  <script src="./js/official-models.js?v=20261229x"></script>
+  <script src="./js/media-models.js?v=20261229x"></script>
+  <script src="./js/data.js?v=20261229x"></script>
+  <script src="./js/data-extra.js?v=20261229x"></script>
+  <script src="./js/tool-logos.js?v=20261229x"></script>
+  <script src="./js/live-sync.js?v=20261229x"></script>
+  <script src="./js/model-specs.js?v=20261229x"></script>
+  <script src="./js/vendor/supabase.js?v=20261229x"></script>
+  <script src="./js/auth-service.js?v=20261229x"></script>
+  <script src="./js/chat-ui.js?v=20261229x"></script>
+  <script src="./js/cn-light-ui.js?v=20261229x"></script>
+  <script src="./js/react-bits-fx.js?v=20261229x"></script>
+  <script src="./js/videos.js?v=20261229x"></script>
+  <script src="./js/app.js?v=20261229x"></script>
 </body>
 </html>
