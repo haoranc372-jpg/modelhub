@@ -1,4 +1,4 @@
-/* 模界 ModelHub — UP主教程视频索引（纯原站直达链接 + 内容介绍） */
+/* 模界 ModelHub — 教程索引（纯原站直达链接 + 内容介绍） */
 window.VIDEO_GUIDES = [
   {
     id: "v-coding-1", platform: "bilibili", bvid: "BV1RPET6tEp2", cat: "coding", featured: true,
@@ -205,7 +205,7 @@ window.VIDEO_GUIDES = [
     var qYtTut = hasEnTut ? q : (q + " AI tutorial");
     return [
       { plat: "B站", cls: "bili", label: "综合教程", title: "在 B站搜索「" + qBiliTut + "」", desc: "按综合相关度直达 B站教程视频", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(qBiliTut) },
-      { plat: "B站", cls: "bili", label: "最高播放", title: "B站高播放「" + qBiliHot + "」", desc: "按播放量排序，快速找高口碑 UP 主实操", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(qBiliHot) + "&order=click" },
+      { plat: "B站", cls: "bili", label: "最高播放", title: "B站高播放「" + qBiliHot + "」", desc: "按播放量排序，快速找高口碑创作者实操", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(qBiliHot) + "&order=click" },
       { plat: "B站", cls: "bili", label: "最新发布", title: "B站最新「" + q + "」视频", desc: "按发布时间排序，查看近期新版演示", url: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(q) + "&order=pubdate" },
       { plat: "YouTube", cls: "yt", label: "英文教程", title: "在 YouTube 搜「" + qYtTut + "」", desc: "查看海外官方频道与开发者实测教程", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(qYtTut) },
       { plat: "GitHub", cls: "gh", label: "开源项目", title: "在 GitHub 搜「" + q + "」仓库", desc: "查找配套开源代码、文档与配置示例", url: "https://github.com/search?q=" + encodeURIComponent(q) + "&type=repositories" }
@@ -263,7 +263,7 @@ window.VIDEO_GUIDES = [
     var localBlock = hits.length
       ? '<div class="vid-grid vid-page-grid" style="margin-bottom:12px">' + hits.map(function (v) { return cardHtml(v, true); }).join("") + '</div>'
       : '';
-    return '<section class="vid-search-sec"><div class="section-head"><h2>AI 教程与 UP 主视频<small>' + (hits.length ? (hits.length + ' 条站内 + 全网直达') : '自动匹配全网原站链接') + '</small></h2><a href="#/videos">进入 UP主视频 →</a></div>' +
+    return '<section class="vid-search-sec"><div class="section-head"><h2>AI 教程索引<small>' + (hits.length ? (hits.length + ' 条站内 + 全网直达') : '自动匹配全网原站链接') + '</small></h2><a href="#/videos">进入教程索引 →</a></div>' +
       localBlock + externalCardsHtml(q, hits.length > 0) + '</section>';
   }
   function resolveToolLink(targets) {
@@ -329,7 +329,7 @@ window.VIDEO_GUIDES = [
       (v.note ? '<p class="vid-takeaway">' + esc(v.note) + '</p>' : '') +
       '<div class="vid-up-row">' +
         '<span class="vid-up-av" aria-hidden="true">' + avChar + '</span>' +
-        '<div class="vid-up-meta"><b>' + esc(v.up || "UP 主推荐") + '</b><time>' + esc(v.date || "") + '</time></div>' +
+        '<div class="vid-up-meta"><b>' + esc(v.up || "创作者推荐") + '</b><time>' + esc(v.date || "") + '</time></div>' +
         '<a class="vid-ext-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (isBili ? "去 B站观看 ↗" : "去 YouTube ↗") + '</a>' +
       '</div>' +
       ((link || customBtns) ? '<div class="vid-foot">' +
@@ -348,7 +348,7 @@ window.VIDEO_GUIDES = [
         '<input id="vidUrlInput" type="text" required placeholder="粘贴 B站/YouTube 链接或 BV 号" autocomplete="off" />' +
         '<input id="vidTitleInput" type="text" required maxlength="80" placeholder="视频标题" autocomplete="off" />' +
         '<input id="vidNoteInput" type="text" maxlength="100" placeholder="一句话内容介绍（选填）" autocomplete="off" />' +
-        '<input id="vidUpInput" type="text" maxlength="32" placeholder="UP 主（选填）" autocomplete="off" />' +
+        '<input id="vidUpInput" type="text" maxlength="32" placeholder="作者 / 频道（选填）" autocomplete="off" />' +
         (isPage ? '<select id="vidCatInput" aria-label="视频分类">' + catOpts + '</select><input id="vidTargetInput" type="text" maxlength="40" placeholder="关联 ID（选填）" autocomplete="off" />' : '') +
         '<button type="submit" class="btn btn-primary btn-sm">添加链接</button>' +
       '</form>' +
@@ -366,14 +366,14 @@ window.VIDEO_GUIDES = [
       ? '<div class="vid-grid">' + list.map(function (v) { return cardHtml(v, false); }).join("") + '</div>'
       : '<div class="vid-empty">暂无相关视频链接，可搜 B站 / YouTube 或点「+ 添加链接」。</div>';
     return '<div class="vid-head">' +
-        '<h2 style="margin:0">UP 主视频推荐</h2>' +
+        '<h2 style="margin:0">相关教程索引</h2>' +
         '<div class="vid-head-acts">' +
           '<a class="btn btn-ghost btn-sm" href="' + biliSearch + '" target="_blank" rel="noopener noreferrer">B站搜 ↗</a>' +
           '<a class="btn btn-ghost btn-sm" href="' + ytSearch + '" target="_blank" rel="noopener noreferrer">YouTube 搜 ↗</a>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-vid-toggle-add>+ 添加链接</button>' +
         '</div>' +
       '</div>' + addFormHtml(false) + body +
-      '<p class="vid-detail-legal">仅提供原站链接与简介，不嵌入播放器，版权归原 UP 主 · <a href="#/legal">版权与下架声明 →</a></p>';
+      '<p class="vid-detail-legal">仅提供原站链接与简介，不嵌入播放器，著作权归原作者与原平台 · <a href="#/legal">版权与下架声明 →</a></p>';
   }
 
   function panelHtml(t) {
@@ -425,7 +425,7 @@ window.VIDEO_GUIDES = [
       return '<button type="button" class="vid-hot-chip" data-vid-hot="' + esc(kw) + '">' + esc(kw) + '</button>';
     }).join("");
     pageSt.root.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>UP主视频</h1><p>' + all.length + ' 条收录 · 搜索任意 AI 主题自动弹出原站教程链接</p></div>' +
+      '<header class="sub-head"><div><h1>教程索引</h1><p>' + all.length + ' 条收录 · 搜索任意 AI 主题自动弹出原站教程链接</p></div>' +
       '<div class="sub-meta-row">' +
         '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("AI 编程 大模型 实测") + '" target="_blank" rel="noopener noreferrer">B站更多 ↗</a>' +
         '<button type="button" class="btn btn-primary btn-sm" data-vid-toggle-add>+ 添加链接</button>' +
@@ -450,14 +450,14 @@ window.VIDEO_GUIDES = [
         '<div class="vid-hot-row"><span>热门搜教程：</span>' + hotChips + '</div>' +
         '<div class="sub-bar-row">' +
           '<div class="tabs" style="margin:0">' + catTabs + '</div>' +
-          '<select id="vidUpSel" class="sub-select" aria-label="筛选 UP 主"><option value="all">全部 UP 主</option>' +
+          '<select id="vidUpSel" class="sub-select" aria-label="筛选创作者"><option value="all">全部创作者</option>' +
             ups.map(function (u) { return '<option value="' + esc(u) + '"' + (pageSt.up === u ? " selected" : "") + '>' + esc(u) + '</option>'; }).join("") +
           '</select>' +
         '</div>' +
       '</div>' +
       '<div id="videosContent">' + pageContentHtml(all) + '</div>' +
       '<div class="vid-legal-bar">' +
-        '<p><b>版权与合规声明：</b>本页仅提供公开教程的原站直达链接与内容简介，不嵌入播放器，不存储、不缓存、不搬运任何视频文件；著作权及商标权归原 UP 主与原平台所有。播放数据为收录时公开快照仅供参考。权利人如需撤下链接，请联系 <a href="mailto:haoranc372@gmail.com">haoranc372@gmail.com</a>（24 小时内处理）· <a href="#/legal">完整声明 →</a></p>' +
+        '<p><b>版权与合规声明：</b>本页仅提供公开教程的原站直达链接与内容简介，不嵌入播放器，不存储、不缓存、不搬运任何视频文件；著作权及商标权归原作者与原平台所有。播放数据为收录时公开快照仅供参考。权利人如需撤下链接，请联系 <a href="mailto:haoranc372@gmail.com">haoranc372@gmail.com</a>（24 小时内处理）· <a href="#/legal">完整声明 →</a></p>' +
       '</div>' +
       '<div class="vid-quick-bar">' +
         '<span>原站检索（支持原作者流量）</span>' +
@@ -594,7 +594,7 @@ window.VIDEO_GUIDES = [
     var now = new Date();
     var entry = {
       id: "custom-" + Date.now(), platform: meta.platform, cat: cat, fmt: "链接收录",
-      title: title, note: note, up: up || "UP 主推荐", dur: "", play: 0,
+      title: title, note: note, up: up || "创作者推荐", dur: "", play: 0,
       date: now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0"),
       targets: targets
     };

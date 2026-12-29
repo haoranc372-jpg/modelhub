@@ -766,8 +766,8 @@
       '<div class="crumb"><a href="#/">首页</a> / 版权与合规</div>' +
       '<header class="sub-head"><div><h1>版权声明与合规规范</h1><p>依据《著作权法》《信息网络传播权保护条例》《广告法》及平台服务条款制定</p></div></header>' +
       '<div class="legal-stack">' +
-        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原 UP 主及原平台所有。</p><p>「UP主视频」栏目仅提供公开教程的原站直达链接与内容简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不搬运任何视频文件</strong>，点击均跳转原站支持创作者。</p></section>' +
-        '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如 UP 主、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
+        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」栏目仅提供公开教程的原站直达链接与内容简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不搬运任何视频文件</strong>，点击均跳转原站支持创作者。</p></section>' +
+        '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如创作者、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
         '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场、「国模之光」评分及自定义视频添加功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。每条聊天消息旁均提供「举报」入口，核实后将在 <strong>24 小时内</strong>处理。用户通过「+ 添加视频」录入的链接仅保存在其本地浏览器，不自动向其他访客公开发布。</p></section>' +
         '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
         '<section class="panel legal-card"><h2>5. 隐私与数据保护</h2><p>本站托管于 GitHub Pages。通过 GitHub / Google OAuth 登录时，仅在您授权范围内读取公开昵称与头像，用于展示聊天与评分身份，不收集手机号、身份证号等敏感个人信息。您可随时退出登录，或发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 申请删除历史发言与评分记录。</p></section>' +
@@ -808,7 +808,7 @@
     if (segs[0] === "plugins") { setNav("plugins"); setPageMeta("插件开源", "高频实用 AI 插件、MCP JSON 一键配置、潜力新星与高星开源项目。"); renderPluginsPage(); return; }
     if (segs[0] === "videos") {
       setNav("videos");
-      setPageMeta("UP主视频", "国内外大模型实测、MCP 插件配置与本地部署教程视频。");
+      setPageMeta("教程索引", "国内外大模型实测、MCP 插件配置与本地部署原站教程链接索引，支持任意关键词自动直达。");
       if (window.VIDEO_UI && window.VIDEO_UI.renderPage) window.VIDEO_UI.renderPage(app);
       return;
     }
