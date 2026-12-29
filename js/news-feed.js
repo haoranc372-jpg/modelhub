@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T20:36:33.696Z",
+  "updatedAt": "2026-12-29T21:32:40.521Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-4b229ffb4b",
+      "id": "n-b830604731",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T20:32:20.000Z",
+      "publishedAt": "2026-12-29T21:10:46.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-de1bf58462",
+      "id": "n-b94c0cc9e5",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T20:20:28.000Z",
+      "publishedAt": "2026-12-29T21:10:10.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-feaff440d1",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2026-12-29T21:04:48.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
       "id": "n-a773e43291",
@@ -49,18 +61,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
-      "id": "n-b6976ffe02",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "新浪财经",
-      "title": "2026办公Agent模型搭配榜出炉，DeepSeek与智谱GLM成“黄金搭档”",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE10WkdBQ2RWUnlwLVl0YndFanhFcVE3Vm83d1hGR0x0MHZMTXFETUlVVEhXaGNGQmZzTk9VN2RXYmhSUWhZcjlzX29mVUdVeWUtM3ZaRlp2UUhEc3hLMm5OVktYWFFpVFRYVy1VSFlzTHlaNzFyWFVrUUY2b2VUT1E?oc=5",
-      "publishedAt": "2026-12-29T15:07:43.000Z",
-      "isRelease": true,
-      "titleZh": "2026办公Agent模型搭配榜出炉，DeepSeek与智谱GLM成“黄金搭档”",
-      "titleEn": "The 2026 office Agent model matching list is released, DeepSeek and GLM become the \"golden partner\""
     },
     {
       "id": "n-c5d8c94ebb",
@@ -207,24 +207,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
-      "id": "n-4c58e9753e",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)",
-      "url": "https://github.com/Tencent-Hunyuan/Hyra-results",
-      "publishedAt": "2026-12-29T07:02:31.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hyra-results：Hyra 的研究成果 (/ˈhaɪ.rɑː/)",
-      "titleEn": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)"
-    },
-    {
-      "id": "n-323bd525c4",
+      "id": "n-831cb5f2df",
       "kind": "leader",
       "vendor": "快手可灵",
       "source": "北京日报",
       "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU0FpaG5TaUlpdGpiWmZwRjlySklieTBLOTd6elVDbDBZX0ZJVXZyQ1NtbFFpS3ZXX3dUSFRwaFBzeDExcmNqTEZFMTgwMlg5N2RhaWtHR19ST1dhT3E0NlNfQXhVSGFpbUZsMU5lekRGamRST09YSFZDT3BtXzVoV1A1VUFjNk9xdVgyUUlHTmVHWlZvNGs0bHR3QklmaVhwbjI3anlXdGZWUGRfcEE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
       "publishedAt": "2026-12-29T06:51:06.000Z",
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
@@ -337,6 +325,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
       "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
+    },
+    {
+      "id": "n-9b3040b33e",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "东方财富",
+      "title": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE16N21YbjlNU0hTdnlBdWxfLUl0NkZ2b2x6MFdGVWNyblZ0czRCLWxvT1d0QWtUVGtYMktwTXpKSmxHZWJ5czlFOHFaNzh3dndwaDVHSTNVZm9YbWJPeTVKNmxiYUpmUQ?oc=5",
+      "publishedAt": "2026-12-28T10:46:05.000Z",
+      "isRelease": false,
+      "titleZh": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
+      "titleEn": "DeepSeek Researcher: No \"long sleep\" this year. A lot of Huawei cards have arrived."
     },
     {
       "id": "n-6759ee2e79",
