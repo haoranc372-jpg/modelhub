@@ -344,15 +344,20 @@ window.VIDEO_GUIDES = [
       return '<option value="' + c[0] + '">' + c[1] + '</option>';
     }).join("");
     return '<div class="vid-add-wrap" id="vidAddWrap" hidden>' +
+      '<div class="vid-add-head"><span>添加原站教程链接</span><button type="button" class="icon-btn" data-vid-toggle-add aria-label="关闭">&times;</button></div>' +
       '<form class="vid-add-form' + (isPage ? " vid-add-form-page" : "") + '" id="vidAddForm" data-vid-mode="' + (isPage ? "page" : "detail") + '">' +
-        '<input id="vidUrlInput" type="text" required placeholder="粘贴 B站/YouTube 链接或 BV 号" autocomplete="off" />' +
-        '<input id="vidTitleInput" type="text" required maxlength="80" placeholder="视频标题" autocomplete="off" />' +
-        '<input id="vidNoteInput" type="text" maxlength="100" placeholder="一句话内容介绍（选填）" autocomplete="off" />' +
-        '<input id="vidUpInput" type="text" maxlength="32" placeholder="作者 / 频道（选填）" autocomplete="off" />' +
-        (isPage ? '<select id="vidCatInput" aria-label="视频分类">' + catOpts + '</select><input id="vidTargetInput" type="text" maxlength="40" placeholder="关联 ID（选填）" autocomplete="off" />' : '') +
-        '<button type="submit" class="btn btn-primary btn-sm">添加链接</button>' +
+        '<div class="vid-add-fields">' +
+          '<input id="vidUrlInput" type="text" required placeholder="粘贴 B站/YouTube 链接或 BV 号" autocomplete="off" />' +
+          '<input id="vidTitleInput" type="text" required maxlength="80" placeholder="视频标题" autocomplete="off" />' +
+          '<input id="vidNoteInput" type="text" maxlength="100" placeholder="一句话内容介绍（选填）" autocomplete="off" />' +
+          '<input id="vidUpInput" type="text" maxlength="32" placeholder="作者 / 频道（选填）" autocomplete="off" />' +
+          (isPage ? '<select id="vidCatInput" aria-label="视频分类">' + catOpts + '</select><input id="vidTargetInput" type="text" maxlength="40" placeholder="关联 ID（选填）" autocomplete="off" />' : '') +
+        '</div>' +
+        '<div class="vid-add-foot">' +
+          '<label class="vid-agree"><input id="vidAgreeChk" type="checkbox" required /><span>我确认仅填写合法公开的原站链接，不含盗版搬运或违法违规内容（仅本地浏览器显示）</span></label>' +
+          '<div class="vid-add-btns"><button type="button" class="btn btn-ghost btn-sm" data-vid-toggle-add>取消</button><button type="submit" class="btn btn-primary btn-sm">添加链接</button></div>' +
+        '</div>' +
       '</form>' +
-      '<label class="vid-agree"><input id="vidAgreeChk" type="checkbox" required /> 我确认仅填写合法公开的原站链接，不含盗版搬运或违法违规内容（仅本地浏览器显示）</label>' +
       '<div class="vid-parse-hint" id="vidParseHint">纯本地解析 B站分享口令（识别 BV 号与【标题】）或 YouTube 链接，不调用第三方代理。</div>' +
     '</div>';
   }
@@ -435,7 +440,7 @@ window.VIDEO_GUIDES = [
         '<div class="sub-bar-row">' +
           '<div class="vid-search-wrap">' +
             '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-            '<input id="videosSearch" type="search" aria-label="搜索任意 AI 教程（站内没有也会自动弹出原站链接）" value="' + esc(pageSt.q) + '" placeholder="搜任意 AI 教程（如 ComfyUI、Sora、MCP）自动弹链接..." autocomplete="off"></div>' +
+            '<input id="videosSearch" type="search" aria-label="搜索任意 AI 教程（站内没有也会自动弹出原站链接）" value="' + esc(pageSt.q) + '" placeholder="搜任意 AI 教程（如 ComfyUI、可灵、MCP）自动弹链接..." autocomplete="off"></div>' +
             '<div class="vid-suggest-pop" id="vidSuggestPop" hidden></div>' +
           '</div>' +
           '<div class="vid-ctrl-group">' +
