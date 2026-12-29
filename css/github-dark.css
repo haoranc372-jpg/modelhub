@@ -673,6 +673,85 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
 .ad-fx, .ad-banner::before, .ad-side::before { display: none; }
 .empty-line { padding: 14px 16px; border: 1px solid #30363d; border-radius: 6px; background: #0d1117; color: #8b949e; font-size: 13px; }
 
+/* Upgrade 1: Model verify bar */
+.verify-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 12px 0; padding: 10px 14px; border: 1px solid #30363d; border-radius: 6px;
+  background: #0d1117; font-size: 12.2px; color: #8b949e;
+}
+.verify-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.verify-meta b { color: #c9d1d9; font-weight: 600; }
+.verify-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.verify-acts a { color: #58a6ff; text-decoration: none; white-space: nowrap; }
+.verify-acts a:hover { text-decoration: underline; }
+.verify-acts .verify-report { color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; padding: 3px 9px; background: #161b22; }
+.verify-acts .verify-report:hover { border-color: #58a6ff; color: #58a6ff; text-decoration: none; }
+
+/* Upgrade 3: Compare toggle, tray, export & scroll hint */
+.ml-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.ml-cmp-btn {
+  padding: 2px 8px; font-size: 11.2px; line-height: 1.5; border-radius: 6px;
+  border: 1px solid #30363d; background: #161b22; color: #c9d1d9; cursor: pointer;
+  white-space: nowrap; transition: border-color .12s, color .12s, background .12s;
+}
+.ml-cmp-btn:hover { border-color: #58a6ff; color: #58a6ff; }
+.ml-cmp-btn.on { border-color: #58a6ff; background: rgba(56, 139, 253, 0.16); color: #58a6ff; font-weight: 600; }
+.cc-foot .ml-cmp-btn { margin-left: auto; }
+.cmp-tray {
+  position: sticky; bottom: 14px; z-index: 20; margin-top: 14px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border: 1px solid #58a6ff; border-radius: 6px; background: rgba(13, 17, 23, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.48); backdrop-filter: blur(8px);
+}
+.cmp-tray-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.cmp-tray-lbl { font-size: 12px; color: #8b949e; }
+.cmp-tray-chip {
+  border: 1px solid #30363d; background: #161b22; color: #e6edf3; border-radius: 999px;
+  padding: 3px 10px; font-size: 12px; cursor: pointer;
+}
+.cmp-tray-chip:hover { border-color: #58a6ff; color: #58a6ff; }
+.cmp-tray-acts, .cmp-export-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cmp-scroll-hint { display: none; margin: 0 0 8px; font-size: 11.6px; color: #8b949e; text-align: center; }
+
+/* Upgrade 2: Multi-dimension ratings & distribution */
+.cn-low-sample {
+  display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+  border: 1px solid #30363d; background: #161b22; color: #8b949e; font-size: 10.8px; font-weight: 400;
+}
+.vr-score .cn-low-sample { display: block; margin: 4px 0 0; }
+.cn-stats-panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px;
+  margin: 10px 0 12px; padding: 12px; border: 1px solid #30363d; border-radius: 6px; background: #0d1117;
+}
+.cn-dist-bars { display: flex; flex-direction: column; gap: 5px; justify-content: center; }
+.cn-dist-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 24px; align-items: center; gap: 8px; font-size: 11.4px; color: #8b949e; }
+.cn-dist-bar { height: 7px; border-radius: 999px; background: #21262d; overflow: hidden; }
+.cn-dist-fill { display: block; height: 100%; border-radius: 999px; background: #58a6ff; }
+.cn-dist-row em { font-style: normal; text-align: right; color: #c9d1d9; font-variant-numeric: tabular-nums; }
+.cn-dim-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.cn-dim-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 8px 4px; border: 1px solid #30363d; border-radius: 6px; background: #161b22;
+}
+.cn-dim-item span { font-size: 11px; color: #8b949e; }
+.cn-dim-item b { font-size: 13.5px; color: #e6edf3; font-variant-numeric: tabular-nums; }
+.cn-dim-inputs { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0; }
+.cn-dim-row { display: inline-flex; align-items: center; gap: 6px; font-size: 11.8px; color: #8b949e; }
+.cn-dim-btns { display: inline-flex; gap: 3px; }
+.cn-dim-btn {
+  width: 22px; height: 22px; padding: 0; border-radius: 4px; border: 1px solid #30363d;
+  background: #161b22; color: #8b949e; font-size: 11px; cursor: pointer;
+}
+.cn-dim-btn:hover { border-color: #58a6ff; color: #e6edf3; }
+.cn-dim-btn.on { border-color: #58a6ff; background: rgba(56, 139, 253, 0.2); color: #58a6ff; font-weight: 600; }
+.cn-dim-chip { border-color: rgba(88, 166, 255, 0.4); color: #79c0ff; }
+
+/* Upgrade 4: Chat rule note & report button */
+.chat-rule-note { margin-top: 7px; font-size: 11.4px; color: #8b949e; line-height: 1.45; }
+.chat-rule-note a { color: #58a6ff; text-decoration: none; }
+.chat-rule-note a:hover { text-decoration: underline; }
+.msg-report:hover { color: #58a6ff; }
+
 @media (max-width: 1080px) {
   .chat-channels { border-right: 0; border-bottom: 1px solid #21262d; }
   .chat-rail { border-left: 0; border-top: 1px solid #21262d; }
@@ -695,4 +774,13 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
   .model-grid { grid-template-columns: 1fr; }
   .rank-row { grid-template-columns: 30px 32px minmax(0, 1fr); gap: 8px; }
   .rank-row .vr-score, .rank-row .vr-act { grid-column: 1 / -1; text-align: left; }
+  .cmp-scroll-hint { display: block; }
+  .cmp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cmp-table { min-width: 560px; }
+  .cmp-table th:first-child { position: sticky; left: 0; z-index: 2; min-width: 96px; background: #161b22; box-shadow: 2px 0 6px rgba(0, 0, 0, 0.35); }
+  .chat-main { min-height: 480px; max-height: calc(100vh - 110px); }
+  .cn-stats-panel { grid-template-columns: 1fr; }
+  .cn-dim-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .verify-bar, .cmp-head-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cmp-tray { flex-direction: column; align-items: stretch; }
 }

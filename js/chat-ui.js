@@ -170,9 +170,10 @@
     var delBtn = (curUser && m.userId === curUser.id) ? '<button type="button" class="msg-act" data-chat-del="' + esc(m.id) + '">撤回</button>' : "";
     var mentionBtn = '<button type="button" class="msg-act" data-chat-mention="' + esc(m.userName) + '">@TA</button>';
     var copyBtn = m.content ? '<button type="button" class="msg-act" data-chat-copy="' + esc(m.id) + '">复制</button>' : "";
+    var reportBtn = '<button type="button" class="msg-act msg-report" data-chat-report="' + esc(m.id) + '">举报</button>';
     return '<div class="chat-msg" data-mid="' + esc(m.id) + '">' + avatarHtml(m.userName, m.userAvatar) + '<div class="chat-msg-body">' +
       '<div class="chat-msg-head"><b>' + esc(m.userName) + '</b>' + provBadge(m.userProvider) + '<span class="chat-ts" title="' + esc(fmtFullTime(m.createdAt)) + '">' + fmtTime(m.createdAt) + '</span>' +
-      '<span class="chat-msg-acts">' + mentionBtn + '<button type="button" class="msg-act" data-chat-reply="' + esc(m.id) + '">回复</button>' + copyBtn + delBtn + '</span></div>' +
+      '<span class="chat-msg-acts">' + mentionBtn + '<button type="button" class="msg-act" data-chat-reply="' + esc(m.id) + '">回复</button>' + copyBtn + reportBtn + delBtn + '</span></div>' +
       quote + (m.content ? '<div class="chat-text">' + fmtBody(m.content) + '</div>' : "") + mc +
       '<div class="chat-reacts">' + reactHtml + '</div></div></div>';
   }
@@ -252,7 +253,8 @@
         (st.modelCard ? '<div class="compose-chip">已附带卡片：<b>' + esc(st.modelCard.name) + '</b><button type="button" data-chat-unmodel>&times;</button></div>' : "") +
         '<form class="chat-composer" id="chatComposeForm"><button type="button" class="btn btn-ghost btn-sm" data-chat-picker title="插入对应频道全部卡片">' + esc(spec.btnLabel) + '</button>' +
         '<textarea id="chatInput" rows="1" maxlength="1000" placeholder="' + (u ? ("在 #" + curCh.name + " 发消息…（Enter 发送）") : "登录后发言…") + '"></textarea>' +
-        '<button type="submit" class="btn btn-primary btn-sm">发送</button></form></div></section>' +
+        '<button type="submit" class="btn btn-primary btn-sm">发送</button></form>' +
+        '<div class="chat-rule-note">请遵守社区规范：严禁发布破解、翻墙、违规 API 或盗版额度 · <a href="#/legal">合规与免责声明</a></div></div></section>' +
       '<aside class="chat-rail"><div class="rail-panel"><div class="rail-head"><h3>当前账号</h3></div>' + accCard + '</div>' + hotPanel +
       '<div class="rail-panel"><div class="rail-head"><h3>' + esc(spec.railTitle) + '</h3><a href="' + esc(spec.railLinkHref) + '">' + esc(spec.railLinkText) + '</a></div><div class="chat-hot-models">' +
         spec.quickItems.map(function (m) { return '<button type="button" class="chat-hm-btn" data-chat-pick-model="' + esc(m.id) + '">' + (m.logo ? '<img src="' + esc(m.logo) + '" alt="" width="18" height="18">' : '') + '<span>' + esc(m.name) + '</span></button>'; }).join("") +
@@ -314,6 +316,16 @@
         return;
       }
       var dl = e.target.closest("[data-chat-del]"); if (dl) { window.AUTH_HUB.deleteMessage(st.channel, dl.getAttribute("data-chat-del")); return; }
+      var rpMsg = e.target.closest("[data-chat-report]"); if (rpMsg) {
+        var rMid = rpMsg.getAttribute("data-chat-report");
+        var rItem = (window.AUTH_HUB.getMessages(st.channel) || []).find(function (x) { return x.id === rMid; });
+        var contact = (window.SITE_CONFIG && window.SITE_CONFIG.ads && window.SITE_CONFIG.ads.contact) || "haoranc372@gmail.com";
+        var subj = "[聊天举报] #" + st.channel + " " + rMid;
+        var body = "频道：#" + st.channel + "\n消息 ID：" + rMid + "\n发送者：" + (rItem ? rItem.userName : "未知") + "\n发送时间：" + (rItem ? fmtFullTime(rItem.createdAt) : "未知") + "\n消息摘要：" + (rItem ? String(rItem.content || (rItem.modelCard ? rItem.modelCard.name : "")).slice(0, 120) : "") + "\n\n【举报原因（破解/翻墙/违规API/盗版额度/广告引流等）】：\n";
+        window.location.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+        if (window.MJ_TOAST) window.MJ_TOAST("已打开举报邮件，核实后 24 小时内处理");
+        return;
+      }
       var rc = e.target.closest("[data-chat-react]"); if (rc) { if (!ensureAuth()) return; window.AUTH_HUB.toggleReaction(st.channel, rc.getAttribute("data-mid"), rc.getAttribute("data-chat-react")); return; }
     });
     document.addEventListener("input", function (e) {

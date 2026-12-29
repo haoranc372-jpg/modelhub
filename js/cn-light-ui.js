@@ -1,6 +1,22 @@
 (function () {
-  var st = { tab: "vendor", vendor: "all", rateTarget: "", draftScore: 5, draftTags: [], draftComment: "", root: null };
+  var st = { tab: "vendor", vendor: "all", rateTarget: "", draftScore: 5, draftTags: [], draftDims: { code: 0, zh: 0, doc: 0, agent: 0, value: 0 }, draftComment: "", root: null };
+  var DIMS = [["code", "代码"], ["zh", "中文"], ["doc", "长文档"], ["agent", "Agent"], ["value", "性价比"]];
   var TAG_POOL = ["代码能打", "性价比高", "中文自然", "响应飞快", "长文稳健", "工具调用强", "偶有幻觉", "高峰限流"];
+  function emptyDims() { return { code: 0, zh: 0, doc: 0, agent: 0, value: 0 }; }
+  function parseTagsAndDims(rawTags) {
+    var tags = [], dims = emptyDims();
+    (rawTags || []).forEach(function (t) {
+      var m = String(t || "").match(/^dim:(code|zh|doc|agent|value)=([1-5])$/);
+      if (m) dims[m[1]] = Number(m[2]);
+      else if (t) tags.push(String(t));
+    });
+    return { tags: tags, dims: dims };
+  }
+  function encodeTagsAndDims(tags, dims) {
+    var out = (tags || []).filter(function (t) { return !/^dim:/.test(String(t || "")); }).slice(0, 3);
+    DIMS.forEach(function (d) { var v = Number(dims && dims[d[0]]) || 0; if (v >= 1 && v <= 5) out.push("dim:" + d[0] + "=" + v); });
+    return out;
+  }
   var CN_ACCENTS = {
     deepseek: "#e2b262", qwen: "#e2b262", moonshotai: "#e2b262", "z-ai": "#e2b262",
     minimax: "#e2b262", tencent: "#e2b262", "bytedance-seed": "#e2b262", baidu: "#e2b262", stepfun: "#e2b262"
@@ -11,13 +27,35 @@
   function allRatings() { return window.AUTH_HUB ? window.AUTH_HUB.getRatings() : []; }
   function topTags(list) {
     var cnt = {};
-    list.forEach(function (r) { (r.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+    list.forEach(function (r) { parseTagsAndDims(r.tags).tags.forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     return Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3);
   }
   function calcStats(list) {
-    if (!list.length) return { avg: null, count: 0, tags: [] };
-    var sum = list.reduce(function (s, r) { return s + (Number(r.score) || 0); }, 0);
-    return { avg: Number((sum / list.length).toFixed(2)), count: list.length, tags: topTags(list) };
+    var dist = [0, 0, 0, 0, 0], dSum = emptyDims(), dCnt = emptyDims(), dimCount = 0;
+    if (!list.length) return { avg: null, count: 0, tags: [], dist: dist, dims: { code: null, zh: null, doc: null, agent: null, value: null }, dimCount: 0, lowSample: false };
+    var sum = 0;
+    list.forEach(function (r) {
+      var sc = Math.max(1, Math.min(5, Math.round(Number(r.score) || 0)));
+      sum += Number(r.score) || 0;
+      dist[5 - sc]++;
+      var pd = parseTagsAndDims(r.tags).dims;
+      DIMS.forEach(function (d) { if (pd[d[0]] >= 1 && pd[d[0]] <= 5) { dSum[d[0]] += pd[d[0]]; dCnt[d[0]]++; dimCount++; } });
+    });
+    var dims = {};
+    DIMS.forEach(function (d) { var k = d[0]; dims[k] = dCnt[k] ? Number((dSum[k] / dCnt[k]).toFixed(1)) : null; });
+    return { avg: Number((sum / list.length).toFixed(2)), count: list.length, tags: topTags(list), dist: dist, dims: dims, dimCount: dimCount, lowSample: list.length < 5 };
+  }
+  function statsDetailHtml(s) {
+    if (!s || !s.count) return "";
+    var bars = [5, 4, 3, 2, 1].map(function (star, i) {
+      var c = s.dist[i] || 0, pct = Math.round((c / s.count) * 100);
+      return '<div class="cn-dist-row"><span>' + star + '星</span><div class="cn-dist-bar"><i class="cn-dist-fill" style="width:' + pct + '%"></i></div><em>' + c + '</em></div>';
+    }).join("");
+    var dimsHtml = DIMS.map(function (d) {
+      var val = s.dims[d[0]];
+      return '<div class="cn-dim-item"><span>' + d[1] + '</span><b>' + (val != null ? val.toFixed(1) : "待评") + '</b></div>';
+    }).join("");
+    return '<div class="cn-stats-panel"><div class="cn-dist-bars">' + bars + '</div><div class="cn-dim-grid">' + dimsHtml + '</div></div>';
   }
   function vendorRows() {
     var ms = cnModels(), rs = allRatings(), map = {};
@@ -33,7 +71,7 @@
         var sb = calcStats(vr.filter(function (x) { return x.modelId === b.modelId; })).avg || 0;
         return sb - sa;
       })[0];
-      return Object.assign(v, { avg: s.avg, count: s.count, tags: s.tags, bestModel: bestModel });
+      return Object.assign(v, { avg: s.avg, count: s.count, tags: s.tags, lowSample: s.lowSample, bestModel: bestModel });
     }).sort(function (a, b) {
       if ((b.avg || 0) !== (a.avg || 0)) return (b.avg || 0) - (a.avg || 0);
       if (b.count !== a.count) return b.count - a.count;
@@ -44,12 +82,20 @@
     var stars = [1, 2, 3, 4, 5].map(function (n) {
       return '<button type="button" class="star-pick' + (st.draftScore >= n ? " on" : "") + '" data-cn-star="' + n + '" aria-label="' + n + ' 星">★</button>';
     }).join("");
+    var dimInputs = DIMS.map(function (d) {
+      var cur = Number(st.draftDims && st.draftDims[d[0]]) || 0;
+      var btns = [1, 2, 3, 4, 5].map(function (n) {
+        return '<button type="button" class="cn-dim-btn' + (cur === n ? " on" : "") + '" data-cn-dim="' + d[0] + '" data-cn-dval="' + n + '">' + n + '</button>';
+      }).join("");
+      return '<div class="cn-dim-row"><span>' + d[1] + '</span><div class="cn-dim-btns">' + btns + '</div></div>';
+    }).join("");
     var tags = TAG_POOL.map(function (t) {
       var on = st.draftTags.indexOf(t) !== -1;
       return '<button type="button" class="tag-pick' + (on ? " on" : "") + '" data-cn-tag="' + esc(t) + '">' + esc(t) + '</button>';
     }).join("");
     return '<form class="rate-panel' + (inline ? " inline" : "") + '" data-cn-rate-form="' + esc(model.modelId) + '" data-cn-vk="' + esc(model.vendorKey) + '">' +
       '<div class="rate-row"><span>为 <b>' + esc(model.name) + '</b> 打分：</span><div class="star-picks">' + stars + '</div><strong class="rate-val">' + st.draftScore + ' / 5</strong></div>' +
+      '<div class="cn-dim-inputs">' + dimInputs + '</div>' +
       '<div class="tag-picks">' + tags + '</div>' +
       '<div class="rate-submit-row"><input id="cnRateComment" maxlength="140" value="' + esc(st.draftComment) + '" placeholder="一句话评价（选填）">' +
       '<button type="submit" class="btn btn-primary btn-sm">提交真实评分</button>' +
@@ -59,12 +105,15 @@
     if (!model || model.cat !== "llm-cn") return "";
     var list = allRatings().filter(function (r) { return r.modelId === model.modelId; });
     var s = calcStats(list);
-    var summary = s.count ? ('<b class="score-num-lg">' + s.avg + '</b> / 5 · 共 ' + s.count + ' 人实测评分') : '暂无真实用户评分，来投出第一票！';
+    var lowBadge = s.lowSample ? ' <span class="cn-low-sample">样本较少，仅供参考</span>' : '';
+    var summary = s.count ? ('<b class="score-num-lg">' + s.avg + '</b> / 5 · 共 ' + s.count + ' 人实测评分' + lowBadge) : '暂无真实用户评分，来投出第一票！';
     var recent = list.slice(0, 4).map(function (r) {
-      return '<div class="cn-rev-item"><b>' + esc(r.userName) + '</b><span class="cn-rev-star">' + "★".repeat(r.score) + "☆".repeat(5 - r.score) + '</span>' + (r.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + (r.comment ? '<p>' + esc(r.comment) + '</p>' : '') + '</div>';
+      var pd = parseTagsAndDims(r.tags);
+      var dimChips = DIMS.filter(function (d) { return pd.dims[d[0]] >= 1; }).map(function (d) { return '<span class="chip cn-dim-chip">' + d[1] + ' ' + pd.dims[d[0]] + '</span>'; }).join("");
+      return '<div class="cn-rev-item"><b>' + esc(r.userName) + '</b><span class="cn-rev-star">' + "★".repeat(r.score) + "☆".repeat(5 - r.score) + '</span>' + pd.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + dimChips + (r.comment ? '<p>' + esc(r.comment) + '</p>' : '') + '</div>';
     }).join("");
     return '<div class="panel cn-detail-widget"><div class="section-head" style="margin-bottom:8px"><h2 style="margin:0">国模之光 · 用户评分</h2><a href="#/cn-light">完整榜单 →</a></div>' +
-      '<p class="official-note">' + summary + '</p>' + rateFormHtml(model, false) + (recent ? '<div class="cn-rev-list">' + recent + '</div>' : '') + '</div>';
+      '<p class="official-note">' + summary + '</p>' + statsDetailHtml(s) + rateFormHtml(model, false) + (recent ? '<div class="cn-rev-list">' + recent + '</div>' : '') + '</div>';
   }
   function rankBadgeHtml(idx) {
     if (idx > 2) return '<div class="vr-rank">' + String(idx + 1).padStart(2, "0") + '</div>';
@@ -93,7 +142,7 @@
     if (st.tab === "vendor") {
       var vRows = vendorRows();
       bodyHtml = '<div class="rank-sheet">' + vRows.map(function (v, idx) {
-        var scoreHtml = v.avg != null ? ('<b class="score-num">' + v.avg.toFixed(1) + '</b><small>/5 · ' + v.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
+        var scoreHtml = v.avg != null ? ('<b class="score-num">' + v.avg.toFixed(1) + '</b><small>/5 · ' + v.count + ' 票</small>' + (v.lowSample ? '<span class="cn-low-sample">样本较少，仅供参考</span>' : '')) : ('<span class="score-none">暂无评分</span>');
         var tagsHtml = v.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
         return '<div class="rank-row">' + rankBadgeHtml(idx) +
           '<img class="vr-logo" src="' + esc(v.logo) + '" alt="' + esc(v.maker) + '" width="34" height="34">' +
@@ -114,17 +163,17 @@
       });
       bodyHtml = '<div class="rank-sheet">' + list.map(function (item, idx) {
         var m = item.m, s = item.s, open = st.rateTarget === m.modelId;
-        var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>') : ('<span class="score-none">暂无评分</span>');
+        var scoreHtml = s.avg != null ? ('<b class="score-num">' + s.avg.toFixed(1) + '</b><small>/5 · ' + s.count + ' 票</small>' + (s.lowSample ? '<span class="cn-low-sample">样本较少，仅供参考</span>' : '')) : ('<span class="score-none">暂无评分</span>');
         return '<div class="rank-row">' + rankBadgeHtml(idx) +
           '<img class="vr-logo" src="' + esc(m.logo) + '" alt="' + esc(m.maker) + '" width="34" height="34">' +
           '<div class="vr-info"><h3><a href="#/tool/' + esc(m.id) + '">' + esc(m.name) + '</a></h3><small>' + esc(m.maker) + ' · ' + esc(m.modelId) + '</small>' + (s.tags.length ? '<div class="vr-tags">' + s.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
           '<div class="vr-score">' + scoreHtml + '</div>' +
           '<div class="vr-act"><button type="button" class="btn ' + (open ? "btn-ghost" : "btn-primary") + ' btn-sm" data-cn-open-rate="' + esc(m.modelId) + '">' + (open ? "收起" : "评分") + '</button></div>' +
-          (open ? '<div class="rank-row-inline">' + rateFormHtml(m, true) + '</div>' : '') + '</div>';
+          (open ? '<div class="rank-row-inline">' + statsDetailHtml(s) + rateFormHtml(m, true) + '</div>' : '') + '</div>';
       }).join("") + '</div>';
     }
     st.root.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>国模之光</h1><p>国产模型真实用户评分</p></div>' +
+      '<header class="sub-head"><div><h1>国模之光</h1><p>真实用户多维打分 · 评分仅供参考</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val">' + rs.length + ' 条评分</span><span class="eyebrow-sep">·</span><span class="mono-val">' + cns.length + ' 个版本</span>' + (u ? '' : '<button type="button" class="btn btn-primary btn-sm" data-open-auth>登录评分</button>') + '</div></header>' +
       '<div class="sub-bar"><div class="sub-bar-row"><div class="lb-tabs">' +
         '<button type="button" class="lb-tab' + (st.tab === "vendor" ? " active" : "") + '" data-cn-tab="vendor">厂家榜</button>' +
@@ -144,13 +193,22 @@
         st.rateTarget = mid;
         var curU = window.AUTH_HUB && window.AUTH_HUB.getUser();
         var prev = curU ? allRatings().find(function (x) { return x.modelId === mid && x.userId === curU.id; }) : null;
+        var prevPd = prev ? parseTagsAndDims(prev.tags) : { tags: [], dims: emptyDims() };
         st.draftScore = prev ? prev.score : 5;
-        st.draftTags = prev && prev.tags ? prev.tags.slice() : [];
+        st.draftTags = prevPd.tags.slice();
+        st.draftDims = prevPd.dims;
         st.draftComment = prev ? (prev.comment || "") : "";
         render(); return;
       }
       if (e.target.closest("[data-cn-cancel]")) { st.rateTarget = ""; render(); return; }
       var sb = e.target.closest("[data-cn-star]"); if (sb) { st.draftScore = Number(sb.getAttribute("data-cn-star")); var box = sb.closest(".rate-panel"); if (box) { box.querySelectorAll(".star-pick").forEach(function (x) { x.classList.toggle("on", Number(x.getAttribute("data-cn-star")) <= st.draftScore); }); var rv = box.querySelector(".rate-val"); if (rv) rv.textContent = st.draftScore + " / 5"; } return; }
+      var dm = e.target.closest("[data-cn-dim]"); if (dm) {
+        var dk = dm.getAttribute("data-cn-dim"), dv = Number(dm.getAttribute("data-cn-dval"));
+        st.draftDims[dk] = (st.draftDims[dk] === dv) ? 0 : dv;
+        var dRow = dm.closest(".cn-dim-row");
+        if (dRow) dRow.querySelectorAll(".cn-dim-btn").forEach(function (x) { x.classList.toggle("on", Number(x.getAttribute("data-cn-dval")) === st.draftDims[dk]); });
+        return;
+      }
       var tg = e.target.closest("[data-cn-tag]"); if (tg) { var v = tg.getAttribute("data-cn-tag"), i = st.draftTags.indexOf(v); if (i === -1 && st.draftTags.length < 3) st.draftTags.push(v); else if (i !== -1) st.draftTags.splice(i, 1); tg.classList.toggle("on", st.draftTags.indexOf(v) !== -1); return; }
     });
     document.addEventListener("change", function (e) { if (e.target.id === "cnVendorSel") { st.vendor = e.target.value; render(); } });
@@ -160,10 +218,10 @@
       e.preventDefault();
       if (!window.CHAT_UI || !window.CHAT_UI.ensureAuth()) return;
       var mid = form.getAttribute("data-cn-rate-form"), vk = form.getAttribute("data-cn-vk");
-      window.AUTH_HUB.submitRating({ modelId: mid, vendorKey: vk, score: st.draftScore, tags: st.draftTags.slice(), comment: st.draftComment }).then(function (res) {
+      window.AUTH_HUB.submitRating({ modelId: mid, vendorKey: vk, score: st.draftScore, tags: encodeTagsAndDims(st.draftTags, st.draftDims), comment: st.draftComment }).then(function (res) {
         if (res && res.ok) {
           if (window.MJ_TOAST) window.MJ_TOAST(res.localOnly ? "评分已保存在本地（登录 GitHub/Google 可全网共享）" : "真实评分已同步到云端！");
-          st.rateTarget = ""; st.draftTags = []; st.draftComment = "";
+          st.rateTarget = ""; st.draftTags = []; st.draftDims = emptyDims(); st.draftComment = "";
           if (location.hash.indexOf("#/cn-light") === 0) render(); else window.dispatchEvent(new HashChangeEvent("hashchange"));
         } else {
           if (window.MJ_TOAST) window.MJ_TOAST("评分提交失败：" + ((res && res.error && res.error.message) || "请先登录后重试"));
