@@ -55,17 +55,8 @@
 }
 @keyframes rbGradFlow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
-/* React Bits: StarBorder (Restrained Orbiting Rim) */
-.rb-star-border { position: relative; isolation: isolate; }
-.rb-star-border::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1;
-  background: conic-gradient(from var(--rb-ang, 0deg), transparent 0deg, transparent 275deg, rgba(226,232,240,0.68) 318deg, rgba(147,197,253,0.46) 340deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: rbSpin 5.4s linear infinite; pointer-events: none;
-}
-@property --rb-ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@keyframes rbSpin { to { --rb-ang: 360deg; } }
+/* Restrained Top-Edge Specular Rim */
+.rb-star-border { position: relative; border-top-color: rgba(255,255,255,0.22); }
 
 /* React Bits: Proximity SpotlightCard Dual-Layer Glow */
 .rb-spot { position: relative; --rx: -999px; --ry: -999px; --rop: 0; will-change: transform; }
@@ -131,36 +122,12 @@
 .empty-compact p { margin: 0; font-size: 12.5px; color: var(--sub); }
 .empty-compact-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* Floating React Bits Magnification Dock */
-.rb-dock {
-  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60;
-  display: flex; align-items: flex-end; gap: 6px; padding: 7px 10px; border-radius: 18px;
-  border: 1px solid rgba(255,255,255,0.12); background: rgba(10,12,17,0.8);
-  backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 46px rgba(0,0,0,0.65);
-}
-.rb-dock-item {
-  position: relative; width: calc(40px * var(--dock-scale, 1)); height: calc(40px * var(--dock-scale, 1));
-  display: grid; place-items: center; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.04); color: var(--sub); cursor: pointer;
-  transition: width 0.14s ease-out, height 0.14s ease-out, color 0.14s, border-color 0.14s, background 0.14s;
-}
-.rb-dock-item:hover, .rb-dock-item.active { color: #fff; background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.28); }
-.rb-dock-item.active::after { content: ""; position: absolute; bottom: -5px; width: 4px; height: 4px; border-radius: 50%; background: #e2e8f0; }
-.rb-dock-tip {
-  position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px);
-  padding: 3px 8px; border-radius: 6px; background: #0f172a; border: 1px solid var(--line-2);
-  color: #f8fafc; font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s, transform 0.14s;
-}
-.rb-dock-item:hover .rb-dock-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
-body.is-chat .rb-dock { display: none; }
-.footer { padding-bottom: 92px; }
+.footer { padding-bottom: 36px; }
 
 /* Responsive Bento & Reduced Motion */
 @media (max-width: 960px) { .bento-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chat-bento-card, .chat-bento-card.featured { grid-column: span 3; } }
-@media (max-width: 860px) { .rb-dock { display: none; } .footer { padding-bottom: 32px; } }
 @media (max-width: 760px) { .topbar { top: 0; margin: 0; border-radius: 0; border-left: 0; border-right: 0; } .hero-band { margin-top: 0; padding-top: 0; } .chat-bento-card, .chat-bento-card.featured { grid-column: span 6; } }
-@media (prefers-reduced-motion: reduce) { .rb-shiny, .rb-grad-text, .rb-star-border::before { animation: none; } .rb-blur-word { opacity: 1; filter: none; transform: none; animation: none; } .rb-hero-canvas { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rb-shiny, .rb-grad-text { animation: none; } .rb-blur-word { opacity: 1; filter: none; transform: none; animation: none; } .rb-hero-canvas { display: none; } }
 
 /* === Site-Wide Architectural Craft Overhaul === */
 .sec-kicker {
@@ -168,23 +135,77 @@ body.is-chat .rb-dock { display: none; }
   letter-spacing: 0.16em; color: rgba(148,163,184,0.72); margin-bottom: 4px;
 }
 
-/* Photorealistic Hero Hardware Stage */
+/* Pure-Engineered Obsidian Nexus Core & 6-Vendor Orbit */
 .hero-band {
   background-color: #000000;
-  background-image: radial-gradient(rgba(255,255,255,0.038) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255,255,255,0.036) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-.hero-stage-3d { mix-blend-mode: normal; animation: floatSlow 9s ease-in-out infinite; }
-.hero-visual img {
-  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 52%, rgba(0,0,0,0.74) 74%, transparent 96%);
-  mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 52%, rgba(0,0,0,0.74) 74%, transparent 96%);
-  filter: contrast(1.06) brightness(1.02) saturate(0.96);
+.hero-nexus-stage {
+  position: relative; width: 100%; max-width: 440px; aspect-ratio: 1 / 1;
+  display: grid; place-items: center; margin: 0 auto;
 }
-.hero-float {
-  background: rgba(12, 14, 19, 0.78);
-  border-color: rgba(255,255,255,0.14);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 14px 36px rgba(0,0,0,0.62);
+.hero-nexus-stage .hero-orbit-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
+.hero-nexus-stage:hover .orbit-ring-1,
+.hero-nexus-stage:hover .orbit-ring-track,
+.hero-nexus-stage:hover .orbit-icon { animation-play-state: paused; }
+.hero-nexus {
+  position: relative; z-index: 3; width: 44%; aspect-ratio: 1 / 1;
+  border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 36% 28%, rgba(36,41,54,0.92), rgba(9,11,16,0.98) 68%);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    inset 0 -14px 28px rgba(0,0,0,0.72),
+    0 0 0 12px rgba(255,255,255,0.018),
+    0 0 0 13px rgba(255,255,255,0.055),
+    0 24px 64px rgba(0,0,0,0.85);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.hero-nexus.is-preview {
+  border-color: rgba(147,197,253,0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 -14px 28px rgba(0,0,0,0.72),
+    0 0 0 12px rgba(147,197,253,0.04),
+    0 0 0 13px rgba(147,197,253,0.2),
+    0 0 54px rgba(147,197,253,0.18),
+    0 24px 64px rgba(0,0,0,0.85);
+}
+.nexus-ring { position: absolute; border-radius: 50%; pointer-events: none; }
+.nexus-ring.r-outer { inset: 8px; border: 1px solid rgba(255,255,255,0.07); }
+.nexus-ring.r-inner { inset: 16px; border: 1px dashed rgba(226,232,240,0.11); }
+.nexus-lens {
+  position: relative; z-index: 2; padding: 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.nexus-default, .nexus-preview { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.nexus-monogram {
+  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+  font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: #f8fafc;
+  background: linear-gradient(155deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 8px 20px rgba(0,0,0,0.45);
+}
+.nexus-title {
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+  color: rgba(241,245,249,0.88); margin-top: 3px;
+}
+.nexus-meta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 10px; color: var(--sub); white-space: nowrap;
+}
+.nexus-pv-logo {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: #f8fafc; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+}
+.nexus-pv-logo img { width: 20px; height: 20px; object-fit: contain; display: block; mask-image: none; -webkit-mask-image: none; }
+.nexus-pv-vendor { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: #93c5fd; text-transform: uppercase; }
+.nexus-pv-model { font-size: 13px; font-weight: 650; color: #f8fafc; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nexus-pv-meta { font-family: var(--mono); font-size: 10px; color: var(--sub); }
+@media (max-width: 760px) { .hero-nexus-stage { max-width: 310px; } .hero-nexus { width: 52%; } }
 
 /* Unified Workbench Toolbar (#/models & #/plugins) */
 .wb-toolbar {

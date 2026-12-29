@@ -344,18 +344,25 @@
       var pr = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
       return '<a class="ticker-pill" href="#/tool/' + esc(m.id) + '"><i class="ticker-dot"></i><b>' + esc(m.name) + '</b><span>' + fmtCtx(m.context) + '</span><span>' + pr + '</span></a>';
     }).join("");
-    var ticks = "";
-    for (var ti = 0; ti < 12; ti++) {
-      var ta = ti * 30 * Math.PI / 180;
-      var x1 = (230 + 180 * Math.sin(ta)).toFixed(1), y1 = (230 - 180 * Math.cos(ta)).toFixed(1);
-      var x2 = (230 + (ti % 3 === 0 ? 190 : 185) * Math.sin(ta)).toFixed(1), y2 = (230 - (ti % 3 === 0 ? 190 : 185) * Math.cos(ta)).toFixed(1);
-      ticks += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(226,232,240,' + (ti % 3 === 0 ? '0.32' : '0.14') + ')" stroke-width="' + (ti % 3 === 0 ? '1.1' : '0.8') + '"/>';
+    var ticks = "", spokes = "";
+    for (var ti = 0; ti < 36; ti++) {
+      var ta = ti * 10 * Math.PI / 180;
+      var maj = ti % 9 === 0, mid = ti % 3 === 0;
+      var x1 = (230 + 184 * Math.sin(ta)).toFixed(1), y1 = (230 - 184 * Math.cos(ta)).toFixed(1);
+      var rOut = maj ? 198 : (mid ? 193 : 189);
+      var x2 = (230 + rOut * Math.sin(ta)).toFixed(1), y2 = (230 - rOut * Math.cos(ta)).toFixed(1);
+      ticks += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(226,232,240,' + (maj ? '0.38' : (mid ? '0.2' : '0.09')) + ')" stroke-width="' + (maj ? '1.1' : '0.75') + '"/>';
+    }
+    for (var si = 0; si < 6; si++) {
+      var sa = si * 60 * Math.PI / 180;
+      spokes += '<line x1="' + (230 + 96 * Math.sin(sa)).toFixed(1) + '" y1="' + (230 - 96 * Math.cos(sa)).toFixed(1) + '" x2="' + (230 + 172 * Math.sin(sa)).toFixed(1) + '" y2="' + (230 - 172 * Math.cos(sa)).toFixed(1) + '" stroke="rgba(226,232,240,0.065)" stroke-width="0.8"/>';
     }
     var orbitSvg = '<svg class="hero-orbit-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">' +
-      '<circle cx="230" cy="230" r="172" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>' +
-      '<circle cx="230" cy="230" r="180" stroke="rgba(255,255,255,0.06)" stroke-width="0.7"/>' +
+      '<circle cx="230" cy="230" r="172" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>' +
+      '<circle cx="230" cy="230" r="184" stroke="rgba(255,255,255,0.06)" stroke-width="0.7"/>' +
+      '<circle cx="230" cy="230" r="132" stroke="rgba(255,255,255,0.055)" stroke-width="0.75" stroke-dasharray="2 8"/>' +
       ticks +
-      '<g class="orbit-ring-1"><circle cx="230" cy="230" r="172" stroke="rgba(226,232,240,0.28)" stroke-width="1" stroke-dasharray="1 11"/></g>' +
+      '<g class="orbit-ring-1">' + spokes + '<circle cx="230" cy="230" r="172" stroke="rgba(226,232,240,0.26)" stroke-width="1" stroke-dasharray="1 13"/></g>' +
       '</svg>';
     var orbitVendors = [
       ["openai", "OpenAI", "chatgpt"],
@@ -365,16 +372,26 @@
       ["qwen", "通义千问", "qwen"],
       ["moonshotai", "Kimi", "kimi"]
     ];
-    var orbitStageHtml = '<div class="hero-orbit-stage" aria-label="主流大模型生态轨道">' + orbitSvg + '<div class="orbit-ring-track">' +
+    var nexusDefault = '<div class="nexus-default"><span class="nexus-monogram">模</span><span class="nexus-title">MODELHUB</span><span class="nexus-meta"><i class="live-dot"></i>' + offCount + ' 在售版本 · 实时同步</span></div>';
+    var orbitStageHtml = '<div class="hero-nexus-stage" aria-label="主流大模型生态轨道">' + orbitSvg +
+      '<div class="orbit-ring-track">' +
       orbitVendors.map(function (v, idx) {
         var hit = officialModels().find(function (m) { return m.vendorKey === v[0] && !/cyber/i.test(m.modelId || ""); }) || officialModels().find(function (m) { return m.vendorKey === v[0]; });
         var href = hit ? ("#/tool/" + esc(hit.id)) : "#/models";
         var lbl = hit ? (v[1] + " · " + hit.name) : v[1];
+        var meta = hit ? (fmtCtx(hit.context) + " · " + ((hit.inputPerM === 0 && hit.outputPerM === 0) ? "免费" : (hit.inputPerM != null ? "$" + hit.inputPerM + "/M" : "待公布"))) : "查看全部版本";
         var rad = (idx * 60) * Math.PI / 180;
         var lx = (50 + 50 * Math.sin(rad)).toFixed(3);
         var ty = (50 - 50 * Math.cos(rad)).toFixed(3);
-        return '<a class="orbit-node" style="left:' + lx + '%;top:' + ty + '%" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"><span class="orbit-icon"><span class="orbit-core"><img src="./assets/logos-svg/' + v[2] + '.svg" alt="' + esc(v[1]) + '" width="20" height="20" decoding="async"></span></span></a>';
-      }).join("") + '</div></div>';
+        return '<a class="orbit-node" style="left:' + lx + '%;top:' + ty + '%" href="' + href + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"' +
+          ' data-orbit-vendor="' + esc(v[1]) + '" data-orbit-model="' + esc(hit ? hit.name : v[1]) + '" data-orbit-meta="' + esc(meta) + '" data-orbit-logo="./assets/logos-svg/' + v[2] + '.svg">' +
+          '<span class="orbit-icon"><span class="orbit-core"><img src="./assets/logos-svg/' + v[2] + '.svg" alt="' + esc(v[1]) + '" width="20" height="20" decoding="sync"></span></span></a>';
+      }).join("") + '</div>' +
+      '<div class="hero-nexus" id="heroCoreLens" data-default-count="' + offCount + '">' +
+        '<span class="nexus-ring r-outer" aria-hidden="true"></span>' +
+        '<span class="nexus-ring r-inner" aria-hidden="true"></span>' +
+        '<div class="nexus-lens" id="heroLensBody">' + nexusDefault + '</div>' +
+      '</div></div>';
     var openCount = officialModels().filter(function (m) { return m.isOpenWeight || m.hfId; }).length;
     var pluginCount = TOOLS.length + userTools.length;
     var chatChCount = (cfg.chatChannels || []).length || 5;
@@ -389,12 +406,10 @@
         '<div class="hero-copy"><span class="hero-eyebrow"><span class="rb-shiny">模型讨论社区 · OpenRouter 目录同步 · ' + offCount + ' 个在售模型版本</span></span>' +
           '<h1><span class="rb-blur-word" style="--d:0ms">聊聊真正好用的</span><br><em class="rb-blur-word rb-grad-text" style="--d:140ms">AI 模型与版本</em></h1>' +
           '<p>围绕 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek V4.1、Qwen4、Kimi K3.2 等具体版本展开讨论、参数对比与插件分享。</p>' +
-          '<form class="hero-search rb-star-border" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+          '<form class="hero-search" id="heroSearchForm" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
             '<input id="heroSearchInput" type="search" aria-label="搜索讨论、模型版本或实用插件" placeholder="搜索讨论、模型版本或实用插件...（按 / 聚焦）" autocomplete="off"><button class="btn btn-primary" type="submit">搜索</button></form>' +
           '<div class="hot-words"><span>快捷直达：</span><a href="#/chat">聊天广场</a><a href="#/cn-light">国模之光评分</a><a href="#/models">最新模型 (' + offCount + ')</a><a href="#/plugins">实用插件</a></div></div>' +
-        '<div class="hero-visual">' + orbitStageHtml + '<div class="hero-stage-3d" id="heroStage3d"><img src="./assets/hero-visual.jpg" alt="精密钛合金 AI 算力芯片与黑曜石蓝宝石玻璃光学模组实拍"></div>' +
-          '<div class="hero-float f2"><span>实时聊天</span><b>' + (posts.length ? (posts.length + ' 篇真实讨论') : '5 个主题频道开放') + '</b></div>' +
-          '<div class="hero-float f1"><span>模型目录</span><b>' + offCount + ' 个在售版本</b></div></div></section>' + heroKpis + '</div></div>' +
+        '<div class="hero-visual">' + orbitStageHtml + '</div></section>' + heroKpis + '</div></div>' +
       (tickerHtml ? '<div class="model-ticker" aria-label="最新模型速览滚动带"><div class="ticker-track">' + tickerHtml + tickerHtml + '</div></div>' : '') +
       '<div class="wrap">' +
         '<div class="discuss-stage"><main id="homeDiscussMain">' + homeDiscussionsHtml() + '</main><aside class="discuss-rail" id="homeDiscussRail">' + homeRailHtml() + '</aside></div>' +

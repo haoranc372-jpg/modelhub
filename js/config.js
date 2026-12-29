@@ -35,7 +35,7 @@ window.SITE_CONFIG = {
         url: "#/ads",
         monogram: "01",
         accent: "#d6d3d1",
-        art: "./assets/sponsor-visual.jpg",
+        art: "",
         image: "",
         html: ""
       },
