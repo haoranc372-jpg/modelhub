@@ -19,9 +19,9 @@
   --r: 14px;
   --r-lg: 20px;
   --elev: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.36);
-  --font-sans: "IBM Plex Sans", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI", sans-serif;
-  --font-serif: "IBM Plex Sans", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
-  --mono: "IBM Plex Mono", "Cascadia Mono", "SF Mono", Consolas, "PingFang SC", "Noto Sans SC", monospace;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-sans);
+  --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, Monaco, "Microsoft YaHei UI", "PingFang SC", monospace;
 }
 * { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; }
