@@ -1,39 +1,39 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T17:38:03.276Z",
+  "updatedAt": "2026-12-29T18:40:53.981Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-17f0e7dd8f",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T17:32:47.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-5edc625f3b",
+      "id": "n-95bfd0509c",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T17:32:15.000Z",
+      "publishedAt": "2026-12-29T18:39:05.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-6a8819c513",
+      "id": "n-58b515ad40",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-29T18:20:07.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-a773e43291",
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
       "title": "anthropics/oss-scanner：仓库近期更新",
       "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-29T17:31:30.000Z",
+      "publishedAt": "2026-12-29T18:04:03.000Z",
       "isRelease": false,
       "titleZh": "anthropics/oss-scanner：仓库近期更新",
       "titleEn": "anthropics/oss-scanner: Recent repository updates"
@@ -61,6 +61,30 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "2026办公Agent模型搭配榜出炉，DeepSeek与智谱GLM成“黄金搭档”",
       "titleEn": "The 2026 office Agent model matching list is released, DeepSeek and GLM become the \"golden partner\""
+    },
+    {
+      "id": "n-c5d8c94ebb",
+      "kind": "official",
+      "vendor": "Google AI",
+      "source": "Google Blog",
+      "title": "60 of our biggest announcements in 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "publishedAt": "2026-12-29T15:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "2026 年我们的 60 项重大发布",
+      "titleEn": "60 of our biggest announcements in 2026"
+    },
+    {
+      "id": "n-b6296c29af",
+      "kind": "official",
+      "vendor": "Google AI",
+      "source": "Google Blog",
+      "title": "The latest AI news we announced in December 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "publishedAt": "2026-12-29T15:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "我们于 2026 年 12 月发布的最新 AI 新闻",
+      "titleEn": "The latest AI news we announced in December 2026"
     },
     {
       "id": "n-d8c59c46f5",
@@ -255,6 +279,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
     },
     {
+      "id": "n-e97134db55",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "凤凰网科技",
+      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1RcTVva3R3SzdlZkRrOVdNNlhkTGc2VjJkN1A2dDNiNUN4RUZaZEF3X0NvbFN0eGxfOVJEaUhxRERGV2oyUGJUN0hzQXY?oc=5",
+      "publishedAt": "2026-12-29T03:58:26.000Z",
+      "isRelease": false,
+      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
+      "titleEn": "Chinese AI Companies Rally Around Huawei Semiconductors: DeepSeek Uses Ascend for Training, SMIC's Capacity Utilization Reaches 97%"
+    },
+    {
       "id": "n-534823b1ac",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -313,18 +349,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "DeepSeek大神：明年AI将强到无法想象 顶尖程序员也在教AI替代自己",
       "titleEn": "DeepSeek master: Next year AI will be unimaginably powerful. Top programmers are also teaching AI to replace themselves."
-    },
-    {
-      "id": "n-dcb7a9df92",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Claude Opus 5.6 对比 Qwen 4：Max、35B 与真正的差距",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5HNEFfcDA3dE1QSjdEWEtqdk1aQnE0Z1lHVjl1dnJNVG0xbTh5LVMtZXZhemtSQXVqWFVvcTlnYnlWSnhiSFBsZ0pST18tdnR6N1pVYkd6TXJVWldQTVdRZEhORGFUeUU2U2d4ems4VQ?oc=5",
-      "publishedAt": "2026-12-28T21:14:22.000Z",
-      "isRelease": false,
-      "titleZh": "Claude Opus 5.6 对比 Qwen 4：Max、35B 与真正的差距",
-      "titleEn": "Claude Opus 5.6 vs. Qwen 4: Max, 35B and the real gap"
     },
     {
       "id": "n-e553404c44",
@@ -471,18 +495,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
-      "id": "n-a50dd0b117",
-      "kind": "official",
-      "vendor": "Google AI",
-      "source": "Google Blog",
-      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-      "publishedAt": "2026-12-18T16:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "Google 2026年回顾：代理时代的研究突破",
-      "titleEn": "Google’s 2026 year in review: Research breakthroughs for the agentic era"
-    },
-    {
       "id": "n-4dad8ccc14",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -505,18 +517,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "为 Molmo 3 的 vLLM 添加分段和无文本指向",
       "titleEn": "Adding segmentation and text-free pointing to vLLM for Molmo 3"
-    },
-    {
-      "id": "n-a44ae1e3be",
-      "kind": "official",
-      "vendor": "Google AI",
-      "source": "Google Blog",
-      "title": "Introducing EmbeddingGemma for Biomedicine",
-      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-      "publishedAt": "2026-12-17T17:00:00.000Z",
-      "isRelease": true,
-      "titleZh": "介绍用于生物医学的 EmbeddingGemma",
-      "titleEn": "Introducing EmbeddingGemma for Biomedicine"
     },
     {
       "id": "n-a2b35c4c33",
