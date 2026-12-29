@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T11:39:47.325Z",
+  "updatedAt": "2026-12-29T11:51:29.584Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-ccec6d758d",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (Ope",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T11:37:05.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：用于终端、 IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型 (Ope",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (Ope"
-    },
-    {
-      "id": "n-0f2a9dcbc1",
+      "id": "n-4da89c85c6",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T11:36:40.000Z",
+      "publishedAt": "2026-12-29T11:50:39.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-f9509d6e1d",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "publishedAt": "2026-12-29T11:45:21.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
+    },
+    {
+      "id": "n-96601e9c2f",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-29T11:44:10.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-e4d9d93259",
@@ -43,24 +55,12 @@ window.MODELHUB_NEWS = {
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
-      "title": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows via ac",
+      "title": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows",
       "url": "https://github.com/QwenLM/open-computer-use",
       "publishedAt": "2026-12-29T11:21:16.000Z",
       "isRelease": false,
-      "titleZh": "QwenLM/open-computer-use：适用于 Qwen Code 和任何 AI 代理的基于 MCP 的计算机使用服务 — 通过 ac 控制 macOS、 Linux 和 Windows",
-      "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows via ac"
-    },
-    {
-      "id": "n-a7bd9aa5e3",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2026-12-29T11:16:48.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "titleEn": "MiniMax-AI/MFlashKV：Warehouse recent updates"
+      "titleZh": "QwenLM/open-computer-use：基于 MCP 的计算机使用服务，适用于 Qwen Code 和任何 AI 代理 — 控制 macOS、Linux 和 Windows",
+      "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
     },
     {
       "id": "n-88e1111061",
@@ -72,7 +72,7 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-29T11:05:56.000Z",
       "isRelease": false,
       "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner：仓库近期更新"
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-44ed40b7e6",
@@ -151,12 +151,12 @@ window.MODELHUB_NEWS = {
       "kind": "oss",
       "vendor": "MiniMax",
       "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this paradigm",
+      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
       "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
       "publishedAt": "2026-12-29T08:27:34.000Z",
       "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个范式中",
-      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this paradigm"
+      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
+      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
     },
     {
       "id": "n-4c58e9753e",
@@ -171,12 +171,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)"
     },
     {
-      "id": "n-831cb5f2df",
+      "id": "n-323bd525c4",
       "kind": "leader",
       "vendor": "快手可灵",
       "source": "北京日报",
       "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU0FpaG5TaUlpdGpiWmZwRjlySklieTBLOTd6elVDbDBZX0ZJVXZyQ1NtbFFpS3ZXX3dUSFRwaFBzeDExcmNqTEZFMTgwMlg5N2RhaWtHR19ST1dhT3E0NlNfQXhVSGFpbUZsMU5lekRGamRST09YSFZDT3BtXzVoV1A1VUFjNk9xdVgyUUlHTmVHWlZvNGs0bHR3QklmaVhwbjI3anlXdGZWUGRfcEE?oc=5",
       "publishedAt": "2026-12-29T06:51:06.000Z",
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
@@ -199,12 +199,12 @@ window.MODELHUB_NEWS = {
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
       "url": "https://github.com/anthropics/claude-code",
       "publishedAt": "2026-12-29T06:20:04.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一种代理编码工具，位于您的终端中，了解您的代码库，并帮助您",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you"
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
       "id": "n-27dc9d94f3",
