@@ -726,6 +726,19 @@
   function renderAds() {
     app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px"><div class="crumb"><a href="#/">首页</a> / 合作与联系</div><header class="sub-head"><div><h1>合作与联系</h1><p>赞助合作、数据勘误与收录推荐</p></div></header><div class="panel"><p style="margin:0;line-height:1.7">联系邮箱：<strong><a href="mailto:' + esc(cfg.ads.contact) + '" style="color:var(--brand)">' + esc(cfg.ads.contact) + '</a></strong>（注明仓库或模型 ID 可加快核对）</p></div></div>';
   }
+  function renderLegal() {
+    var mail = esc(cfg.ads.contact);
+    app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px">' +
+      '<div class="crumb"><a href="#/">首页</a> / 版权与合规</div>' +
+      '<header class="sub-head"><div><h1>版权声明与合规规范</h1><p>依据《著作权法》《信息网络传播权保护条例》《广告法》及平台服务条款制定</p></div></header>' +
+      '<div class="legal-stack">' +
+        '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原 UP 主及原平台所有。</p><p>「UP主视频」栏目仅提供公开教程索引、原站直达链接与平台官方外链播放器，<strong>不存储、不缓存、不转码、不搬运任何视频文件</strong>，不替代原站高清播放与创作者收益。</p></section>' +
+        '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如 UP 主、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
+        '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场、「国模之光」评分及自定义视频添加功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。用户通过「+ 添加视频」录入的链接仅保存在其本地浏览器，不自动向其他访客公开发布。</p></section>' +
+        '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
+        '<section class="panel legal-card"><h2>5. 隐私与数据保护</h2><p>本站托管于 GitHub Pages。通过 GitHub / Google OAuth 登录时，仅在您授权范围内读取公开昵称与头像，用于展示聊天与评分身份，不收集手机号、身份证号等敏感个人信息。您可随时退出登录，或发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 申请删除历史发言与评分记录。</p></section>' +
+      '</div></div>';
+  }
   function setNav(key) {
     document.body.classList.toggle("is-home", key === "home");
     document.querySelectorAll("#topNav a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === key); });
@@ -773,6 +786,7 @@
     if (segs[0] === "forum" || segs[0] === "topic") { location.hash = "#/chat"; return; }
     if (segs[0] === "search") { var m = qs.match(/(?:^|&)q=([^&]*)/), sq = m ? decodeURIComponent(m[1]) : ""; setNav(""); setPageMeta("搜索：" + (sq || "全部"), "搜索模型版本与插件。"); renderSearch(sq); return; }
     if (segs[0] === "ads") { setNav(""); setPageMeta("合作与联系", "赞助位、模型数据勘误与插件收录联系入口。"); renderAds(); return; }
+    if (segs[0] === "legal") { setNav(""); setPageMeta("版权声明与合规规范", "模界 ModelHub 版权声明、侵权下架通道、社区规范与隐私说明。"); renderLegal(); return; }
     setNav("home"); setPageMeta("", "围绕国内外主流 AI 大模型版本展开实时讨论、参数对比与插件索引。"); renderHome();
   }
   document.getElementById("topSearchForm").addEventListener("submit", function (e) { e.preventDefault(); var v = document.getElementById("topSearchInput").value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); });

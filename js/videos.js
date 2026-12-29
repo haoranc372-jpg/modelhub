@@ -193,12 +193,12 @@ window.VIDEO_GUIDES = [
     if (v.platform === "youtube" && v.ytId) {
       return {
         watch: "https://www.youtube.com/watch?v=" + encodeURIComponent(v.ytId),
-        embed: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.ytId) + "?autoplay=1&rel=0"
+        embed: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.ytId) + "?rel=0"
       };
     }
     return {
       watch: "https://www.bilibili.com/video/" + encodeURIComponent(v.bvid || ""),
-      embed: "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(v.bvid || "") + "&high_quality=1&danmaku=0&autoplay=1"
+      embed: "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(v.bvid || "") + "&high_quality=1&danmaku=0&autoplay=0"
     };
   }
   function resolveToolLink(targets) {
@@ -271,7 +271,7 @@ window.VIDEO_GUIDES = [
       ? '<button type="button" class="btn btn-ghost btn-sm" data-vid-copy="' + esc(v.id) + '">复制</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-vid-del="' + esc(v.id) + '">移除</button>'
       : '';
-    return '<article class="vid-card" data-vid-id="' + esc(v.id) + '" data-vid-embed="' + esc(u.embed) + '" data-vid-plat="' + (isBili ? "bili" : "yt") + '">' +
+    return '<article class="vid-card" data-vid-id="' + esc(v.id) + '" data-vid-embed="' + esc(u.embed) + '" data-vid-watch="' + esc(u.watch) + '" data-vid-up="' + esc(v.up || "原作者") + '" data-vid-plat="' + (isBili ? "bili" : "yt") + '">' +
       thumbHtml(v, 'data-vid-play="' + esc(v.id) + '"') +
       '<div class="vid-player-slot" hidden></div>' +
       '<div class="vid-body">' +
@@ -280,7 +280,7 @@ window.VIDEO_GUIDES = [
         '<div class="vid-up-row">' +
           '<span class="vid-up-av" aria-hidden="true">' + avChar + '</span>' +
           '<div class="vid-up-meta"><b>' + esc(v.up || "UP 主推荐") + '</b><time>' + esc(v.date || "") + '</time></div>' +
-          '<a class="vid-ext-link" href="' + esc(u.watch) + '" target="_blank" rel="noopener noreferrer">原站 ↗</a>' +
+          '<a class="vid-ext-link" href="' + esc(u.watch) + '" target="_blank" rel="noopener noreferrer">' + (isBili ? "去 B站观看 ↗" : "去 YouTube ↗") + '</a>' +
         '</div>' +
         ((link || customBtns) ? '<div class="vid-foot">' +
           (link ? '<a class="vid-ref-chip" href="' + esc(link.href) + '">' + esc(link.label) + ' →</a>' : '<span></span>') +
@@ -307,7 +307,7 @@ window.VIDEO_GUIDES = [
       '</button>';
     }).join("");
     return '<section class="vid-featured" aria-label="编辑精选视频">' +
-      '<div class="vid-stage" data-stage-embed="' + esc(u.embed) + '" data-stage-plat="' + (isBili ? "bili" : "yt") + '">' +
+      '<div class="vid-stage" data-stage-embed="' + esc(u.embed) + '" data-stage-watch="' + esc(u.watch) + '" data-stage-up="' + esc(cur.up || "原作者") + '" data-stage-plat="' + (isBili ? "bili" : "yt") + '">' +
         '<div class="vid-stage-screen" id="vidStageScreen">' + thumbHtml(cur, 'data-vid-stage-play="' + esc(cur.id) + '"') + '</div>' +
         '<div class="vid-stage-body">' +
           '<div class="vid-stage-head">' +
@@ -317,8 +317,8 @@ window.VIDEO_GUIDES = [
           '<h2 class="vid-stage-title">' + esc(cur.title) + '</h2>' +
           (cur.note ? '<p class="vid-takeaway">' + esc(cur.note) + '</p>' : '') +
           '<div class="vid-stage-acts">' +
-            '<button type="button" class="btn btn-primary btn-sm" data-vid-stage-play="' + esc(cur.id) + '">▶ 站内播放</button>' +
-            '<a class="btn btn-ghost btn-sm" href="' + esc(u.watch) + '" target="_blank" rel="noopener noreferrer">原站高清 ↗</a>' +
+            '<a class="btn btn-primary btn-sm" href="' + esc(u.watch) + '" target="_blank" rel="noopener noreferrer">去原站观看 ↗</a>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-vid-stage-play="' + esc(cur.id) + '">官方播放器预览</button>' +
             (link ? '<a class="btn btn-ghost btn-sm" href="' + esc(link.href) + '">查看 ' + esc(link.label) + ' →</a>' : '') +
           '</div>' +
         '</div>' +
@@ -343,7 +343,8 @@ window.VIDEO_GUIDES = [
         (isPage ? '<select id="vidCatInput" aria-label="视频分类">' + catOpts + '</select><input id="vidTargetInput" type="text" maxlength="40" placeholder="关联 ID（选填）" autocomplete="off" />' : '') +
         '<button type="submit" class="btn btn-primary btn-sm">添加预览</button>' +
       '</form>' +
-      '<div class="vid-parse-hint" id="vidParseHint">支持直接粘贴 B站整段分享口令（自动识别 BV 号与【标题】）或 YouTube 链接（点「自动提取」抓取标题与作者）。</div>' +
+      '<label class="vid-agree"><input id="vidAgreeChk" type="checkbox" required /> 我确认仅填写合法公开的原站链接，不含盗版搬运或违法违规内容（仅本地浏览器预览，不自动公开发布）</label>' +
+      '<div class="vid-parse-hint" id="vidParseHint">纯本地解析 B站分享口令（识别 BV 号与【标题】）或 YouTube 链接，不向第三方代理发送数据。</div>' +
     '</div>';
   }
 
@@ -362,7 +363,8 @@ window.VIDEO_GUIDES = [
           '<a class="btn btn-ghost btn-sm" href="' + ytSearch + '" target="_blank" rel="noopener noreferrer">YouTube 搜 ↗</a>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-vid-toggle-add>+ 添加视频</button>' +
         '</div>' +
-      '</div>' + addFormHtml(false) + body;
+      '</div>' + addFormHtml(false) + body +
+      '<p class="vid-detail-legal">视频均跳转原站或调用官方播放器，版权归原 UP 主 · <a href="#/legal">版权与下架声明 →</a></p>';
   }
 
   function panelHtml(t) {
@@ -437,8 +439,11 @@ window.VIDEO_GUIDES = [
         '</div>' +
       '</div>' +
       '<div id="videosContent">' + pageContentHtml(all) + '</div>' +
+      '<div class="vid-legal-bar">' +
+        '<p><b>版权与合规声明：</b>本页仅提供公开教程索引、原站直达与平台官方外链播放器，不存储、不缓存、不搬运任何视频文件；视频著作权及商标权均归原 UP 主与原平台所有。播放数据为收录时公开快照仅供参考。权利人如需撤下链接，请联系 <a href="mailto:haoranc372@gmail.com">haoranc372@gmail.com</a>（24 小时内处理）· <a href="#/legal">完整声明 →</a></p>' +
+      '</div>' +
       '<div class="vid-quick-bar">' +
-        '<span>全部视频直跳原站，版权归原作者；推荐收录请联系 <a href="mailto:haoranc372@gmail.com" style="color:var(--brand)">haoranc372@gmail.com</a></span>' +
+        '<span>原站检索（支持原作者流量）</span>' +
         '<div class="vid-quick-links">' +
           '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("大模型实测") + '" target="_blank" rel="noopener noreferrer">B站搜实测 ↗</a>' +
           '<a class="btn btn-ghost btn-sm" href="https://search.bilibili.com/all?keyword=' + encodeURIComponent("Ollama LM Studio 本地部署") + '" target="_blank" rel="noopener noreferrer">B站搜部署 ↗</a>' +
@@ -464,10 +469,12 @@ window.VIDEO_GUIDES = [
       if (os) { os.innerHTML = ""; os.hidden = true; }
     });
   }
-  function mountIframe(container, embed, isBili, closeBtnAttr) {
-    container.innerHTML = '<div class="vid-frame-wrap"><iframe src="' + esc(embed) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer" loading="lazy" title="教程视频预览"></iframe></div>' +
-      '<div class="vid-playing-bar"><span>' + (isBili ? "外链播放器默认标清，看代码建议点「原站高清 ↗」。" : "正在使用 YouTube 官方隐私播放器预览。") + '</span>' +
-      '<button type="button" class="btn btn-ghost btn-sm" ' + closeBtnAttr + '>收起预览</button></div>';
+  function mountIframe(container, embed, isBili, closeBtnAttr, upName, watchUrl) {
+    var srcLabel = isBili ? "B站官方外链播放器" : "YouTube 官方隐私播放器";
+    container.innerHTML = '<div class="vid-frame-wrap"><iframe src="' + esc(embed) + '" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer" loading="lazy" title="' + esc(srcLabel) + '"></iframe></div>' +
+      '<div class="vid-playing-bar"><span>原作者：' + esc(upName || "UP 主") + ' · ' + srcLabel + '（本站不存储或转码视频）</span>' +
+      '<div class="vid-playing-acts">' + (watchUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(watchUrl) + '" target="_blank" rel="noopener noreferrer">去原站支持 UP 主 ↗</a>' : '') +
+      '<button type="button" class="btn btn-ghost btn-sm" ' + closeBtnAttr + '>收起</button></div></div>';
   }
 
   document.addEventListener("input", function (e) {
@@ -482,13 +489,13 @@ window.VIDEO_GUIDES = [
       var meta = extractShareMeta(e.target.value);
       if (!hint) return;
       if (!e.target.value.trim()) {
-        hint.textContent = "支持直接粘贴 B站整段分享口令（自动识别 BV 号与【标题】）或 YouTube 链接（点「自动提取」抓取标题与作者）。";
+        hint.textContent = "纯本地解析 B站分享口令（识别 BV 号与【标题】）或 YouTube 链接，不向第三方代理发送数据。";
         return;
       }
       if (!meta) { hint.textContent = "未识别到有效的 B站 BV 号或 YouTube 视频 ID。"; return; }
       var tInp = document.getElementById("vidTitleInput");
       if (meta.title && tInp && !tInp.value.trim()) tInp.value = meta.title;
-      hint.textContent = "已识别：" + (meta.platform === "bilibili" ? ("B站 " + meta.bvid) : ("YouTube " + meta.ytId)) + (meta.title ? (" · 已提取标题") : " · 可点「自动提取」或手动补标题");
+      hint.textContent = "已识别：" + (meta.platform === "bilibili" ? ("B站 " + meta.bvid) : ("YouTube " + meta.ytId)) + (meta.title ? (" · 已本地提取标题") : " · 请补填原视频标题与作者");
     }
   });
 
@@ -513,27 +520,16 @@ window.VIDEO_GUIDES = [
     }
     var fetchBtn = e.target.closest("[data-vid-fetch]");
     if (fetchBtn) {
-      var uInp = document.getElementById("vidUrlInput"), tInp = document.getElementById("vidTitleInput"), aInp = document.getElementById("vidUpInput"), hint = document.getElementById("vidParseHint");
+      var uInp = document.getElementById("vidUrlInput"), tInp = document.getElementById("vidTitleInput"), hint = document.getElementById("vidParseHint");
       var meta = extractShareMeta(uInp ? uInp.value : "");
-      if (!meta) { toastMsg("请先粘贴有效的视频链接或 BV 号"); return; }
-      if (meta.platform === "bilibili") {
-        if (meta.title && tInp) tInp.value = meta.title;
-        if (hint) hint.textContent = meta.title ? ("已提取 B站 " + meta.bvid + " 与标题，补填 UP 主后即可添加预览。") : ("已识别 B站 " + meta.bvid + "（浏览器直连 B站接口受跨域限制，请粘贴完整分享文案或手动填标题）。");
-        toastMsg(meta.title ? "已从分享文案提取标题" : "已识别 BV 号，请补填标题");
-        return;
+      if (!meta) { toastMsg("请先粘贴有效的原站视频链接或 BV 号"); return; }
+      if (meta.title && tInp) tInp.value = meta.title;
+      if (hint) {
+        hint.textContent = meta.title
+          ? ("已从分享文案本地提取：" + (meta.platform === "bilibili" ? meta.bvid : meta.ytId) + " 与标题，请补填原 UP 主后添加。")
+          : ("已识别 " + (meta.platform === "bilibili" ? ("B站 " + meta.bvid) : ("YouTube " + meta.ytId)) + "（为遵守隐私与平台条款，请手动填写原标题与作者，不调用非官方代理接口）。");
       }
-      var ytUrl = "https://www.youtube.com/watch?v=" + meta.ytId;
-      fetchBtn.disabled = true; fetchBtn.textContent = "提取中...";
-      fetch("https://noembed.com/embed?url=" + encodeURIComponent(ytUrl))
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (d && d.title && tInp) tInp.value = d.title;
-          if (d && d.author_name && aInp) aInp.value = d.author_name;
-          if (hint) hint.textContent = "已提取 YouTube：" + (d && d.title ? d.title : meta.ytId);
-          toastMsg("已自动提取标题与作者");
-        })
-        .catch(function () { toastMsg("提取失败，请手动输入标题"); })
-        .finally(function () { fetchBtn.disabled = false; fetchBtn.textContent = "自动提取"; });
+      toastMsg(meta.title ? "已本地提取标题" : "已识别 ID，请补填标题与作者");
       return;
     }
     var sPlay = e.target.closest("[data-vid-stage-play]");
@@ -541,7 +537,7 @@ window.VIDEO_GUIDES = [
       var stg = sPlay.closest(".vid-stage"), scr = document.getElementById("vidStageScreen");
       if (!stg || !scr) return;
       stopAllCardPlayers();
-      mountIframe(scr, stg.getAttribute("data-stage-embed") || "", stg.getAttribute("data-stage-plat") === "bili", 'data-vid-stage-close="1"');
+      mountIframe(scr, stg.getAttribute("data-stage-embed") || "", stg.getAttribute("data-stage-plat") === "bili", 'data-vid-stage-close="1"', stg.getAttribute("data-stage-up") || "", stg.getAttribute("data-stage-watch") || "");
       return;
     }
     if (e.target.closest("[data-vid-stage-close]")) { renderPage(); return; }
@@ -560,7 +556,7 @@ window.VIDEO_GUIDES = [
       stopAllCardPlayers();
       card.classList.add("is-playing");
       slot.hidden = false;
-      mountIframe(slot, card.getAttribute("data-vid-embed") || "", card.getAttribute("data-vid-plat") === "bili", 'data-vid-card-close="1"');
+      mountIframe(slot, card.getAttribute("data-vid-embed") || "", card.getAttribute("data-vid-plat") === "bili", 'data-vid-card-close="1"', card.getAttribute("data-vid-up") || "", card.getAttribute("data-vid-watch") || "");
       return;
     }
     var cp = e.target.closest("[data-vid-copy]");
@@ -581,6 +577,8 @@ window.VIDEO_GUIDES = [
   document.addEventListener("submit", function (e) {
     if (e.target.id !== "vidAddForm") return;
     e.preventDefault();
+    var chk = document.getElementById("vidAgreeChk");
+    if (chk && !chk.checked) { toastMsg("请先勾选版权与合规确认"); return; }
     var mode = e.target.getAttribute("data-vid-mode") || "detail";
     var meta = extractShareMeta((document.getElementById("vidUrlInput") || {}).value || "");
     if (!meta) { toastMsg("请输入有效的 B站 BV 号或 YouTube 链接"); return; }
