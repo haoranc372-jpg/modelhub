@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="模界 ModelHub 官方图标">
+  <defs>
+    <!-- Continuous macOS-style squircle clip -->
+    <clipPath id="mhSquircleClip">
+      <path d="M256 16 C378 16 426 16 461 51 C496 86 496 134 496 256 C496 378 496 426 461 461 C426 496 378 496 256 496 C134 496 86 496 51 461 C16 426 16 378 16 256 C16 134 16 86 51 51 C86 16 134 16 256 16 Z"/>
+    </clipPath>
+
+    <!-- Space Black anodized aluminum base (overhead studio softbox falloff) -->
+    <linearGradient id="mhBaseGrad" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#252a33"/>
+      <stop offset="38%" stop-color="#171b22"/>
+      <stop offset="100%" stop-color="#0b0e12"/>
+    </linearGradient>
+
+    <!-- Subtle radial overhead ambient key light (neutral cool-neutral, zero neon) -->
+    <radialGradient id="mhKeyLight" cx="50%" cy="6%" r="68%" fx="50%" fy="6%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- CNC brushed-titanium outer chamfer rim (top bright, fading naturally downward) -->
+    <linearGradient id="mhRimGrad" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="28%" stop-color="#d0d7e2" stop-opacity="0.14"/>
+      <stop offset="72%" stop-color="#8b949e" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <!-- Satin-brushed titanium planes for strictly orthographic M -->
+    <linearGradient id="mhLeftPillar" x1="112" y1="148" x2="170" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2f5f9"/>
+      <stop offset="55%" stop-color="#dce2ea"/>
+      <stop offset="100%" stop-color="#bcc5d1"/>
+    </linearGradient>
+    <linearGradient id="mhRightPillar" x1="342" y1="148" x2="400" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e5eaf1"/>
+      <stop offset="55%" stop-color="#cdd5df"/>
+      <stop offset="100%" stop-color="#aeb8c5"/>
+    </linearGradient>
+    <linearGradient id="mhLeftFold" x1="170" y1="148" x2="256" y2="324" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#e4eaf2"/>
+      <stop offset="100%" stop-color="#cbd3de"/>
+    </linearGradient>
+    <linearGradient id="mhRightFold" x1="256" y1="324" x2="342" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5d6775"/>
+      <stop offset="48%" stop-color="#768190"/>
+      <stop offset="100%" stop-color="#98a3b2"/>
+    </linearGradient>
+
+    <!-- Micro-grain bead-blasted aluminum texture -->
+    <filter id="mhGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+    </filter>
+
+    <!-- Physically grounded dual-layer contact + ambient shadow beneath the titanium M -->
+    <filter id="mhMarkShadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.52"/>
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.46"/>
+    </filter>
+  </defs>
+
+  <!-- Base anodized aluminum squircle -->
+  <g clip-path="url(#mhSquircleClip)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#mhBaseGrad)"/>
+    <rect x="16" y="16" width="480" height="480" fill="url(#mhKeyLight)"/>
+    <!-- Bead-blasted micro grain -->
+    <rect x="16" y="16" width="480" height="480" filter="url(#mhGrain)" opacity="0.032"/>
+    <!-- Subtle inner recessed groove inside bevel -->
+    <path d="M256 20 C375 20 422 20 457 55 C492 90 492 137 492 256 C492 375 492 422 457 457 C422 492 375 492 256 492 C137 492 90 492 55 457 C20 422 20 375 20 256 C20 137 20 90 55 55 C90 20 137 20 256 20 Z" stroke="#000000" stroke-opacity="0.48" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Outer CNC chamfer rim -->
+  <path d="M256 16.75 C377.6 16.75 425.4 16.75 460.3 51.7 C495.25 86.6 495.25 134.4 495.25 256 C495.25 377.6 495.25 425.4 460.3 460.3 C425.4 495.25 377.6 495.25 256 495.25 C134.4 495.25 86.6 495.25 51.7 460.3 C16.75 425.4 16.75 377.6 16.75 256 C16.75 134.4 16.75 86.6 51.7 51.7 C86.6 16.75 134.4 16.75 256 16.75 Z" stroke="url(#mhRimGrad)" stroke-width="1.5" fill="none"/>
+
+  <!-- Precision architectural orthographic geometric "M" (4 folded planes, zero glow) -->
+  <g filter="url(#mhMarkShadow)">
+    <!-- Back-right pillar -->
+    <path d="M342 148 H400 V364 H342 Z" fill="url(#mhRightPillar)"/>
+    <!-- Shaded inner right diagonal fold -->
+    <path d="M256 248 L342 148 V224 L256 324 Z" fill="url(#mhRightFold)"/>
+    <!-- Left pillar -->
+    <path d="M112 148 H170 V364 H112 Z" fill="url(#mhLeftPillar)"/>
+    <!-- Lit front left diagonal fold -->
+    <path d="M170 148 L256 248 V324 L170 224 Z" fill="url(#mhLeftFold)"/>
+
+    <!-- Whisper-thin precision specular micro-edges on upward-facing machined edges -->
+    <line x1="112" y1="148.6" x2="170" y2="148.6" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2"/>
+    <line x1="342" y1="148.6" x2="400" y2="148.6" stroke="#ffffff" stroke-opacity="0.60" stroke-width="1.2"/>
+    <line x1="170" y1="148.4" x2="256" y2="248.4" stroke="#ffffff" stroke-opacity="0.80" stroke-width="1.2"/>
+    <!-- Crisp vertical miter seam separating lit & shaded inner planes -->
+    <line x1="256" y1="248" x2="256" y2="324" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+</svg>
