@@ -450,7 +450,7 @@
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · 发布日期 ' + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问厂商网站 ↗</a><a class="btn btn-ghost" href="' + cmpUrl + '">加入版本对比</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a></div></div></div>' +
         '<div class="metric-strip"><div><span>上下文窗口</span><b>' + fmtCtx(t.context) + '</b><small>原生最大 Token</small></div><div><span>最大输出</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>单次生成上限</small></div><div><span>输入价 / 1M</span><b>' + fmtPrice(t.inputPerM) + '</b><small>缓存读 ' + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>输出价 / 1M</span><b>' + fmtPrice(t.outputPerM) + '</b><small>美元 OpenRouter 报价</small></div></div>' +
-        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + openDeployHtml(t) + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
+        '<div class="facts"><div><span>所属厂商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>输入模态</span><b>' + esc(modStr) + '</b></div><div><span>开源权重 / HF</span><b>' + hfHtml + '</b></div></div>' + modelDossierHtml(t) + openDeployHtml(t) + (window.VIDEO_UI ? window.VIDEO_UI.panelHtml(t) : "") + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
       sideList = otherSample;
     } else {
       sideList = allTools().filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 5);
@@ -458,7 +458,7 @@
       mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p>' +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">访问官网 ↗</a><a class="btn btn-ghost" href="#/chat?ch=' + toolCh + '&card=' + encodeURIComponent(t.id) + '">带卡进聊天</a></div></div></div>' +
         '<div class="facts"><div><span>所属分类</span><b>' + esc(c.name) + '</b></div><div><span>开发商</span><b>' + esc(t.maker) + '</b></div><div><span>地区</span><b>' + esc(t.region) + '</b></div><div><span>定价模式</span><b>' + (PRICE[t.price] ? PRICE[t.price][0] : "其他") + '</b></div></div>' +
-        mcpHtml + '<div class="panel"><h2>核心特性</h2><ul class="feature-list">' + (t.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul></div>';
+        mcpHtml + '<div class="panel"><h2>核心特性</h2><ul class="feature-list">' + (t.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul></div>' + (window.VIDEO_UI ? window.VIDEO_UI.panelHtml(t) : "");
     }
     var backCrumb = isLlm ? '<a href="#/models">模型库</a>' : '<a href="#/plugins">插件开源</a>';
     app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">首页</a> / ' + backCrumb + ' / ' + esc(t.name) + '</div><div class="detail-grid"><div>' + mainBlocks +
