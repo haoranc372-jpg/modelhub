@@ -320,7 +320,7 @@
       { key: "moonshotai", label: "Kimi", icon: "kimi", region: "cn", rx: 0.43462, ry: 0.21923, tilt: 4, speed: 0.20, phase: 2.55 },
       { key: "google", label: "Gemini", icon: "gemini", region: "gl", rx: 0.43462, ry: 0.21923, tilt: 4, speed: 0.20, phase: 5.69 }
     ];
-    var nexusDefault = '<div class="nexus-default"><span class="nexus-monogram">模</span><span class="nexus-title">MODELHUB</span><span class="nexus-meta"><i class="live-dot"></i>' + offCount + ' 在售版本</span></div>';
+    var nexusDefault = '<div class="nexus-default"><span class="nexus-monogram"><img src="./assets/brand/modelhub-icon.svg?v=20261229v" alt="模界" width="36" height="36" decoding="sync"></span><span class="nexus-title">MODELHUB</span><span class="nexus-meta"><i class="live-dot"></i>' + offCount + ' 在售版本</span></div>';
     var orbitStageHtml = '<div class="hero-orrery" id="heroOrrery" aria-label="主流大模型 3D 行星轨道">' +
       backSvg +
       '<div class="hero-sun hero-nexus" id="heroCoreLens" data-default-count="' + offCount + '">' +
