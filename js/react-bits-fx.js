@@ -1,7 +1,5 @@
 (function () {
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var SPOT_SEL = ".tool-card,.quick-card,.rail-panel,.panel,.bento-kpi,.chat-bento-card,.oss-card,.vendor-rank-card,.cn-model-row,.empty-compact";
-  var TILT_SEL = ".tool-card,.quick-card,.bento-kpi,.chat-bento-card";
   var rafId = 0, canvasEl = null, canvasVis = true, heroIO = null, countIO = null;
   var orreryRaf = 0, orreryEl = null, orreryPlanets = [];
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -92,16 +90,16 @@
         var uA = Math.max(0, u - tailLen * (1 - s / segs)), uB = Math.max(0, u - tailLen * (1 - (s + 1) / segs));
         if (uB <= uA) continue;
         var a = ptAt(uA), b = ptAt(uB), f = (s + 1) / segs;
-        ctx.strokeStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (f * f * 0.56 * alpha).toFixed(3) + ")";
-        ctx.lineWidth = 0.5 + f * 1.3;
+        ctx.strokeStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (f * f * 0.52 * alpha).toFixed(3) + ")";
+        ctx.lineWidth = 0.4 + f * 0.95;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       var hd = ptAt(u);
-      var glow = ctx.createRadialGradient(hd.x, hd.y, 0, hd.x, hd.y, 12);
-      glow.addColorStop(0, "rgba(255,255,255," + (0.78 * alpha).toFixed(3) + ")");
-      glow.addColorStop(0.32, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (0.45 * alpha).toFixed(3) + ")");
+      var glow = ctx.createRadialGradient(hd.x, hd.y, 0, hd.x, hd.y, 7);
+      glow.addColorStop(0, "rgba(255,255,255," + (0.85 * alpha).toFixed(3) + ")");
+      glow.addColorStop(0.4, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (0.38 * alpha).toFixed(3) + ")");
       glow.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(hd.x, hd.y, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(hd.x, hd.y, 7, 0, Math.PI * 2); ctx.fill();
     }
     function drawBg(phase) {
       ctx.clearRect(0, 0, w, h);
@@ -155,17 +153,17 @@
         var fade = Math.min(1, wp.age / 0.25);
         for (var i = 1; i < wp.trail.length; i++) {
           var f = i / wp.trail.length;
-          fCtx.strokeStyle = "rgba(" + wp.rgb[0] + "," + wp.rgb[1] + "," + wp.rgb[2] + "," + (f * f * 0.9 * fade).toFixed(3) + ")";
-          fCtx.lineWidth = 0.65 + f * 2.1;
+          fCtx.strokeStyle = "rgba(" + wp.rgb[0] + "," + wp.rgb[1] + "," + wp.rgb[2] + "," + (f * f * 0.78 * fade).toFixed(3) + ")";
+          fCtx.lineWidth = 0.5 + f * 1.25;
           fCtx.beginPath(); fCtx.moveTo(wp.trail[i - 1].x, wp.trail[i - 1].y); fCtx.lineTo(wp.trail[i].x, wp.trail[i].y); fCtx.stroke();
         }
-        var hg = fCtx.createRadialGradient(wp.x, wp.y, 0, wp.x, wp.y, 18);
-        hg.addColorStop(0, "rgba(255,255,255," + (0.96 * fade).toFixed(3) + ")");
-        hg.addColorStop(0.32, "rgba(" + wp.rgb[0] + "," + wp.rgb[1] + "," + wp.rgb[2] + "," + (0.68 * fade).toFixed(3) + ")");
+        var hg = fCtx.createRadialGradient(wp.x, wp.y, 0, wp.x, wp.y, 8.5);
+        hg.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+        hg.addColorStop(0.4, "rgba(" + wp.rgb[0] + "," + wp.rgb[1] + "," + wp.rgb[2] + "," + (0.5 * fade).toFixed(3) + ")");
         hg.addColorStop(1, "rgba(" + wp.rgb[0] + "," + wp.rgb[1] + "," + wp.rgb[2] + ",0)");
-        fCtx.fillStyle = hg; fCtx.beginPath(); fCtx.arc(wp.x, wp.y, 18, 0, Math.PI * 2); fCtx.fill();
+        fCtx.fillStyle = hg; fCtx.beginPath(); fCtx.arc(wp.x, wp.y, 8.5, 0, Math.PI * 2); fCtx.fill();
         fCtx.fillStyle = "rgba(255,255,255," + fade.toFixed(3) + ")";
-        fCtx.beginPath(); fCtx.arc(wp.x, wp.y, 2.0, 0, Math.PI * 2); fCtx.fill();
+        fCtx.beginPath(); fCtx.arc(wp.x, wp.y, 1.35, 0, Math.PI * 2); fCtx.fill();
       });
       // Expanding optical absorption rings on model capture
       for (var k = absorptions.length - 1; k >= 0; k--) {
@@ -310,31 +308,7 @@
     stage.addEventListener("focusout", function (e) { if (!stage.contains(e.relatedTarget)) reset(); });
   }
 
-  function tagSpotCards() {
-    document.querySelectorAll(SPOT_SEL).forEach(function (el) { el.classList.add("rb-spot"); });
-  }
-  function bindPointerFx() {
-    if (REDUCED) return;
-    document.addEventListener("pointermove", function (e) {
-      var x = e.clientX, y = e.clientY;
-      var spots = document.querySelectorAll(".rb-spot");
-      for (var i = 0; i < spots.length; i++) {
-        var el = spots[i], r = el.getBoundingClientRect();
-        if (r.bottom < -120 || r.top > window.innerHeight + 120) continue;
-        var near = x > r.left - 110 && x < r.right + 110 && y > r.top - 110 && y < r.bottom + 110;
-        if (near) {
-          el.style.setProperty("--rx", (x - r.left).toFixed(1) + "px");
-          el.style.setProperty("--ry", (y - r.top).toFixed(1) + "px");
-          el.style.setProperty("--rop", "1");
-        } else if (el.style.getPropertyValue("--rop") === "1") {
-          el.style.setProperty("--rop", "0");
-        }
-      }
-    }, { passive: true });
-  }
-
-  function refresh() { tagSpotCards(); mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); }
+  function refresh() { mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) mountHeroCanvas(); });
-  bindPointerFx();
   window.RB_FX = { refresh: refresh };
 })();

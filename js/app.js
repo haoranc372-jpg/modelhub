@@ -267,16 +267,14 @@
   function homeChatBentoHtml() {
     var hub = window.AUTH_HUB;
     var chs = hub ? hub.getChannels() : (cfg.chatChannels || []);
-    return '<div class="chat-bento-wrap" id="homeChatBento"><div class="section-head" style="margin-bottom:10px"><div><span class="sec-kicker">01 / LIVE CHANNELS</span><h2>实时聊天广场<small>5 个主题频道 · 附带全量模型与插件卡片</small></h2></div><a href="#/chat">进入聊天广场 →</a></div><div class="chat-bento">' +
-      chs.map(function (c, i) {
+    return '<section class="home-sec" id="homeChatBento"><div class="section-head" style="margin-bottom:10px"><h2>实时聊天频道</h2><a href="#/chat">进入聊天广场 →</a></div><div class="ch-list">' +
+      chs.map(function (c) {
         var list = hub ? hub.getMessages(c.id) : [];
         var last = list.length ? list[list.length - 1] : null;
-        var snippet = last ? ((last.userName || "开发者") + "：" + String(last.content || (last.modelCard ? ("分享了 " + last.modelCard.name) : "")).slice(0, 56)) : (c.desc || "点击进入频道发言");
-        return '<a class="chat-bento-card' + (i < 2 ? " featured" : "") + '" href="#/chat?ch=' + esc(c.id) + '">' +
-          '<div class="cbc-head"><b># ' + esc(c.name) + '</b><span class="cbc-cnt' + (list.length ? " has" : "") + '">' + (list.length ? (list.length + " 条") : "待开聊") + '</span></div>' +
-          '<p>' + esc(snippet) + '</p>' +
-          '<div class="cbc-foot"><span>' + (last ? ago(last.createdAt) : "进入发第一句话") + '</span><span>进入 →</span></div></a>';
-      }).join("") + '</div></div>';
+        var desc = last ? ((last.userName || "开发者") + "：" + String(last.content || (last.modelCard ? ("分享了 " + last.modelCard.name) : "")).slice(0, 64)) : (c.desc || "");
+        var right = list.length ? ('<span class="ch-meta">' + list.length + ' 条 · ' + ago(last.createdAt) + '</span>') : '<span class="ch-meta">→</span>';
+        return '<a class="ch-row" href="#/chat?ch=' + esc(c.id) + '"><span class="ch-name"># ' + esc(c.name) + '</span><span class="ch-desc">' + esc(desc) + '</span>' + right + '</a>';
+      }).join("") + '</div></section>';
   }
   function homeDiscussionsHtml() {
     var modelTags = [["all", "全部模型"], ["deepseek", "DeepSeek"], ["openai", "OpenAI / GPT"], ["anthropic", "Claude"], ["google", "Gemini"], ["qwen", "通义千问"], ["moonshotai", "Kimi"], ["mcp", "MCP 与插件"]];
@@ -299,11 +297,11 @@
       return html;
     });
     var moreBtn = remain > 0 ? '<div style="margin-top:14px;text-align:center"><button type="button" class="btn btn-ghost" data-more-topics>展开更多讨论（还有 ' + remain + ' 篇）</button></div>' : "";
-    var emptyBar = '<section class="section" style="margin:6px 0 0"><div class="section-head" style="margin-bottom:10px"><div><span class="sec-kicker">02 / COMMUNITY</span><h2>长帖讨论区<small>当前无预置演示帖 · 等待真实用户首发</small></h2></div><a href="#/forum">全部讨论 →</a></div>' +
-      '<div class="empty-compact"><div><h3>分享你的实测体验与插件配置</h3><p>本站已清空所有预置内容，聊天、讨论与「国模之光」评分均由真实用户产生。</p></div><div class="empty-compact-acts"><button type="button" class="btn btn-primary btn-sm" data-open-post>发布第一篇讨论</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">GitHub 公开帖 ↗</a></div></div></section>';
+    var emptyBar = '<section class="home-sec"><div class="section-head" style="margin-bottom:8px"><h2>社区长帖</h2><a href="#/forum">全部讨论 →</a></div>' +
+      '<div class="empty-line"><span>暂无预置演示帖，发布你的第一篇实测体验或插件配置</span><div class="empty-line-acts"><button type="button" class="btn btn-primary btn-sm" data-open-post>发帖</button><a class="btn btn-ghost btn-sm" href="https://github.com/haoranc372-jpg/modelhub/discussions/new?category=general" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>';
     if (!posts.length) return homeChatBentoHtml() + emptyBar;
     return homeChatBentoHtml() + '<div class="discuss-toolbar">' +
-      '<div class="discuss-bar-top"><div><span class="sec-kicker">02 / COMMUNITY</span><h2>模型讨论主广场<small>' + filtered.length + ' 篇讨论</small></h2></div>' +
+      '<div class="discuss-bar-top"><h2>社区长帖<small>' + filtered.length + ' 篇</small></h2>' +
         '<div style="display:flex;gap:8px;align-items:center"><div class="lb-tabs">' +
           '<button type="button" class="lb-tab' + (ui.homeTopicSort === "latest" ? " active" : "") + '" data-hsort="latest">最新</button>' +
           '<button type="button" class="lb-tab' + (ui.homeTopicSort === "hot" ? " active" : "") + '" data-hsort="hot">热议</button></div>' +
@@ -322,17 +320,17 @@
     var prac = (lv.ossProjects || []).filter(function (r) { return r.tier === "practical"; }).slice(0, 2);
     var mix = rising.concat(prac);
     var rCnt = (window.AUTH_HUB && window.AUTH_HUB.getRatings) ? window.AUTH_HUB.getRatings().length : 0;
-    return '<div class="rail-panel"><div class="rail-head"><h3>国模之光 · 真实口碑</h3><a href="#/cn-light">去评分 →</a></div><p style="font-size:12.5px;color:var(--sub);margin:0 0 10px">目前累计 <b style="color:#fcd34d">' + rCnt + '</b> 条真实用户评分，厂家榜与模型榜 100% 实名投票算出。</p><div style="display:flex;gap:8px"><button type="button" class="btn btn-primary btn-sm" style="flex:1" data-open-post>发布新话题</button><a class="btn btn-ghost btn-sm" style="flex:1" href="#/submit">提交插件</a></div></div>' +
-      '<div class="rail-panel"><div class="rail-head"><h3>最新官方模型</h3><a href="#/models">全部 ' + officialModels().length + ' 版本 →</a></div><div class="live-mini-list">' +
+    return '<div class="rail-sec"><div class="rail-head"><h3>国模之光</h3><a href="#/cn-light">评分 →</a></div><p class="rail-note">累计 <b class="mono-val">' + rCnt + '</b> 条真实用户评分 · 厂家榜与模型榜由社区投票算出</p><div class="rail-btns"><button type="button" class="btn btn-primary btn-sm" data-open-post>发布话题</button><a class="btn btn-ghost btn-sm" href="#/submit">提交插件</a></div></div>' +
+      '<div class="rail-sec"><div class="rail-head"><h3>最新官方模型</h3><a href="#/models">全部 ' + officialModels().length + ' →</a></div><div class="live-mini-list">' +
       lm.map(function (m) {
-        var price = m.inputPerM === 0 && m.outputPerM === 0 ? "免费 ($0)" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "未公布");
+        var price = m.inputPerM === 0 && m.outputPerM === 0 ? "免费" : (m.inputPerM != null ? "$" + m.inputPerM + "/M" : "—");
         var tgt = resolveLatestTarget(m);
         return '<a class="live-mini-item" href="#/tool/' + esc(tgt.id) + '"><div class="live-mini-left"><b>' + esc(m.name) + '</b><small>' + esc(m.vendor) + ' · ' + fmtCtx(m.context) + '</small></div><div class="live-mini-right"><strong>' + price + '</strong><span>' + fmtDate(m.created) + '</span></div></a>';
       }).join("") + '</div></div>' + adSide() +
-      '<div class="rail-panel"><div class="rail-head"><h3>实用插件 &amp; 潜力新星</h3><a href="#/plugins">全部插件 →</a></div><div class="live-mini-list">' +
+      '<div class="rail-sec"><div class="rail-head"><h3>开源项目</h3><a href="#/plugins">全部 →</a></div><div class="live-mini-list">' +
       mix.map(function (r) {
-        var badge = r.tier === "rising" ? '<span class="vel-pill">+' + (r.starsPerDay || 0) + '/天</span>' : '<span class="tier-pill everyday">实用</span>';
-        return '<a class="live-mini-item" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="live-mini-left"><b>' + esc(r.fullName) + '</b><small>' + esc(r.desc) + '</small></div><div class="live-mini-right">' + badge + '<span>★ ' + fmtStars(r.stars) + '</span></div></a>';
+        var stat = r.tier === "rising" ? ('+' + (r.starsPerDay || 0) + '/天') : ('★ ' + fmtStars(r.stars));
+        return '<a class="live-mini-item" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="live-mini-left"><b>' + esc(r.fullName) + '</b><small>' + esc(r.desc) + '</small></div><div class="live-mini-right"><strong>' + stat + '</strong><span>' + esc(r.language || "开源") + '</span></div></a>';
       }).join("") + '</div></div>';
   }
   function renderHome() {
@@ -394,11 +392,11 @@
     var openCount = officialModels().filter(function (m) { return m.isOpenWeight || m.hfId; }).length;
     var pluginCount = TOOLS.length + userTools.length;
     var chatChCount = (cfg.chatChannels || []).length || 5;
-    var heroKpis = '<div class="bento-kpis">' +
-      '<a class="bento-kpi" href="#/models"><span>在售模型版本 <i>→</i></span><b data-countup="' + offCount + '">' + offCount + '</b><small>OpenRouter 目录实时同步</small></a>' +
-      '<a class="bento-kpi" href="#/models"><span>开源可本地部署 <i>→</i></span><b data-countup="' + openCount + '">' + openCount + '</b><small>附显存估算与教学直达</small></a>' +
-      '<a class="bento-kpi" href="#/plugins"><span>实用插件与动效库 <i>→</i></span><b data-countup="' + pluginCount + '">' + pluginCount + '</b><small>含 MCP JSON 与 React Bits</small></a>' +
-      '<a class="bento-kpi" href="#/chat"><span>实时聊天频道 <i>→</i></span><b data-countup="' + chatChCount + '">' + chatChCount + '</b><small>全量对应模型/插件卡片</small></a>' +
+    var heroKpis = '<div class="stat-strip">' +
+      '<a class="stat-item" href="#/models"><b data-countup="' + offCount + '">' + offCount + '</b><span>在售模型版本</span></a>' +
+      '<a class="stat-item" href="#/models"><b data-countup="' + openCount + '">' + openCount + '</b><span>开源可本地部署</span></a>' +
+      '<a class="stat-item" href="#/plugins"><b data-countup="' + pluginCount + '">' + pluginCount + '</b><span>实用插件与工具</span></a>' +
+      '<a class="stat-item" href="#/chat"><b data-countup="' + chatChCount + '">' + chatChCount + '</b><span>实时聊天频道</span></a>' +
     '</div>';
     app.innerHTML =
       '<div class="hero-band" id="heroBand"><canvas id="rbHeroCanvas" class="rb-hero-canvas" aria-hidden="true"></canvas><canvas id="rbHeroFgCanvas" class="rb-hero-fg-canvas" aria-hidden="true"></canvas><div class="wrap">' +
@@ -411,7 +409,7 @@
         '<div class="hero-visual">' + orbitStageHtml + '</div></section>' + heroKpis + '</div></div>' +
       '<div class="wrap">' +
         '<div class="discuss-stage"><main id="homeDiscussMain">' + homeDiscussionsHtml() + '</main><aside class="discuss-rail" id="homeDiscussRail">' + homeRailHtml() + '</aside></div>' +
-        '<section class="section reveal"><div class="section-head"><div><span class="sec-kicker">03 / REPRESENTATIVE MODELS</span><h2>代表模型速览<small>中外各选 2 个主流厂商版本 · 完整目录请进模型库</small></h2></div><a href="#/models">查看全部 ' + offCount + ' 个版本 →</a></div><div class="grid">' + repFour.map(toolCard).join("") + '</div></section>' +
+        '<section class="section"><div class="section-head"><h2>代表模型速览<small>中外各 2 个主流版本</small></h2><a href="#/models">全部 ' + offCount + ' 个版本 →</a></div><div class="dir-grid cols-2">' + repFour.map(toolDirCell).join("") + '</div></section>' +
         banners + '</div>';
   }
   function sideNav(activeId) {
@@ -577,8 +575,32 @@
     mountGiscus("tool-" + t.id + " · " + t.name);
   }
 
+  function toolDirCell(t) {
+    if (t.modelId) {
+      var pf = (t.inputPerM === 0 && t.outputPerM === 0) ? "免费" : (fmtPricePair(t) + "/M");
+      var wt = t.isOpenWeight ? "开源" : "闭源";
+      return '<a class="dir-cell" href="#/tool/' + esc(t.id) + '">' +
+        '<div class="dc-head">' + logo(t, "sm") + '<div class="dc-title"><b>' + esc(t.name) + '</b><small>' + esc(t.maker) + ' · ' + esc(t.modelId) + '</small></div></div>' +
+        '<p class="dc-desc">' + esc(modelZhBrief(t)) + '</p>' +
+        '<div class="dc-foot"><span class="mono-val">' + esc(fmtCtx(t.context)) + ' · ' + esc(pf) + ' · ' + wt + '</span><span class="card-arrow">→</span></div></a>';
+    }
+    return '<a class="dir-cell" href="#/tool/' + esc(t.id) + '">' +
+      '<div class="dc-head">' + logo(t, "sm") + '<div class="dc-title"><b>' + esc(t.name) + '</b><small>' + esc(t.maker) + '</small></div></div>' +
+      '<p class="dc-desc">' + esc(t.desc) + '</p>' +
+      '<div class="dc-foot"><span>' + esc(PRICE[t.price] ? PRICE[t.price][0] : "工具") + ' · ' + esc(t.region) + '</span><span class="card-arrow">→</span></div></a>';
+  }
+  function modelLedgerRow(m) {
+    var pf = (m.inputPerM === 0 && m.outputPerM === 0) ? "免费" : esc(fmtPricePair(m));
+    var wt = m.isOpenWeight ? '<span class="ml-tag open">开源</span>' : '<span class="ml-tag">闭源</span>';
+    return '<a class="ml-row" href="#/tool/' + esc(m.id) + '">' +
+      '<div class="ml-main">' + logo(m, "sm") + '<div class="ml-info"><div class="ml-title"><b>' + esc(m.name) + '</b><code>' + esc(m.modelId) + '</code></div><div class="ml-brief">' + esc(m.maker) + ' · ' + esc(modelZhBrief(m)) + '</div></div></div>' +
+      '<span class="ml-cell mono-val">' + esc(fmtCtx(m.context)) + '</span>' +
+      '<span class="ml-cell mono-val">' + pf + '</span>' +
+      '<span class="ml-cell ml-right">' + wt + '</span></a>';
+  }
   function modelsContentHtml() {
     var lv = getLive(), q = ui.modelsQuery.trim().toLowerCase();
+    var head = '<div class="ml-head"><span>模型版本</span><span>上下文</span><span>输入 / 输出 (1M)</span><span style="text-align:right">权重</span></div>';
     if (ui.modelsView === "latest") {
       var allLatest = (lv.latestModels || []).filter(function (m) {
         if (ui.modelsVendor !== "all" && m.vendor !== ui.modelsVendor) return false;
@@ -586,8 +608,8 @@
         return [m.name, m.id, m.vendor, m.desc].join(" ").toLowerCase().indexOf(q) !== -1;
       });
       return allLatest.length
-        ? '<div class="grid">' + allLatest.map(function (m) { return toolCard(resolveLatestTarget(m)); }).join("") + '</div>'
-        : '<div class="empty-compact"><p>没有匹配的新发布模型。</p></div>';
+        ? '<div class="model-ledger">' + head + allLatest.map(function (m) { return modelLedgerRow(resolveLatestTarget(m)); }).join("") + '</div>'
+        : '<div class="empty-line"><span>没有匹配的新发布模型。</span></div>';
     }
     var allVer = officialModels().filter(function (m) {
       if (ui.modelsRegion !== "all" && m.region !== ui.modelsRegion) return false;
@@ -597,11 +619,11 @@
       if (!q) return true;
       return [m.name, m.modelId, m.maker, m.desc].join(" ").toLowerCase().indexOf(q) !== -1;
     });
-    var limit = ui.modelsLimit || 16, visibleVer = allVer.slice(0, limit), remain = allVer.length - visibleVer.length;
-    var moreBtn = remain > 0 ? '<div style="margin-top:18px;text-align:center"><button type="button" class="btn btn-ghost btn-sm" data-more-models>加载更多（' + visibleVer.length + ' / ' + allVer.length + '）</button></div>' : "";
+    var limit = ui.modelsLimit || 20, visibleVer = allVer.slice(0, limit), remain = allVer.length - visibleVer.length;
+    var moreBtn = remain > 0 ? '<div class="ledger-more"><button type="button" class="btn btn-ghost btn-sm" data-more-models>加载更多（' + visibleVer.length + ' / ' + allVer.length + '）</button></div>' : "";
     return visibleVer.length
-      ? '<div class="grid">' + visibleVer.map(toolCard).join("") + '</div>' + moreBtn
-      : '<div class="empty-compact"><p>当前筛选下暂无模型版本。</p></div>';
+      ? '<div class="model-ledger">' + head + visibleVer.map(modelLedgerRow).join("") + '</div>' + moreBtn
+      : '<div class="empty-line"><span>当前筛选下暂无模型版本。</span></div>';
   }
   function renderModelsPage() {
     var lv = getLive(), vSet = ["all"];
@@ -625,9 +647,9 @@
     var repoName = String(r.fullName || "").split("/")[1] || r.fullName || "?";
     var av = '<span class="oss-mono-av" aria-hidden="true">' + esc(repoName.charAt(0).toUpperCase()) + '</span>';
     var rightStat = r.tier === "rising" && r.starsPerDay
-      ? '<div style="text-align:right"><span class="oss-stars">★ ' + fmtStars(r.stars) + '</span><div class="metric-sub" style="color:#6ee7b7">+' + r.starsPerDay + '/天</div></div>'
-      : '<span class="oss-stars">★ ' + fmtStars(r.stars) + '</span>';
-    return '<a class="oss-card" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="oss-head">' + av + '<div class="oss-title"><h3>' + esc(r.fullName) + '</h3><small>' + esc(catName[r.cat] || "开源") + ' · ' + esc(r.language) + '</small></div>' + rightStat + '</div><p class="oss-desc">' + esc(cleanText(r.desc, 120)) + '</p><div class="oss-foot"><span>' + (r.tier === "rising" && r.createdAt ? "建仓 " + fmtDate(r.createdAt) : "更新 " + fmtDate(r.pushedAt)) + '</span><span class="card-arrow">↗</span></div></a>';
+      ? '<span class="dc-stat">★ ' + fmtStars(r.stars) + ' <em class="dc-rise">+' + r.starsPerDay + '/天</em></span>'
+      : '<span class="dc-stat">★ ' + fmtStars(r.stars) + '</span>';
+    return '<a class="dir-cell" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="dc-head">' + av + '<div class="dc-title"><b>' + esc(r.fullName) + '</b><small>' + esc(catName[r.cat] || "开源") + ' · ' + esc(r.language) + '</small></div></div><p class="dc-desc">' + esc(cleanText(r.desc, 110)) + '</p><div class="dc-foot">' + rightStat + '<span class="mono-val">' + (r.tier === "rising" && r.createdAt ? fmtDate(r.createdAt) : fmtDate(r.pushedAt)) + ' ↗</span></div></a>';
   }
   function isDuplicateOss(r, curatedRepos) {
     var fn = String(r.fullName || "").toLowerCase(), shortName = fn.split("/")[1] || fn;
@@ -654,8 +676,8 @@
         return matchQ([r.fullName, r.desc, r.language].concat(r.topics || []));
       }).sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
       return '<section class="section" style="margin-top:0"><div class="section-head"><h2>精选工具与 MCP<small>' + curated.length + ' 款</small></h2></div>' +
-        (curated.length ? '<div class="grid">' + curated.map(toolCard).join("") + '</div>' : '<div class="empty-compact"><p>该分类下暂无匹配工具。</p></div>') + '</section>' +
-        (pracOss.length ? '<section class="section"><div class="section-head"><h2>活跃开源项目<small>' + pracOss.length + ' 个</small></h2></div><div class="oss-grid">' + pracOss.map(ossCardHtml).join("") + '</div></section>' : '');
+        (curated.length ? '<div class="dir-grid">' + curated.map(toolDirCell).join("") + '</div>' : '<div class="empty-line"><span>该分类下暂无匹配工具。</span></div>') + '</section>' +
+        (pracOss.length ? '<section class="section"><div class="section-head"><h2>活跃开源项目<small>' + pracOss.length + ' 个</small></h2></div><div class="dir-grid">' + pracOss.map(ossCardHtml).join("") + '</div></section>' : '');
     }
     var filtered = allOss.filter(function (r) {
       if (isDuplicateOss(r, curatedRepos)) return false;
@@ -669,8 +691,8 @@
       return (b.stars || 0) - (a.stars || 0);
     });
     return filtered.length
-      ? '<div class="oss-grid">' + filtered.map(ossCardHtml).join("") + '</div>'
-      : '<div class="empty-compact"><p>当前筛选下暂无对应项目。</p></div>';
+      ? '<div class="dir-grid">' + filtered.map(ossCardHtml).join("") + '</div>'
+      : '<div class="empty-line"><span>当前筛选下暂无对应项目。</span></div>';
   }
   function renderPluginsPage() {
     var mode = ui.pluginMode || "practical";
