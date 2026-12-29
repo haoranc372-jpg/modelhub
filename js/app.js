@@ -294,7 +294,7 @@
         '<div class="gh-news-title">' + esc(it.title) + '</div></a>';
     }).join("") : '<div class="empty-line" style="border:0;border-radius:0">暂无动态，等待自动同步。</div>';
     return '<section class="gh-box"><div class="gh-box-head"><span>大厂与掌舵人动态</span><a href="#/news">全部 →</a></div>' + rows +
-      '<div class="gh-box-foot"><span>每 2 小时自动同步 · ' + fmtDateTime(nf.updatedAt) + '</span><a href="#/news">查看 ' + (nf.items || []).length + ' 条 →</a></div></section>';
+      '<div class="gh-box-foot"><span>每 30 分钟自动同步 · ' + fmtDateTime(nf.updatedAt) + '</span><a href="#/news">查看 ' + (nf.items || []).length + ' 条 →</a></div></section>';
   }
   function newsItemsHtml() {
     var nf = newsFeed(), q = (ui.newsQuery || "").trim().toLowerCase();
@@ -318,8 +318,8 @@
     var nf = newsFeed();
     var kinds = [["all", "全部"], ["official", "官方公告"], ["oss", "开源发布"], ["leader", "掌舵人动态"]];
     app.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 大厂动态</div><h1>大厂与掌舵人动态</h1><p>每 2 小时自动聚合官方博客 RSS、官方 GitHub 组织与公开报道（仅展示标题与原站直达链接）</p></div>' +
-      '<div class="sub-meta-row"><span class="mono-val">最近同步 ' + fmtDateTime(nf.updatedAt) + ' · ' + (nf.sourcesCount || 0) + ' 个源</span></div></header>' +
+      '<header class="sub-head"><div><div class="crumb"><a href="#/">首页</a> / 大厂动态</div><h1>大厂与掌舵人动态</h1><p>每 30 分钟自动聚合官方博客 RSS、官方 GitHub 组织与公开报道（仅展示标题与原站直达链接）</p></div>' +
+      '<div class="sub-meta-row"><span class="mono-val" id="newsSyncTime">最近同步 ' + fmtDateTime(nf.updatedAt) + ' · ' + (nf.sourcesCount || 0) + ' 个源</span><button type="button" class="sub-sync-btn" data-sync-news>刷新</button></div></header>' +
       '<div class="sub-bar"><div class="sub-bar-row">' +
         '<div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="newsSearch" type="search" value="' + esc(ui.newsQuery || "") + '" placeholder="搜索厂商、掌舵人或版本关键词..." autocomplete="off"></div>' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
@@ -1038,6 +1038,7 @@
   });
   document.addEventListener("click", function (e) {
     var sl = e.target.closest("[data-sync-live]"); if (sl && window.LIVE_SYNC) { toast("正在同步 OpenRouter 模型与 GitHub 开源..."); window.LIVE_SYNC.refresh(true).then(function () { toast("数据已同步"); }); return; }
+    var sn = e.target.closest("[data-sync-news]"); if (sn) { refreshNewsFeed(true); return; }
     var hmt = e.target.closest("[data-hmtab]"); if (hmt) { ui.homeModelTab = hmt.getAttribute("data-hmtab"); document.querySelectorAll("[data-hmtab]").forEach(function (x) { x.classList.toggle("active", x === hmt); }); var hb2 = document.getElementById("homeModelTableBody"); if (hb2) { hb2.classList.toggle("is-media", ui.homeModelTab === "image" || ui.homeModelTab === "video"); hb2.innerHTML = homeModelRowsHtml(); } return; }
     var hmr = e.target.closest("[data-hmreg]"); if (hmr) { ui.homeModelRegion = hmr.getAttribute("data-hmreg"); document.querySelectorAll("[data-hmreg]").forEach(function (x) { x.classList.toggle("active", x === hmr); }); var hbR = document.getElementById("homeModelTableBody"); if (hbR) hbR.innerHTML = homeModelRowsHtml(); return; }
     var nk = e.target.closest("[data-nkind]"); if (nk) { ui.newsKind = nk.getAttribute("data-nkind"); renderNewsPage(); return; }
@@ -1215,6 +1216,36 @@
       var pc = document.getElementById("pluginsContent"); if (pc) pc.innerHTML = pluginsContentHtml();
     }
   });
+  var newsRefreshing = false;
+  function refreshNewsFeed(manual) {
+    if (newsRefreshing) return;
+    newsRefreshing = true;
+    var old = document.getElementById("mjNewsReload");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var s = document.createElement("script");
+    s.id = "mjNewsReload";
+    s.src = "./js/news-feed.js?t=" + Date.now();
+    s.onload = function () {
+      newsRefreshing = false;
+      var nf = newsFeed(), raw = location.hash || "#/";
+      if (raw === "#/" || raw === "#" || raw === "") {
+        var dr = document.getElementById("homeDiscussRail");
+        if (dr) dr.innerHTML = homeCnSnapshotHtml();
+      } else if (raw.indexOf("#/news") === 0) {
+        var nc = document.getElementById("newsContent");
+        if (nc) nc.innerHTML = newsItemsHtml();
+        var nt = document.getElementById("newsSyncTime");
+        if (nt) nt.textContent = "最近同步 " + fmtDateTime(nf.updatedAt) + " · " + (nf.sourcesCount || 0) + " 个源";
+      }
+      if (manual) toast("动态已刷新");
+    };
+    s.onerror = function () {
+      newsRefreshing = false;
+      if (manual) toast("刷新失败，请稍后重试");
+    };
+    document.head.appendChild(s);
+  }
   window.addEventListener("hashchange", function () { route(); setTimeout(observeReveals, 30); });
+  setInterval(function () { if (document.visibilityState === "visible") refreshNewsFeed(false); }, 5 * 60 * 1000);
   initMotion(); route(); observeReveals();
 })();

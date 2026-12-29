@@ -2,7 +2,7 @@ name: Daily ModelHub Snapshot Sync
 
 on:
   schedule:
-    - cron: "15 */2 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -39,5 +39,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add js/news-feed.js js/official-models.js js/media-models.js sitemap.xml
-          git commit -m "chore(data): automated 2h radar & snapshot sync"
+          git commit -m "chore(data): automated 30m radar & snapshot sync"
           git push origin HEAD:main
