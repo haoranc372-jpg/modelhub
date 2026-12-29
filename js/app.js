@@ -526,7 +526,6 @@
     var allVer = officialModels().filter(function (m) {
       if (ui.modelsRegion !== "all" && m.region !== ui.modelsRegion) return false;
       if (ui.modelsOpen === "open" && !m.isOpenWeight) return false;
-      if (ui.modelsOpen === "free" && !(m.inputPerM === 0 && m.outputPerM === 0)) return false;
       if (ui.modelsVendor !== "all" && m.maker !== ui.modelsVendor && m.vendorKey !== ui.modelsVendor) return false;
       if (!q) return true;
       return [m.name, m.modelId, m.maker, m.desc].join(" ").toLowerCase().indexOf(q) !== -1;
@@ -556,7 +555,7 @@
         '<div class="sub-bar-row"><div class="tabs" style="margin:0">' +
           [["all", "全部"], ["国产", "国产"], ["海外", "海外"]].map(function (r) { return '<button type="button" class="tab' + (ui.modelsRegion === r[0] ? " active" : "") + '" data-mr="' + r[0] + '">' + r[1] + '</button>'; }).join("") +
           '<span class="eyebrow-sep" style="padding:0 4px">·</span>' +
-          [["all", "全部"], ["open", "开源"], ["free", "免费"]].map(function (o) { return '<button type="button" class="tab' + (ui.modelsOpen === o[0] ? " active" : "") + '" data-mo="' + o[0] + '">' + o[1] + '</button>'; }).join("") +
+          [["all", "全部权重"], ["open", "仅开源"]].map(function (o) { return '<button type="button" class="tab' + (ui.modelsOpen === o[0] ? " active" : "") + '" data-mo="' + o[0] + '">' + o[1] + '</button>'; }).join("") +
         '</div><select id="modelsVendorSel" class="sub-select" aria-label="筛选厂商">' + vSet.map(function (v) { return '<option value="' + esc(v) + '"' + (ui.modelsVendor === v ? " selected" : "") + '>' + (v === "all" ? "全部厂商" : esc(v)) + '</option>'; }).join("") + '</select></div></div>';
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>模型库</h1><p>国内外在售大模型版本、上下文窗口、API 定价与同屏对比</p></div>' +
