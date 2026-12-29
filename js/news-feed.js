@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T14:42:22.802Z",
+  "updatedAt": "2026-12-29T15:40:55.061Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-8beceb7f4a",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T14:39:57.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-dbc0fe8e27",
+      "id": "n-cfe02b33ce",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T14:38:25.000Z",
+      "publishedAt": "2026-12-29T15:38:26.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-3f39d47b61",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-29T15:38:03.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-d8c59c46f5",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/Kimi-K2.5：Open Visual Agentic Intelligence",
+      "url": "https://github.com/MoonshotAI/Kimi-K2.5",
+      "publishedAt": "2026-12-29T14:59:42.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/Kimi-K2.5：打开视觉代理智能",
+      "titleEn": "MoonshotAI/Kimi-K2.5：Open Visual Agentic Intelligence"
+    },
+    {
+      "id": "n-c86f6986ce",
+      "kind": "oss",
+      "vendor": "FLUX / BFL",
+      "source": "GitHub 官方组织",
+      "title": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run",
+      "url": "https://github.com/black-forest-labs/flux-action",
+      "publishedAt": "2026-12-29T14:58:12.000Z",
+      "isRelease": true,
+      "titleZh": "black-forest-labs/flux-action：FLUX 3 操作：从 Black Forest Labs 打开 70 亿参数的世界行动模型权重。训练、微调和运行",
+      "titleEn": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run"
     },
     {
       "id": "n-2ae64ef27a",
@@ -171,6 +195,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
     },
     {
+      "id": "n-79ce1f4265",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "cnBeta.COM",
+      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾 中芯国际开工率97%",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zQk1UckEwVzBwMm5WMEs1d3RKcGVxUTRhdW8tSlhlZWJNUDRnZi02QlBKQkpEWjBxeG1MNnNDcld4eW9Nc0NBMjBleHB0ZmVpak16T1ZmaS1VQ3NTaGd0QQ?oc=5",
+      "publishedAt": "2026-12-29T09:07:00.000Z",
+      "isRelease": false,
+      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾 中芯国际开工率97%",
+      "titleEn": "Chinese AI Enterprises Unite Around Huawei Semiconductors: DeepSeek Training with Ascend; SMIC's Utilization Rate Reaches 97%"
+    },
+    {
       "id": "n-a7dd386b20",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -195,12 +231,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hyra-results：Research artifacts from Hyra (/ˈhaɪ.rɑː/)"
     },
     {
-      "id": "n-323bd525c4",
+      "id": "n-831cb5f2df",
       "kind": "leader",
       "vendor": "快手可灵",
       "source": "北京日报",
       "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU0FpaG5TaUlpdGpiWmZwRjlySklieTBLOTd6elVDbDBZX0ZJVXZyQ1NtbFFpS3ZXX3dUSFRwaFBzeDExcmNqTEZFMTgwMlg5N2RhaWtHR19ST1dhT3E0NlNfQXhVSGFpbUZsMU5lekRGamRST09YSFZDT3BtXzVoV1A1VUFjNk9xdVgyUUlHTmVHWlZvNGs0bHR3QklmaVhwbjI3anlXdGZWUGRfcEE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
       "publishedAt": "2026-12-29T06:51:06.000Z",
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
@@ -217,30 +253,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克预言手机将消失，AI抢芯致手机涨价",
       "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
-    },
-    {
-      "id": "n-cb600c09fb",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-29T06:20:04.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
-      "id": "n-27dc9d94f3",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "凤凰网",
-      "title": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBzS3FSMThFZm9zMUJKU3BNRWhiYlkwbUt5NlJlNXFIdk5VNXQ3cnpyZHVmZjBYTmhnOEdWZ3lJRG9fUXBIZnI3Vw?oc=5",
-      "publishedAt": "2026-12-29T03:58:26.000Z",
-      "isRelease": false,
-      "titleZh": "中国AI企业抱团华为半导体：DeepSeek训练用昇腾，中芯国际开工率97%",
-      "titleEn": "Chinese AI companies unite with Huawei Semiconductor: Ascend for DeepSeek training, SMIC operating rate is 97%"
     },
     {
       "id": "n-534823b1ac",
@@ -325,18 +337,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "通过搜索坚持 2027 年决心的 6 种方法",
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
-    },
-    {
-      "id": "n-bf75b16639",
-      "kind": "oss",
-      "vendor": "DeepSeek",
-      "source": "GitHub 官方组织",
-      "title": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation",
-      "url": "https://github.com/deepseek-ai/DeepJIT",
-      "publishedAt": "2026-12-28T04:44:39.000Z",
-      "isRelease": false,
-      "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
-      "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
     },
     {
       "id": "n-02aaa5108d",
