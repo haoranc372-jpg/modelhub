@@ -1,18 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T22:32:24.838Z",
+  "updatedAt": "2026-12-30T23:28:26.435Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-8a7484ed73",
+      "id": "n-e24f157f57",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T22:04:48.000Z",
+      "publishedAt": "2026-12-30T23:23:17.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-21e6b248ea",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T23:22:54.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-6c952b2791",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "联合早报",
+      "title": "马斯克：与Anthropic化解模型使用争议",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TaTFnOWlPS1Rlbnp5MnRoY2dOZTNvY2dyTlQtZXp5dmJJMkF2Z0tLZDZwelRLRHdnRHdHbk1CejFSc20tQ01QMEI3Y0JSNko0eWJKUFYzazlQYVJCV3hBbEdUVDNYZzYyVDdz?oc=5",
+      "publishedAt": "2026-12-30T23:21:11.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克：与Anthropic化解模型使用争议",
+      "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
+    },
+    {
+      "id": "n-6b19e68162",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-30T23:19:27.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-59c127fd7b",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "证券时报",
+      "title": "视频大模型密集迭代 能力差距缩小竞争拐点隐现",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KYi10cFJyY3I0dG12WlVOVWJkNVdWYllCUS1pUE5Ud19MV3JGSlBPcEpMYlE2Ni1YYmJWZlVqaXF5Y0UydnhWZjZ4a18xdTZwcDc5b3hTdXB0d3Bj?oc=5",
+      "publishedAt": "2026-12-30T22:57:00.000Z",
+      "isRelease": true,
+      "titleZh": "视频大模型密集迭代 能力差距缩小竞争拐点隐现",
+      "titleEn": "The gap in the intensive iteration capabilities of large video models is narrowing, and an inflection point in the competition is emerging."
     },
     {
       "id": "n-4cd62a9fb5",
@@ -25,30 +73,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "AI产业强劲拉动全球投资贸易",
       "titleEn": "AI industry strongly drives global investment and trade"
-    },
-    {
-      "id": "n-8fe9cdb040",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T21:12:56.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
-      "id": "n-762ef4cf4e",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T20:40:03.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-648c8bbaa7",
@@ -73,18 +97,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-code-action：仓库近期更新",
       "titleEn": "anthropics/claude-code-action: Recent repository updates"
-    },
-    {
-      "id": "n-30b96f868c",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "新浪网",
-      "title": "AI浪潮来袭普通人工作早晚被改变",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE84aldlQ1pkMTNGcE1WaEVmZmREQWUweU00QUo3QmpaTVdzVUZIRjA5WWo2U1NGVFBTRksyTll5Y1MtdTZZSmQ3aWtFNVBFclZNOEpHMXExTUlTMVpXWUJmMTNuQnZMb2dpQnQ5M3U1QlJrWjFQTFFKQnlnb2RleEk?oc=5",
-      "publishedAt": "2026-12-30T17:10:23.000Z",
-      "isRelease": false,
-      "titleZh": "AI浪潮来袭普通人工作早晚被改变",
-      "titleEn": "AI The wave is coming. The work of ordinary people will be changed sooner or later."
     },
     {
       "id": "n-44ddfe1850",
@@ -301,18 +313,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
-      "id": "n-be0d91a632",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "东方财富",
-      "title": "阿里发布新一代语音模型Qwen-Audio-4系列",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE44N0k5Q2tJODJyVW1tY0E3TDR5TTR6Qm54ZU5feWhtZmVGc1Z3RV9EcTBKN2VTMFN2SEgtQXlOSU5DVGZuRTR3Y1FLM19mX2xMYk95ZmtwVC1JZVQ2NXZHd0hoY1dZQQ?oc=5",
-      "publishedAt": "2026-12-30T01:27:25.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4系列",
-      "titleEn": "Alibaba Launches New Generation of Voice Models: the Qwen - Audio-4 Series"
     },
     {
       "id": "n-c5d8c94ebb",
