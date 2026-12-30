@@ -83,6 +83,11 @@
     var s0 = (oldInp && oldInp.selectionStart != null) ? oldInp.selectionStart : null;
     var s1 = (oldInp && oldInp.selectionEnd != null) ? oldInp.selectionEnd : null;
     if (oldInp) st.drafts[st.targetId] = oldInp.value;
+    var oldEdit = document.getElementById("cmtEditInput");
+    var wasEditFocus = document.activeElement === oldEdit;
+    var e0 = (oldEdit && oldEdit.selectionStart != null) ? oldEdit.selectionStart : null;
+    var e1 = (oldEdit && oldEdit.selectionEnd != null) ? oldEdit.selectionEnd : null;
+    if (oldEdit && st.editId) st.editText = oldEdit.value;
     var hub = window.AUTH_HUB, u = hub.getUser();
     var list = (hub.getComments ? hub.getComments(st.targetId) : []).slice();
     if (st.sort === "hot") list.sort(function (a, b) { return ((b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0)) || ((b.likes || []).length - (a.likes || []).length) || (b.createdAt - a.createdAt); });
@@ -107,7 +112,7 @@
           (dLink ? '<a class="cmt-ext-link" href="' + esc(dLink) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' : '') + '</div></div>' +
       '<form class="cmt-compose" id="cmtForm">' + userRow + replyChip +
         '<textarea id="cmtInput" maxlength="800" rows="2" placeholder="' + (u ? T("分享关于 " + (st.title || "此条目") + " 的真实体验、坑点或建议…（Ctrl+Enter 发送）", "Share your experience, tips, or feedback on " + (st.title || "this item") + "... (Ctrl+Enter to post)") : T("登录后发表评论…", "Sign in to post a comment...")) + '"></textarea>' +
-        '<div class="cmt-foot"><span class="cmt-rule">' + T("严禁破解、翻墙或违规额度 · ", "No cracks, bypasses or pirated APIs · ") + '<a href="#/legal">' + T("规范", "Rules") + '</a></span>' +
+        '<div class="cmt-foot"><span class="cmt-rule">' + T("最多 800 字 · 严禁破解、翻墙或违规额度 · ", "Max 800 chars · No cracks, bypasses or pirated APIs · ") + '<a href="#/legal">' + T("完整规范", "Rules") + '</a></span>' +
           '<div class="cmt-foot-r"><span class="chat-char-cnt' + (draft.length >= 680 ? " warn" : "") + '" id="cmtCharCnt">' + draft.length + ' / 800</span>' +
           '<button type="submit" class="btn btn-primary btn-sm" id="cmtSendBtn"' + (st.sending ? " disabled" : "") + '>' + (st.sending ? T("发送中…", "Posting...") : T("发表评论", "Post")) + '</button></div></div></form>' +
       listHtml;
@@ -115,6 +120,11 @@
     if (inp) {
       inp.value = draft; autoResize(inp);
       if (wasFocus) { inp.focus(); if (s0 != null && s1 != null) { try { inp.setSelectionRange(Math.min(s0, inp.value.length), Math.min(s1, inp.value.length)); } catch (e) {} } }
+    }
+    var eInp = document.getElementById("cmtEditInput");
+    if (eInp && wasEditFocus) {
+      eInp.focus();
+      if (e0 != null && e1 != null) { try { eInp.setSelectionRange(Math.min(e0, eInp.value.length), Math.min(e1, eInp.value.length)); } catch (e) {} }
     }
   }
   function panelHtml(targetId, title) {
@@ -150,7 +160,7 @@
       var rp = e.target.closest("[data-cmt-reply]");
       if (rp) {
         var rc = (window.AUTH_HUB.getComments(st.targetId) || []).find(function (x) { return x.id === rp.getAttribute("data-cmt-reply"); });
-        if (rc) { st.replyTo = { id: rc.id, userName: rc.userName, snippet: String(rc.content || "").slice(0, 42) }; renderInner(); var ci = document.getElementById("cmtInput"); if (ci) ci.focus(); }
+        if (rc) { st.editId = ""; st.editText = ""; st.replyTo = { id: rc.id, userName: rc.userName, snippet: String(rc.content || "").slice(0, 42) }; renderInner(); var ci = document.getElementById("cmtInput"); if (ci) ci.focus(); }
         return;
       }
       var dl = e.target.closest("[data-cmt-del]");

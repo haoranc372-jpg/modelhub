@@ -146,6 +146,8 @@
       var showQ = !!(activeReportMeta && window.AUTH_HUB && window.AUTH_HUB.isCloudAuthed && window.AUTH_HUB.isCloudAuthed());
       qBtn.hidden = !showQ;
       qBtn.textContent = T("提交到站内审核队列", "Submit to Review Queue");
+      var cpBtn = fm.querySelector("[data-fb-copy]");
+      if (cpBtn) { cpBtn.classList.toggle("btn-primary", !showQ); cpBtn.classList.toggle("btn-ghost", showQ); }
     }
     syncFeedbackLinks();
     fm.classList.add("open"); fm.setAttribute("aria-hidden", "false");
@@ -954,29 +956,31 @@
     if (isEn) {
       app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px">' +
         '<div class="crumb"><a href="#/">Home</a> / Legal</div>' +
-        '<header class="sub-head"><div><h1>Legal Notice & Compliance</h1><p>Intellectual property, takedown channel, community rules & disclaimer</p></div></header>' +
+        '<header class="sub-head"><div><h1>Legal Notice & Community Rules</h1><p>Intellectual property, takedown channel, moderation governance, rate limits & disclaimer</p></div></header>' +
         '<div class="legal-stack">' +
           '<section class="panel legal-card"><h2>1. Intellectual Property & Sources</h2><p>Model specs and pricing are synced from OpenRouter public catalogs; open-source repos come from GitHub public APIs. For reference only — verify on official sites. All trademarks, logos, model weights, and video copyrights belong to their respective owners.</p><p>Tutorials Index and News Feed only link to official RSS feeds, GitHub org updates, and public original videos with brief summaries. <strong>No players are embedded, and no full articles or video files are stored or rehosted.</strong></p></section>' +
           '<section class="panel legal-card"><h2>2. Notice & Takedown (24h SLA)</h2><p>If you are a rights holder and wish to remove or delist any link or information, please email <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> with the source URL. Verified requests are processed within <strong>24 hours</strong>.</p></section>' +
-          '<section class="panel legal-card"><h2>3. Community Rules</h2><p>Do not post cracks, bypass proxies, unauthorized/pirated API keys, illegal content, spam, or infringing material in Chat or Ratings. Every chat message includes a Report button. Tutorial Index entries are manually curated (no anonymous public submissions).</p></section>' +
+          '<section class="panel legal-card"><h2>3. Community Rules & Governance</h2><p>Covers Chat, Detail Page Comments, and CN Models Ranking. Do not post cracks, bypass proxies, unauthorized/pirated API keys, illegal content, spam, or infringing material. Tutorial Index entries are manually curated (no anonymous public submissions).</p><p><strong>Author Rights:</strong> Comment authors may edit their own posts (marked <em>(edited)</em>) and delete their own messages, comments, or ratings via two-step confirmation.</p><p><strong>Admin Scope:</strong> Site administrators may pin helpful official notes (<em>Pinned</em>) and remove rule-violating content. Administrators cannot edit another user\'s comment text and never accept payment to delete negative reviews or boost rankings.</p><p><strong>Dual-Channel Reporting:</strong> Signed-in users can submit reports directly to the in-site Moderation Queue (handled within <strong>24 hours</strong>); guests and rights holders may copy the email template to <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> or open a GitHub Issue.</p></section>' +
           '<section class="panel legal-card"><h2>4. Advertising & Independence</h2><p>All sponsored slots are clearly labeled and strictly separated from model parameters, open-source rankings, and community ratings.</p></section>' +
-          '<section class="panel legal-card"><h2>5. Privacy & Data</h2><p>Hosted on GitHub Pages. OAuth (GitHub / Google) reads only your public display name and avatar. Email <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> to delete past posts or ratings.</p></section>' +
-          '<section class="panel legal-card"><h2>6. Disclaimer</h2><p>All versions, context windows, pricing, and benchmarks are sourced publicly for engineering reference only and do not constitute procurement or SLA guarantees. Community ratings reflect individual opinions.</p></section>' +
-          '<section class="panel legal-card"><h2>7. Sync, Rating & Auto-Translation Rules</h2><p>GitHub Actions syncs model catalogs, open-source repos, and News Feed every 30 minutes (the browser refreshes silently every 5 minutes when visible). In CN Models Ranking, each account gets 1 editable & removable rating per model; fewer than 5 votes displays a low-sample notice. Chat enforces a 2-second cooldown, 15-second duplicate filter, and keyword red-line blocking. Machine translations preserve vendor/model/repo names and serve as reading aids — verify exact wording on the original link.</p></section>' +
+          '<section class="panel legal-card"><h2>5. Privacy & Data</h2><p>Hosted on GitHub Pages with Supabase backend. OAuth (GitHub / Google) reads only your public display name and avatar. Guest nicknames stay in your local browser only. Email <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> to delete past posts or ratings.</p></section>' +
+          '<section class="panel legal-card"><h2>6. Disclaimer</h2><p>All versions, context windows, pricing, and benchmarks are sourced publicly for engineering reference only and do not constitute procurement or SLA guarantees. Community posts and ratings reflect individual opinions.</p></section>' +
+          '<section class="panel legal-card"><h2>7. Rate Limits, Anti-Spam & Transparent Ratings</h2><p><strong>Chat Plaza:</strong> 1,000 chars max, 2s send cooldown, 15s duplicate block.</p><p><strong>Detail Page Comments:</strong> 800 chars max, 2s post/edit cooldown, 15s duplicate block, supports likes, quote replies, author edits, and admin pins.</p><p><strong>Reports:</strong> Non-empty reason (2–300 chars) and 10s cooldown per user.</p><p><strong>CN Models Ranking:</strong> 1 active rating per user per model (editable & removable), up to 3 tags, 5 optional dimensions, 140-char note; under 5 votes displays a low-sample notice.</p><p><strong>Red-Line Filter:</strong> Enforced on both client and Postgres database constraints.</p></section>' +
+          '<section class="panel legal-card"><h2>8. Sync Cadence & Auto-Translation</h2><p>GitHub Actions syncs model catalogs, open-source repos, and News Feed every 30 minutes (the browser refreshes silently every 5 minutes when visible). Machine translations preserve vendor, model, leader, and repo names as reading aids — verify exact wording on the original link.</p></section>' +
         '</div></div>';
       return;
     }
     app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px">' +
       '<div class="crumb"><a href="#/">首页</a> / 版权与合规</div>' +
-      '<header class="sub-head"><div><h1>版权声明与合规规范</h1><p>依据《著作权法》《信息网络传播权保护条例》《广告法》及平台服务条款制定</p></div></header>' +
+      '<header class="sub-head"><div><h1>版权声明与社区规则</h1><p>依据《著作权法》《信息网络传播权保护条例》《广告法》及平台治理规范制定</p></div></header>' +
       '<div class="legal-stack">' +
         '<section class="panel legal-card"><h2>1. 知识产权与版权声明</h2><p>本站模型参数与定价同步自 OpenRouter 公开目录，开源仓库信息取自 GitHub 公开 API，仅供参考，具体以各厂商官网为准。所有品牌名称、Logo、模型权重及视频著作权均归原厂商、原作者及原平台所有。</p><p>「教程索引」与「消息速递」栏目仅聚合公开官方 RSS、GitHub 发布记录及教程原站直达链接与标题简介，<strong>不嵌入播放器，不存储、不缓存、不转码、不转载任何视频或文章全文</strong>，点击均跳转原站支持创作者。</p></section>' +
         '<section class="panel legal-card"><h2>2. 权利人「通知-删除」快速通道（24 小时响应）</h2><p>依据《信息网络传播权保护条例》，如创作者、厂商或其他权利人不希望其作品或信息在本站被索引、嵌入外链，或认为本站存在侵权内容，请发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>，随附原链接与简要权属说明。核实后我们将在 <strong>24 小时内</strong>断开外链并移除相关条目。</p></section>' +
-        '<section class="panel legal-card"><h2>3. 用户内容与社区行为规范</h2><p>使用聊天广场及「国模之光」评分功能时，请严格遵守中华人民共和国法律法规及公序良俗。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。每条聊天消息旁均提供「举报」入口，核实后将在 <strong>24 小时内</strong>处理。「教程索引」栏目全部条目均由站长人工核验收录，不开放用户匿名自助添加外链；如需推荐优质公开教程或申请下架，请联系 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong>。</p></section>' +
+        '<section class="panel legal-card"><h2>3. 社区行为规范与治理机制</h2><p>适用于「聊天广场」「详情页评论区」与「国模之光」三大互动区。严禁发布<strong>破解工具、翻墙代理、违规中转 API、盗版或黑产额度</strong>，以及违法违规、侵犯他人著作权/隐私权/名誉权、盗版搬运、虚假造谣或恶意引流内容。「教程索引」全部条目均由站长人工核验收录，不开放匿名自助添加外链。</p><p><strong>作者权限：</strong>评论作者可随时编辑本人评论（自动标注「已编辑」留痕），并可通过两步确认撤回本人消息、评论或评分。</p><p><strong>管理员边界：</strong>站长管理员仅可在详情页「置顶说明」及清理违规内容，<strong>数据库触发器禁止管理员篡改他人评论正文</strong>；本站严守中立，不接受付费删评、刷分或控榜。</p><p><strong>双通道举报：</strong>GitHub / Google 登录用户可点击「举报」一键提交至站内审核队列（核实后 <strong>24 小时内</strong>处置）；访客与权利人可复制模板邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 或提交 GitHub Issue。</p></section>' +
         '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
-        '<section class="panel legal-card"><h2>5. 隐私与数据保护</h2><p>本站托管于 GitHub Pages。通过 GitHub / Google OAuth 登录时，仅在您授权范围内读取公开昵称与头像，用于展示聊天与评分身份，不收集手机号、身份证号等敏感个人信息。您可随时退出登录，或发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 申请删除历史发言与评分记录。</p></section>' +
-        '<section class="panel legal-card"><h2>6. 免责声明</h2><p>本站展示的模型版本号、上下文长度、API 定价与第三方基准指数均来源于公开渠道，仅供技术调研与选型参考，<strong>一切以各厂商官方最新文档及计费页面为准</strong>。</p><p>聊天广场发言、「国模之光」多维评分与评价标签均由用户自主发布，仅代表发布者个人观点与特定场景体验，<strong>不代表本站立场，也不构成企业采购或生产环境 SLA 依据</strong>。样本量较少时评分波动较大，请结合实际测试审慎决策。</p></section>' +
-        '<section class="panel legal-card"><h2>7. 数据同步、评分与自动翻译规则</h2><p><strong>数据保鲜：</strong>云端 GitHub Actions 每 30 分钟自动同步模型目录、开源仓库与「消息速递」，前端在页面可见时每 5 分钟静默拉取最新快照。</p><p><strong>评分防刷与透明规则：</strong>每位用户每款模型限 1 条有效评分，支持随时修改或撤回；厂商榜为全部有效评分等权均值，不足 5 票自动标注「样本较少，仅供参考」。</p><p><strong>聊天风控：</strong>已启用单条 1000 字上限、2 秒发言冷却、15 秒重复刷屏拦截与违禁词自动阻断。</p><p><strong>自动翻译说明：</strong>中英文互换模式下会对英文动态与简介执行保留厂商/模型/仓库名的自动翻译，仅作阅读辅助，精确表述请以原站链接为准。</p></section>' +
+        '<section class="panel legal-card"><h2>5. 隐私与数据保护</h2><p>本站托管于 GitHub Pages，互动后端基于 Supabase。通过 GitHub / Google OAuth 登录时，仅读取公开昵称与头像用于展示身份，不收集手机号、身份证号等敏感信息。访客昵称仅保存于本地浏览器。您可随时退出登录，或发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 申请删除历史记录。</p></section>' +
+        '<section class="panel legal-card"><h2>6. 免责声明</h2><p>本站展示的模型版本号、上下文长度、API 定价与第三方基准指数均来源于公开渠道，仅供技术调研与选型参考，<strong>一切以各厂商官方最新文档及计费页面为准</strong>。</p><p>聊天发言、评论内容与多维评分均由用户自主发布，仅代表个人特定场景体验，<strong>不代表本站立场，也不构成企业采购或生产环境 SLA 依据</strong>。</p></section>' +
+        '<section class="panel legal-card"><h2>7. 全站量化风控与透明评分规则</h2><p><strong>聊天广场：</strong>单条上限 1000 字，2 秒发言冷却，15 秒重复内容拦截。</p><p><strong>详情页评论区：</strong>单条上限 800 字，2 秒发布/编辑冷却，15 秒重复内容拦截；支持点赞、引用回复跳转、作者编辑留痕与管理员置顶说明。</p><p><strong>举报防刷：</strong>须填写至少 2 字原因（上限 300 字），同一账号 10 秒冷却。</p><p><strong>国模之光评分：</strong>每人每款模型限 1 条有效评分（可改可撤），最多 3 个标签、5 项可选维度、140 字短评；厂商榜为全部有效评分等权均值，不足 5 票自动标注「样本较少，仅供参考」。</p><p><strong>前后端双重拦截：</strong>红线违禁词同时在前端与 Postgres 数据库约束层强制阻断。</p></section>' +
+        '<section class="panel legal-card"><h2>8. 数据同步与自动翻译说明</h2><p><strong>同步频率：</strong>云端 GitHub Actions 每 30 分钟自动同步模型目录、开源仓库与「消息速递」，前端在页面可见时每 5 分钟静默刷新最新快照。</p><p><strong>翻译边界：</strong>中英文互换模式下会对英文动态与简介执行保留厂商、模型、掌舵人与仓库名的自动翻译，仅作阅读辅助，精确表述请以原站链接为准。</p></section>' +
       '</div></div>';
   }
   function setNav(key) {
@@ -994,6 +998,7 @@
     if (qIdx >= 0) path = path.slice(0, qIdx);
     var segs = path.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
     window.scrollTo(0, 0);
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { window.scrollTo(0, 0); });
     if (!segs.length) { setNav("home"); setPageMeta("", T("围绕国内外主流 AI 大模型版本展开实测讨论、参数对比与 MCP 插件分享。", "Discuss, compare, and explore global & Chinese AI models and MCP plugins.")); renderHome(); return; }
     if (segs[0] === "chat") {
       var cq = new URLSearchParams(qs);
@@ -1255,9 +1260,11 @@
     btn.removeAttribute("data-open-auth"); btn.removeAttribute("data-i18n"); btn.setAttribute("data-toggle-acct", "");
     btn.classList.add("is-in");
     btn.innerHTML = '<span class="acct-pill-av">' + userAvatarHtml(u, 22) + '<i class="acct-dot"></i></span><span class="acct-pill-name">' + esc(u.name) + '</span><span class="acct-pill-prov">' + provTxt + '</span><span class="acct-caret">▾</span>';
-    var adminItem = (window.AUTH_HUB.isAdmin && window.AUTH_HUB.isAdmin()) ? '<a class="acct-item" href="#/admin">' + T("审核管理台", "Moderation Console") + '</a>' : "";
+    var isAdm = !!(window.AUTH_HUB.isAdmin && window.AUTH_HUB.isAdmin());
+    var adminBadge = isAdm ? ' <span class="cmt-pin-badge">' + T("管理员", "Admin") + '</span>' : "";
+    var adminItem = isAdm ? '<a class="acct-item" href="#/admin">' + T("审核管理台", "Moderation Console") + '</a>' : "";
     if (menu) {
-      menu.innerHTML = '<div class="acct-head">' + userAvatarHtml(u, 44) + '<div class="acct-meta"><b>' + esc(u.name) + '</b><small>' + esc(subInfo) + '</small><span class="prov-pill ' + esc(u.provider) + '">' + provLong + '</span></div></div>' +
+      menu.innerHTML = '<div class="acct-head">' + userAvatarHtml(u, 44) + '<div class="acct-meta"><b>' + esc(u.name) + '</b><small>' + esc(subInfo) + '</small><span class="prov-pill ' + esc(u.provider) + '">' + provLong + '</span>' + adminBadge + '</div></div>' +
         '<div class="acct-stats"><div><b>' + msgCnt + '</b><span>' + T("聊天发言", "Messages") + '</span></div><div><b>' + rateCnt + '</b><span>' + T("国模评分", "Ratings") + '</span></div></div>' +
         '<div class="acct-actions">' + adminItem +
           '<a class="acct-item" href="#/chat">' + T("进入实时聊天广场", "Open Chat") + '</a>' +

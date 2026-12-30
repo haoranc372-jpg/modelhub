@@ -207,7 +207,9 @@
       return '<button type="button" class="react-chip' + (on ? " on" : "") + (arr.length ? " has" : "") + '" data-chat-react="' + em + '" data-mid="' + esc(m.id) + '">' + em + (arr.length ? ' <b>' + arr.length + '</b>' : '') + '</button>';
     }).join("");
     var isDelConfirm = st.confirmDelId === m.id;
-    var delBtn = (curUser && m.userId === curUser.id) ? '<button type="button" class="msg-act' + (isDelConfirm ? " msg-del-confirm" : "") + '" data-chat-del="' + esc(m.id) + '">' + (isDelConfirm ? T("确认撤回?", "Confirm?") : T("撤回", "Delete")) + '</button>' : "";
+    var isAdmin = !!(window.AUTH_HUB && window.AUTH_HUB.isAdmin && window.AUTH_HUB.isAdmin());
+    var isCloudMsg = String(m.id || "").indexOf("m-") !== 0 && String(m.id || "").indexOf("sys-") !== 0;
+    var delBtn = ((curUser && m.userId === curUser.id) || (isAdmin && isCloudMsg)) ? '<button type="button" class="msg-act' + (isDelConfirm ? " msg-del-confirm" : "") + '" data-chat-del="' + esc(m.id) + '">' + (isDelConfirm ? T("确认撤回?", "Confirm?") : T("撤回", "Delete")) + '</button>' : "";
     var mentionBtn = '<button type="button" class="msg-act" data-chat-mention="' + esc(m.userName) + '">@TA</button>';
     var copyBtn = m.content ? '<button type="button" class="msg-act" data-chat-copy="' + esc(m.id) + '">' + T("复制", "Copy") + '</button>' : "";
     var reportBtn = '<button type="button" class="msg-act msg-report" data-chat-report="' + esc(m.id) + '">' + T("举报", "Report") + '</button>';

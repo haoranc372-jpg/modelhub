@@ -7,7 +7,7 @@
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
   var commentsMap = readJson(K_CMT, {});
-  var activeCmtTarget = "", lastCmtAt = 0, lastCmtText = "", cmtDeb = null, isAdminFlag = false;
+  var activeCmtTarget = "", lastCmtAt = 0, lastCmtText = "", lastEditAt = 0, lastReportAt = 0, cmtDeb = null, isAdminFlag = false;
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
   var lastSendAt = 0, lastSendText = "", chatDeb = null, rateDeb = null;
   var T = function (zh, en) { return window.MJ_I18N ? window.MJ_I18N.t(zh, en) : zh; };
@@ -244,7 +244,9 @@
   function deleteMessage(ch, msgId) {
     if (!user) return Promise.resolve({ ok: false });
     if (isCloudAuthed() && !String(msgId).startsWith("m-")) {
-      return sb.from("chat_messages").delete().eq("id", msgId).eq("user_id", user.id).then(function (res) {
+      var qDelM = sb.from("chat_messages").delete().eq("id", msgId);
+      if (!isAdminFlag) qDelM = qDelM.eq("user_id", user.id);
+      return qDelM.then(function (res) {
         if (res && res.error) return { ok: false, error: res.error };
         fetchCloudChat(); return { ok: true };
       }).catch(function (err) {
@@ -264,7 +266,7 @@
       return sb.from("cn_ratings").upsert({ model_id: rec.modelId, vendor_key: rec.vendorKey, user_id: user.id, user_name: rec.userName, user_provider: rec.userProvider, score: rec.score, tags: rec.tags, comment: rec.comment, updated_at: new Date().toISOString() }, { onConflict: "model_id,user_id" }).then(function (r) {
         if (!r.error) fetchCloudRatings();
         return { ok: !r.error, error: r.error };
-      });
+      }).catch(function (err) { return { ok: false, error: err || { message: T("网络异常，请重试", "Network error") } }; });
     }
     var localList = readJson(K_RATE, []);
     var li = localList.findIndex(function (x) { return x.modelId === rec.modelId && x.userId === rec.userId; });
@@ -280,7 +282,7 @@
       return sb.from("cn_ratings").delete().eq("model_id", modelId).eq("user_id", user.id).then(function (r) {
         if (!r.error) fetchCloudRatings();
         return { ok: !r.error, error: r.error };
-      });
+      }).catch(function (err) { return { ok: false, error: err || { message: T("网络异常，请重试", "Network error") } }; });
     }
     var localList = readJson(K_RATE, []).filter(function (x) { return !(x.modelId === modelId && x.userId === user.id); });
     writeJson(K_RATE, localList);
@@ -402,14 +404,16 @@
     if (!tid || !normTxt) return Promise.resolve({ ok: false, reason: "empty", error: { message: T("请输入评论内容", "Please enter a comment") } });
     var ruleRes = checkContentRules(normTxt, false, 800);
     if (!ruleRes.ok) return Promise.resolve(ruleRes);
+    if (Date.now() - lastEditAt < 2000) return Promise.resolve({ ok: false, error: { message: T("编辑过快，请 2 秒后再试", "Too fast — wait 2 seconds") } });
     if (isCloudAuthed() && !String(commentId).startsWith("c-")) {
       return sb.from("tool_comments").update({ content: normTxt }).eq("id", commentId).eq("user_id", user.id).then(function (r) {
-        if (!r.error) fetchComments(tid);
+        if (!r.error) { lastEditAt = Date.now(); fetchComments(tid); }
         return { ok: !r.error, error: r.error };
       }).catch(function (err) { return { ok: false, error: err || { message: T("编辑失败，请重试", "Edit failed") } }; });
     }
     var list = commentsMap[tid] || [], item = list.find(function (x) { return x.id === commentId && x.userId === user.id; });
     if (!item) return Promise.resolve({ ok: false, error: { message: T("仅作者本人可编辑", "Only author can edit") } });
+    lastEditAt = Date.now();
     item.content = normTxt; item.editedAt = Date.now();
     var localOnly = {};
     Object.keys(commentsMap).forEach(function (k) {
@@ -429,15 +433,21 @@
   }
   function submitReport(d) {
     if (!isCloudAuthed()) return Promise.resolve({ ok: false, reason: "need_oauth", error: { message: T("请先使用 GitHub / Google 登录再提交站内举报", "Sign in with GitHub/Google to submit reports") } });
+    var reason = String((d && d.reason) || "").trim().slice(0, 300);
+    if (reason.length < 2) return Promise.resolve({ ok: false, reason: "empty_reason", error: { message: T("请简要填写举报原因（至少 2 字）", "Please provide a brief reason (min 2 chars)") } });
+    var rRule = checkContentRules(reason, false, 300);
+    if (!rRule.ok) return Promise.resolve(rRule);
+    if (Date.now() - lastReportAt < 10000) return Promise.resolve({ ok: false, error: { message: T("举报过于频繁，请 10 秒后再试", "Too frequent — wait 10 seconds before reporting again") } });
     var row = {
       kind: d.kind === "chat" ? "chat" : (d.kind === "rating" ? "rating" : "comment"),
       target_id: String(d.targetId || "").slice(0, 160),
       item_id: String(d.itemId || "").slice(0, 160),
       snippet: String(d.snippet || "").slice(0, 300),
-      reason: String(d.reason || "").trim().slice(0, 300),
+      reason: reason,
       reporter_id: user.id, reporter_name: user.name
     };
     return sb.from("content_reports").insert(row).then(function (r) {
+      if (!r.error) lastReportAt = Date.now();
       return { ok: !r.error, error: r.error };
     }).catch(function (err) { return { ok: false, error: err || { message: T("提交失败，请重试", "Submit failed") } }; });
   }

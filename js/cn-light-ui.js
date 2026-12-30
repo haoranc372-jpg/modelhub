@@ -209,6 +209,11 @@
   }
   function render(container, opts) {
     st.root = container || st.root; if (!st.root) return;
+    var oldCmt = document.getElementById("cnRateComment");
+    var wasCmtFocus = document.activeElement === oldCmt;
+    var c0 = (oldCmt && oldCmt.selectionStart != null) ? oldCmt.selectionStart : null;
+    var c1 = (oldCmt && oldCmt.selectionEnd != null) ? oldCmt.selectionEnd : null;
+    if (oldCmt) st.draftComment = oldCmt.value;
     if (opts && opts.vendor) { st.vendor = opts.vendor; st.tab = "model"; st.q = ""; }
     if (opts && (opts.tab === "vendor" || opts.tab === "model")) st.tab = opts.tab;
     var rs = allRatings(), hub = window.AUTH_HUB, u = hub ? hub.getUser() : null;
@@ -233,6 +238,10 @@
         '<ul><li>' + T("每人每款模型限 1 条有效评分，可随时修改或撤回。", "One active rating per user per model; editable and removable anytime.") + '</li>' +
         '<li>' + T("厂家榜为该厂商全部有效用户评分的等权均值；同分按票数、版本数/发布时间排序。", "Vendor rank uses unweighted mean of all valid ratings; ties break by votes, versions/date.") + '</li>' +
         '<li>' + T("少于 5 票自动标注「样本较少，仅供参考」；赞助位与榜单严格隔离。", "Under 5 votes displays a low-sample badge; sponsorships never affect rankings.") + '</li></ul></details><div id="cnRankBody">' + bodyHtml + '</div></div>';
+    if (wasCmtFocus) {
+      var nc = document.getElementById("cnRateComment");
+      if (nc) { nc.focus(); if (c0 != null && c1 != null) { try { nc.setSelectionRange(Math.min(c0, nc.value.length), Math.min(c1, nc.value.length)); } catch (e) {} } }
+    }
   }
   function bindEvents() {
     document.addEventListener("click", function (e) {
