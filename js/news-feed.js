@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T14:44:15.386Z",
+  "updatedAt": "2026-12-30T15:41:47.595Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-e4c8906771",
+      "id": "n-bba825e9d2",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T14:44:17.000Z",
+      "publishedAt": "2026-12-30T15:39:01.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-ba64424663",
+      "id": "n-799223bddf",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T14:44:16.000Z",
+      "publishedAt": "2026-12-30T15:37:05.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-61b92ec7ae",
+      "kind": "oss",
+      "vendor": "腾讯混元",
+      "source": "GitHub 官方组织",
+      "title": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning",
+      "url": "https://github.com/Tencent-Hunyuan/UniRL",
+      "publishedAt": "2026-12-30T15:13:48.000Z",
+      "isRelease": false,
+      "titleZh": "Tencent-Hunyuan/UniRL：UniRL 是统一多模态模型强化学习的框架",
+      "titleEn": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning"
     },
     {
       "id": "n-2d9b802be9",
@@ -71,7 +83,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -99,6 +111,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "8 keywords to record the year when the short drama was rewritten by AI"
     },
     {
+      "id": "n-107c7cb42d",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "新京报",
+      "title": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81Q3BxOC0zakhCRHRjTEExOWVYVUU4U3V1SldLRzdvR1FRbVZXb2twZXdDaWltQW0zWEF3RG84QkVGelN2VmI2YWtJRTkxSXdtSWI5b0xBY1FVRk1PejFnb1hrcjg?oc=5",
+      "publishedAt": "2026-12-30T12:20:00.000Z",
+      "isRelease": true,
+      "titleZh": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
+      "titleEn": "\"Top 500 Chinese Brand Figures 2026\" released, Liu Qiangdong, Liang Wenfeng, and Wang Chuanfu ranked among the top three"
+    },
+    {
       "id": "n-62ec624f2a",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -111,30 +135,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-9c872d36ae",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4 vs Fish Audio Live 3: Two Bargains, No Scoreboard",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE91YkkxaURNTzh6ZkdieXVuWjV0c2RVYnp2d1ZwcXF0QUVHcnY5dFQ2eXd0QzFxV1VUV05GbmxPT1M4NHY0SFVTTzZVcmpwdGFrLXRoZVRkYkZBWnRHSGJ6d18xSGc2eEs3S1Nkb3BVOWFXZzhORGlfUFNR?oc=5",
-      "publishedAt": "2026-12-30T11:46:41.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4 vs Fish Audio Live 3：两笔便宜，没有记分牌",
-      "titleEn": "Qwen-Audio-4 vs Fish Audio Live 3: Two Bargains, No Scoreboard"
-    },
-    {
-      "id": "n-cede6e1750",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning",
-      "url": "https://github.com/Tencent-Hunyuan/UniRL",
-      "publishedAt": "2026-12-30T09:55:41.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/UniRL：UniRL 是统一多模态模型强化学习的框架",
-      "titleEn": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning"
-    },
-    {
       "id": "n-6cb6d82c27",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -145,6 +145,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布新一代图像模型Qwen-Image-3.5，单张生图价格低至0.08元_财经报道_财经",
       "titleEn": "Alibaba releases a new generation of image models Qwen - Image-3.5, the price of a single raw image is as low as 0.08 yuan_Financial Report_Finance"
+    },
+    {
+      "id": "n-fa4600c4a9",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "东方财富",
+      "title": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VRUhmeTJkOGloUXJQRklVVWdHNXp1clBJdExpWHVEbnhsVmVGNS1kSG40WUtSMXIyNHBfeUxCa0xQTUQ2R0ExZGppTWpveDJNbHBGMkc4eTFPSmxIVzJWS2Y3Sm5zUQ?oc=5",
+      "publishedAt": "2026-12-30T09:34:05.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
+      "titleEn": "Alibaba released the image model Qwen - Image-3.5, which won the highest score among domestic models in Arena's three major image lists."
     },
     {
       "id": "n-ed67a090ee",
@@ -169,18 +181,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布图像模型Qwen-Image-3.5_股市直击",
       "titleEn": "Alibaba releases image model Qwen - Image-3. 5_Stock Market Direct"
-    },
-    {
-      "id": "n-16b282a43d",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "AASTOCKS.com",
-      "title": "Qwen-Image-3.5新一代图像生成与编辑一体模型正式发布",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYdjJxUDlzX2t5ZDN3dnRTM202VTN6UEd3YkdQTThUTTZ6TGExc19MUFhDUTQ0WGMzQzZPd01JU0lKNWYtZzAzSVlZUG1reFVxaUoyT2ZyMW1DTm4zLTkzempfX2M4R3RQX2QzazNyVQ?oc=5",
-      "publishedAt": "2026-12-30T09:05:00.000Z",
-      "isRelease": true,
-      "titleZh": "Qwen-Image-3.5新一代图像生成与编辑一体模型正式发布",
-      "titleEn": "Qwen - Image-3.5 new generation image generation and editing integrated model officially released"
     },
     {
       "id": "n-0613154536",
@@ -251,7 +251,7 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU21QcnFGTm51aFZNSTZkaXhLYVJ6S01JVER4OUc4enotRlg0WjIzZXBlOHU0UkhWMUNWLXNYZWF2cVBUcXlYOVhPY01kY09WeXNXNTZNVFVSUVB2bnFMTnpCTXZ4UWk3S2JkMGRYZmRfS2xlUXp5eDM0WHJSMzBvaThPZXBmUmc?oc=5",
       "publishedAt": "2026-12-30T07:54:33.000Z",
       "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比 3.1- TTS-Plus：同价，Elo 高 60",
+      "titleZh": "Qwen - Audio-4-TTS 对比3.1- TTS-Plus：同价，Elo高60",
       "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
     },
     {
@@ -287,7 +287,7 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0UwZmNWaDRwc3VzSUhBOHp2Qjd5TzF0ZTd0alF3YUVIdVFRR0o1S3pZaE5NX29Bc19lYUhlOG9WbHF6amo2OHVNd0ZqclllZ2hTRURCczdrWU96NTE2N2I5RWg4TV9MMkFFdllvdFF0cVBaZ2c2N0dhZ2s1RUtNQQ?oc=5",
       "publishedAt": "2026-12-30T07:49:36.000Z",
       "isRelease": true,
-      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
+      "titleZh": "Qwen - Audio-4-TTS 对比Sonic 3.6：70 Elo差距，无美国 API",
       "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
     },
     {
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
