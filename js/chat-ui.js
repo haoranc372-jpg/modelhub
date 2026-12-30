@@ -493,7 +493,12 @@
       var chNow = st.channel;
       window.AUTH_HUB.sendMessage(chNow, { content: val, replyTo: st.replyTo, modelCard: st.modelCard }).then(function (res) {
         st.sending = false;
-        if (res && res.ok) { st.drafts[chNow] = ""; st.replyTo = null; st.modelCard = null; st.forceScroll = true; }
+        if (res && res.ok) {
+          st.drafts[chNow] = "";
+          var curInp = document.getElementById("chatInput");
+          if (curInp && st.channel === chNow) curInp.value = "";
+          st.replyTo = null; st.modelCard = null; st.forceScroll = true;
+        }
         else if (window.MJ_TOAST) window.MJ_TOAST(T("发送失败：", "Send failed: ") + ((res && res.error && res.error.message) || T("请先登录后重试", "Please sign in and retry")));
         if (document.getElementById("chatStream")) render();
       }, function () {
