@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T19:44:11.016Z",
+  "updatedAt": "2026-12-30T20:36:27.209Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-345394ff9e",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T19:44:00.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-bbc56b7e83",
+      "id": "n-408c8b127e",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T19:24:06.000Z",
+      "publishedAt": "2026-12-30T20:15:26.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-e1514293dc",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T20:07:07.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-648c8bbaa7",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "RFI",
+      "title": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNVjR2OC1QYXVoWkZ6TEhUMWRQYlZ3QnhKQlVybFc2ZzFKWmxYSllyVXNyck9mT2s3UzlNZzU1M2N6eHlJUzJmTlpqVDh3eE50M0xCSkdZR2QxeFJJZXlKTDkzLUMxNGF5RlY1THB0V1pkTmVYbUhQQmFXdi1uTExPalNTSnFVVzdqMURuZEpQLXE5SGFtcDktZGI4Uk14eW1qUFJrUEZmZzZUbUNRSzFMSGcxMjNtaGhBZV90MEp6UWViQmNJYXNHbDdzMHpRNWlsaGdLWE1wclAzemZEWWxEdkE5aldkOFU1TjBRVWx3TVl0N0ZUZTJlSERhMk4zOWxrd3RJVUpmVFJlSnYzNU9Nc1A4a0lKejRQOFVVWHlwcE1RNjl5ZFBRcDEyNE9vZEQwT2xvU1p2WVVtMnFVSklPczM5NzJDakhzZmN3ZXhiT3o?oc=5",
+      "publishedAt": "2026-12-30T20:03:59.000Z",
+      "isRelease": true,
+      "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
+      "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
     },
     {
       "id": "n-fda441ff4c",
@@ -63,13 +75,13 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/cargo-nix-plugin：A Nix plugin that resolves Cargo workspaces natively and allows for crate level builds"
     },
     {
-      "id": "n-19f411d27c",
+      "id": "n-6674fbc82a",
       "kind": "leader",
       "vendor": "Anthropic",
       "source": "东方财富",
       "title": "一边卖算力一边“偷师”？SpaceX被曝用Claude训练Grok",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1xeVN6dTc1cERLTERtZWNUOFd5V1FpSlgzWXpZUkVqSWgwV3NRWGdvb1g0eU5kbXE4WlMxZ01TRllIZUc1MExZUllfcUFyamVUYWF0Rk9hbFVidllQV3hYZExtMWRXUQ?oc=5",
-      "publishedAt": "2026-12-30T17:11:03.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92S01yU09ZVFdzQ29JUjJOaF9oRXBoYUdPZ29seDZrZWNhaHhINVd3MjVKZHY4UExwS1RjcUxPRi1MdGh6NjlhRy13S0VIRUZiWEpqaFVGNTNKWURmeVVycERlWQ?oc=5",
+      "publishedAt": "2026-12-30T17:13:21.000Z",
       "isRelease": false,
       "titleZh": "一边卖算力一边“偷师”？SpaceX被曝用Claude训练Grok",
       "titleEn": "Selling computing power while \"stealing trade secrets\"? SpaceX was exposed for using Claude to train Grok"
@@ -131,7 +143,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的代理式 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -145,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
       "titleEn": "National core trains national models! Moore Thread releases flagship GPU S6000: DeepSeek ran out of 480 Token/s, trillion scientific model training has started"
-    },
-    {
-      "id": "n-107c7cb42d",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "新京报",
-      "title": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81Q3BxOC0zakhCRHRjTEExOWVYVUU4U3V1SldLRzdvR1FRbVZXb2twZXdDaWltQW0zWEF3RG84QkVGelN2VmI2YWtJRTkxSXdtSWI5b0xBY1FVRk1PejFnb1hrcjg?oc=5",
-      "publishedAt": "2026-12-30T12:20:00.000Z",
-      "isRelease": true,
-      "titleZh": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
-      "titleEn": "\"Top 500 Chinese Brand Figures 2026\" released, Liu Qiangdong, Liang Wenfeng, and Wang Chuanfu ranked among the top three"
     },
     {
       "id": "n-62ec624f2a",
@@ -279,18 +279,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
     },
     {
-      "id": "n-abefffd32e",
-      "kind": "leader",
-      "vendor": "字节跳动",
-      "source": "观点网",
-      "title": "字节Seedance收入一度近45亿美元 拟推参数更大3.0版",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9aWV9JZDlBbUFQelMwWWRKUXp4dWlYVzdMS1BvaWRadFl6S3BoWFcyOF9rS040UmpzcHZoNnEwZGd0bVFYWmJrbzdoTEFyMmhtRmRNSF9KVHEyclNPS3YtRWp3?oc=5",
-      "publishedAt": "2026-12-30T07:50:33.000Z",
-      "isRelease": false,
-      "titleZh": "字节Seedance收入一度近45亿美元 拟推参数更大3.0版",
-      "titleEn": "Byte Seedance’s revenue once reached nearly 4.5 billion U.S. dollars, and it plans to launch version 3.0 with larger parameters"
-    },
-    {
       "id": "n-15aa7d3176",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -301,6 +289,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
       "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
+    },
+    {
+      "id": "n-232ecc4080",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "中国新闻网",
+      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
+      "publishedAt": "2026-12-30T07:29:49.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "titleEn": "CEOs of five major AI companies, including Musk and Zuckerberg, will testify before the U.S. Congress."
     },
     {
       "id": "n-82974bb63a",
