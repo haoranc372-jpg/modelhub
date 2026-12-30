@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T21:32:02.200Z",
+  "updatedAt": "2026-12-30T22:32:24.838Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-b870858934",
+      "id": "n-8a7484ed73",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T21:27:48.000Z",
+      "publishedAt": "2026-12-30T22:04:48.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -75,30 +75,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/claude-code-action: Recent repository updates"
     },
     {
-      "id": "n-c3a8f4665d",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "证券之星",
-      "title": "视频大模型密集迭代 能力差距缩小竞争拐点隐现-证券之星",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1tc2Vtelp6Nnl6SVRHS3V2LUtaYU4yb0VhUFFYNVg4TFROTkJrT2xoNzFnUHpzTktpaE5nU1ZBSnpXTTJtT25GWUdxQkxHcFY1RnhYUk1hMnlVcWw4NUE?oc=5",
-      "publishedAt": "2026-12-30T18:57:02.000Z",
-      "isRelease": true,
-      "titleZh": "视频大模型密集迭代 能力差距缩小竞争拐点隐现-证券之星",
-      "titleEn": "The Gap in Video Large Model Intensive Iteration Capabilities Narrows, Signaling a Competitive Turning Point - Securities Star"
-    },
-    {
-      "id": "n-6674fbc82a",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "东方财富",
-      "title": "一边卖算力一边“偷师”？SpaceX被曝用Claude训练Grok",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92S01yU09ZVFdzQ29JUjJOaF9oRXBoYUdPZ29seDZrZWNhaHhINVd3MjVKZHY4UExwS1RjcUxPRi1MdGh6NjlhRy13S0VIRUZiWEpqaFVGNTNKWURmeVVycERlWQ?oc=5",
-      "publishedAt": "2026-12-30T17:13:21.000Z",
-      "isRelease": false,
-      "titleZh": "一边卖算力一边“偷师”？SpaceX被曝用Claude训练Grok",
-      "titleEn": "Selling computing power while \"stealing trade secrets\"? SpaceX was exposed for using Claude to train Grok"
-    },
-    {
       "id": "n-30b96f868c",
       "kind": "leader",
       "vendor": "行业动态",
@@ -109,6 +85,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "AI浪潮来袭普通人工作早晚被改变",
       "titleEn": "AI The wave is coming. The work of ordinary people will be changed sooner or later."
+    },
+    {
+      "id": "n-44ddfe1850",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "财联社电报",
+      "title": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9kOXdMb2lYTlJtNmhjN1NDbnlPOVZDZkNITzZZcjM4UUVPUFlDVkhlUDlZa3VVS24xUjVjalE0ckFRTG9EV2c?oc=5",
+      "publishedAt": "2026-12-30T17:08:16.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
+      "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
     },
     {
       "id": "n-61b92ec7ae",
@@ -155,7 +143,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -171,6 +159,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "National core trains national models! Moore Thread releases flagship GPU S6000: DeepSeek ran out of 480 Token/s, trillion scientific model training has started"
     },
     {
+      "id": "n-107c7cb42d",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "新京报",
+      "title": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81Q3BxOC0zakhCRHRjTEExOWVYVUU4U3V1SldLRzdvR1FRbVZXb2twZXdDaWltQW0zWEF3RG84QkVGelN2VmI2YWtJRTkxSXdtSWI5b0xBY1FVRk1PejFnb1hrcjg?oc=5",
+      "publishedAt": "2026-12-30T12:20:00.000Z",
+      "isRelease": true,
+      "titleZh": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
+      "titleEn": "\"China's Top 500 Brand Figures 2026\" Released: Liu Qiangdong, Liang Wenfeng, and Wang Chuanfu Rank in the Top Three"
+    },
+    {
       "id": "n-62ec624f2a",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -181,6 +181,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-173c483e02",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "东方财富",
+      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
+      "publishedAt": "2026-12-30T11:38:37.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
     },
     {
       "id": "n-6cb6d82c27",
@@ -255,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
     },
     {
-      "id": "n-eb41489308",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE53aVFhcHhmZ0pEdklsR1VxOElHSEFjUEdZcTFhaXQtVE5iZTQxQ0tjUDBVN2dObkJKa0tEaTRFTkZTLU5VZ3J4NlBOWWlTWm4wbE5VRWJSZ29femtfNHh4WVlMT0ZkN3ZMaXdHVDVpYWc2T2pMZVU0NVJFQ0gxZFk?oc=5",
-      "publishedAt": "2026-12-30T08:00:03.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%",
-      "titleEn": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%"
-    },
-    {
       "id": "n-330bc76c52",
       "kind": "leader",
       "vendor": "xAI",
@@ -277,18 +277,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
       "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
-    },
-    {
-      "id": "n-22bf3217aa",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZRU5kQUlmM3VKTWtCTEc1NHB4RGViR3ZxZWd6YUQ2Yld1MUhzT1FOeTM2RTI1TDBZdnBTMnBDa2JYMlRDZDdhVHpVWWRsVVlJMXR0Qll4MVN6Y0d5STdCOXJKT1E4ZXBLRWctMzVUakhyQ0xhTlE?oc=5",
-      "publishedAt": "2026-12-30T07:53:24.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
-      "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
     },
     {
       "id": "n-232ecc4080",
@@ -313,6 +301,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
+    },
+    {
+      "id": "n-be0d91a632",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "东方财富",
+      "title": "阿里发布新一代语音模型Qwen-Audio-4系列",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE44N0k5Q2tJODJyVW1tY0E3TDR5TTR6Qm54ZU5feWhtZmVGc1Z3RV9EcTBKN2VTMFN2SEgtQXlOSU5DVGZuRTR3Y1FLM19mX2xMYk95ZmtwVC1JZVQ2NXZHd0hoY1dZQQ?oc=5",
+      "publishedAt": "2026-12-30T01:27:25.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4系列",
+      "titleEn": "Alibaba Launches New Generation of Voice Models: the Qwen - Audio-4 Series"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
