@@ -278,7 +278,7 @@
         '<form class="chat-composer" id="chatComposeForm"><button type="button" class="btn btn-ghost btn-sm" data-chat-picker title="' + T("插入对应频道全部卡片", "Attach a card") + '">' + esc(spec.btnLabel) + '</button>' +
         '<textarea id="chatInput" rows="1" maxlength="1000" placeholder="' + (u ? T("在 #" + chName(curCh) + " 发消息…（Enter 发送）", "Message #" + chName(curCh) + "... (Enter to send)") : T("登录后发言…", "Sign in to chat...")) + '"></textarea>' +
         '<button type="submit" class="btn btn-primary btn-sm">' + T("发送", "Send") + '</button></form>' +
-        '<div class="chat-rule-note">' + T("请遵守社区规范：严禁发布破解、翻墙、违规 API 或盗版额度 · ", "Please follow community rules: no cracks, bypasses, or unauthorized APIs · ") + '<a href="#/legal">' + T("合规与免责声明", "Legal & Disclaimer") + '</a></div></div></section>' +
+        '<div class="chat-rule-note chat-rule-row"><span>' + T("严禁发布破解、翻墙、违规 API 或盗版额度（已启用 2 秒频控与敏感词拦截）· ", "No cracks, bypasses, or pirated APIs (2s cooldown & auto-filter active) · ") + '<a href="#/legal">' + T("合规与免责声明", "Legal") + '</a></span><span class="chat-char-cnt" id="chatCharCnt">0 / 1000</span></div></div></section>' +
       '<aside class="chat-rail"><div class="rail-panel"><div class="rail-head"><h3>' + T("当前账号", "Account") + '</h3></div>' + accCard + '</div>' + hotPanel +
       '<div class="rail-panel"><div class="rail-head"><h3>' + esc(spec.railTitle) + '</h3><a href="' + esc(spec.railLinkHref) + '">' + esc(spec.railLinkText) + '</a></div><div class="chat-hot-models">' +
         spec.quickItems.map(function (m) { return '<button type="button" class="chat-hm-btn" data-chat-pick-model="' + esc(m.id) + '">' + (m.logo ? '<img src="' + esc(m.logo) + '" alt="" width="18" height="18">' : '') + '<span>' + esc(m.name) + '</span></button>'; }).join("") +
@@ -359,6 +359,10 @@
     document.addEventListener("input", function (e) {
       if (e.target.id === "chatSearchInput") { st.query = e.target.value; render(); var si = document.getElementById("chatSearchInput"); if (si) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); } }
       if (e.target.id === "chatPickerSearch") { st.pickerQuery = e.target.value; updatePickerPop(); }
+      if (e.target.id === "chatInput") {
+        var cc = document.getElementById("chatCharCnt"), ln = e.target.value.length;
+        if (cc) { cc.textContent = ln + " / 1000"; cc.classList.toggle("warn", ln >= 850); }
+      }
     });
     document.addEventListener("keydown", function (e) {
       if (e.target.id === "chatInput" && e.key === "Enter" && !e.shiftKey) {

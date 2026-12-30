@@ -12,7 +12,7 @@
   var app = document.getElementById("app");
   var ui = {
     homeChatCh: "general", homeModelTab: "llm", homeModelRegion: "all", homeModelFilter: "",
-    modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsLatestOnly: false, modelsView: "llm", modelsDisplay: "table", modelsLimit: 18,
+    modelsQuery: "", modelsRegion: "all", modelsVendor: "all", modelsOpen: "all", modelsSort: "default", modelsLatestOnly: false, modelsView: "llm", modelsDisplay: "table", modelsLimit: 18,
     pluginsQuery: "", pluginCuratedTab: "all", pluginMode: "practical", ossFilter: "all", ossSort: "practical",
     mcpTab: "cursor", compareIds: [], compareType: "llm",
     newsKind: "all", newsReleaseOnly: false, newsQuery: ""
@@ -429,11 +429,19 @@
   }
   function renderSearch(q) {
     var kw = (q || "").trim().toLowerCase(), list = allTools();
-    var hitTools = kw ? list.filter(function (t) { return [t.name, t.modelId || "", t.maker, t.desc, t.region, catById(t.cat).name].concat(t.features || []).join(" ").toLowerCase().indexOf(kw) !== -1; }) : list;
+    var hitTools = kw ? list.filter(function (t) { return [t.name, t.modelId || "", t.maker, t.desc, t.descZh || "", t.region, catById(t.cat).name].concat(t.features || []).join(" ").toLowerCase().indexOf(kw) !== -1; }) : list;
     var cards = hitTools.map(function (t) { return t.mediaType ? mediaModelCard(t) : (t.modelId ? chromaModelCard(t) : chromaToolCard(t)); }).join("");
+    var hitNews = kw ? (newsFeed().items || []).filter(function (it) { return [it.title, it.titleZh || "", it.titleEn || "", it.vendor, it.source].join(" ").toLowerCase().indexOf(kw) !== -1; }).slice(0, 8) : [];
+    var newsSec = hitNews.length ? '<section class="search-sec"><div class="section-head search-sec-head"><h2>' + T("消息速递", "News Feed") + '<small>' + T(hitNews.length + ' 条', hitNews.length + ' hits') + '</small></h2><a href="#/news">' + T("全部动态 →", "All news →") + '</a></div><div class="news-list">' + hitNews.map(function (it) {
+      var ts = it.publishedAt ? fmtDateTime(it.publishedAt) : "";
+      return '<article class="news-item"><div class="news-item-meta"><span class="news-badge ' + esc(it.kind) + '">' + newsKindLabel(it.kind) + '</span><b>' + esc(VND(it.vendor)) + '</b><span class="news-src">' + esc(it.source) + '</span><time class="mono-val">' + esc(ts) + '</time></div><div class="news-item-main"><a class="news-item-title" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + N_TITLE(it) + ' ↗</a></div></article>';
+    }).join("") + '</div></section>' : "";
+    var hitOss = kw ? (getLive().ossProjects || []).filter(function (r) { return [r.fullName, r.desc, r.descZh || "", r.language].concat(r.topics || []).join(" ").toLowerCase().indexOf(kw) !== -1; }).slice(0, 8) : [];
+    var ossSec = hitOss.length ? '<section class="search-sec"><div class="section-head search-sec-head"><h2>' + T("GitHub 开源项目", "GitHub OSS Repos") + '<small>' + T(hitOss.length + ' 个', hitOss.length + ' repos') + '</small></h2><a href="#/plugins">' + T("插件开源 →", "Plugins →") + '</a></div><div class="gh-repo-list">' + hitOss.map(ossCardHtml).join("") + '</div></section>' : "";
     var vidSec = (q && window.VIDEO_UI && window.VIDEO_UI.searchSectionHtml) ? window.VIDEO_UI.searchSectionHtml(q) : "";
-    app.innerHTML = '<div class="wrap sub-page"><header class="sub-head"><div><div class="crumb"><a href="#/">' + T("首页", "Home") + '</a> / ' + T("搜索", "Search") + '</div><h1>' + T("搜索：", "Search: ") + esc(q || T("全部", "All")) + '</h1><p>' + T('共 ' + hitTools.length + ' 条站内结果', hitTools.length + ' results') + '</p></div></header>' +
-      (hitTools.length ? '<div class="model-grid">' + cards + '</div>' : '<div class="empty-line"><span>' + T("站内暂无匹配模型或插件，已为你匹配下方教程链接。", "No local matches — see tutorial links below.") + '</span></div>') + vidSec + '</div>';
+    var totalHits = hitTools.length + hitNews.length + hitOss.length;
+    app.innerHTML = '<div class="wrap sub-page"><header class="sub-head"><div><div class="crumb"><a href="#/">' + T("首页", "Home") + '</a> / ' + T("搜索", "Search") + '</div><h1>' + T("搜索：", "Search: ") + esc(q || T("全部", "All")) + '</h1><p>' + T('共 ' + totalHits + ' 条站内结果（模型/插件 ' + hitTools.length + ' · 动态 ' + hitNews.length + ' · 开源 ' + hitOss.length + '）', totalHits + ' results (Models/Plugins ' + hitTools.length + ' · News ' + hitNews.length + ' · OSS ' + hitOss.length + ')') + '</p></div></header>' +
+      (hitTools.length ? '<div class="model-grid">' + cards + '</div>' : (totalHits ? '' : '<div class="empty-line"><span>' + T("站内暂无匹配内容，已为你匹配下方教程链接。", "No local matches — see tutorial links below.") + '</span></div>')) + newsSec + ossSec + vidSec + '</div>';
   }
 
   function modelDossierHtml(t) {
@@ -542,7 +550,7 @@
           '</div></div></div>' : "";
       var mPeer = mediaModels().find(function (x) { return x.mediaType === t.mediaType && x.id !== t.id; });
       var mCmpUrl = "#/compare?ids=" + encodeURIComponent(mPeer ? (t.id + "," + mPeer.id) : t.id);
-      mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · ' + T("发布日期 ", "Released ") + fmtDate(t.created) + '</p><p>' + DESC(t) + '</p>' +
+      mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>' + esc(t.modelId) + ' · ' + T("发布日期 ", "Released ") + fmtDate(t.created) + '</span><button type="button" class="copy-chip" data-copy-text="' + esc(t.modelId) + '">' + T("复制 ID", "Copy ID") + '</button></p><p>' + DESC(t) + '</p>' +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + T("访问官网 ↗", "Website ↗") + '</a><a class="btn btn-ghost" href="' + mCmpUrl + '">' + T("加入版本对比", "Compare") + '</a><a class="btn btn-ghost" href="#/chat?ch=prompts&card=' + encodeURIComponent(t.id) + '">' + T("带卡进聊天", "Share in Chat") + '</a></div></div></div>' +
         mMetrics +
         '<div class="facts"><div><span>' + T("所属厂商", "Vendor") + '</span><b>' + esc(VND(t.maker)) + '</b></div><div><span>' + T("地区", "Region") + '</span><b>' + esc(REG(t.region)) + '</b></div><div><span>' + T("架构与规模", "Architecture") + '</span><b>' + esc(t.arch || T("未公开", "Undisclosed")) + '</b></div><div><span>' + T("开源权重 / HF", "Weights / HF") + '</span><b>' + hfLink + '</b></div></div>' +
@@ -572,7 +580,7 @@
       var llmSubj = "[数据勘误] " + t.name + " (" + t.modelId + ")";
       var llmBody = "模型：" + t.name + "\nModel ID：" + t.modelId + "\n当前展示上下文：" + fmtCtx(t.context) + "\n当前展示价格：" + fmtPricePair(t) + "\n快照时间：" + lvTime + "\n\n【有误项与官方正确信息】：\n";
       var verifyBar = '<div class="verify-bar"><div class="verify-meta"><span><b>' + T("数据来源：", "Source: ") + '</b>OpenRouter</span><span><b>' + T("最近核验：", "Synced: ") + '</b>' + esc(lvTime) + '</span><span>' + T("价格与版本以官方为准", "Verify on official site") + '</span></div><div class="verify-acts"><a href="https://openrouter.ai/' + esc(t.modelId) + '" target="_blank" rel="noopener noreferrer">' + T("OpenRouter 原价核验 ↗", "OpenRouter Pricing ↗") + '</a><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + T("厂商官网 ↗", "Website ↗") + '</a><button type="button" class="verify-report" data-open-feedback data-fb-title="' + T("模型数据勘误", "Report Data Issue") + '" data-fb-subj="' + esc(llmSubj) + '" data-fb-body="' + esc(llmBody) + '">' + T("数据有误反馈", "Report Issue") + '</button></div></div>';
-      mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px">' + esc(t.modelId) + ' · ' + T("发布日期 ", "Released ") + fmtDate(t.created) + '</p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
+      mainBlocks = '<div class="detail-hero">' + logo(t, "lg") + '<div style="min-width:0;flex:1"><h1>' + esc(t.name) + '</h1><p class="model-ver-id" style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>' + esc(t.modelId) + ' · ' + T("发布日期 ", "Released ") + fmtDate(t.created) + '</span><button type="button" class="copy-chip" data-copy-text="' + esc(t.modelId) + '">' + T("复制 ID", "Copy ID") + '</button></p><p>' + esc(modelZhBrief(t)) + '</p>' + origHtml +
         '<div class="actions"><a class="btn btn-primary" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + T("访问厂商网站 ↗", "Website ↗") + '</a><a class="btn btn-ghost" href="' + cmpUrl + '">' + T("加入版本对比", "Compare") + '</a><a class="btn btn-ghost" href="#/chat?ch=' + chatCh + '&card=' + encodeURIComponent(t.id) + '">' + T("带卡进聊天", "Share in Chat") + '</a></div></div></div>' +
         '<div class="metric-strip"><div><span>' + T("上下文窗口", "Context") + '</span><b>' + fmtCtx(t.context) + '</b><small>' + T("原生最大 Token", "Native max tokens") + '</small></div><div><span>' + T("最大输出", "Max Output") + '</span><b>' + (t.maxOut ? fmtCtx(t.maxOut) : "—") + '</b><small>' + T("单次生成上限", "Per response") + '</small></div><div><span>' + T("输入价 / 1M", "Input / 1M") + '</span><b>' + fmtPrice(t.inputPerM) + '</b><small>' + T("缓存读 ", "Cache read ") + fmtPrice(t.cacheReadPerM) + '</small></div><div><span>' + T("输出价 / 1M", "Output / 1M") + '</span><b>' + fmtPrice(t.outputPerM) + '</b><small>' + T("美元 OpenRouter 报价", "USD OpenRouter") + '</small></div></div>' +
         '<div class="facts"><div><span>' + T("所属厂商", "Vendor") + '</span><b>' + esc(VND(t.maker)) + '</b></div><div><span>' + T("地区", "Region") + '</span><b>' + esc(REG(t.region)) + '</b></div><div><span>' + T("输入模态", "Input") + '</span><b>' + esc(modStr) + '</b></div><div><span>' + T("开源权重 / HF", "Weights / HF") + '</span><b>' + hfHtml + '</b></div></div>' + verifyBar + modelDossierHtml(t) + openDeployHtml(t) + (window.VIDEO_UI ? window.VIDEO_UI.panelHtml(t) : "") + ((t.cat === "llm-cn" && window.CN_LIGHT_UI) ? window.CN_LIGHT_UI.ratingWidgetHtml(t) : "") + aaHtml + verTable;
@@ -683,7 +691,17 @@
       if (ui.modelsOpen === "closed" && m.isOpenWeight) return false;
       if (ui.modelsVendor !== "all" && m.maker !== ui.modelsVendor && m.vendorKey !== ui.modelsVendor) return false;
       if (!q) return true;
-      return [m.name, m.modelId, m.maker, m.desc].join(" ").toLowerCase().indexOf(q) !== -1;
+      return [m.name, m.modelId, m.maker, m.desc, m.descZh || ""].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (ui.modelsSort === "newest") allVer.sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+    else if (ui.modelsSort === "context") allVer.sort(function (a, b) { return (Number(b.context) || 0) - (Number(a.context) || 0); });
+    else if (ui.modelsSort === "price") allVer.sort(function (a, b) {
+      var pa = a.inputPerM == null ? Infinity : Number(a.inputPerM), pb = b.inputPerM == null ? Infinity : Number(b.inputPerM);
+      return pa - pb;
+    });
+    else if (ui.modelsSort === "aa") allVer.sort(function (a, b) {
+      var sa = a.aaIntelligence == null ? -1 : Number(a.aaIntelligence), sb = b.aaIntelligence == null ? -1 : Number(b.aaIntelligence);
+      return sb - sa;
     });
     var limit = ui.modelsLimit || 18, visibleVer = allVer.slice(0, limit), remain = allVer.length - visibleVer.length;
     var moreBtn = remain > 0 ? '<div class="ledger-more"><button type="button" class="btn btn-ghost btn-sm" data-more-models>加载更多（' + visibleVer.length + ' / ' + allVer.length + '）</button></div>' : "";
@@ -727,7 +745,12 @@
           '<span class="eyebrow-sep" style="padding:0 4px">·</span>' +
           [["all", T("全部权重", "All Weights")], ["open", T("开源", "Open")], ["closed", T("闭源", "Closed")]].map(function (o) { return '<button type="button" class="tab' + (ui.modelsOpen === o[0] ? " active" : "") + '" data-mo="' + o[0] + '">' + o[1] + '</button>'; }).join("") +
           latestBtn +
-        '</div><select id="modelsVendorSel" class="sub-select" aria-label="' + T("筛选厂商", "Filter vendor") + '">' + vSet.map(function (v) { return '<option value="' + esc(v) + '"' + (ui.modelsVendor === v ? " selected" : "") + '>' + (v === "all" ? T("全部厂商", "All Vendors") : esc(VND(v))) + '</option>'; }).join("") + '</select></div></div>';
+        '</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+          (!isMediaTab && !isCmp ? '<select id="modelsSortSel" class="sub-select" aria-label="' + T("排序方式", "Sort by") + '">' +
+            [["default", T("默认排序", "Default")], ["newest", T("最新发布", "Newest")], ["context", T("上下文最大", "Largest Context")], ["price", T("输入最低价", "Lowest Price")], ["aa", T("AA 智能分最高", "Highest AA")]].map(function (o) {
+              return '<option value="' + o[0] + '"' + (ui.modelsSort === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
+            }).join("") + '</select>' : '') +
+          '<select id="modelsVendorSel" class="sub-select" aria-label="' + T("筛选厂商", "Filter vendor") + '">' + vSet.map(function (v) { return '<option value="' + esc(v) + '"' + (ui.modelsVendor === v ? " selected" : "") + '>' + (v === "all" ? T("全部厂商", "All Vendors") : esc(VND(v))) + '</option>'; }).join("") + '</select></div></div></div>';
     app.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>' + T("模型库", "Models") + '</h1><p>' + T("语言模型、生图与视频生成大模型版本、规格与定价", "Versions, specs & pricing across LLM, Image & Video models") + '</p></div>' +
       '<div class="sub-meta-row"><span class="mono-val" id="modelsSyncTime">OpenRouter · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="sub-sync-btn" data-sync-live>' + T("刷新", "Refresh") + '</button></div></header>' +
@@ -945,6 +968,7 @@
           '<section class="panel legal-card"><h2>4. Advertising & Independence</h2><p>All sponsored slots are clearly labeled and strictly separated from model parameters, open-source rankings, and community ratings.</p></section>' +
           '<section class="panel legal-card"><h2>5. Privacy & Data</h2><p>Hosted on GitHub Pages. OAuth (GitHub / Google) reads only your public display name and avatar. Email <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> to delete past posts or ratings.</p></section>' +
           '<section class="panel legal-card"><h2>6. Disclaimer</h2><p>All versions, context windows, pricing, and benchmarks are sourced publicly for engineering reference only and do not constitute procurement or SLA guarantees. Community ratings reflect individual opinions.</p></section>' +
+          '<section class="panel legal-card"><h2>7. Sync, Rating & Auto-Translation Rules</h2><p>GitHub Actions syncs model catalogs, open-source repos, and News Feed every 30 minutes (the browser refreshes silently every 5 minutes when visible). In CN Models Ranking, each account gets 1 editable & removable rating per model; fewer than 5 votes displays a low-sample notice. Chat enforces a 2-second cooldown, 15-second duplicate filter, and keyword red-line blocking. Machine translations preserve vendor/model/repo names and serve as reading aids — verify exact wording on the original link.</p></section>' +
         '</div></div>';
       return;
     }
@@ -958,6 +982,7 @@
         '<section class="panel legal-card"><h2>4. 广告与推广隔离声明</h2><p>依据《广告法》与《互联网广告管理办法》，本站所有商业推广位均清晰标注「赞助 / 广告」，与模型参数、开源排序及用户评分严格隔离，不接受付费操控评分或榜单。</p></section>' +
         '<section class="panel legal-card"><h2>5. 隐私与数据保护</h2><p>本站托管于 GitHub Pages。通过 GitHub / Google OAuth 登录时，仅在您授权范围内读取公开昵称与头像，用于展示聊天与评分身份，不收集手机号、身份证号等敏感个人信息。您可随时退出登录，或发送邮件至 <strong><a href="mailto:' + mail + '" style="color:var(--brand)">' + mail + '</a></strong> 申请删除历史发言与评分记录。</p></section>' +
         '<section class="panel legal-card"><h2>6. 免责声明</h2><p>本站展示的模型版本号、上下文长度、API 定价与第三方基准指数均来源于公开渠道，仅供技术调研与选型参考，<strong>一切以各厂商官方最新文档及计费页面为准</strong>。</p><p>聊天广场发言、「国模之光」多维评分与评价标签均由用户自主发布，仅代表发布者个人观点与特定场景体验，<strong>不代表本站立场，也不构成企业采购或生产环境 SLA 依据</strong>。样本量较少时评分波动较大，请结合实际测试审慎决策。</p></section>' +
+        '<section class="panel legal-card"><h2>7. 数据同步、评分与自动翻译规则</h2><p><strong>数据保鲜：</strong>云端 GitHub Actions 每 30 分钟自动同步模型目录、开源仓库与「消息速递」，前端在页面可见时每 5 分钟静默拉取最新快照。</p><p><strong>评分防刷与透明规则：</strong>每位用户每款模型限 1 条有效评分，支持随时修改或撤回；厂商榜为全部有效评分等权均值，不足 5 票自动标注「样本较少，仅供参考」。</p><p><strong>聊天风控：</strong>已启用单条 1000 字上限、2 秒发言冷却、15 秒重复刷屏拦截与违禁词自动阻断。</p><p><strong>自动翻译说明：</strong>中英文互换模式下会对英文动态与简介执行保留厂商/模型/仓库名的自动翻译，仅作阅读辅助，精确表述请以原站链接为准。</p></section>' +
       '</div></div>';
   }
   function setNav(key) {
@@ -1048,6 +1073,7 @@
   });
   document.addEventListener("change", function (e) {
     if (e.target.id === "modelsVendorSel") { ui.modelsVendor = e.target.value; ui.modelsLimit = 18; var mcV = document.getElementById("modelsContent"); if (mcV) mcV.innerHTML = modelsContentHtml(); return; }
+    if (e.target.id === "modelsSortSel") { ui.modelsSort = e.target.value; ui.modelsLimit = 18; var mcS = document.getElementById("modelsContent"); if (mcS) mcS.innerHTML = modelsContentHtml(); return; }
     if (e.target.hasAttribute && e.target.hasAttribute("data-cmp-slot")) { var idx = Number(e.target.getAttribute("data-cmp-slot")), v = e.target.value; if (idx === 2 && !v) ui.compareIds = ui.compareIds.slice(0, 2); else ui.compareIds[idx] = v; var mcC = document.getElementById("modelsContent"); if (mcC) mcC.innerHTML = modelsContentHtml(); }
   });
   document.addEventListener("click", function (e) {

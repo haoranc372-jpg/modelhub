@@ -7,7 +7,15 @@
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
-  var lastSendAt = 0, chatDeb = null, rateDeb = null;
+  var lastSendAt = 0, lastSendText = "", chatDeb = null, rateDeb = null;
+  var T = function (zh, en) { return window.MJ_I18N ? window.MJ_I18N.t(zh, en) : zh; };
+  var RED_LINE_RE = /(翻墙|梯子|科学上网|VPN节点|机场订阅|破解版|盗版额度|黑产额度|违规中转|代充低价号|外挂作弊|色情低俗|博彩赌博|crack\s*key|pirated\s*api)/i;
+  function checkContentRules(rawText, isRating) {
+    var txt = String(rawText || "").trim();
+    if (!isRating && txt.length > 1000) return { ok: false, error: { message: T("单条消息最多 1000 字", "Message exceeds 1000 characters") } };
+    if (txt && RED_LINE_RE.test(txt)) return { ok: false, error: { message: T("内容触发社区规范拦截（严禁违规代理、破解或盗版额度），详见版权与合规页", "Blocked by community rules (no cracks, bypasses, or pirated APIs). See Legal page.") } };
+    return { ok: true };
+  }
   function debouncedChat() { clearTimeout(chatDeb); chatDeb = setTimeout(fetchCloudChat, 250); }
   function debouncedRate() { clearTimeout(rateDeb); rateDeb = setTimeout(fetchCloudRatings, 250); }
   function isCloudAuthed() { return !!(cloudReady && sb && user && user.provider !== "guest"); }
@@ -155,9 +163,12 @@
   }
   function sendMessage(ch, payload) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
-    var nowMs = Date.now();
-    if (nowMs - lastSendAt < 2000) return Promise.resolve({ ok: false, error: { message: "发言过快，请 2 秒后再试" } });
-    lastSendAt = nowMs;
+    var ruleRes = checkContentRules(payload && payload.content, false);
+    if (!ruleRes.ok) return Promise.resolve(ruleRes);
+    var nowMs = Date.now(), normTxt = String((payload && payload.content) || "").trim();
+    if (nowMs - lastSendAt < 2000) return Promise.resolve({ ok: false, error: { message: T("发言过快，请 2 秒后再试", "Too fast — wait 2 seconds") } });
+    if (normTxt && normTxt === lastSendText && nowMs - lastSendAt < 15000) return Promise.resolve({ ok: false, error: { message: T("请勿在 15 秒内重复发送相同消息", "Please avoid repeating the same message within 15s") } });
+    lastSendAt = nowMs; lastSendText = normTxt;
     var row = {
       id: "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
       channel: ch, userId: user.id, userName: user.name, userAvatar: user.avatar || "",
@@ -195,7 +206,7 @@
   function deleteMessage(ch, msgId) {
     if (!user) return Promise.resolve({ ok: false });
     if (isCloudAuthed() && !String(msgId).startsWith("m-")) {
-      return sb.from("chat_messages").delete().eq("id", msgId).then(function () { fetchCloudChat(); return { ok: true }; });
+      return sb.from("chat_messages").delete().eq("id", msgId).eq("user_id", user.id).then(function () { fetchCloudChat(); return { ok: true }; });
     }
     var localMsgs = readJson(K_CHAT, {}); localMsgs[ch] = (localMsgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); }); writeJson(K_CHAT, localMsgs);
     msgs[ch] = (msgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); });
@@ -203,6 +214,8 @@
   }
   function submitRating(d) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var cRule = checkContentRules(d && d.comment, true);
+    if (!cRule.ok) return Promise.resolve(cRule);
     var rec = { modelId: d.modelId, vendorKey: d.vendorKey, userId: user.id, userName: user.name, userProvider: user.provider || "guest", score: Math.max(1, Math.min(5, Number(d.score) || 5)), tags: d.tags || [], comment: String(d.comment || "").trim().slice(0, 140), updatedAt: Date.now() };
     if (isCloudAuthed()) {
       return sb.from("cn_ratings").upsert({ model_id: rec.modelId, vendor_key: rec.vendorKey, user_id: user.id, user_name: rec.userName, user_provider: rec.userProvider, score: rec.score, tags: rec.tags, comment: rec.comment, updated_at: new Date().toISOString() }, { onConflict: "model_id,user_id" }).then(function (r) {
@@ -218,6 +231,20 @@
     if (idx === -1) ratings.unshift(rec); else ratings[idx] = rec;
     emit("mj:ratings-updated", ratings); return Promise.resolve({ ok: true, localOnly: true, rating: rec });
   }
+  function deleteRating(modelId) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    if (isCloudAuthed()) {
+      return sb.from("cn_ratings").delete().eq("model_id", modelId).eq("user_id", user.id).then(function (r) {
+        if (!r.error) fetchCloudRatings();
+        return { ok: !r.error, error: r.error };
+      });
+    }
+    var localList = readJson(K_RATE, []).filter(function (x) { return !(x.modelId === modelId && x.userId === user.id); });
+    writeJson(K_RATE, localList);
+    ratings = ratings.filter(function (x) { return !(x.modelId === modelId && x.userId === user.id); });
+    emit("mj:ratings-updated", ratings);
+    return Promise.resolve({ ok: true, localOnly: true });
+  }
   window.AUTH_HUB = {
     isCloudReady: function () { return cloudReady; },
     isCloudAuthed: isCloudAuthed,
@@ -227,7 +254,7 @@
     getMessages: function (ch) { return (msgs[ch] || []).slice(); },
     sendMessage: sendMessage, toggleReaction: toggleReaction, deleteMessage: deleteMessage,
     getRatings: function () { return ratings.slice(); },
-    submitRating: submitRating
+    submitRating: submitRating, deleteRating: deleteRating
   };
   initCloud();
 })();

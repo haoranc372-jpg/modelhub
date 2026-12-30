@@ -110,12 +110,15 @@
       var on = st.draftTags.indexOf(t) !== -1;
       return '<button type="button" class="tag-pick' + (on ? " on" : "") + '" data-cn-tag="' + esc(t) + '">' + esc(tagLabel(t)) + '</button>';
     }).join("");
+    var curU = window.AUTH_HUB && window.AUTH_HUB.getUser();
+    var hasMine = !!(curU && allRatings().some(function (x) { return x.modelId === model.modelId && x.userId === curU.id; }));
+    var delBtn = hasMine ? '<button type="button" class="btn btn-ghost btn-sm" data-cn-del-rate="' + esc(model.modelId) + '">' + T("撤回评分", "Remove") + '</button>' : '';
     return '<form class="rate-panel' + (inline ? " inline" : "") + '" data-cn-rate-form="' + esc(model.modelId) + '" data-cn-vk="' + esc(model.vendorKey) + '">' +
       '<div class="rate-row"><span>' + T('为 ', 'Rate ') + '<b>' + esc(model.name) + '</b>' + T(' 打分：', ':') + '</span><div class="star-picks">' + stars + '</div><strong class="rate-val">' + st.draftScore + ' / 5</strong></div>' +
       '<div class="cn-dim-inputs">' + dimInputs + '</div>' +
       '<div class="tag-picks">' + tags + '</div>' +
       '<div class="rate-submit-row"><input id="cnRateComment" maxlength="140" value="' + esc(st.draftComment) + '" placeholder="' + T('一句话评价（选填）', 'Short comment (optional)') + '">' +
-      '<button type="submit" class="btn btn-primary btn-sm">' + T('提交真实评分', 'Submit Rating') + '</button>' +
+      '<button type="submit" class="btn btn-primary btn-sm">' + T('提交真实评分', 'Submit Rating') + '</button>' + delBtn +
       (inline ? '<button type="button" class="btn btn-ghost btn-sm" data-cn-cancel>' + T('取消', 'Cancel') + '</button>' : '') + '</div></form>';
   }
   function ratingWidgetHtml(model) {
@@ -201,7 +204,11 @@
         '<button type="button" class="lb-tab' + (st.tab === "model" ? " active" : "") + '" data-cn-tab="model">' + T("模型榜", "Models") + '</button></div>' +
         (st.tab === "model" ? '<div class="tabs cn-mcat-bar" style="margin:0">' + [["all", T("全部", "All")], ["llm", T("语言", "LLM")], ["image", T("生图", "Image")], ["video", T("视频", "Video")]].map(function (c) { return '<button type="button" class="tab' + (st.mediaCat === c[0] ? " active" : "") + '" data-cn-mcat="' + c[0] + '">' + c[1] + '</button>'; }).join("") + '</div>' : '') +
         vendorSelHtml +
-        '<a class="sub-right-link" href="#/chat?ch=cn-models">' + T("国模频道 →", "CN Chat →") + '</a></div></div>' + bodyHtml + '</div>';
+        '<a class="sub-right-link" href="#/chat?ch=cn-models">' + T("国模频道 →", "CN Chat →") + '</a></div></div>' +
+      '<details class="rules-disclosure"><summary>' + T("评分与排序规则（公开透明 · 零付费干预）", "Ranking & Rating Rules (Transparent · No Paid Boost)") + '</summary>' +
+        '<ul><li>' + T("每人每款模型限 1 条有效评分，可随时修改或撤回。", "One active rating per user per model; editable and removable anytime.") + '</li>' +
+        '<li>' + T("厂家榜为该厂商全部有效用户评分的等权均值；同分按票数、版本数/发布时间排序。", "Vendor rank uses unweighted mean of all valid ratings; ties break by votes, versions/date.") + '</li>' +
+        '<li>' + T("少于 5 票自动标注「样本较少，仅供参考」；赞助位与榜单严格隔离。", "Under 5 votes displays a low-sample badge; sponsorships never affect rankings.") + '</li></ul></details>' + bodyHtml + '</div>';
     if (window.RB_VERBATIM) window.RB_VERBATIM.mount();
   }
   function bindEvents() {
@@ -224,6 +231,17 @@
         render(); return;
       }
       if (e.target.closest("[data-cn-cancel]")) { st.rateTarget = ""; render(); return; }
+      var dr = e.target.closest("[data-cn-del-rate]"); if (dr && window.AUTH_HUB && window.AUTH_HUB.deleteRating) {
+        var dMid = dr.getAttribute("data-cn-del-rate");
+        window.AUTH_HUB.deleteRating(dMid).then(function (r) {
+          if (r && r.ok) {
+            if (window.MJ_TOAST) window.MJ_TOAST(T("已撤回你的评分", "Rating removed"));
+            st.rateTarget = ""; st.draftTags = []; st.draftDims = emptyDims(); st.draftComment = "";
+            if (location.hash.indexOf("#/cn-light") === 0) render(); else window.dispatchEvent(new HashChangeEvent("hashchange"));
+          } else if (window.MJ_TOAST) window.MJ_TOAST(T("撤回失败，请稍后重试", "Failed to remove rating"));
+        });
+        return;
+      }
       var sb = e.target.closest("[data-cn-star]"); if (sb) { st.draftScore = Number(sb.getAttribute("data-cn-star")); var box = sb.closest(".rate-panel"); if (box) { box.querySelectorAll(".star-pick").forEach(function (x) { x.classList.toggle("on", Number(x.getAttribute("data-cn-star")) <= st.draftScore); }); var rv = box.querySelector(".rate-val"); if (rv) rv.textContent = st.draftScore + " / 5"; } return; }
       var dm = e.target.closest("[data-cn-dim]"); if (dm) {
         var dk = dm.getAttribute("data-cn-dim"), dv = Number(dm.getAttribute("data-cn-dval"));
