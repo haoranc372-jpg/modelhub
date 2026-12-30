@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T05:45:29.955Z",
+  "updatedAt": "2026-12-30T06:53:28.967Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-93c65d36fd",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T05:43:31.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-927a824be0",
+      "id": "n-96557d635c",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T05:40:50.000Z",
+      "publishedAt": "2026-12-30T06:53:17.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-469824516e",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T06:52:52.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-652a889d6b",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "publishedAt": "2026-12-30T06:50:27.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力约束下提供情报",
+      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
     },
     {
       "id": "n-5d95e48e7d",
@@ -36,7 +48,19 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-30T05:40:42.000Z",
       "isRelease": false,
       "titleZh": "马斯克预判AI与机器人将推动全民高收入时代",
-      "titleEn": "马斯克预判AI与机器人将推动全民高收入时代"
+      "titleEn": "Musk predicts that AI and robots will promote the era of high income for everyone"
+    },
+    {
+      "id": "n-9323ca3d44",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "金十数据",
+      "title": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPRVhubXFsX3dETnJUSlkwclB4ZmxMdEJHa2JWY3RZTWs0MGlPd3JnOVFZaU50V3Jfb1pKeEs0MlJrTXZJLTNiRjZfMy1VdEE?oc=5",
+      "publishedAt": "2026-12-30T05:35:55.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
+      "titleEn": "CEOs of the five major AI giants including Musk and Altman will go to Congress! Democratic Party's regulatory offensive escalates - Market Reference"
     },
     {
       "id": "n-8923f933a1",
@@ -47,7 +71,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/buffa",
       "publishedAt": "2026-12-30T05:31:53.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "titleZh": "anthropics/buffa：Rust 的 protobuf 实现，具有版本支持、JSON 序列化和零拷贝视图",
       "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
     },
     {
@@ -72,7 +96,7 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-30T05:15:25.000Z",
       "isRelease": true,
       "titleZh": "阿里发布新一代语音模型Qwen-Audio-4系列",
-      "titleEn": "阿里发布新一代语音模型Qwen-Audio-4系列"
+      "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4 series"
     },
     {
       "id": "n-ab04dc38d5",
@@ -84,7 +108,19 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-30T04:59:18.000Z",
       "isRelease": true,
       "titleZh": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一",
-      "titleEn": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一"
+      "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4, TTS ranks first in the world"
+    },
+    {
+      "id": "n-cfb209dd23",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "新浪网",
+      "title": "阿里Qwen-Audio-4-TTS登顶权威AI榜单双第一",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mNFlDeDk1U0NOVlFIRl9NVm8wSlViRG9YenVTVTNHRW1MckFfT1FkRGZBOVJyOVhpLWlfOW93RUd5WEp1UHl0OGd4T0pfRldMM2pUR2FIT19RNWV6TmREZHFkSjhVRmpiVzF0UWc5OENqLTJJTnBQWkhWT3ZwVms?oc=5",
+      "publishedAt": "2026-12-30T04:43:03.000Z",
+      "isRelease": false,
+      "titleZh": "阿里Qwen-Audio-4-TTS登顶权威AI榜单双第一",
+      "titleEn": "Ali Qwen - Audio-4-TTS topped the authoritative AI list"
     },
     {
       "id": "n-0b398088c9",
@@ -99,18 +135,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Alibaba releases Qwen - Audio-4 series of voice models, including Live, TTS, and ASR"
     },
     {
-      "id": "n-fb58a2c54a",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "publishedAt": "2026-12-30T04:11:41.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力约束下提供情报",
-      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
-    },
-    {
       "id": "n-b4358d586f",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -121,18 +145,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布新一代语音模型Qwen-Audio-4",
       "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
-    },
-    {
-      "id": "n-cba658618a",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "证券之星",
-      "title": "阿里发布Qwen-Audio-4系列语音模型部分后训练在平头哥真武AI芯片完成_股市直击",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBkeldHWWM1QUJKUW1TT1N5V1RjYjlzeFRKMEN3bzFfVEN0dmdRN0stdFpYMnVkZGZpUUhaazZ3U3Byam5rZnVzSFVJQXE2QnlSRk9PdVlXSm5uY01UQlpibDJR?oc=5",
-      "publishedAt": "2026-12-30T03:46:28.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布Qwen-Audio-4系列语音模型部分后训练在平头哥真武AI芯片完成_股市直击",
-      "titleEn": "阿里发布Qwen-Audio-4系列语音模型部分后训练在平头哥真武AI芯片完成_股市直击"
     },
     {
       "id": "n-3981ff6a00",
@@ -181,30 +193,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里语音新模型Qwen-Audio-4三连发，识别及合成语言数超百种",
       "titleEn": "Alibaba’s new voice models Qwen - Audio-4 are three consecutive models that can recognize and synthesize more than 100 languages."
-    },
-    {
-      "id": "n-9323ca3d44",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "金十数据",
-      "title": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPRVhubXFsX3dETnJUSlkwclB4ZmxMdEJHa2JWY3RZTWs0MGlPd3JnOVFZaU50V3Jfb1pKeEs0MlJrTXZJLTNiRjZfMy1VdEE?oc=5",
-      "publishedAt": "2026-12-30T03:12:01.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
-      "titleEn": "CEOs of the five major AI giants including Musk and Altman will go to Congress! Democratic Party's regulatory offensive escalates - Market Reference"
-    },
-    {
-      "id": "n-e5948720d5",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪财经",
-      "title": "马斯克、奥特曼、扎克伯格等五大AI巨头，将首次同台接受国会质询",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBaSTBIdmQ3eG9LYnRYT1djRGtweEVaUHlZT3JJV3VNRTF5YkxJbG13ejdQWWhlQy1wQklSV3hfOFF5MWhyQld5M2lGMlBIcklnZU5sRlIxYVBpQWNTSEZDQ3NUQnBQbjIwei1mVno1eHZQWDFubGR3Sg?oc=5",
-      "publishedAt": "2026-12-30T02:33:02.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、奥特曼、扎克伯格等五大AI巨头，将首次同台接受国会质询",
-      "titleEn": "The five major AI giants including Musk, Altman, and Zuckerberg will be questioned by Congress on the same stage for the first time"
     },
     {
       "id": "n-1c49be6302",
@@ -311,7 +299,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2026-12-29T13:05:22.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -335,7 +323,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-29T08:45:06.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -479,7 +467,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "Introducing OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
