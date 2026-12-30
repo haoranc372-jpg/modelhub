@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T03:45:32.962Z",
+  "updatedAt": "2026-12-30T04:29:05.056Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-a5814d56ec",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T03:44:17.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-b65f87385a",
+      "id": "n-d3a0161153",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T03:38:13.000Z",
+      "publishedAt": "2026-12-30T04:27:02.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-fd84a58016",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T04:27:02.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-fb58a2c54a",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "publishedAt": "2026-12-30T04:11:41.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力约束下提供情报",
+      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+    },
+    {
+      "id": "n-b4358d586f",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "36kr.com",
+      "title": "阿里发布新一代语音模型Qwen-Audio-4",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01dDQ5WUY5bXFPM2x2bEtCbThoZDBfbF9XX1JYcFduMlZZYXE0bk9HRk05RjJRSXFzWUlVU29yLUVXNmJBYlQxRVBLd2lRZUNKM0hFRTdvUk5tSzFqUl9VZw?oc=5",
+      "publishedAt": "2026-12-30T04:06:06.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4",
+      "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
     },
     {
       "id": "n-3981ff6a00",
@@ -35,7 +59,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/claude-code",
       "publishedAt": "2026-12-30T03:35:36.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "titleZh": "anthropics/claude-code：Claude Code 是一种代理编码工具，位于您的终端中，了解您的代码库，并帮助",
       "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
@@ -49,6 +73,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个",
       "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
+    },
+    {
+      "id": "n-870cf46b10",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "极客公园",
+      "title": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5zczhaWDE0Z2gwcVdsaHg3bU5fWTNHNkQxT2trbGxsVWhjQW9aREhIeXFmY2ZrVzluX1BpRjhVbTZwa2VDOVlFMXZFLVE?oc=5",
+      "publishedAt": "2026-12-30T03:27:03.000Z",
+      "isRelease": true,
+      "titleZh": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
+      "titleEn": "Measured Kimi Flash: Pricing is on par with DeepSeek, Dark Side of the Moon fills the gap in small models"
     },
     {
       "id": "n-1c94534d65",
@@ -87,6 +123,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "CEOs of the five major AI giants including Musk and Altman will go to Congress! Democratic Party's regulatory offensive escalates - Market Reference"
     },
     {
+      "id": "n-e5948720d5",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪财经",
+      "title": "马斯克、奥特曼、扎克伯格等五大AI巨头，将首次同台接受国会质询",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBaSTBIdmQ3eG9LYnRYT1djRGtweEVaUHlZT3JJV3VNRTF5YkxJbG13ejdQWWhlQy1wQklSV3hfOFF5MWhyQld5M2lGMlBIcklnZU5sRlIxYVBpQWNTSEZDQ3NUQnBQbjIwei1mVno1eHZQWDFubGR3Sg?oc=5",
+      "publishedAt": "2026-12-30T02:33:02.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、奥特曼、扎克伯格等五大AI巨头，将首次同台接受国会质询",
+      "titleEn": "The five major AI giants including Musk, Altman, and Zuckerberg will be questioned by Congress on the same stage for the first time"
+    },
+    {
       "id": "n-1c49be6302",
       "kind": "leader",
       "vendor": "xAI",
@@ -111,28 +159,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk claims AI will fully surpass humans next year, raising concerns about control."
     },
     {
-      "id": "n-bfd3143757",
+      "id": "n-205ca4a52f",
       "kind": "leader",
-      "vendor": "xAI",
-      "source": "AASTOCKS.com",
-      "title": "马斯克及奥特曼等五大AI企业CEO将赴美国会作证",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZU4yeEh1UVVVYVlsSWRfeXlLN2x2blVUNE9PdzlvN2dTVkhMZGpFOVRELWo3eU1ZVWxtUk1GU2dUWGg4U1BJbk5hSEEzQWZMamZMV3hRejBRRGpodGVDMGFNNDJNdnJkMmI1SUFZT2U0WExHYW5WRk1xZjNDZHpScmNUWVc?oc=5",
-      "publishedAt": "2026-12-30T00:27:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克及奥特曼等五大AI企业CEO将赴美国会作证",
-      "titleEn": "Five major AI company CEOs, including Musk and Altman, will testify before the U.S. Congress."
-    },
-    {
-      "id": "n-2f8c78a00e",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "中华网",
-      "title": "DeepSeek占全球AI大模型调用量半壁江山 中国模型统治力延续",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tRTlzd3g0UHlweWdCMmlJWFBwWElQNXhEMEZObjJzbFh6UE5EX1FQZUtFSDhKMWNhdnJnYzdEczl0a3llOS1JWXZNR0RWd3BuUlhHY1VhamJKZ19JeWp5SThYTlFCcXJWWVQ3d3ktZkU?oc=5",
-      "publishedAt": "2026-12-30T00:26:39.000Z",
+      "vendor": "腾讯混元",
+      "source": "极客公园",
+      "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人AI 助手「小元」",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4yeGZBbUZKQnpiQy1uMkhUU0FhYzB5a1ZsYjA3eC1vUEltZkRUam92THhGTzVVOG81Ml96RTBtYVI4UUlxeGpyY1VSd20?oc=5",
+      "publishedAt": "2026-12-30T00:31:30.000Z",
       "isRelease": true,
-      "titleZh": "DeepSeek占全球AI大模型调用量半壁江山 中国模型统治力延续",
-      "titleEn": "DeepSeek accounts for half of the world's AI large model calls, and China's model dominance continues"
+      "titleZh": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人AI 助手「小元」",
+      "titleEn": "Google was attacked, and model data such as Carbon was stolen; SpaceX is rumored to be deploying \"Moon Chain\" satellites; Tencent launches personal AI assistant \"Xiaoyuan\""
     },
     {
       "id": "n-56d89ee759",
@@ -181,30 +217,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
       "titleEn": "The U.S. Democratic Party plans to strengthen the supervision of AI. Musk and other five major technology giants will attend a congressional hearing"
-    },
-    {
-      "id": "n-ff735572f8",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2026-12-29T17:03:19.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
-      "id": "n-582fa52891",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "搜狐网",
-      "title": "美国众议院将就AI安全举行听证会 马斯克等五大科技公司CEO出席",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZEFGZi0waFc3ejdVLXVRS3FTNkhVYWRyRnJZaHdIXzVxaXRTZ0EtRVQ4MVlZSnVLSkpKd1ZiYlhuczM3eTBxS0s4RGgzaTQ1b0xtVXliai1TYjJodUtyQ204VTgwYTBSTmJoaFdxT2todW1RZEZfTDJkQ01zbDJyOVhkWW1YNUt1RmtBTA?oc=5",
-      "publishedAt": "2026-12-29T16:44:27.000Z",
-      "isRelease": false,
-      "titleZh": "美国众议院将就AI安全举行听证会 马斯克等五大科技公司CEO出席",
-      "titleEn": "The U.S. House of Representatives will hold a hearing on AI safety, with the CEOs of five major tech companies, including Musk, in attendance."
     },
     {
       "id": "n-c5d8c94ebb",
@@ -325,30 +337,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
-    },
-    {
-      "id": "n-8f6a20c436",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "36Kr",
-      "title": "DeepSeek拿下半壁江山 中国大模型开启技术反攻新征程",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE52QWZaLUFkYTAtMjRrZXoxakN6WWVMaUlxMzViR0paZFZTNFFzemZodWl5MW50bk1CSHkxY2czUm54Y09HWmNmQkdHT0lDWFMyb3dR?oc=5",
-      "publishedAt": "2026-12-29T08:14:00.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek拿下半壁江山 中国大模型开启技术反攻新征程",
-      "titleEn": "DeepSeek won half of the country, and China's big models started a new journey of technological counterattack"
-    },
-    {
-      "id": "n-831cb5f2df",
-      "kind": "leader",
-      "vendor": "快手可灵",
-      "source": "北京日报",
-      "title": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNGQyb0tKZXNfdF92endVcjlZa19lQy1XZWpoc2g5UE1HLVhkOFdnZWxuUzBUdW5vQzNVOFBUNlNKYS1ITkRGbmtOUVBVSll0QmxtTjBKaWJMOWI4X3RUTE9KM01uM2p2UmlIeTBiQ0pVekxvaFZMLUFxc25ZOTUyNQ?oc=5",
-      "publishedAt": "2026-12-29T06:51:06.000Z",
-      "isRelease": true,
-      "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
-      "titleEn": "Ma Weidu talks about \"new cultural heritage\" and the AI show 4.5 model. This conference in Haidian focuses on AI and content creation"
     },
     {
       "id": "n-e553404c44",
