@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T04:29:05.056Z",
+  "updatedAt": "2026-12-30T04:48:40.358Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-d3a0161153",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T04:27:02.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-fd84a58016",
+      "id": "n-eb2053aca7",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T04:27:02.000Z",
+      "publishedAt": "2026-12-30T04:48:26.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-c6c0e48c44",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T04:46:49.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-0b398088c9",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "凤凰网科技",
+      "title": "阿里发布Qwen-Audio-4系列语音模型 含Live、TTS、ASR三款",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1nVndFbFF6eDQ1Q0ROb1YzTE5yUS1pM202UXZkMC1UbXpWNFRzQjgtRWw5aFJ0OTJhTzJUT1FBOEVscm94aVRjRzRDUXo?oc=5",
+      "publishedAt": "2026-12-30T04:27:00.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布Qwen-Audio-4系列语音模型 含Live、TTS、ASR三款",
+      "titleEn": "Alibaba releases Qwen - Audio-4 series of voice models, including Live, TTS, and ASR"
     },
     {
       "id": "n-fb58a2c54a",
@@ -145,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克、奥尔特曼、扎克伯格等五大AI巨头掌门人将首次共同出席美国国会听证会接受质询，事关人工智能安全问题",
       "titleEn": "The heads of the five major AI giants including Musk, Altman, and Zuckerberg will jointly attend the U.S. Congressional hearing for the first time to accept questions regarding artificial intelligence security issues."
-    },
-    {
-      "id": "n-670f45294f",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "中华军事",
-      "title": "马斯克称AI明年将全面超越人类 引发控制权担忧",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90NTNWRkdCa1JlSHVUX0N6M3BDd3RMdjBseGlVV3VPMEc5V1U3R1laSDZPX3JrdmxLS1BIaS1zNURBaHd0MnVvSlRaZjZOLUNhRmhDYzZfeElUQnFFdUVfaVRiM0JKUDZCenZfWGt5bFU?oc=5",
-      "publishedAt": "2026-12-30T01:01:29.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克称AI明年将全面超越人类 引发控制权担忧",
-      "titleEn": "Musk claims AI will fully surpass humans next year, raising concerns about control."
     },
     {
       "id": "n-205ca4a52f",
