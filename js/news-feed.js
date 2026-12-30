@@ -1,7 +1,55 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T18:39:35.276Z",
+  "updatedAt": "2026-12-30T19:44:11.016Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-345394ff9e",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T19:44:00.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-bbc56b7e83",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T19:24:06.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-fda441ff4c",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code-action：仓库近期更新",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "publishedAt": "2026-12-30T19:03:15.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code-action：仓库近期更新",
+      "titleEn": "anthropics/claude-code-action: Recent repository updates"
+    },
+    {
+      "id": "n-c3a8f4665d",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "证券之星",
+      "title": "视频大模型密集迭代 能力差距缩小竞争拐点隐现-证券之星",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1tc2Vtelp6Nnl6SVRHS3V2LUtaYU4yb0VhUFFYNVg4TFROTkJrT2xoNzFnUHpzTktpaE5nU1ZBSnpXTTJtT25GWUdxQkxHcFY1RnhYUk1hMnlVcWw4NUE?oc=5",
+      "publishedAt": "2026-12-30T18:57:02.000Z",
+      "isRelease": true,
+      "titleZh": "视频大模型密集迭代 能力差距缩小竞争拐点隐现-证券之星",
+      "titleEn": "The Gap in Video Large Model Intensive Iteration Capabilities Narrows, Signaling a Competitive Turning Point - Securities Star"
+    },
     {
       "id": "n-cc936cf8ef",
       "kind": "oss",
@@ -13,42 +61,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/cargo-nix-plugin：一个 Nix 插件，可以本地解析 Cargo 工作区并允许进行 crate 级别构建",
       "titleEn": "anthropics/cargo-nix-plugin：A Nix plugin that resolves Cargo workspaces natively and allows for crate level builds"
-    },
-    {
-      "id": "n-1d04390b17",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T18:34:32.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-ac8edf9736",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T18:33:56.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-d0917e72d3",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T18:16:51.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-19f411d27c",
@@ -119,7 +131,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -287,20 +299,8 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0UwZmNWaDRwc3VzSUhBOHp2Qjd5TzF0ZTd0alF3YUVIdVFRR0o1S3pZaE5NX29Bc19lYUhlOG9WbHF6amo2OHVNd0ZqclllZ2hTRURCczdrWU96NTE2N2I5RWg4TV9MMkFFdllvdFF0cVBaZ2c2N0dhZ2s1RUtNQQ?oc=5",
       "publishedAt": "2026-12-30T07:49:36.000Z",
       "isRelease": true,
-      "titleZh": "Qwen - Audio-4-TTS 对比Sonic 3.6：70 Elo差距，无美国 API",
+      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
       "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
-    },
-    {
-      "id": "n-232ecc4080",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "中国新闻网",
-      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
-      "publishedAt": "2026-12-30T07:29:49.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "titleEn": "Musk, Zuckerberg and other CEOs of five major companies will testify before the U.S. Congress"
     },
     {
       "id": "n-82974bb63a",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
