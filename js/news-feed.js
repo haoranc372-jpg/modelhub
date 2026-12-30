@@ -1,39 +1,63 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T16:38:48.508Z",
+  "updatedAt": "2026-12-30T17:36:58.457Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-513528672c",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T16:37:43.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-c089c10fda",
+      "id": "n-e1a30ef676",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T16:35:49.000Z",
+      "publishedAt": "2026-12-30T17:36:32.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-38bda488b3",
+      "id": "n-6bbaa6f015",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T17:34:11.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-19f411d27c",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "东方财富",
+      "title": "一边卖算力一边“偷师”？SpaceX被曝用Claude训练Grok",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1xeVN6dTc1cERLTERtZWNUOFd5V1FpSlgzWXpZUkVqSWgwV3NRWGdvb1g0eU5kbXE4WlMxZ01TRllIZUc1MExZUllfcUFyamVUYWF0Rk9hbFVidllQV3hYZExtMWRXUQ?oc=5",
+      "publishedAt": "2026-12-30T17:11:03.000Z",
+      "isRelease": false,
+      "titleZh": "一边卖算力一边“偷师”？SpaceX被曝用Claude训练Grok",
+      "titleEn": "Selling computing power while \"stealing trade secrets\"? SpaceX was exposed for using Claude to train Grok"
+    },
+    {
+      "id": "n-30b96f868c",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "新浪网",
+      "title": "AI浪潮来袭普通人工作早晚被改变",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE84aldlQ1pkMTNGcE1WaEVmZmREQWUweU00QUo3QmpaTVdzVUZIRjA5WWo2U1NGVFBTRksyTll5Y1MtdTZZSmQ3aWtFNVBFclZNOEpHMXExTUlTMVpXWUJmMTNuQnZMb2dpQnQ5M3U1QlJrWjFQTFFKQnlnb2RleEk?oc=5",
+      "publishedAt": "2026-12-30T17:10:23.000Z",
+      "isRelease": false,
+      "titleZh": "AI浪潮来袭普通人工作早晚被改变",
+      "titleEn": "AI The wave is coming. The work of ordinary people will be changed sooner or later."
+    },
+    {
+      "id": "n-fe24724486",
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
       "title": "anthropics/oss-scanner：仓库近期更新",
       "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T16:26:24.000Z",
+      "publishedAt": "2026-12-30T17:07:08.000Z",
       "isRelease": false,
       "titleZh": "anthropics/oss-scanner：仓库近期更新",
       "titleEn": "anthropics/oss-scanner: Recent repository updates"
@@ -243,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
     },
     {
-      "id": "n-548f267467",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU21QcnFGTm51aFZNSTZkaXhLYVJ6S01JVER4OUc4enotRlg0WjIzZXBlOHU0UkhWMUNWLXNYZWF2cVBUcXlYOVhPY01kY09WeXNXNTZNVFVSUVB2bnFMTnpCTXZ4UWk3S2JkMGRYZmRfS2xlUXp5eDM0WHJSMzBvaThPZXBmUmc?oc=5",
-      "publishedAt": "2026-12-30T07:54:33.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比 3.1- TTS-Plus：同价，Elo 高 60",
-      "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
-    },
-    {
       "id": "n-22bf3217aa",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -287,20 +299,8 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0UwZmNWaDRwc3VzSUhBOHp2Qjd5TzF0ZTd0alF3YUVIdVFRR0o1S3pZaE5NX29Bc19lYUhlOG9WbHF6amo2OHVNd0ZqclllZ2hTRURCczdrWU96NTE2N2I5RWg4TV9MMkFFdllvdFF0cVBaZ2c2N0dhZ2s1RUtNQQ?oc=5",
       "publishedAt": "2026-12-30T07:49:36.000Z",
       "isRelease": true,
-      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API",
+      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
       "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
-    },
-    {
-      "id": "n-232ecc4080",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "中国新闻网",
-      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
-      "publishedAt": "2026-12-30T07:29:49.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "titleEn": "Musk, Zuckerberg and other CEOs of five major companies will testify before the U.S. Congress"
     },
     {
       "id": "n-82974bb63a",
