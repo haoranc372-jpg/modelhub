@@ -640,7 +640,7 @@
     if (ui.modelsView === "compare" || !ui.compareIds.length) return "";
     var chips = ui.compareIds.map(function (id) {
       var m = toolById(id); if (!m) return "";
-      return '<button type="button" class="cmp-tray-chip" data-cmp-toggle="' + esc(id) + '" title="' + T("点击移除", "Click to remove") + '">' + esc(m.name) + ' ×</button>';
+      return '<button type="button" class="cmp-tray-chip" data-cmp-toggle="' + esc(id) + '" data-cmp-kind="' + esc(m.mediaType || "llm") + '" title="' + T("点击移除", "Click to remove") + '">' + esc(m.name) + ' ×</button>';
     }).join("");
     return '<div class="cmp-tray"><div class="cmp-tray-chips"><span class="cmp-tray-lbl">' + T("已选对比：", "Selected: ") + '</span>' + chips + '</div>' +
       '<div class="cmp-tray-acts"><button type="button" class="btn btn-ghost btn-sm" data-cmp-clear>' + T("清空", "Clear") + '</button>' +
@@ -660,7 +660,7 @@
         if (!q) return true;
         return [m.name, m.modelId, m.maker, m.desc, (m.capabilities || []).join(" ")].join(" ").toLowerCase().indexOf(q) !== -1;
       });
-      if (!mItems.length) return '<div class="empty-line"><span>' + T("当前筛选下暂无匹配的模型。", "No matching models.") + '</span></div>' + compareTrayHtml();
+      if (!mItems.length) return '<div class="empty-line"><span>' + T("当前筛选下暂无匹配的模型。", "No matching models.") + '</span><button type="button" class="btn btn-ghost btn-sm" data-mreset>' + T("重置筛选", "Reset filters") + '</button></div>' + compareTrayHtml();
       var mHead = '<div class="ml-head"><span>' + T("模型版本", "Model") + '</span><span>' + (ui.modelsView === "video" ? T("分辨率 / 时长", "Res / Duration") : T("输出分辨率", "Resolution")) + '</span><span>' + T("计费方式", "Pricing") + '</span><span style="text-align:right">' + T("权重 / 对比", "Weights / Cmp") + '</span></div>';
       return (isTable
         ? '<div class="model-ledger is-media">' + mHead + mItems.map(mediaLedgerRow).join("") + '</div>'
@@ -688,7 +688,7 @@
     });
     var limit = ui.modelsLimit || 18, visibleVer = allVer.slice(0, limit), remain = allVer.length - visibleVer.length;
     var moreBtn = remain > 0 ? '<div class="ledger-more"><button type="button" class="btn btn-ghost btn-sm" data-more-models>' + T("加载更多", "Load more") + '（' + visibleVer.length + ' / ' + allVer.length + '）</button></div>' : "";
-    if (!visibleVer.length) return '<div class="empty-line"><span>' + T("当前筛选下暂无模型版本。", "No matching models.") + '</span></div>' + compareTrayHtml();
+    if (!visibleVer.length) return '<div class="empty-line"><span>' + T("当前筛选下暂无模型版本。", "No matching models.") + '</span><button type="button" class="btn btn-ghost btn-sm" data-mreset>' + T("重置筛选", "Reset filters") + '</button></div>' + compareTrayHtml();
     return (isTable
       ? '<div class="model-ledger">' + head + visibleVer.map(modelLedgerRow).join("") + '</div>'
       : chromaWrap(visibleVer.map(chromaModelCard).join(""), 3)) + moreBtn + compareTrayHtml();
@@ -704,8 +704,8 @@
     if (isMediaTab) {
       mediaModels().filter(function (m) { return m.mediaType === ui.modelsView; }).forEach(function (m) { if (vSet.indexOf(m.maker) === -1) vSet.push(m.maker); });
     } else {
-      officialModels().forEach(function (m) { if (vSet.indexOf(m.maker) === -1) vSet.push(m.maker); });
-      (lv.latestModels || []).forEach(function (m) { if (m.vendor && vSet.indexOf(m.vendor) === -1) vSet.push(m.vendor); });
+      var llmPool = ui.modelsLatestOnly ? (lv.latestModels || []).map(resolveLatestTarget) : officialModels();
+      llmPool.forEach(function (m) { if (m && m.maker && vSet.indexOf(m.maker) === -1) vSet.push(m.maker); });
     }
     var isTable = ui.modelsDisplay === "table";
     var navTabs = '<div class="lb-tabs">' +
@@ -741,8 +741,9 @@
   }
   function pluginRepoRow(t) {
     var pCls = t.price === "free" ? " free" : (t.price === "open" ? " open" : "");
+    var mcpTag = t.mcpConfig ? '<span class="mcp-json-badge">MCP JSON</span>' : "";
     return '<a class="gh-repo-row" href="#/tool/' + esc(t.id) + '">' + logo(t, "sm") +
-      '<div style="min-width:0"><div><span class="gh-repo-title">' + esc(t.name) + '</span><span class="gh-repo-maker">' + esc(VND(t.maker)) + '</span></div>' +
+      '<div style="min-width:0"><div><span class="gh-repo-title">' + esc(t.name) + '</span><span class="gh-repo-maker">' + esc(VND(t.maker)) + '</span>' + mcpTag + '</div>' +
       '<p class="gh-repo-desc">' + DESC(t) + '</p>' +
       '<div class="gh-repo-meta"><span class="cc-chip' + pCls + '">' + esc(priceLabel(t.price)) + '</span><span>' + esc(REG(t.region)) + '</span><span>' + esc(catById(t.cat).name) + '</span></div></div>' +
       '<div class="gh-repo-right">' + T("详情 →", "Details →") + '</div></a>';
@@ -777,16 +778,16 @@
       var curated = TOOLS.filter(function (t) {
         if (PLUGIN_CATS.indexOf(t.cat) === -1) return false;
         if (ui.pluginCuratedTab !== "all" && t.cat !== ui.pluginCuratedTab) return false;
-        return matchQ([t.name, t.maker, t.desc, t.cat]);
+        return matchQ([t.name, t.maker, t.desc, t.cat].concat(t.features || []));
       });
       var pracOss = allOss.filter(function (r) {
         if (r.tier !== "practical" || isDuplicateOss(r, curatedRepos)) return false;
         if (ui.pluginCuratedTab !== "all" && ui.pluginCuratedTab === "mcp" && r.cat !== "mcp") return false;
         if (["browser", "coding", "client"].indexOf(ui.pluginCuratedTab) !== -1 && r.cat !== "plugin" && r.cat !== "app") return false;
-        return matchQ([r.fullName, r.desc, r.language].concat(r.topics || []));
+        return matchQ([r.fullName, r.desc, r.descZh || "", r.language].concat(r.topics || []));
       }).sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
       return '<section class="section" style="margin-top:0"><div class="section-head"><h2>' + T("精选工具与 MCP", "Curated Tools & MCP") + '<small>' + T(curated.length + ' 款', curated.length + ' items') + '</small></h2></div>' +
-        (curated.length ? '<div class="gh-repo-list">' + curated.map(pluginRepoRow).join("") + '</div>' : '<div class="empty-line"><span>' + T("该分类下暂无匹配工具。", "No matching tools.") + '</span></div>') + '</section>' +
+        (curated.length ? '<div class="gh-repo-list">' + curated.map(pluginRepoRow).join("") + '</div>' : '<div class="empty-line"><span>' + T("该分类下暂无匹配工具。", "No matching tools.") + '</span><button type="button" class="btn btn-ghost btn-sm" data-preset>' + T("重置筛选", "Reset filters") + '</button></div>') + '</section>' +
         (pracOss.length ? '<section class="section"><div class="section-head"><h2>' + T("活跃开源项目", "Active OSS Repos") + '<small>' + T(pracOss.length + ' 个', pracOss.length + ' repos') + '</small></h2></div><div class="gh-repo-list">' + pracOss.map(ossCardHtml).join("") + '</div></section>' : '');
     }
     var filtered = allOss.filter(function (r) {
@@ -794,7 +795,7 @@
       if (mode === "rising" && r.tier !== "rising") return false;
       if (mode === "flagship" && r.tier !== "flagship") return false;
       if (ui.ossFilter !== "all" && r.cat !== ui.ossFilter) return false;
-      return matchQ([r.fullName, r.desc, r.language].concat(r.topics || []));
+      return matchQ([r.fullName, r.desc, r.descZh || "", r.language].concat(r.topics || []));
     }).sort(function (a, b) {
       if (mode === "rising") return (b.starsPerDay || 0) - (a.starsPerDay || 0);
       if (mode === "recent") return new Date(b.pushedAt || 0) - new Date(a.pushedAt || 0);
@@ -802,11 +803,17 @@
     });
     return filtered.length
       ? '<div class="gh-repo-list">' + filtered.map(ossCardHtml).join("") + '</div>'
-      : '<div class="empty-line"><span>' + T("当前筛选下暂无对应项目。", "No matching repos.") + '</span></div>';
+      : '<div class="empty-line"><span>' + T("当前筛选下暂无对应项目。", "No matching repos.") + '</span><button type="button" class="btn btn-ghost btn-sm" data-preset>' + T("重置筛选", "Reset filters") + '</button></div>';
   }
   function renderPluginsPage() {
-    var mode = ui.pluginMode || "practical";
-    var modes = [["practical", T("实用精选", "Curated")], ["rising", T("潜力新星", "Rising")], ["flagship", T("高星开源", "Top Stars")], ["recent", T("最近更新", "Recent")]];
+    var mode = ui.pluginMode || "practical", lv = getLive(), allOss = lv.ossProjects || [];
+    var curatedRepos = { "cline/cline": true, "upstash/context7": true, "microsoft/playwright-mcp": true, "ollama/ollama": true, "langgenius/dify": true, "n8n-io/n8n": true, "open-webui/open-webui": true, "logancyang/obsidian-copilot": true, "pot-app/pot-desktop": true };
+    TOOLS.forEach(function (t) { var m = String(t.url || "").match(/github\.com\/([^/?#]+\/[^/?#]+)/i); if (m) curatedRepos[m[1].toLowerCase()] = true; });
+    var ossClean = allOss.filter(function (r) { return !isDuplicateOss(r, curatedRepos); });
+    var pCnt = TOOLS.filter(function (t) { return PLUGIN_CATS.indexOf(t.cat) !== -1; }).length + ossClean.filter(function (r) { return r.tier === "practical"; }).length;
+    var rCnt = ossClean.filter(function (r) { return r.tier === "rising"; }).length;
+    var fCnt = ossClean.filter(function (r) { return r.tier === "flagship"; }).length;
+    var modes = [["practical", T("实用精选", "Curated") + " (" + pCnt + ")"], ["rising", T("潜力新星", "Rising") + " (" + rCnt + ")"], ["flagship", T("高星开源", "Top Stars") + " (" + fCnt + ")"], ["recent", T("最近更新", "Recent") + " (" + ossClean.length + ")"]];
     var subTabs = mode === "practical"
       ? [["all", T("全部", "All")], ["mcp", "MCP"], ["coding", T("AI 编程", "AI Coding")], ["browser", T("浏览器插件", "Browser")], ["client", T("客户端", "Client")]].map(function (c) {
           return '<button type="button" class="tab' + (ui.pluginCuratedTab === c[0] ? " active" : "") + '" data-ptab="' + c[0] + '">' + c[1] + '</button>';
@@ -815,7 +822,8 @@
           return '<button type="button" class="tab' + (ui.ossFilter === f[0] ? " active" : "") + '" data-of="' + f[0] + '">' + f[1] + '</button>';
         }).join("");
     app.innerHTML = '<div class="wrap sub-page">' +
-      '<header class="sub-head"><div><h1>' + T("插件开源", "Plugins & Open Source") + '</h1><p>' + T("实用插件、MCP 与高星开源项目", "Practical AI plugins, MCP servers & trending OSS repos") + '</p></div></header>' +
+      '<header class="sub-head"><div><h1>' + T("插件开源", "Plugins & Open Source") + '</h1><p>' + T("实用插件、MCP 与高星开源项目", "Practical AI plugins, MCP servers & trending OSS repos") + '</p></div>' +
+      '<div class="sub-meta-row"><span class="mono-val" id="pluginsSyncTime">GitHub · ' + fmtDateTime(lv.updatedAt) + '</span><button type="button" class="sub-sync-btn" data-sync-live>' + T("刷新", "Refresh") + '</button></div></header>' +
       '<div class="sub-bar">' +
         '<div class="sub-bar-row"><div class="sub-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pluginsSearch" type="search" aria-label="' + T("搜索插件或仓库", "Search plugins or repos") + '" value="' + esc(ui.pluginsQuery) + '" placeholder="' + T("搜索插件或仓库...", "Search plugins or repos...") + '" autocomplete="off"></div>' +
         '<div class="lb-tabs">' + modes.map(function (m) { return '<button type="button" class="lb-tab' + (mode === m[0] ? " active" : "") + '" data-pmode="' + m[0] + '">' + m[1] + '</button>'; }).join("") + '</div></div>' +
@@ -859,8 +867,8 @@
       [T("输出分辨率", "Resolution"), function (m) { return m.resolution || T("详见官网", "See official"); }],
       [ct === "video" ? T("单次时长", "Duration") : T("画幅支持", "Aspect Ratios"), function (m) { return m.duration || T("多画幅", "Multiple"); }],
       [ct === "video" ? T("原生音频", "Native Audio") : T("架构规模", "Architecture"), function (m) { return ct === "video" ? (m.nativeAudio ? T("支持原生音频", "Yes") : T("无声 / 需配音", "No")) : (m.arch || T("未公开", "Undisclosed")); }],
-      [T("计费方式", "Pricing"), function (m) { return m.pricingText || T("详见官网", "See official"); }],
-      [T("权重 / 许可", "Weights / License"), function (m) { return (m.isOpenWeight ? T("开源 · ", "Open · ") : T("闭源 · ", "Closed · ")) + (m.license || ""); }]
+      [T("计费方式", "Pricing"), function (m) { return m.pricingText || T("详见官网", "See official"); }, true],
+      [T("权重 / 许可", "Weights / License"), function (m) { return (m.isOpenWeight ? T("开源 · ", "Open · ") : T("闭源 · ", "Closed · ")) + (m.license || ""); }, true]
     ];
     return { type: ct, picked: picked, rows: rows };
   }
@@ -890,13 +898,13 @@
     var bodyRows = cmpData.rows.map(function (r) {
       return "<tr><th>" + esc(r[0]) + "</th>" + picked.map(function (m) {
         var v = r[1](m);
-        return "<td>" + (r[0] === "Model ID" ? ('<code>' + esc(v) + '</code>') : esc(v)) + "</td>";
+        return "<td>" + (r[0] === "Model ID" ? ('<code>' + esc(v) + '</code>') : (r[2] ? TR(v) : esc(v))) + "</td>";
       }).join("") + (showAddCol ? '<td class="cmp-empty-col"></td>' : "") + "</tr>";
     }).join("") + "<tr><th>" + T("快捷操作", "Actions") + "</th>" + picked.map(function (m) {
       return '<td><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' + T("官网 ↗", "Site ↗") + '</a><a class="btn btn-ghost btn-sm" href="#/tool/' + esc(m.id) + '">' + T("详情", "Details") + '</a></div></td>';
     }).join("") + (showAddCol ? '<td class="cmp-empty-col"></td>' : "") + "</tr>";
     return '<div class="cmp-head-bar"><div class="cmp-presets-inline">' + typeSwitch + presets.map(function (p) { return '<button type="button" class="tab" data-cmp-preset="' + esc(p[0].join(",")) + '">' + esc(p[1]) + '</button>'; }).join("") + '</div>' +
-      '<div class="cmp-export-acts"><button type="button" class="btn btn-ghost btn-sm" data-cmp-export="md">' + T("复制 Markdown", "Copy Markdown") + '</button><button type="button" class="btn btn-ghost btn-sm" data-cmp-export="csv">' + T("导出 CSV", "Export CSV") + '</button></div></div>' +
+      '<div class="cmp-export-acts"><button type="button" class="btn btn-ghost btn-sm" data-cmp-share>' + T("复制对比链接", "Copy Link") + '</button><button type="button" class="btn btn-ghost btn-sm" data-cmp-export="md">' + T("复制 Markdown", "Copy Markdown") + '</button><button type="button" class="btn btn-ghost btn-sm" data-cmp-export="csv">' + T("导出 CSV", "Export CSV") + '</button></div></div>' +
       '<div class="cmp-scroll-hint">' + T("← 左右滑动查看全部对比列 →", "← Swipe horizontally to view all columns →") + '</div>' +
       '<div class="cmp-sheet"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">' + T("规格项", "Spec") + '</th>' + picked.map(function (m, idx) {
         return '<th><div class="cmp-col-head"><select class="cmp-col-sel" data-cmp-slot="' + idx + '" aria-label="' + T('选择对比模型 ', 'Select model ') + (idx + 1) + '">' + opts(m.id, idx === 2) + '</select><div class="cmp-model-meta">' + logo(m, "sm") + '<div><b>' + esc(m.name) + '</b><small>' + esc(VND(m.maker)) + '</small></div></div></div></th>';
@@ -990,7 +998,7 @@
       if (window.CHAT_UI) window.CHAT_UI.render(app, { ch: cq.get("ch"), card: cq.get("card"), key: raw });
       return;
     }
-    if (segs[0] === "cn-light") { setNav("cn-light"); setPageMeta(T("国模之光 · 用户口碑榜", "CN Models Ranking"), T("由真实用户对国产大模型厂商和具体在售版本进行 1–5 星评分与标签评价。", "Community multi-dimension ratings for Chinese AI models.")); if (window.CN_LIGHT_UI) window.CN_LIGHT_UI.render(app); return; }
+    if (segs[0] === "cn-light") { var clq = new URLSearchParams(qs); setNav("cn-light"); setPageMeta(T("国模之光 · 用户口碑榜", "CN Models Ranking"), T("由真实用户对国产大模型厂商和具体在售版本进行 1–5 星评分与标签评价。", "Community multi-dimension ratings for Chinese AI models.")); if (window.CN_LIGHT_UI) window.CN_LIGHT_UI.render(app, { tab: clq.get("tab") }); return; }
     if (segs[0] === "cat" && segs[1]) { location.hash = segs[1].indexOf("llm") === 0 ? "#/models" : "#/plugins"; return; }
     var tsInp = document.getElementById("topSearchInput");
     if (tsInp && segs[0] !== "search" && document.activeElement !== tsInp) tsInp.value = "";
@@ -1002,7 +1010,11 @@
       else if (ui.modelsView === "compare") ui.modelsView = "llm";
       setNav("models"); setPageMeta(T("模型库", "Models"), T("语言模型、生图与视频生成大模型三大分类版本、规格、定价与同屏对比。", "Specs, pricing & comparisons across LLM, Image & Video models.")); renderModelsPage(); return;
     }
-    if (segs[0] === "plugins") { setNav("plugins"); setPageMeta(T("插件开源", "Plugins & OSS"), T("高频实用 AI 插件、MCP JSON 一键配置、潜力新星与高星开源项目。", "Curated AI plugins, MCP configs & trending open-source repos.")); renderPluginsPage(); return; }
+    if (segs[0] === "plugins") {
+      var pq = new URLSearchParams(qs), pmq = pq.get("mode");
+      if (pmq === "practical" || pmq === "rising" || pmq === "flagship" || pmq === "recent") ui.pluginMode = pmq;
+      setNav("plugins"); setPageMeta(T("插件开源", "Plugins & OSS"), T("高频实用 AI 插件、MCP JSON 一键配置、潜力新星与高星开源项目。", "Curated AI plugins, MCP configs & trending open-source repos.")); renderPluginsPage(); return;
+    }
     if (segs[0] === "videos") {
       setNav("videos");
       setPageMeta(T("教程索引", "Tutorials Index"), T("国内外大模型实测、MCP 插件配置与本地部署原站教程链接索引，支持任意关键词自动直达。", "Curated AI tutorial links across Bilibili & YouTube."));
@@ -1071,7 +1083,19 @@
   document.addEventListener("change", function (e) {
     if (e.target.id === "modelsVendorSel") { ui.modelsVendor = e.target.value; ui.modelsLimit = 18; var mcV = document.getElementById("modelsContent"); if (mcV) mcV.innerHTML = modelsContentHtml(); return; }
     if (e.target.id === "modelsSortSel") { ui.modelsSort = e.target.value; ui.modelsLimit = 18; var mcS = document.getElementById("modelsContent"); if (mcS) mcS.innerHTML = modelsContentHtml(); return; }
-    if (e.target.hasAttribute && e.target.hasAttribute("data-cmp-slot")) { var idx = Number(e.target.getAttribute("data-cmp-slot")), v = e.target.value; if (idx === 2 && !v) ui.compareIds = ui.compareIds.slice(0, 2); else ui.compareIds[idx] = v; var mcC = document.getElementById("modelsContent"); if (mcC) mcC.innerHTML = modelsContentHtml(); }
+    if (e.target.hasAttribute && e.target.hasAttribute("data-cmp-slot")) {
+      var idx = Number(e.target.getAttribute("data-cmp-slot")), v = e.target.value;
+      if (idx === 2 && !v) ui.compareIds = ui.compareIds.slice(0, 2);
+      else if (v) {
+        var dupIdx = ui.compareIds.indexOf(v);
+        if (dupIdx !== -1 && dupIdx !== idx) {
+          var prevVal = ui.compareIds[idx];
+          ui.compareIds[idx] = v;
+          if (prevVal) ui.compareIds[dupIdx] = prevVal; else ui.compareIds.splice(dupIdx, 1);
+        } else ui.compareIds[idx] = v;
+      }
+      var mcC = document.getElementById("modelsContent"); if (mcC) mcC.innerHTML = modelsContentHtml();
+    }
   });
   document.addEventListener("click", function (e) {
     var slBtn = e.target.closest("[data-set-lang]"); if (slBtn && window.MJ_I18N) { window.MJ_I18N.setLang(slBtn.getAttribute("data-set-lang")); return; }
@@ -1084,11 +1108,13 @@
     var mlBtn = e.target.closest("[data-mlatest]"); if (mlBtn) { ui.modelsLatestOnly = !ui.modelsLatestOnly; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var hch = e.target.closest("[data-hchat-ch]"); if (hch) { ui.homeChatCh = hch.getAttribute("data-hchat-ch"); var hfEl = document.getElementById("homeLiveFeed"); if (hfEl) { hfEl.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); } return; }
     var mmBtn = e.target.closest("[data-more-models]"); if (mmBtn) { ui.modelsLimit = (ui.modelsLimit || 18) + 18; var mc2 = document.getElementById("modelsContent"); if (mc2) mc2.innerHTML = modelsContentHtml(); return; }
-    var mvw = e.target.closest("[data-mview]"); if (mvw) { ui.modelsView = mvw.getAttribute("data-mview"); ui.modelsVendor = "all"; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
+    var mvw = e.target.closest("[data-mview]"); if (mvw) { ui.modelsView = mvw.getAttribute("data-mview"); ui.modelsVendor = "all"; ui.modelsLimit = 18; if (window.history && history.replaceState) history.replaceState(null, "", "#/models?view=" + encodeURIComponent(ui.modelsView)); renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
+    if (e.target.closest("[data-mreset]")) { ui.modelsQuery = ""; ui.modelsRegion = "all"; ui.modelsOpen = "all"; ui.modelsVendor = "all"; ui.modelsSort = "default"; ui.modelsLatestOnly = false; ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mds = e.target.closest("[data-mdisp]"); if (mds) { ui.modelsDisplay = mds.getAttribute("data-mdisp"); renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mr = e.target.closest("[data-mr]"); if (mr) { ui.modelsRegion = mr.getAttribute("data-mr"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mo = e.target.closest("[data-mo]"); if (mo) { ui.modelsOpen = mo.getAttribute("data-mo"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
-    var pmode = e.target.closest("[data-pmode]"); if (pmode) { ui.pluginMode = pmode.getAttribute("data-pmode"); ui.pluginCuratedTab = "all"; ui.ossFilter = "all"; renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
+    var pmode = e.target.closest("[data-pmode]"); if (pmode) { ui.pluginMode = pmode.getAttribute("data-pmode"); ui.pluginCuratedTab = "all"; ui.ossFilter = "all"; if (window.history && history.replaceState) history.replaceState(null, "", "#/plugins?mode=" + encodeURIComponent(ui.pluginMode)); renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
+    if (e.target.closest("[data-preset]")) { ui.pluginsQuery = ""; ui.pluginCuratedTab = "all"; ui.ossFilter = "all"; renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var ptab = e.target.closest("[data-ptab]"); if (ptab) { ui.pluginCuratedTab = ptab.getAttribute("data-ptab"); renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var oflt = e.target.closest("[data-of]"); if (oflt) { ui.ossFilter = oflt.getAttribute("data-of"); renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mTab = e.target.closest("[data-mcp-tab]"); if (mTab) { ui.mcpTab = mTab.getAttribute("data-mcp-tab"); var tm = location.hash.match(/^#\/tool\/([^/?]+)/); if (tm) renderTool(safeDecode(tm[1])); return; }
@@ -1123,6 +1149,11 @@
       return;
     }
     if (e.target.closest("[data-cmp-clear]")) { ui.compareIds = []; var mcCl = document.getElementById("modelsContent"); if (mcCl) mcCl.innerHTML = modelsContentHtml(); var hbCl = document.getElementById("homeModelTableBody"); if (hbCl) hbCl.innerHTML = homeModelRowsHtml(); return; }
+    if (e.target.closest("[data-cmp-share]")) {
+      var shareIds = buildCompareData().picked.map(function (m) { return m.id; }).join(",");
+      var shareUrl = location.origin + location.pathname + "#/compare?ids=" + encodeURIComponent(shareIds);
+      copyText(shareUrl, T("已复制对比链接", "Comparison link copied")); return;
+    }
     var cexp = e.target.closest("[data-cmp-export]");
     if (cexp) {
       var mode = cexp.getAttribute("data-cmp-export"), cd = buildCompareData();
@@ -1253,6 +1284,7 @@
     var lvNow = getLive(), raw = location.hash || "#/";
     var hst = document.getElementById("homeSyncTime"); if (hst) hst.textContent = (lvNow.status === "live" ? T("实时 ", "Live ") : T("快照 ", "Snapshot ")) + fmtDateTime(lvNow.updatedAt);
     var mst = document.getElementById("modelsSyncTime"); if (mst) mst.textContent = "OpenRouter · " + fmtDateTime(lvNow.updatedAt);
+    var pst = document.getElementById("pluginsSyncTime"); if (pst) pst.textContent = "GitHub · " + fmtDateTime(lvNow.updatedAt);
     if (raw === "#/" || raw === "#" || raw === "") {
       var hb = document.getElementById("homeModelTableBody"); if (hb) hb.innerHTML = homeModelRowsHtml();
       var dr = document.getElementById("homeDiscussRail"); if (dr) dr.innerHTML = homeCnSnapshotHtml();

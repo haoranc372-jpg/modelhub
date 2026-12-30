@@ -241,10 +241,13 @@ window.VIDEO_GUIDES = [
   function resolveToolLink(targets) {
     if (!targets || !targets.length) return null;
     var tools = window.TOOLS || [];
+    var medias = window.MEDIA_MODELS || [];
     for (var i = 0; i < targets.length; i++) {
       var k = targets[i];
       var hit = tools.find(function (t) { return t.id === k; });
       if (hit) return { label: hit.name, href: "#/tool/" + encodeURIComponent(hit.id) };
+      var mHit = medias.find(function (m) { return m.id === k || m.modelId === k; });
+      if (mHit) return { label: mHit.name, href: "#/tool/" + encodeURIComponent(mHit.id) };
       if (VENDOR_NAMES[k]) {
         var live = window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || {});
         var ms = live.officialModels || [];
@@ -307,8 +310,9 @@ window.VIDEO_GUIDES = [
   function innerDetailHtml(ctx) {
     var list = matchVideos(ctx);
     var kw = encodeURIComponent((ctx.name || "") + " 教程");
+    var kwYt = encodeURIComponent((ctx.name || "") + " AI tutorial");
     var biliSearch = "https://search.bilibili.com/all?keyword=" + kw;
-    var ytSearch = "https://www.youtube.com/results?search_query=" + kw;
+    var ytSearch = "https://www.youtube.com/results?search_query=" + kwYt;
     var body = list.length
       ? '<div class="vid-grid">' + list.map(function (v) { return cardHtml(v, false); }).join("") + '</div>'
       : '<div class="vid-empty">' + T("暂无站内收录教程，可点击右上角直达 B站 / YouTube 检索。", "No curated tutorials yet. Use the top-right links to search Bilibili / YouTube.") + '</div>';
@@ -348,12 +352,41 @@ window.VIDEO_GUIDES = [
     return arr;
   }
 
+  function platformFallbackHtml(plat) {
+    var isYt = plat === "youtube";
+    var topics = isYt
+      ? [
+          ["AI Coding", "Claude Code Cursor Windsurf AI coding tutorial", "Workflows & project walkthroughs"],
+          ["MCP Servers", "MCP Model Context Protocol server tutorial", "Setup guides & custom server builds"],
+          ["Local Deploy", "Ollama LM Studio vLLM local LLM tutorial", "Local quantization & GPU setup"],
+          ["Model Reviews", "DeepSeek Qwen Gemini Claude GPT benchmark review", "Hands-on comparisons & evals"]
+        ]
+      : [
+          ["AI 编程", "AI 编程 Cursor Claude Code 教程", "从零搭建项目的实操教程"],
+          ["MCP 插件", "MCP Server 配置 开发 教程", "Client / Server 接入与排错"],
+          ["本地部署", "Ollama LM Studio 本地部署 教程", "量化选型与显存实战"],
+          ["大模型实测", "DeepSeek Qwen Kimi 大模型 实测", "最新模型真实体验横评"]
+        ];
+    var title = isYt ? T("站内暂未收录 YouTube 条目，已提供精选原站直达检索", "No local YouTube entries yet — curated direct searches below") : T("当前筛选下暂无站内收录，可重置筛选或直达原站", "No local match — reset filters or browse original platforms");
+    return '<section class="vid-ext-box" style="margin-top:12px">' +
+      '<div class="vid-ext-head"><h3>' + title + '</h3><small>' + T("点击直达原站搜索结果，零搬运 · 尊重原创作者", "Direct links to original platforms · Zero rehosting") + '</small></div>' +
+      '<div class="vid-ext-grid">' + topics.map(function (tp) {
+        var href = isYt
+          ? "https://www.youtube.com/results?search_query=" + encodeURIComponent(tp[1])
+          : "https://search.bilibili.com/all?keyword=" + encodeURIComponent(tp[1]);
+        return '<a class="vid-ext-card" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="vid-card-top"><div class="vid-badges"><span class="vid-plat ' + (isYt ? "yt" : "bili") + '">' + (isYt ? "YouTube" : T("B站", "Bilibili")) + '</span><span class="vid-cat-chip">' + esc(tp[0]) + '</span></div><span class="vid-sug-arrow">↗</span></div>' +
+          '<b>' + esc(tp[0]) + (isYt ? " ↗" : T(" 教程 ↗", " Guides ↗")) + '</b><small>' + esc(tp[2]) + '</small></a>';
+      }).join("") + '</div></section>';
+  }
   function pageContentHtml(all) {
     var q = pageSt.q.trim();
     var filtered = pageFiltered(all || allVideos());
     var localHtml = filtered.length
       ? '<div class="vid-grid vid-page-grid">' + filtered.map(function (v) { return cardHtml(v, true); }).join("") + '</div>'
-      : (q ? '' : '<div class="vid-empty">' + T("当前筛选下暂无站内收录，可在上方搜索任意关键词自动生成原站链接。", "No matching curated tutorials. Search any keyword above for instant links.") + '</div>');
+      : (q
+          ? '<div class="empty-line" style="margin-bottom:10px"><span>' + T("站内未匹配到「" + esc(q) + "」，已为你生成下方全网教程直达。", 'No local match for "' + esc(q) + '" — external links generated below.') + '</span><button type="button" class="btn btn-ghost btn-sm" data-vid-reset>' + T("重置筛选", "Reset filters") + '</button></div>'
+          : '<div class="empty-line"><span>' + T("当前筛选下暂无站内收录。", "No curated entries match the current filter.") + '</span><button type="button" class="btn btn-ghost btn-sm" data-vid-reset>' + T("重置筛选", "Reset filters") + '</button></div>' + platformFallbackHtml(pageSt.plat));
     return localHtml + (q ? externalCardsHtml(q, filtered.length > 0) : '');
   }
 
@@ -368,8 +401,11 @@ window.VIDEO_GUIDES = [
       return '<button type="button" class="tab' + (pageSt.cat === c[0] ? " active" : "") + '" data-vid-cat="' + c[0] + '">' + T(c[1], c[2]) + ' (' + cnt + ')</button>';
     }).join("");
     var hotChips = VID_HOT_TOPICS.map(function (kw) {
-      return '<button type="button" class="vid-hot-chip" data-vid-hot="' + esc(kw) + '">' + esc(kw) + '</button>';
+      var active = pageSt.q.trim().toLowerCase() === kw.toLowerCase();
+      return '<button type="button" class="vid-hot-chip' + (active ? " active" : "") + '" data-vid-hot="' + esc(kw) + '">' + esc(kw) + '</button>';
     }).join("");
+    var biliCnt = all.filter(function (v) { return v.platform !== "youtube"; }).length;
+    var ytCnt = all.filter(function (v) { return v.platform === "youtube"; }).length;
     pageSt.root.innerHTML = '<div class="wrap sub-page">' +
       '<header class="sub-head"><div><h1>' + T("教程索引", "Tutorials Index") + '</h1><p>' + T(all.length + ' 条收录 · 搜索任意 AI 主题自动弹出原站教程链接', all.length + ' curated · Search any AI topic for instant original links') + '</p></div>' +
       '<div class="sub-meta-row">' +
@@ -386,7 +422,7 @@ window.VIDEO_GUIDES = [
             '<div class="lb-tabs">' + [["featured", T("精选", "Featured")], ["play", T("播放最高", "Top Views")], ["date", T("最新", "Latest")]].map(function (s) {
               return '<button type="button" class="lb-tab' + (pageSt.sort === s[0] ? " active" : "") + '" data-vid-sort="' + s[0] + '">' + s[1] + '</button>';
             }).join("") + '</div>' +
-            '<div class="lb-tabs">' + [["all", T("全部", "All")], ["bilibili", T("B站", "Bilibili")], ["youtube", "YouTube"]].map(function (p) {
+            '<div class="lb-tabs">' + [["all", T("全部", "All") + " (" + all.length + ")"], ["bilibili", T("B站", "Bilibili") + " (" + biliCnt + ")"], ["youtube", "YouTube (" + ytCnt + ")"]].map(function (p) {
               return '<button type="button" class="lb-tab' + (pageSt.plat === p[0] ? " active" : "") + '" data-vid-plat="' + p[0] + '">' + p[1] + '</button>';
             }).join("") + '</div>' +
           '</div>' +
@@ -455,13 +491,21 @@ window.VIDEO_GUIDES = [
     var hot = e.target.closest("[data-vid-hot]");
     if (hot) {
       var kw = hot.getAttribute("data-vid-hot") || "";
-      pageSt.q = kw;
+      var same = pageSt.q.trim().toLowerCase() === kw.toLowerCase();
+      pageSt.q = same ? "" : kw;
       var sInp = document.getElementById("videosSearch");
-      if (sInp) { sInp.value = kw; sInp.focus(); }
+      if (sInp) { sInp.value = pageSt.q; sInp.focus(); }
+      document.querySelectorAll("[data-vid-hot]").forEach(function (x) {
+        x.classList.toggle("active", !same && (x.getAttribute("data-vid-hot") || "").toLowerCase() === kw.toLowerCase());
+      });
       var vcH = document.getElementById("videosContent");
       if (vcH) vcH.innerHTML = pageContentHtml();
-      updateSuggestPop(kw);
+      updateSuggestPop(pageSt.q);
       return;
+    }
+    if (e.target.closest("[data-vid-reset]")) {
+      pageSt.q = ""; pageSt.plat = "all"; pageSt.cat = "all"; pageSt.up = "all"; pageSt.sort = "featured";
+      renderPage(); return;
     }
     var vp = e.target.closest("[data-vid-plat]");
     if (vp) { pageSt.plat = vp.getAttribute("data-vid-plat"); renderPage(); return; }

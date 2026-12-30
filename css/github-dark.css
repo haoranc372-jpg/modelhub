@@ -849,6 +849,24 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
 .chat-text { overflow-wrap: anywhere; word-break: break-word; }
 .search-sec { margin-top: 22px; }
 .search-sec-head { margin-bottom: 10px; }
+.cn-search-input {
+  height: 30px; min-width: 150px; padding: 0 10px; border-radius: 6px;
+  border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 12.2px;
+}
+.cn-search-input:focus { outline: none; border-color: #58a6ff; box-shadow: 0 0 0 2px rgba(56, 139, 253, 0.22); }
+.cn-comment-cnt { font-family: var(--font-num); font-size: 11px; color: #6e7681; white-space: nowrap; align-self: center; }
+.cn-comment-cnt.warn { color: #f85149; font-weight: 600; }
+.btn.btn-del-confirm { color: #f85149 !important; border-color: rgba(248, 81, 73, 0.55) !important; background: rgba(248, 81, 73, 0.1) !important; }
+.mcp-json-badge {
+  display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px;
+  font-family: var(--font-num); font-size: 10px; font-weight: 600; line-height: 1.35;
+  color: #79c0ff; border: 1px solid rgba(88, 166, 255, 0.42); background: rgba(56, 139, 253, 0.12);
+  vertical-align: middle;
+}
+.vid-hot-chip.active {
+  color: #f0f6fc; border-color: #58a6ff; background: rgba(56, 139, 253, 0.2); font-weight: 600;
+}
+.empty-line { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
 @media (max-width: 860px) {
   .topbar-inner { height: auto; flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }
