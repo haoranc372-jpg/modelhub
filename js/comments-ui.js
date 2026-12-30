@@ -144,7 +144,7 @@
       if (e.target.closest("[data-cmt-unreply]")) { st.replyTo = null; renderInner(); return; }
       var jp = e.target.closest("[data-cmt-jump]");
       if (jp) {
-        var jid = jp.getAttribute("data-cmt-jump"), el = document.querySelector('.cmt-item[data-cid="' + jid.replace(/"/g, '\\"') + '"]');
+        var jid = jp.getAttribute("data-cmt-jump"), el = Array.prototype.find.call(document.querySelectorAll(".cmt-item"), function (n) { return n.getAttribute("data-cid") === jid; });
         if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.remove("chat-msg-flash"); void el.offsetWidth; el.classList.add("chat-msg-flash"); setTimeout(function () { el.classList.remove("chat-msg-flash"); }, 1600); }
         else if (window.MJ_TOAST) window.MJ_TOAST(T("原评论不在当前列表中", "Original comment not in view"));
         return;

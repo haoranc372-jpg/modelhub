@@ -112,7 +112,7 @@
       if (st.confirmKey !== ck) {
         st.confirmKey = ck; clearTimeout(st.confirmTimer);
         st.confirmTimer = setTimeout(function () { if (st.confirmKey === ck) { st.confirmKey = ""; if (document.getElementById("adminListWrap")) document.getElementById("adminListWrap").innerHTML = listHtml(); } }, 3500);
-        document.getElementById("adminListWrap").innerHTML = listHtml(); return;
+        var lw = document.getElementById("adminListWrap"); if (lw) lw.innerHTML = listHtml(); return;
       }
       st.confirmKey = ""; clearTimeout(st.confirmTimer);
       var rid = dl.getAttribute("data-adm-rid"), rst = dl.getAttribute("data-adm-rst");

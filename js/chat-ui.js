@@ -399,7 +399,7 @@
         refreshStreamOnly(); return;
       }
       var jp = e.target.closest("[data-chat-jump]"); if (jp) {
-        var jid = jp.getAttribute("data-chat-jump"), elJ = document.querySelector('.chat-msg[data-mid="' + jid.replace(/"/g, '\\"') + '"]');
+        var jid = jp.getAttribute("data-chat-jump"), elJ = Array.prototype.find.call(document.querySelectorAll(".chat-msg"), function (n) { return n.getAttribute("data-mid") === jid; });
         if (elJ) {
           elJ.scrollIntoView({ behavior: "smooth", block: "center" });
           elJ.classList.remove("chat-msg-flash"); void elJ.offsetWidth; elJ.classList.add("chat-msg-flash");

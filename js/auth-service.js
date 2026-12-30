@@ -88,7 +88,7 @@
           .on("postgres_changes", { event: "*", schema: "public", table: "tool_comment_likes" }, debouncedComments)
           .subscribe();
       } catch (e) {}
-      return Promise.all([fetchCloudChat(), fetchCloudRatings()]);
+      return Promise.all([fetchCloudChat(), fetchCloudRatings(), activeCmtTarget ? fetchComments(activeCmtTarget, true) : Promise.resolve()]);
     }).catch(function (err) {
       if (window.console && console.warn) console.warn("Supabase init failed:", err);
       user = readJson(K_USER, null);
@@ -157,12 +157,23 @@
     });
   }
   function checkAdminStatus() {
-    if (!isCloudAuthed()) { isAdminFlag = false; return Promise.resolve(false); }
+    if (!isCloudAuthed()) {
+      var wasAdm = isAdminFlag;
+      isAdminFlag = false;
+      if (wasAdm) emit("mj:auth-changed", user);
+      return Promise.resolve(false);
+    }
     return sb.from("site_admins").select("email").maybeSingle().then(function (r) {
+      var prev = isAdminFlag;
       isAdminFlag = !!(r && !r.error && r.data && r.data.email);
-      emit("mj:auth-changed", user);
+      if (isAdminFlag !== prev) emit("mj:auth-changed", user);
       return isAdminFlag;
-    }).catch(function () { isAdminFlag = false; return false; });
+    }).catch(function () {
+      var prevErr = isAdminFlag;
+      isAdminFlag = false;
+      if (prevErr) emit("mj:auth-changed", user);
+      return false;
+    });
   }
   function loginGuest(name) {
     var clean = String(name || "").trim().slice(0, 20) || "访客开发者";
@@ -290,11 +301,17 @@
     emit("mj:ratings-updated", ratings);
     return Promise.resolve({ ok: true, localOnly: true });
   }
-  function fetchComments(targetId) {
+  function fetchComments(targetId, fromInit) {
     var tid = String(targetId || "").trim();
     if (!tid) return Promise.resolve([]);
     activeCmtTarget = tid;
-    if (!sb) { emit("mj:comments-updated", { targetId: tid }); return Promise.resolve(commentsMap[tid] || []); }
+    if (!sb) {
+      emit("mj:comments-updated", { targetId: tid });
+      if (!fromInit && initPromise) {
+        return initPromise.then(function () { return commentsMap[tid] || []; });
+      }
+      return Promise.resolve(commentsMap[tid] || []);
+    }
     return sb.from("tool_comments").select("*").eq("target_id", tid).order("created_at", { ascending: false }).limit(100).then(function (cRes) {
       if (!cRes || !cRes.data) return commentsMap[tid] || [];
       var ids = cRes.data.map(function (r) { return r.id; }).filter(Boolean);

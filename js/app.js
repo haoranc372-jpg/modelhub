@@ -1054,7 +1054,8 @@
     if (segs[0] === "legal") { setNav(""); setPageMeta(T("版权声明与合规规范", "Legal & Rules"), T("模界 ModelHub 版权声明、侵权下架通道、社区规范与隐私说明。", "Copyright, takedown channel, rules & privacy notice.")); renderLegal(); return; }
     setNav("home"); setPageMeta("", T("围绕国内外主流 AI 大模型版本展开实时讨论、参数对比与插件索引。", "Discuss, compare, and explore global & Chinese AI models.")); renderHome();
   }
-  document.getElementById("topSearchForm").addEventListener("submit", function (e) { e.preventDefault(); var v = document.getElementById("topSearchInput").value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); });
+  var topSearchFormEl = document.getElementById("topSearchForm");
+  if (topSearchFormEl) topSearchFormEl.addEventListener("submit", function (e) { e.preventDefault(); var tsEl = document.getElementById("topSearchInput"), v = tsEl ? tsEl.value.trim() : ""; if (v) location.hash = "#/search?q=" + encodeURIComponent(v); });
   var homeChatSending = false;
   document.addEventListener("submit", function (e) {
     if (e.target.id === "pageSearchForm") {
@@ -1276,7 +1277,7 @@
   }
   document.addEventListener("submit", function (e) {
     if (e.target.id === "guestLoginForm" && window.AUTH_HUB) {
-      e.preventDefault(); var nm = document.getElementById("guestNameInput").value.trim(); if (!nm) return;
+      e.preventDefault(); var gnEl = document.getElementById("guestNameInput"), nm = gnEl ? gnEl.value.trim() : ""; if (!nm) return;
       window.AUTH_HUB.loginGuest(nm).then(function () {
         var am = document.getElementById("authModal"); if (am) { am.classList.remove("open"); am.setAttribute("aria-hidden", "true"); }
         toast(T("已以「" + nm + "」身份登录（本地体验模式）", "Signed in as \"" + nm + "\" (local guest)"));
