@@ -1,18 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T00:56:33.678Z",
+  "updatedAt": "2026-12-30T01:54:27.536Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-f8c63d34f2",
+      "id": "n-70c33c3621",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-30T01:54:18.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-677c65cad5",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T00:54:03.000Z",
+      "publishedAt": "2026-12-30T01:51:52.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-670f45294f",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "中华军事",
+      "title": "马斯克称AI明年将全面超越人类 引发控制权担忧",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90NTNWRkdCa1JlSHVUX0N6M3BDd3RMdjBseGlVV3VPMEc5V1U3R1laSDZPX3JrdmxLS1BIaS1zNURBaHd0MnVvSlRaZjZOLUNhRmhDYzZfeElUQnFFdUVfaVRiM0JKUDZCenZfWGt5bFU?oc=5",
+      "publishedAt": "2026-12-30T01:01:29.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克称AI明年将全面超越人类 引发控制权担忧",
+      "titleEn": "Musk claims AI will fully surpass humans next year, raising concerns about control."
+    },
+    {
+      "id": "n-bfd3143757",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "AASTOCKS.com",
+      "title": "马斯克及奥特曼等五大AI企业CEO将赴美国会作证",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZU4yeEh1UVVVYVlsSWRfeXlLN2x2blVUNE9PdzlvN2dTVkhMZGpFOVRELWo3eU1ZVWxtUk1GU2dUWGg4U1BJbk5hSEEzQWZMamZMV3hRejBRRGpodGVDMGFNNDJNdnJkMmI1SUFZT2U0WExHYW5WRk1xZjNDZHpScmNUWVc?oc=5",
+      "publishedAt": "2026-12-30T00:27:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克及奥特曼等五大AI企业CEO将赴美国会作证",
+      "titleEn": "Five major AI company CEOs, including Musk and Altman, will testify before the U.S. Congress."
     },
     {
       "id": "n-2f8c78a00e",
@@ -73,18 +109,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
       "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
-      "id": "n-34eb340ed9",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-for-legal：A suite of plugins for legal workflows",
-      "url": "https://github.com/anthropics/claude-for-legal",
-      "publishedAt": "2026-12-29T22:32:29.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-for-legal：适用于法律工作流程的一套插件",
-      "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
     },
     {
       "id": "n-cc1ff27940",
@@ -183,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run"
     },
     {
-      "id": "n-065c567b71",
-      "kind": "leader",
-      "vendor": "腾讯混元",
-      "source": "21财经",
-      "title": "最新周榜：腾讯新模型冲进第三，智谱调用量下降29%",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTEswbXpHcTNia3dlVjRCT0ZlOVc2SlVoTVJSVFg4dUhYQlROVENSMmYwVUdrT0VvUzZ4ek1WYVMtRnZUVnd1QzNxYU1hb2hsd3lsTHgzaGpFdmo2emdlbWNpTFo0Q1pkNzZmMWZHMk1DTHFadS00cUp5eDI3RzhvMTZUNU5RVDBMM0lyWg?oc=5",
-      "publishedAt": "2026-12-29T13:42:00.000Z",
-      "isRelease": true,
-      "titleZh": "最新周榜：腾讯新模型冲进第三，智谱调用量下降29%",
-      "titleEn": "Latest weekly list: Tencent’s new model rushes into third place, and the number of smart spectrum calls drops by 29%"
-    },
-    {
       "id": "n-6c39107df5",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -243,18 +255,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
     },
     {
-      "id": "n-cc3110e6d6",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "OrcaRouter",
-      "title": "LLaDA3.0-Live 对比 DeepSeek V4.1 Pro：不存在模型卡",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE41cUROcUR6aElueWtiRnpzN0pucUd5V1k4ZFVDSy03N3YyQk84OWZJQ3hXZ2cyemNyVzBGbGlXZHEyN2hXMEVwcDVDTVIwNzlMOWxYYTFPTEZZeVpwRllJUmJxRFRuUHI4VjlkUlI1NUlaLTFzU3hsZzNXaUM?oc=5",
-      "publishedAt": "2026-12-29T09:43:01.000Z",
-      "isRelease": true,
-      "titleZh": "LLaDA3.0-Live 对比 DeepSeek V4.1 Pro：不存在模型卡",
-      "titleEn": "LLaDA3.0-Live vs. DeepSeek V4.1 Pro: No model card exists"
-    },
-    {
       "id": "n-75304dcf89",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -265,6 +265,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "LLaDA3.0-Live 对比 Qwen 4 Max：语音前端 vs 2.4T 大脑",
       "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
+    },
+    {
+      "id": "n-9323ca3d44",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "金十数据",
+      "title": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPRVhubXFsX3dETnJUSlkwclB4ZmxMdEJHa2JWY3RZTWs0MGlPd3JnOVFZaU50V3Jfb1pKeEs0MlJrTXZJLTNiRjZfMy1VdEE?oc=5",
+      "publishedAt": "2026-12-29T09:03:31.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
+      "titleEn": "The CEOs of the five major AI giants, including Musk and Altman, will be heading to Congress! Escalation of the Democratic Party's Regulatory Offensive - Market Reference"
     },
     {
       "id": "n-6188771b3c",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马未都谈“文脉新传”、可灵AI秀4.5模型，海淀这场大会聚焦AI与内容创作",
       "titleEn": "Ma Weidu talks about \"new cultural heritage\" and the AI show 4.5 model. This conference in Haidian focuses on AI and content creation"
-    },
-    {
-      "id": "n-97e1be82c7",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克预言手机将消失，AI抢芯致手机涨价",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5zekctZFRFYTNMUE5Iamp5bHdXNktkbTFPUFhDZEdlNXlPcFpTaThSelZaU1pRanZDdnpBalJjNjZFMW9hYk4yVDhkNUJtZ0NxczlKdEpWZXVFLUM2RlBBNzV0Q0cxOWlQd0FiaGwwb2sxcTAtR3lqLWVkYkZwUjQ?oc=5",
-      "publishedAt": "2026-12-29T06:41:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克预言手机将消失，AI抢芯致手机涨价",
-      "titleEn": "Musk predicts that mobile phones will disappear, AI grabs chips and causes mobile phone prices to rise"
     },
     {
       "id": "n-534823b1ac",
