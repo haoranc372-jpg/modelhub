@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T17:36:58.457Z",
+  "updatedAt": "2026-12-30T18:39:35.276Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-e1a30ef676",
+      "id": "n-cc936cf8ef",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/cargo-nix-plugin：A Nix plugin that resolves Cargo workspaces natively and allows for crate level builds",
+      "url": "https://github.com/anthropics/cargo-nix-plugin",
+      "publishedAt": "2026-12-30T18:38:35.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/cargo-nix-plugin：一个 Nix 插件，可以本地解析 Cargo 工作区并允许进行 crate 级别构建",
+      "titleEn": "anthropics/cargo-nix-plugin：A Nix plugin that resolves Cargo workspaces natively and allows for crate level builds"
+    },
+    {
+      "id": "n-1d04390b17",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T17:36:32.000Z",
+      "publishedAt": "2026-12-30T18:34:32.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-6bbaa6f015",
+      "id": "n-ac8edf9736",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T17:34:11.000Z",
+      "publishedAt": "2026-12-30T18:33:56.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-d0917e72d3",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-30T18:16:51.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-19f411d27c",
@@ -49,18 +73,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "AI浪潮来袭普通人工作早晚被改变",
       "titleEn": "AI The wave is coming. The work of ordinary people will be changed sooner or later."
-    },
-    {
-      "id": "n-fe24724486",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T17:07:08.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-61b92ec7ae",
@@ -107,7 +119,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -121,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
       "titleEn": "National core trains national models! Moore Thread releases flagship GPU S6000: DeepSeek ran out of 480 Token/s, trillion scientific model training has started"
-    },
-    {
-      "id": "n-2480b013c9",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "36Kr",
-      "title": "8个关键词，记录短剧被AI改写的一年",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1XZ3c3WElRaDlQQjdGb2U1RUVNRFQ4b3QtZ1pmVGlmS0pPcXpIdW5NeUpKUUVfUzlFNy1FQnAwMGd5WGFfMERSOWJsajR2U2M?oc=5",
-      "publishedAt": "2026-12-30T12:30:14.000Z",
-      "isRelease": false,
-      "titleZh": "8个关键词，记录短剧被AI改写的一年",
-      "titleEn": "8 keywords to record the year when the short drama was rewritten by AI"
     },
     {
       "id": "n-107c7cb42d",
@@ -255,18 +255,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
     },
     {
-      "id": "n-dfe2701bbf",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-for-legal：A suite of plugins for legal workflows",
-      "url": "https://github.com/anthropics/claude-for-legal",
-      "publishedAt": "2026-12-30T07:56:44.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-for-legal：一套适用于法律工作流程的插件",
-      "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
-    },
-    {
       "id": "n-22bf3217aa",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -299,8 +287,20 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0UwZmNWaDRwc3VzSUhBOHp2Qjd5TzF0ZTd0alF3YUVIdVFRR0o1S3pZaE5NX29Bc19lYUhlOG9WbHF6amo2OHVNd0ZqclllZ2hTRURCczdrWU96NTE2N2I5RWg4TV9MMkFFdllvdFF0cVBaZ2c2N0dhZ2s1RUtNQQ?oc=5",
       "publishedAt": "2026-12-30T07:49:36.000Z",
       "isRelease": true,
-      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
+      "titleZh": "Qwen - Audio-4-TTS 对比Sonic 3.6：70 Elo差距，无美国 API",
       "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
+    },
+    {
+      "id": "n-232ecc4080",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "中国新闻网",
+      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
+      "publishedAt": "2026-12-30T07:29:49.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "titleEn": "Musk, Zuckerberg and other CEOs of five major companies will testify before the U.S. Congress"
     },
     {
       "id": "n-82974bb63a",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
