@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { translateNewsItem, mapLimit } from "./lib-translate.mjs";
+import { translateNewsItem, mapLimit, needsZhTranslation, hasChinese } from "./lib-translate.mjs";
 
 const NOW_ISO = new Date().toISOString();
 const RELEASE_RE = /\b(release[sd]?|launch(?:es|ed|ing)?|introduc(?:e|es|ing)|announc(?:e|es|ing)|open[- ]?sourc(?:e|es|ed|ing)|weights?|preview|checkpoint|api|v\d+(?:\.\d+)*)\b|发布|开源|推出|上线|公测|升级|模型/i;
@@ -248,6 +248,8 @@ if (dedup.length >= 10) {
     if (old && old.title && (old.titleZh || old.titleEn)) {
       if (/Warehouse recent updates/i.test(old.titleEn || "")) continue;
       if (old.title.length >= 129 && !/[.!?。！？)]$/.test(old.title)) continue;
+      if (needsZhTranslation(old.title) && (!old.titleZh || needsZhTranslation(old.titleZh))) continue;
+      if (hasChinese(old.title) && (!old.titleEn || hasChinese(old.titleEn))) continue;
       prevMap.set(old.title.trim(), { titleZh: old.titleZh || "", titleEn: old.titleEn || "" });
     }
   }
