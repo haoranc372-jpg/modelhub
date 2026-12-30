@@ -1,30 +1,90 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T04:48:40.358Z",
+  "updatedAt": "2026-12-30T05:45:29.955Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-eb2053aca7",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T04:48:26.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-c6c0e48c44",
+      "id": "n-93c65d36fd",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T04:46:49.000Z",
+      "publishedAt": "2026-12-30T05:43:31.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-927a824be0",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T05:40:50.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-5d95e48e7d",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克预判AI与机器人将推动全民高收入时代",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdjVlcmpFa040TG85R3FkaXJSR0M3bWcxLVBxeGRFUlFkQng2TFlvQnBXZXlnXzF2ZGpmalowb2xMdWNlMkVrNzJic3J4UlU5dzdIQXlVUVB0MlJHOFpmZWt3NDlESFpkaFdJZkJvUFYzZ3VqQWg0YU5HMXh3MTR3Xw?oc=5",
+      "publishedAt": "2026-12-30T05:40:42.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克预判AI与机器人将推动全民高收入时代",
+      "titleEn": "马斯克预判AI与机器人将推动全民高收入时代"
+    },
+    {
+      "id": "n-8923f933a1",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "url": "https://github.com/anthropics/buffa",
+      "publishedAt": "2026-12-30T05:31:53.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
+    },
+    {
+      "id": "n-82974bb63a",
+      "kind": "oss",
+      "vendor": "智谱 GLM",
+      "source": "GitHub 官方组织",
+      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
+      "url": "https://github.com/zai-org/zcode-plugins",
+      "publishedAt": "2026-12-30T05:23:33.000Z",
+      "isRelease": false,
+      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
+      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
+    },
+    {
+      "id": "n-fe36d18530",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "搜狐网",
+      "title": "阿里发布新一代语音模型Qwen-Audio-4系列",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWmpvV1VPbVRHdi1BWnhNN21JVkctRy1UbVhhQWFJQkN4Vkx3dU5HVFdkZV9FS1Ria1VGaXNOOG9rYjZiVmRJMHFUeU1hbl9EVno3M1hUM09WRnh4Q0wtM2ZQMEQ5Q2NBcGwzdExBcUxfUWhhMEtta09OUWVOWmRsNHpqMnJzdkJqdFQ1dQ?oc=5",
+      "publishedAt": "2026-12-30T05:15:25.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4系列",
+      "titleEn": "阿里发布新一代语音模型Qwen-Audio-4系列"
+    },
+    {
+      "id": "n-ab04dc38d5",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "观点网",
+      "title": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBXam9hUkx3cVBxY1c2X1pvWGZPLXY5WmFEQUljd1NoWTdaX2EtMm0zWlE3R2xxTVRJWXlubUNfUTY1U2xiNlVZNWlDN3JtanZyT3d0UWZGZ3E5emhTd3puaXFn?oc=5",
+      "publishedAt": "2026-12-30T04:59:18.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一",
+      "titleEn": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一"
     },
     {
       "id": "n-0b398088c9",
@@ -61,6 +121,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布新一代语音模型Qwen-Audio-4",
       "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
+    },
+    {
+      "id": "n-cba658618a",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "证券之星",
+      "title": "阿里发布Qwen-Audio-4系列语音模型部分后训练在平头哥真武AI芯片完成_股市直击",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBkeldHWWM1QUJKUW1TT1N5V1RjYjlzeFRKMEN3bzFfVEN0dmdRN0stdFpYMnVkZGZpUUhaazZ3U3Byam5rZnVzSFVJQXE2QnlSRk9PdVlXSm5uY01UQlpibDJR?oc=5",
+      "publishedAt": "2026-12-30T03:46:28.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布Qwen-Audio-4系列语音模型部分后训练在平头哥真武AI芯片完成_股市直击",
+      "titleEn": "阿里发布Qwen-Audio-4系列语音模型部分后训练在平头哥真武AI芯片完成_股市直击"
     },
     {
       "id": "n-3981ff6a00",
@@ -111,18 +183,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Alibaba’s new voice models Qwen - Audio-4 are three consecutive models that can recognize and synthesize more than 100 languages."
     },
     {
-      "id": "n-58aeb9f647",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T03:20:55.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
       "id": "n-9323ca3d44",
       "kind": "leader",
       "vendor": "xAI",
@@ -159,18 +219,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "The heads of the five major AI giants including Musk, Altman, and Zuckerberg will jointly attend the U.S. Congressional hearing for the first time to accept questions regarding artificial intelligence security issues."
     },
     {
-      "id": "n-205ca4a52f",
-      "kind": "leader",
-      "vendor": "腾讯混元",
-      "source": "极客公园",
-      "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人AI 助手「小元」",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4yeGZBbUZKQnpiQy1uMkhUU0FhYzB5a1ZsYjA3eC1vUEltZkRUam92THhGTzVVOG81Ml96RTBtYVI4UUlxeGpyY1VSd20?oc=5",
-      "publishedAt": "2026-12-30T00:31:30.000Z",
-      "isRelease": true,
-      "titleZh": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人AI 助手「小元」",
-      "titleEn": "Google was attacked, and model data such as Carbon was stolen; SpaceX is rumored to be deploying \"Moon Chain\" satellites; Tencent launches personal AI assistant \"Xiaoyuan\""
-    },
-    {
       "id": "n-56d89ee759",
       "kind": "leader",
       "vendor": "xAI",
@@ -205,18 +253,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
       "titleEn": "The U.S. Congress will hold a hearing on the regulation of AI, and five technology CEOs including Musk, Altman, and Zuckerberg will testify collectively."
-    },
-    {
-      "id": "n-cc1ff27940",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "RFI",
-      "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
-      "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNS2VNdFlXc01LY1p1cW5RTmowR2hpTmcyTVNjazBsZk00SEJ2c0FiMlRVUlo1TEZiZnlTYktFMGl3Ukx0RXNfa1JrWWJraUxJbzAySm1iSEhQdmpEdVM0MkVjdzBOR3NHQ0NobV9UQTgtSXo3QkFsTWdNOE9fcEZEZzdTRnFUNVhSOWlQNy1SRWdDTTZqUERRSjMzaXpEcXBTaV8xZU1CZmRKTXJMam5WQmNpOE1FeXE3dlFLN0h2OHEyNDFhYnZ0R25BY1VQMlZkbzJQUUduaWV6Y0FRUk5YVVJKRVNYYjk4T3c4WW13TlhsWEdxSW80YnVBSWsyTzlwZWNHVG5kcW9ONngxU2pXbEZYdHZxMTZ1dkNtSXRwRUV2Vkt6VV9xaEN5V3JBUTRUR3NXRVpWZldWNjRPUFpWLWFMdGRQSGs2MXVtYjFEcWlqTzJtUEFkSjluUmduTkdsRXVuMFdZLTlYdHoxU0tkeWZ5N3NzeGtvdFJRUWlzXzBDa09TN2pmaE5JR2YzLU1TSWw5QjdyX0ZMMGhVWGtrSGpoelRFTTR2V0hLTzFtc2FsalFIWWdnanFRR0dtWWJHM0kwMElSbkRid1R3MDF4Y0FKbnh3WEk?oc=5",
-      "publishedAt": "2026-12-29T21:36:29.000Z",
-      "isRelease": false,
-      "titleZh": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
-      "titleEn": "The U.S. Democratic Party plans to strengthen the supervision of AI. Musk and other five major technology giants will attend a congressional hearing"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -275,7 +311,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2026-12-29T13:05:22.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -291,42 +327,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
     },
     {
-      "id": "n-8b96eb19e8",
-      "kind": "oss",
-      "vendor": "智谱 GLM",
-      "source": "GitHub 官方组织",
-      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
-      "url": "https://github.com/zai-org/zcode-plugins",
-      "publishedAt": "2026-12-29T10:11:37.000Z",
-      "isRelease": false,
-      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
-      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
-      "id": "n-75304dcf89",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "LLaDA3.0-Live 对比 Qwen 4 Max：语音前端 vs 2.4T 大脑",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1OMnI4SGpsTVBoVXRZSjk3SERBOEtUVE45QmxEUmx4U1Ffdl9HeXJNRHlDT1ByQXNHWDNwZ1JnaEUxdFFlMXZROFE2cHR1SkliNEFfR3FlSllHcWpCY3czd2lLbWpTeW94a3diRTJIM3JPVlE?oc=5",
-      "publishedAt": "2026-12-29T09:39:56.000Z",
-      "isRelease": false,
-      "titleZh": "LLaDA3.0-Live 对比 Qwen 4 Max：语音前端 vs 2.4T 大脑",
-      "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
-    },
-    {
-      "id": "n-6188771b3c",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "东方财富",
-      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
-      "publishedAt": "2026-12-29T08:52:48.000Z",
-      "isRelease": false,
-      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
-    },
-    {
       "id": "n-a7dd386b20",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-29T08:45:06.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -479,7 +479,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "Introducing OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
