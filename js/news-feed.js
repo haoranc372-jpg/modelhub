@@ -1,18 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T00:00:01.031Z",
+  "updatedAt": "2026-12-30T00:56:33.678Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-a85def2e6b",
+      "id": "n-f8c63d34f2",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T23:54:38.000Z",
+      "publishedAt": "2026-12-30T00:54:03.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-2f8c78a00e",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "中华网",
+      "title": "DeepSeek占全球AI大模型调用量半壁江山 中国模型统治力延续",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tRTlzd3g0UHlweWdCMmlJWFBwWElQNXhEMEZObjJzbFh6UE5EX1FQZUtFSDhKMWNhdnJnYzdEczl0a3llOS1JWXZNR0RWd3BuUlhHY1VhamJKZ19JeWp5SThYTlFCcXJWWVQ3d3ktZkU?oc=5",
+      "publishedAt": "2026-12-30T00:26:39.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek占全球AI大模型调用量半壁江山 中国模型统治力延续",
+      "titleEn": "DeepSeek accounts for half of the world's AI large model calls, and China's model dominance continues"
+    },
+    {
+      "id": "n-56d89ee759",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36kr",
+      "title": "马斯克、奥尔特曼等五家美国科技企业CEO将出席国会听证会，接受AI安全质询",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSS2JuMkRaUnNSdzJ3MTZQd0Fld3dUS2U1aGRjQmU4MXBnclp6M2plOVAzTkx0Vl9mSWVGS2dnZGVZdkF3TkRDZUJIMkk5TE9EV01lWTlTSUdpdjRqUnc?oc=5",
+      "publishedAt": "2026-12-30T00:05:40.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO将出席国会听证会，接受AI安全质询",
+      "titleEn": "Musk, Altman and other five US technology company CEOs will attend a congressional hearing to accept AI security questions"
+    },
+    {
+      "id": "n-437494984c",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "美国国会拟多场听证聚焦AI风险，马斯克、奥特曼等五大AI企业CEO将出席听证",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR1ZKdXY3RDZjVHFiVjFaMUxQcW5uWGRwX29mY01YOWJhckx2UHBwbXJDV1dTRjIzVjRuRE1PVzhILWFqMk1hTmx5LUEzdmdIMXBtWFBRNnRrRFdVQm1HUkczd0prdEV1a3VUYXNTTGVpdlZsS1RCUWM0b3hoV1dXcXJ3Q0JQY05NZk5meg?oc=5",
+      "publishedAt": "2026-12-29T23:58:00.000Z",
+      "isRelease": false,
+      "titleZh": "美国国会拟多场听证聚焦AI风险，马斯克、奥特曼等五大AI企业CEO将出席听证",
+      "titleEn": "The U.S. Congress plans to hold multiple hearings focusing on AI risks. Musk, Altman and other five major AI company CEOs will attend the hearings"
+    },
+    {
+      "id": "n-b8212e7260",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNUp6czU2UW9CVzdoZmlHX2plZTBsYUk0OFdLdnBlM1o4NDdVSTBVR01RYXJQTEd0aE9rd1puVmh3ekM1MW1POHFPTHRsRWlweVFZdHBnaV9jb01uUkJBOGd3X1NDMmMyN3lSamhVdUpyQmNGQ2hxNThZR2JYTW81UTVjNGUzOUFa?oc=5",
+      "publishedAt": "2026-12-29T23:52:14.000Z",
+      "isRelease": false,
+      "titleZh": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
+      "titleEn": "The United States plans to strengthen the supervision of AI, and the CEOs of the five major technology giants including Musk and Altman will collectively attend a congressional hearing"
     },
     {
       "id": "n-5cbd2abf2b",
@@ -63,18 +111,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-6188771b3c",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "东方财富",
-      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
-      "publishedAt": "2026-12-29T17:14:28.000Z",
-      "isRelease": false,
-      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
-    },
-    {
       "id": "n-ff735572f8",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -97,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "美国众议院将就AI安全举行听证会 马斯克等五大科技公司CEO出席",
       "titleEn": "The U.S. House of Representatives will hold a hearing on AI safety, with the CEOs of five major tech companies, including Musk, in attendance."
-    },
-    {
-      "id": "n-0d9f209bff",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "搜狐网",
-      "title": "2500亿美元AI芯片采购传闻，马斯克只否认了价格",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaExQbEVsNWQ5VlhDZFBzTDZjODRwc3dwazVYSFlrNzBvMktRMlR3SHlKeUxBcFpsRUplVjhDaTJabDg3ZnpBUUVneEM4TlJKY2NNVEJhV1h5ckpXSlhqdmc2czJMQXJ5RUFybjhodlNLRjRHUDEzUVNkamlic3pyVno2WEJ1TmdV?oc=5",
-      "publishedAt": "2026-12-29T15:50:45.000Z",
-      "isRelease": false,
-      "titleZh": "2500亿美元AI芯片采购传闻，马斯克只否认了价格",
-      "titleEn": "Rumors of US$250 billion AI chip procurement, Musk only denied the price"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -243,6 +267,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
     },
     {
+      "id": "n-6188771b3c",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "东方财富",
+      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
+      "publishedAt": "2026-12-29T08:52:48.000Z",
+      "isRelease": false,
+      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
+    },
+    {
       "id": "n-a7dd386b20",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -253,6 +289,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
+    },
+    {
+      "id": "n-8f6a20c436",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "36Kr",
+      "title": "DeepSeek拿下半壁江山 中国大模型开启技术反攻新征程",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE52QWZaLUFkYTAtMjRrZXoxakN6WWVMaUlxMzViR0paZFZTNFFzemZodWl5MW50bk1CSHkxY2czUm54Y09HWmNmQkdHT0lDWFMyb3dR?oc=5",
+      "publishedAt": "2026-12-29T08:14:00.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek拿下半壁江山 中国大模型开启技术反攻新征程",
+      "titleEn": "DeepSeek won half of the country, and China's big models started a new journey of technological counterattack"
     },
     {
       "id": "n-831cb5f2df",
@@ -313,54 +361,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "通过搜索坚持 2027 年决心的 6 种方法",
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
-    },
-    {
-      "id": "n-eb1600542d",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "ThePaper.cn",
-      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNkowcHZTZUJPV2x4eFdLenFISWIwN1ozZnBaeFNqLUNKZ0NwSmVieWJrYi1vbUpJSVJfUXlpSTZtcmdmMVQwazE5X3RJVzJIOVRfQ2NJc2NLUFBjTzBHeA?oc=5",
-      "publishedAt": "2026-12-28T15:06:26.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "titleEn": "DeepSeek Researcher: By the end of next year, AI will be \"unimaginably\" powerful, and we can't just sit back and wait for the model's capabilities to improve."
-    },
-    {
-      "id": "n-9b3040b33e",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "东方财富",
-      "title": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE16N21YbjlNU0hTdnlBdWxfLUl0NkZ2b2x6MFdGVWNyblZ0czRCLWxvT1d0QWtUVGtYMktwTXpKSmxHZWJ5czlFOHFaNzh3dndwaDVHSTNVZm9YbWJPeTVKNmxiYUpmUQ?oc=5",
-      "publishedAt": "2026-12-28T10:46:05.000Z",
-      "isRelease": false,
-      "titleZh": "DeepSeek研究员：不能“大睡” 今年来了很多华为卡",
-      "titleEn": "DeepSeek Researcher: No \"long sleep\" this year. A lot of Huawei cards have arrived."
-    },
-    {
-      "id": "n-6759ee2e79",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "36Kr",
-      "title": "「马斯克」的 AI 致富逻辑：2027，普通人的机会窗口",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSdTRlX19Gd3Y2LVhWdDZJODZJcTFPWnpQMkVYWVNyOFBNSk5UR1VVZzZKSGJpazRCYUg4eF9kUEs5Y3FxQUFKZ3ZVRm16QQ?oc=5",
-      "publishedAt": "2026-12-28T08:41:00.000Z",
-      "isRelease": false,
-      "titleZh": "「马斯克」的 AI 致富逻辑：2027，普通人的机会窗口",
-      "titleEn": "\"Musk's\" AI Wealth-Building Logic: The Window of Opportunity for Ordinary People in 2027"
-    },
-    {
-      "id": "n-407a080ffe",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "每日经济新闻",
-      "title": "全球AI大模型周调用量榜单出炉：TOP 5中国占四席！DeepSeek占调用量半壁江山，腾讯Hy4.1 flash冲进前三",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwNEFqRUFnNVNzQmtjSjlMRzQ5bWwzOUhTWTFSYVJwaGxTaVNkM1VSNmwzN0ZWeXRxeWlHbGxhMmZYSGNlZUJhSmUzYTN4UnZucy1oblBYMHAyLTBDQzNUcUJERjg3QQ?oc=5",
-      "publishedAt": "2026-12-28T02:28:00.000Z",
-      "isRelease": true,
-      "titleZh": "全球AI大模型周调用量榜单出炉：TOP 5中国占四席！DeepSeek占调用量半壁江山，腾讯Hy4.1 flash冲进前三",
-      "titleEn": "The global AI large model weekly call volume list is released: China accounts for four of the top 5! DeepSeek accounts for half of the calls, and Tencent Hy4.1 flash breaks into the top three"
     },
     {
       "id": "n-02aaa5108d",
