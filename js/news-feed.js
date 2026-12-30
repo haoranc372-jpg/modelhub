@@ -1,30 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T13:51:54.109Z",
+  "updatedAt": "2026-12-30T14:44:15.386Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-03c4941c59",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T13:50:59.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-0b1ca3b270",
+      "id": "n-e4c8906771",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T13:49:48.000Z",
+      "publishedAt": "2026-12-30T14:44:17.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-ba64424663",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T14:44:16.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-2d9b802be9",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-30T14:38:38.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-15f0989bea",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "驱动之家",
+      "title": "承诺年底推出却迟迟没动静！马斯克AI版《奥德赛》恐再跳票",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA5UG9YUmJLSTRwc2VvT1d3SmZpNzY5XzBTaGFtOVN3WWRmc3Vocms1NUVNcHo1bFJVdzRrRnFWX1pMWWdHNTVhakl3bWx0VGpSaWs3RmU4ZEg?oc=5",
+      "publishedAt": "2026-12-30T14:23:00.000Z",
+      "isRelease": true,
+      "titleZh": "承诺年底推出却迟迟没动静！马斯克AI版《奥德赛》恐再跳票",
+      "titleEn": "Promised to launch at the end of the year, but there has been no news! Musk's AI version of \"Odyssey\" may be delayed again"
+    },
+    {
+      "id": "n-7345c4081b",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "publishedAt": "2026-12-30T14:20:56.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力受限的情况下提供情报",
+      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
     },
     {
       "id": "n-f5def585bc",
@@ -35,7 +71,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -87,18 +123,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Qwen-Audio-4 vs Fish Audio Live 3: Two Bargains, No Scoreboard"
     },
     {
-      "id": "n-296edcc654",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
-      "publishedAt": "2026-12-30T10:43:27.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个",
-      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
-    },
-    {
       "id": "n-cede6e1750",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -133,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/MoonEP：MoonEP：通过动态冗余专家实现完美平衡的专家并行库",
       "titleEn": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts"
-    },
-    {
-      "id": "n-a92e0e685b",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "DoNews",
-      "title": "阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBIR3pKTGkyWkV5dlkwZTA3LXYzcTNVQmRYVGZXLW1vNmJTS3FFMS1OQ1lwVU5BZzBQSTgta3JJQnZhOEhTRDhMc3RadWlqQWQtdWo0Q3hNd0F1dVR6UXc?oc=5",
-      "publishedAt": "2026-12-30T09:20:09.000Z",
-      "isRelease": true,
-      "titleZh": "阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化",
-      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5 model: integrated photo editing"
     },
     {
       "id": "n-8b9be23ca2",
@@ -207,6 +219,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%"
     },
     {
+      "id": "n-330bc76c52",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "国际金融报",
+      "title": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHeHdYcU9oZ21yeW9ka0lWSFVaUy1ra1dqS0lCbVZHT21hUXp3WUlVQ1lockFZY25DQ1MxSEVNS0p4djlpSFpwdl9fY1RURFpHYVFjaENvclNLY2tfdEhvSndvNA?oc=5",
+      "publishedAt": "2026-12-30T07:59:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
+      "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
+    },
+    {
       "id": "n-dfe2701bbf",
       "kind": "oss",
       "vendor": "Anthropic",
@@ -227,7 +251,7 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU21QcnFGTm51aFZNSTZkaXhLYVJ6S01JVER4OUc4enotRlg0WjIzZXBlOHU0UkhWMUNWLXNYZWF2cVBUcXlYOVhPY01kY09WeXNXNTZNVFVSUVB2bnFMTnpCTXZ4UWk3S2JkMGRYZmRfS2xlUXp5eDM0WHJSMzBvaThPZXBmUmc?oc=5",
       "publishedAt": "2026-12-30T07:54:33.000Z",
       "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比3.1- TTS-Plus：同价，Elo高60",
+      "titleZh": "Qwen - Audio-4-TTS 对比 3.1- TTS-Plus：同价，Elo 高 60",
       "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
     },
     {
@@ -241,18 +265,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Qwen - Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
       "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
-    },
-    {
-      "id": "n-be8453c504",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
-      "url": "https://github.com/anthropics/buffa",
-      "publishedAt": "2026-12-30T07:52:46.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/buffa：Rust 的 protobuf 实现，具有版本支持、JSON 序列化和零拷贝视图",
-      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
     },
     {
       "id": "n-abefffd32e",
@@ -275,20 +287,8 @@ window.MODELHUB_NEWS = {
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0UwZmNWaDRwc3VzSUhBOHp2Qjd5TzF0ZTd0alF3YUVIdVFRR0o1S3pZaE5NX29Bc19lYUhlOG9WbHF6amo2OHVNd0ZqclllZ2hTRURCczdrWU96NTE2N2I5RWg4TV9MMkFFdllvdFF0cVBaZ2c2N0dhZ2s1RUtNQQ?oc=5",
       "publishedAt": "2026-12-30T07:49:36.000Z",
       "isRelease": true,
-      "titleZh": "Qwen - Audio-4-TTS 对比Sonic 3.6：70 Elo差距，无美国 API",
+      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
       "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
-    },
-    {
-      "id": "n-78f68f7e6a",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 以每百万字符 20 美元登顶双榜",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQOGV5RVJhY1o4WXZnRXN3T2drY1U5YnZvcDNvTXlNbVFidUNDMnNVX0JKU2FVSmdhaTNDNjlGNDkxbG9VdVZiYnNSMHZaSGNNRUQzdFJQUU1TVjVKandWdVVRUGo2VGJWZTVlaTBuaUhRRUZaVDlZUDFaZjBUNTA0U3J4WQ?oc=5",
-      "publishedAt": "2026-12-30T07:41:38.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen-Audio-4-TTS 以每百万字符 20 美元登顶双榜",
-      "titleEn": "Qwen - Audio-4-TTS top double charts with $20 per million characters"
     },
     {
       "id": "n-232ecc4080",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
