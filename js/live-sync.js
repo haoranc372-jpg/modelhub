@@ -111,7 +111,14 @@
     var needOr = force || orAge >= OR_TTL || !(baseData.officialModels && baseData.officialModels.length);
     var needGh = (ghAge >= GH_TTL) || (force && ghAge >= 5 * 60 * 1000) || !(baseData.ossProjects && baseData.ossProjects.length);
     if (!needOr && !needGh) {
-      if (cached && cached.officialModels && cached.officialModels.length) state = Object.assign({}, cached, { status: "cached" });
+      if (cached && cached.officialModels && cached.officialModels.length) {
+        state = Object.assign({}, cached, {
+          officialModels: pd0(cached.officialModels, snap.officialModels),
+          latestModels: pd0(cached.latestModels || [], snap.latestModels),
+          ossProjects: pd0(cached.ossProjects || [], snap.ossProjects),
+          status: "cached"
+        });
+      }
       emit(); return Promise.resolve(state);
     }
     syncing = true; emit();

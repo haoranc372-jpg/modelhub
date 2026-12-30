@@ -14,6 +14,12 @@
     "百度文心": "Baidu ERNIE",
     "阶跃星辰": "StepFun",
     "快手可灵": "Kling (Kuaishou)",
+    "快手": "Kuaishou",
+    "阿里云通义": "Alibaba Qwen",
+    "字节跳动 Seed": "ByteDance Seed",
+    "智谱 AI": "Zhipu AI",
+    "MiniMax 稀宇科技": "MiniMax",
+    "昆仑万维 Skywork": "Skywork (Kunlun)",
     "阿里通义": "Alibaba Tongyi",
     "通义万相": "Wan (Alibaba)",
     "蚂蚁 InclusionAI": "Ant InclusionAI",
@@ -252,10 +258,22 @@
     return trSpan(raw, "zh", it.descZh || "");
   }
   function preserveDescZh(list, snapList) {
-    var map = {};
-    (snapList || []).forEach(function (s) { if (s && s.desc && s.descZh) map[String(s.desc).trim()] = s.descZh; });
+    var byId = {}, byDesc = {};
+    (snapList || []).forEach(function (s) {
+      if (!s || !s.descZh) return;
+      if (s.modelId) byId["m:" + s.modelId] = s.descZh;
+      if (s.fullName) byId["r:" + String(s.fullName).toLowerCase()] = s.descZh;
+      if (s.id) byId["i:" + s.id] = s.descZh;
+      if (s.desc) byDesc[String(s.desc).trim()] = s.descZh;
+    });
     return (list || []).map(function (it) {
-      if (it && it.desc && !it.descZh && map[String(it.desc).trim()]) it.descZh = map[String(it.desc).trim()];
+      if (it && !it.descZh) {
+        var hit = (it.modelId && byId["m:" + it.modelId]) ||
+          (it.fullName && byId["r:" + String(it.fullName).toLowerCase()]) ||
+          (it.id && byId["i:" + it.id]) ||
+          (it.desc && byDesc[String(it.desc).trim()]);
+        if (hit) it.descZh = hit;
+      }
       return it;
     });
   }

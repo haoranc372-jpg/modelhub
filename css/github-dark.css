@@ -867,6 +867,16 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
   color: #f0f6fc; border-color: #58a6ff; background: rgba(56, 139, 253, 0.2); font-weight: 600;
 }
 .empty-line { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.search-hero-bar { display: flex; align-items: center; gap: 8px; margin: 14px 0 10px; flex-wrap: wrap; }
+.search-hero-bar .sub-search { flex: 1; min-width: 220px; }
+.search-hot-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; font-size: 12px; color: #8b949e; }
+.search-jump-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.search-jump-pill {
+  padding: 4px 10px; border-radius: 999px; border: 1px solid #30363d;
+  background: #161b22; color: #c9d1d9; font-size: 12px; cursor: pointer;
+  transition: border-color .14s, color .14s;
+}
+.search-jump-pill:hover { border-color: #58a6ff; color: #79c0ff; }
 
 @media (max-width: 860px) {
   .topbar-inner { height: auto; flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }

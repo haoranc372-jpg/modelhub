@@ -209,6 +209,7 @@
   }
   function render(container, opts) {
     st.root = container || st.root; if (!st.root) return;
+    if (opts && opts.vendor) { st.vendor = opts.vendor; st.tab = "model"; st.q = ""; }
     if (opts && (opts.tab === "vendor" || opts.tab === "model")) st.tab = opts.tab;
     var rs = allRatings(), hub = window.AUTH_HUB, u = hub ? hub.getUser() : null;
     var cns = cnModels(), vendorSelHtml = "", searchHtml = "";
