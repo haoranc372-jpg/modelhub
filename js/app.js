@@ -606,11 +606,11 @@
     }
     var backCrumb = isLlm ? '<a href="#/models">' + T("模型库", "Models") + '</a>' : (isMedia ? '<a href="#/models?view=' + esc(t.mediaType) + '">' + T("模型库", "Models") + '</a>' : '<a href="#/plugins">' + T("插件开源", "Plugins") + '</a>');
     app.innerHTML = '<div class="wrap" style="padding-top:26px"><div class="crumb"><a href="#/">' + T("首页", "Home") + '</a> / ' + backCrumb + ' / ' + esc(t.name) + '</div><div class="detail-grid"><div>' + mainBlocks +
-      giscusPanelHtml("tool-" + t.id + " · " + t.name, T("讨论 ", "Discuss ") + t.name) + '</div>' +
+      (window.COMMENTS_UI ? window.COMMENTS_UI.panelHtml(t.id, t.name) : "") + '</div>' +
       '<aside class="side-stack">' + adSide() + '<div class="panel"><h2>' + (isLlm ? T("其他厂商代表版本", "Other Vendors") : (isMedia ? (t.mediaType === "video" ? T("同类视频模型", "More Video Models") : T("同类生图模型", "More Image Models")) : T("同类工具", "Similar Tools"))) + '</h2><div class="mini-list">' + sideList.map(function (s) {
         return '<a class="mini-item" href="#/tool/' + esc(s.id) + '">' + logo(s, "sm") + '<div><b>' + esc(s.name) + '</b><small>' + (s.modelId ? esc(s.modelId) : DESC(s)) + '</small></div></a>';
       }).join("") + '</div></div></aside></div></div>';
-    mountGiscus("tool-" + t.id + " · " + t.name);
+    if (window.COMMENTS_UI) window.COMMENTS_UI.mount(t.id, t.name);
   }
 
   function chromaWrap(itemsHtml) {
@@ -937,38 +937,6 @@
       '<div class="cmp-sheet"><div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th class="cmp-label-th">' + T("规格项", "Spec") + '</th>' + picked.map(function (m, idx) {
         return '<th><div class="cmp-col-head"><select class="cmp-col-sel" data-cmp-slot="' + idx + '" aria-label="' + T('选择对比模型 ', 'Select model ') + (idx + 1) + '">' + opts(m.id, idx === 2) + '</select><div class="cmp-model-meta">' + logo(m, "sm") + '<div><b>' + esc(m.name) + '</b><small>' + esc(VND(m.maker)) + '</small></div></div></div></th>';
       }).join("") + (showAddCol ? '<th><select class="cmp-col-sel" data-cmp-slot="2" aria-label="' + T('添加第 3 个对比模型', 'Add 3rd model') + '"><option value="">' + T("＋ 添加对比模型", "+ Add model") + '</option>' + ms.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(VND(m.maker) + " · " + m.name) + '</option>'; }).join("") + '</select></th>' : "") + '</tr></thead><tbody>' + bodyRows + '</tbody></table></div></div>';
-  }
-  function giscusPanelHtml(term, subtitle) {
-    var c = cfg.comments;
-    if (!c || !c.enabled) return "";
-    var discUrl = c.discussionsUrl || ("https://github.com/" + c.repo + "/discussions");
-    return '<section class="panel giscus-panel"><div class="giscus-head"><div><h2 style="margin:0">' + T("实时全网讨论区", "Live Discussions") + '</h2><p class="giscus-note">' + esc(subtitle || T("GitHub 登录后评论", "Sign in with GitHub to comment")) + '</p></div><a class="giscus-link" href="' + esc(discUrl) + '" target="_blank" rel="noopener noreferrer">' + T("在 GitHub Discussions 查看 ↗", "View on GitHub Discussions ↗") + '</a></div><div id="giscusHost" class="giscus-host" data-giscus-term="' + esc(term) + '"></div></section>';
-  }
-  function mountGiscus(term) {
-    var c = cfg.comments, host = document.getElementById("giscusHost");
-    if (!c || !c.enabled || !host) return;
-    if (location.protocol === "file:") {
-      host.innerHTML = '<div class="empty">本地预览（file://）暂无法加载 GitHub 实时评论，请访问 <a href="https://haoranc372-jpg.github.io/modelhub/" target="_blank" rel="noopener noreferrer" style="color:var(--brand-2)">线上站点</a> 使用全网评论功能。</div>';
-      return;
-    }
-    host.innerHTML = "";
-    var s = document.createElement("script");
-    s.src = "https://giscus.app/client.js";
-    s.setAttribute("data-repo", c.repo);
-    s.setAttribute("data-repo-id", c.repoId);
-    s.setAttribute("data-category", c.category);
-    s.setAttribute("data-category-id", c.categoryId);
-    s.setAttribute("data-mapping", "specific");
-    s.setAttribute("data-term", term);
-    s.setAttribute("data-strict", "0");
-    s.setAttribute("data-reactions-enabled", "1");
-    s.setAttribute("data-emit-metadata", "0");
-    s.setAttribute("data-input-position", "top");
-    s.setAttribute("data-theme", c.theme || "dark_dimmed");
-    s.setAttribute("data-lang", (I18N && I18N.isEn()) ? "en" : (c.lang || "zh-CN"));
-    s.setAttribute("crossorigin", "anonymous");
-    s.async = true;
-    host.appendChild(s);
   }
   function renderAds() {
     app.innerHTML = '<div class="wrap sub-page" style="padding-bottom:60px"><div class="crumb"><a href="#/">' + T("首页", "Home") + '</a> / ' + T("合作与联系", "Sponsor & Contact") + '</div><header class="sub-head"><div><h1>' + T("合作与联系", "Sponsor & Contact") + '</h1><p>' + T("赞助合作、数据勘误与收录推荐", "Sponsorship, data corrections & listings") + '</p></div></header><div class="panel"><p style="margin:0;line-height:1.7">' + T("联系邮箱：", "Email: ") + '<strong><a href="mailto:' + esc(cfg.ads.contact) + '" style="color:var(--brand)">' + esc(cfg.ads.contact) + '</a></strong>' + T("（注明仓库或模型 ID 可加快核对）", " (include repo or model ID for faster verification)") + '</p></div></div>';

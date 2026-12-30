@@ -3,21 +3,24 @@
   var sbCfg = cfg.supabase || {};
   var cloudReady = !!(sbCfg.url && sbCfg.anonKey);
   var sb = null, user = null, initPromise = null;
-  var K_USER = "mj_auth_user_v1", K_CHAT = "mj_chat_msgs_v2", K_RATE = "mj_cn_ratings_v1";
+  var K_USER = "mj_auth_user_v1", K_CHAT = "mj_chat_msgs_v2", K_RATE = "mj_cn_ratings_v1", K_CMT = "mj_tool_comments_v1";
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
+  var commentsMap = readJson(K_CMT, {});
+  var activeCmtTarget = "", lastCmtAt = 0, lastCmtText = "", cmtDeb = null;
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
   var lastSendAt = 0, lastSendText = "", chatDeb = null, rateDeb = null;
   var T = function (zh, en) { return window.MJ_I18N ? window.MJ_I18N.t(zh, en) : zh; };
   var RED_LINE_RE = /(翻墙|梯子|科学上网|VPN节点|机场订阅|破解版|盗版额度|黑产额度|违规中转|代充低价号|外挂作弊|色情低俗|博彩赌博|crack\s*key|pirated\s*api)/i;
-  function checkContentRules(rawText, isRating) {
-    var txt = String(rawText || "").trim();
-    if (!isRating && txt.length > 1000) return { ok: false, error: { message: T("单条消息最多 1000 字", "Message exceeds 1000 characters") } };
+  function checkContentRules(rawText, isRating, maxLen) {
+    var txt = String(rawText || "").trim(), cap = maxLen || 1000;
+    if (!isRating && txt.length > cap) return { ok: false, error: { message: T("单条内容最多 " + cap + " 字", "Exceeds " + cap + " characters") } };
     if (txt && RED_LINE_RE.test(txt)) return { ok: false, error: { message: T("内容触发社区规范拦截（严禁违规代理、破解或盗版额度），详见版权与合规页", "Blocked by community rules (no cracks, bypasses, or pirated APIs). See Legal page.") } };
     return { ok: true };
   }
   function debouncedChat() { clearTimeout(chatDeb); chatDeb = setTimeout(fetchCloudChat, 250); }
   function debouncedRate() { clearTimeout(rateDeb); rateDeb = setTimeout(fetchCloudRatings, 250); }
+  function debouncedComments() { clearTimeout(cmtDeb); cmtDeb = setTimeout(function () { if (activeCmtTarget) fetchComments(activeCmtTarget); }, 250); }
   function isCloudAuthed() { return !!(cloudReady && sb && user && user.provider !== "guest"); }
   function isLocalId(id) { return String(id || "").indexOf("local-") === 0; }
 
@@ -79,6 +82,8 @@
           .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, debouncedChat)
           .on("postgres_changes", { event: "*", schema: "public", table: "chat_reactions" }, debouncedChat)
           .on("postgres_changes", { event: "*", schema: "public", table: "cn_ratings" }, debouncedRate)
+          .on("postgres_changes", { event: "*", schema: "public", table: "tool_comments" }, debouncedComments)
+          .on("postgres_changes", { event: "*", schema: "public", table: "tool_comment_likes" }, debouncedComments)
           .subscribe();
       } catch (e) {}
       return Promise.all([fetchCloudChat(), fetchCloudRatings()]);
@@ -272,6 +277,111 @@
     emit("mj:ratings-updated", ratings);
     return Promise.resolve({ ok: true, localOnly: true });
   }
+  function fetchComments(targetId) {
+    var tid = String(targetId || "").trim();
+    if (!tid) return Promise.resolve([]);
+    activeCmtTarget = tid;
+    if (!sb) { emit("mj:comments-updated", { targetId: tid }); return Promise.resolve(commentsMap[tid] || []); }
+    return sb.from("tool_comments").select("*").eq("target_id", tid).order("created_at", { ascending: false }).limit(100).then(function (cRes) {
+      if (!cRes || !cRes.data) return commentsMap[tid] || [];
+      var ids = cRes.data.map(function (r) { return r.id; }).filter(Boolean);
+      var pLk = ids.length ? sb.from("tool_comment_likes").select("comment_id,user_id").in("comment_id", ids) : Promise.resolve({ data: [] });
+      return pLk.then(function (lRes) {
+        var lkMap = {};
+        ((lRes && lRes.data) || []).forEach(function (lk) { lkMap[lk.comment_id] = lkMap[lk.comment_id] || []; lkMap[lk.comment_id].push(lk.user_id); });
+        var list = cRes.data.map(function (r) {
+          return {
+            id: r.id, targetId: r.target_id, userId: r.user_id, userName: r.user_name,
+            userAvatar: r.user_avatar || "", userProvider: r.user_provider || "github",
+            content: r.content, replyTo: r.reply_to || null, likes: lkMap[r.id] || [],
+            createdAt: new Date(r.created_at).getTime()
+          };
+        });
+        var localAll = readJson(K_CMT, {});
+        (localAll[tid] || []).forEach(function (lc) {
+          if (isLocalId(lc.userId) && !list.some(function (x) { return x.id === lc.id; })) list.push(lc);
+        });
+        list.sort(function (a, b) { return b.createdAt - a.createdAt; });
+        commentsMap[tid] = list;
+        emit("mj:comments-updated", { targetId: tid });
+        return list;
+      });
+    }).catch(function () { return commentsMap[tid] || []; });
+  }
+  function postComment(targetId, payload) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var tid = String(targetId || "").trim();
+    var normTxt = String((payload && payload.content) || "").trim();
+    if (!tid || !normTxt) return Promise.resolve({ ok: false, reason: "empty", error: { message: T("请输入评论内容", "Please enter a comment") } });
+    var ruleRes = checkContentRules(normTxt, false, 800);
+    if (!ruleRes.ok) return Promise.resolve(ruleRes);
+    var nowMs = Date.now();
+    if (nowMs - lastCmtAt < 2000) return Promise.resolve({ ok: false, error: { message: T("评论过快，请 2 秒后再试", "Too fast — wait 2 seconds") } });
+    if (normTxt === lastCmtText && nowMs - lastCmtAt < 15000) return Promise.resolve({ ok: false, error: { message: T("请勿在 15 秒内重复提交相同评论", "Please avoid repeating the same comment within 15s") } });
+    var row = {
+      id: "c-" + nowMs + "-" + Math.random().toString(36).slice(2, 6),
+      targetId: tid, userId: user.id, userName: user.name, userAvatar: user.avatar || "",
+      userProvider: user.provider || "guest", content: normTxt,
+      replyTo: (payload && payload.replyTo) || null, likes: [], createdAt: nowMs
+    };
+    if (isCloudAuthed()) {
+      return sb.from("tool_comments").insert({ target_id: tid, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo }).then(function (r) {
+        if (!r.error) { lastCmtAt = Date.now(); lastCmtText = normTxt; fetchComments(tid); }
+        return { ok: !r.error, error: r.error };
+      }).catch(function (err) { return { ok: false, error: err || { message: T("网络异常，请重试", "Network error") } }; });
+    }
+    var localAll = readJson(K_CMT, {}); localAll[tid] = localAll[tid] || []; localAll[tid].unshift(row); writeJson(K_CMT, localAll);
+    lastCmtAt = Date.now(); lastCmtText = normTxt;
+    commentsMap[tid] = commentsMap[tid] || []; commentsMap[tid].unshift(row);
+    emit("mj:comments-updated", { targetId: tid });
+    return Promise.resolve({ ok: true, localOnly: true, comment: row });
+  }
+  function deleteComment(targetId, commentId) {
+    if (!user) return Promise.resolve({ ok: false });
+    var tid = String(targetId || "").trim();
+    if (isCloudAuthed() && !String(commentId).startsWith("c-")) {
+      return sb.from("tool_comments").delete().eq("id", commentId).eq("user_id", user.id).then(function (res) {
+        if (res && res.error) return { ok: false, error: res.error };
+        fetchComments(tid); return { ok: true };
+      }).catch(function (err) { return { ok: false, error: err || { message: T("撤回失败，请重试", "Delete failed") } }; });
+    }
+    var localAll = readJson(K_CMT, {});
+    localAll[tid] = (localAll[tid] || []).filter(function (x) { return !(x.id === commentId && x.userId === user.id); });
+    writeJson(K_CMT, localAll);
+    commentsMap[tid] = (commentsMap[tid] || []).filter(function (x) { return !(x.id === commentId && x.userId === user.id); });
+    emit("mj:comments-updated", { targetId: tid });
+    return Promise.resolve({ ok: true });
+  }
+  function toggleCommentLike(targetId, commentId) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var tid = String(targetId || "").trim(), list = commentsMap[tid] || [];
+    var c = list.find(function (x) { return x.id === commentId; });
+    if (!c) return Promise.resolve({ ok: false });
+    var isCloudCmt = !String(commentId).startsWith("c-") && !isLocalId(c.userId);
+    if (!isCloudAuthed() && isCloudCmt) {
+      return Promise.resolve({ ok: false, reason: "guest_cloud_like", error: { message: T("访客模式仅可点赞本机评论，请用 GitHub / Google 登录参与互动", "Sign in with GitHub/Google to like cloud comments") } });
+    }
+    var prev = (c.likes || []).slice(), next = prev.slice(), idx = next.indexOf(user.id);
+    if (idx === -1) next.push(user.id); else next.splice(idx, 1);
+    c.likes = next;
+    if (isCloudAuthed() && !String(commentId).startsWith("c-")) {
+      var op = idx === -1
+        ? sb.from("tool_comment_likes").insert({ comment_id: commentId, user_id: user.id })
+        : sb.from("tool_comment_likes").delete().eq("comment_id", commentId).eq("user_id", user.id);
+      return op.then(function (res) {
+        if (res && res.error) { c.likes = prev; emit("mj:comments-updated", { targetId: tid }); return { ok: false, error: res.error }; }
+        fetchComments(tid); return { ok: true };
+      }).catch(function (err) { c.likes = prev; emit("mj:comments-updated", { targetId: tid }); return { ok: false, error: err || { message: T("操作失败，请重试", "Action failed") } }; });
+    }
+    var localOnly = {};
+    Object.keys(commentsMap).forEach(function (k) {
+      var arr = (commentsMap[k] || []).filter(function (x) { return isLocalId(x.userId); });
+      if (arr.length) localOnly[k] = arr;
+    });
+    writeJson(K_CMT, localOnly);
+    emit("mj:comments-updated", { targetId: tid });
+    return Promise.resolve({ ok: true, localOnly: true });
+  }
   window.AUTH_HUB = {
     isCloudReady: function () { return cloudReady; },
     isCloudAuthed: isCloudAuthed,
@@ -281,7 +391,9 @@
     getMessages: function (ch) { return (msgs[ch] || []).slice(); },
     sendMessage: sendMessage, toggleReaction: toggleReaction, deleteMessage: deleteMessage,
     getRatings: function () { return ratings.slice(); },
-    submitRating: submitRating, deleteRating: deleteRating
+    submitRating: submitRating, deleteRating: deleteRating,
+    getComments: function (tid) { return (commentsMap[tid] || []).slice(); },
+    fetchComments: fetchComments, postComment: postComment, deleteComment: deleteComment, toggleCommentLike: toggleCommentLike
   };
   initCloud();
 })();
