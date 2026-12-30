@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-29T23:03:15.097Z",
+  "updatedAt": "2026-12-30T00:00:01.031Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-cae4825f85",
+      "id": "n-a85def2e6b",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-29T23:00:35.000Z",
+      "publishedAt": "2026-12-29T23:54:38.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-5cbd2abf2b",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2026-12-29T23:15:14.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
       "id": "n-34eb340ed9",
@@ -25,18 +37,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-for-legal：适用于法律工作流程的一套插件",
       "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
-    },
-    {
-      "id": "n-4e611ebe60",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-29T21:43:52.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-cc1ff27940",
@@ -61,6 +61,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-6188771b3c",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "东方财富",
+      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
+      "publishedAt": "2026-12-29T17:14:28.000Z",
+      "isRelease": false,
+      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
+      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
     },
     {
       "id": "n-ff735572f8",
@@ -157,18 +169,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "最新周榜：腾讯新模型冲进第三，智谱调用量下降29%",
       "titleEn": "Latest weekly list: Tencent’s new model rushes into third place, and the number of smart spectrum calls drops by 29%"
-    },
-    {
-      "id": "n-6188771b3c",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "东方财富",
-      "title": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51Ui1SdXAzdkduMHNSdjN6azVIcE9qZ0dNU1BpVUNyNF9jeERXRFJ0ekJwZmU2YWp1Nm11TXFVWEhHT0NhOW8zSmszYk9hSmxjUGNvbEtGTjlOUzlWVkQxUnFEdGJ6QQ?oc=5",
-      "publishedAt": "2026-12-29T13:36:57.000Z",
-      "isRelease": false,
-      "titleZh": "今天下午DeepSeek又“崩了”！本月已累计异常9次",
-      "titleEn": "This afternoon DeepSeek \"collapsed\" again! There have been a total of 9 exceptions this month"
     },
     {
       "id": "n-6c39107df5",
