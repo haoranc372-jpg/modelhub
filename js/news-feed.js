@@ -1,42 +1,150 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T06:53:28.967Z",
+  "updatedAt": "2026-12-30T07:59:28.836Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-96557d635c",
+      "id": "n-786b09e279",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T06:53:17.000Z",
+      "publishedAt": "2026-12-30T07:58:37.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-469824516e",
+      "id": "n-ae1470ce9a",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T06:52:52.000Z",
+      "publishedAt": "2026-12-30T07:58:29.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-652a889d6b",
+      "id": "n-dfe2701bbf",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-for-legal：A suite of plugins for legal workflows",
+      "url": "https://github.com/anthropics/claude-for-legal",
+      "publishedAt": "2026-12-30T07:56:44.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-for-legal：一套适用于法律工作流程的插件",
+      "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
+    },
+    {
+      "id": "n-3a06775d51",
+      "kind": "oss",
+      "vendor": "DeepSeek",
+      "source": "GitHub 官方组织",
+      "title": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation",
+      "url": "https://github.com/deepseek-ai/DeepJIT",
+      "publishedAt": "2026-12-30T07:56:19.000Z",
+      "isRelease": false,
+      "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
+      "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
+    },
+    {
+      "id": "n-548f267467",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU21QcnFGTm51aFZNSTZkaXhLYVJ6S01JVER4OUc4enotRlg0WjIzZXBlOHU0UkhWMUNWLXNYZWF2cVBUcXlYOVhPY01kY09WeXNXNTZNVFVSUVB2bnFMTnpCTXZ4UWk3S2JkMGRYZmRfS2xlUXp5eDM0WHJSMzBvaThPZXBmUmc?oc=5",
+      "publishedAt": "2026-12-30T07:54:33.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen - Audio-4-TTS 对比3.1- TTS-Plus：同价，Elo高60",
+      "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
+    },
+    {
+      "id": "n-22bf3217aa",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZRU5kQUlmM3VKTWtCTEc1NHB4RGViR3ZxZWd6YUQ2Yld1MUhzT1FOeTM2RTI1TDBZdnBTMnBDa2JYMlRDZDdhVHpVWWRsVVlJMXR0Qll4MVN6Y0d5STdCOXJKT1E4ZXBLRWctMzVUakhyQ0xhTlE?oc=5",
+      "publishedAt": "2026-12-30T07:53:24.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen - Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
+      "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
+    },
+    {
+      "id": "n-be8453c504",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "url": "https://github.com/anthropics/buffa",
+      "publishedAt": "2026-12-30T07:52:46.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/buffa：Rust 的 protobuf 实现，具有版本支持、JSON 序列化和零拷贝视图",
+      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
+    },
+    {
+      "id": "n-78f68f7e6a",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4-TTS 以每百万字符 20 美元登顶双榜",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQOGV5RVJhY1o4WXZnRXN3T2drY1U5YnZvcDNvTXlNbVFidUNDMnNVX0JKU2FVSmdhaTNDNjlGNDkxbG9VdVZiYnNSMHZaSGNNRUQzdFJQUU1TVjVKandWdVVRUGo2VGJWZTVlaTBuaUhRRUZaVDlZUDFaZjBUNTA0U3J4WQ?oc=5",
+      "publishedAt": "2026-12-30T07:41:38.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen-Audio-4-TTS 以每百万字符 20 美元登顶双榜",
+      "titleEn": "Qwen - Audio-4-TTS top double charts with $20 per million characters"
+    },
+    {
+      "id": "n-df64f933ed",
       "kind": "oss",
       "vendor": "MiniMax",
       "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "publishedAt": "2026-12-30T06:50:27.000Z",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-30T07:32:04.000Z",
       "isRelease": false,
-      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力约束下提供情报",
-      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-232ecc4080",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "中国新闻网",
+      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
+      "publishedAt": "2026-12-30T07:29:49.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "titleEn": "Musk, Zuckerberg and other CEOs of five major companies will testify before the U.S. Congress"
+    },
+    {
+      "id": "n-60f95de57e",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "publishedAt": "2026-12-30T07:12:27.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
+    },
+    {
+      "id": "n-6bb2e965ec",
+      "kind": "oss",
+      "vendor": "腾讯混元",
+      "source": "GitHub 官方组织",
+      "title": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror: Fast and Universal 3D reconstruction model for versatile tasks",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror",
+      "publishedAt": "2026-12-30T07:01:29.000Z",
+      "isRelease": false,
+      "titleZh": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror：适用于多功能任务的快速通用 3D 重建模型",
+      "titleEn": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror: Fast and Universal 3D reconstruction model for versatile tasks"
     },
     {
       "id": "n-5d95e48e7d",
@@ -61,18 +169,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
       "titleEn": "CEOs of the five major AI giants including Musk and Altman will go to Congress! Democratic Party's regulatory offensive escalates - Market Reference"
-    },
-    {
-      "id": "n-8923f933a1",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
-      "url": "https://github.com/anthropics/buffa",
-      "publishedAt": "2026-12-30T05:31:53.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/buffa：Rust 的 protobuf 实现，具有版本支持、JSON 序列化和零拷贝视图",
-      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
     },
     {
       "id": "n-82974bb63a",
@@ -147,30 +243,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
     },
     {
-      "id": "n-3981ff6a00",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-30T03:35:36.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一种代理编码工具，位于您的终端中，了解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
-      "id": "n-f80f2a9c94",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
-      "publishedAt": "2026-12-30T03:27:13.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个",
-      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
-    },
-    {
       "id": "n-870cf46b10",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -193,54 +265,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里语音新模型Qwen-Audio-4三连发，识别及合成语言数超百种",
       "titleEn": "Alibaba’s new voice models Qwen - Audio-4 are three consecutive models that can recognize and synthesize more than 100 languages."
-    },
-    {
-      "id": "n-1c49be6302",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "中新经纬",
-      "title": "马斯克、奥尔特曼、扎克伯格等五大AI巨头掌门人将首次共同出席美国国会听证会接受质询，事关人工智能安全问题",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5yMno5OXlZUlRhVnVVb281b3BLYXNJTGxfWDZwem9BV3h0bUNGdDAxNHVsVlBZZWJvdzNxWndiMmE0dzBSemI3TVZFcDhkNDZ1Z1I3a2ZpTXdiTHFOR2N1NFhPMWtRWmc?oc=5",
-      "publishedAt": "2026-12-30T02:01:50.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、奥尔特曼、扎克伯格等五大AI巨头掌门人将首次共同出席美国国会听证会接受质询，事关人工智能安全问题",
-      "titleEn": "The heads of the five major AI giants including Musk, Altman, and Zuckerberg will jointly attend the U.S. Congressional hearing for the first time to accept questions regarding artificial intelligence security issues."
-    },
-    {
-      "id": "n-56d89ee759",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "36kr",
-      "title": "马斯克、奥尔特曼等五家美国科技企业CEO将出席国会听证会，接受AI安全质询",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSS2JuMkRaUnNSdzJ3MTZQd0Fld3dUS2U1aGRjQmU4MXBnclp6M2plOVAzTkx0Vl9mSWVGS2dnZGVZdkF3TkRDZUJIMkk5TE9EV01lWTlTSUdpdjRqUnc?oc=5",
-      "publishedAt": "2026-12-30T00:05:40.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO将出席国会听证会，接受AI安全质询",
-      "titleEn": "Musk, Altman and other five US technology company CEOs will attend a congressional hearing to accept AI security questions"
-    },
-    {
-      "id": "n-437494984c",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "搜狐网",
-      "title": "美国国会拟多场听证聚焦AI风险，马斯克、奥特曼等五大AI企业CEO将出席听证",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR1ZKdXY3RDZjVHFiVjFaMUxQcW5uWGRwX29mY01YOWJhckx2UHBwbXJDV1dTRjIzVjRuRE1PVzhILWFqMk1hTmx5LUEzdmdIMXBtWFBRNnRrRFdVQm1HUkczd0prdEV1a3VUYXNTTGVpdlZsS1RCUWM0b3hoV1dXcXJ3Q0JQY05NZk5meg?oc=5",
-      "publishedAt": "2026-12-29T23:58:00.000Z",
-      "isRelease": false,
-      "titleZh": "美国国会拟多场听证聚焦AI风险，马斯克、奥特曼等五大AI企业CEO将出席听证",
-      "titleEn": "The U.S. Congress plans to hold multiple hearings focusing on AI risks. Musk, Altman and other five major AI company CEOs will attend the hearings"
-    },
-    {
-      "id": "n-55a3a54cdb",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "凤凰网科技",
-      "title": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1UczdaZHZqY1Y1SGFGMW1zRzJEcjJGell2cmhXT25ibmVvR19DMlhZVThXZWl2UDZWZFVxWnBGWFo0enEyWTB5V0dIU3A?oc=5",
-      "publishedAt": "2026-12-29T22:15:09.000Z",
-      "isRelease": false,
-      "titleZh": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
-      "titleEn": "The U.S. Congress will hold a hearing on the regulation of AI, and five technology CEOs including Musk, Altman, and Zuckerberg will testify collectively."
     },
     {
       "id": "n-c5d8c94ebb",
@@ -301,30 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
-    },
-    {
-      "id": "n-a05fe85993",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows",
-      "url": "https://github.com/QwenLM/open-computer-use",
-      "publishedAt": "2026-12-29T11:21:16.000Z",
-      "isRelease": false,
-      "titleZh": "QwenLM/open-computer-use：基于 MCP 的计算机使用服务，适用于 Qwen Code 和任何 AI 代理 — 控制 macOS、Linux 和 Windows",
-      "titleEn": "QwenLM/open-computer-use：MCP-based Computer Use service for Qwen Code and any AI agent — controls macOS, Linux, and Windows"
-    },
-    {
-      "id": "n-a7dd386b20",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale",
-      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
-      "publishedAt": "2026-12-29T08:45:06.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
-      "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
       "id": "n-e553404c44",
