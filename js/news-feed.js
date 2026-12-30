@@ -1,30 +1,90 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T08:53:43.483Z",
+  "updatedAt": "2026-12-30T09:43:08.408Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-ee918bcecb",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T08:53:41.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-65ca31f164",
+      "id": "n-d72029e692",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T08:50:58.000Z",
+      "publishedAt": "2026-12-30T09:41:20.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-e65795fd60",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T09:39:49.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-ed67a090ee",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts",
+      "url": "https://github.com/MoonshotAI/MoonEP",
+      "publishedAt": "2026-12-30T09:32:07.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/MoonEP：MoonEP：通过动态冗余专家实现完美平衡的专家并行库",
+      "titleEn": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts"
+    },
+    {
+      "id": "n-a5662e5a31",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-30T09:09:49.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-8b9be23ca2",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "证券之星",
+      "title": "阿里发布图像模型Qwen-Image-3.5_股市直击",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1RMnlnZUdlQlRNclZlQ2EyQnNKVGQ4ZzZHWGxFVzRmX3QwYlZnUWJoOGxJOC1JLUxNeXM4ejhVS3gtNzczazNBNDdRVVZPVjl0SGFyTmFZUWZMMEVPejZKN0dn?oc=5",
+      "publishedAt": "2026-12-30T09:06:37.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布图像模型Qwen-Image-3.5_股市直击",
+      "titleEn": "Alibaba releases image model Qwen - Image-3. 5_Stock Market Direct"
+    },
+    {
+      "id": "n-16b282a43d",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "AASTOCKS.com",
+      "title": "Qwen-Image-3.5新一代图像生成与编辑一体模型正式发布",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYdjJxUDlzX2t5ZDN3dnRTM202VTN6UEd3YkdQTThUTTZ6TGExc19MUFhDUTQ0WGMzQzZPd01JU0lKNWYtZzAzSVlZUG1reFVxaUoyT2ZyMW1DTm4zLTkzempfX2M4R3RQX2QzazNyVQ?oc=5",
+      "publishedAt": "2026-12-30T09:05:00.000Z",
+      "isRelease": true,
+      "titleZh": "Qwen-Image-3.5新一代图像生成与编辑一体模型正式发布",
+      "titleEn": "Qwen - Image-3.5 new generation image generation and editing integrated model officially released"
+    },
+    {
+      "id": "n-0613154536",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "凤凰网科技",
+      "title": "阿里千问发布Qwen-Image-3.5：支持百轮连续编辑与多图融合",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4wRGVLeWJBc0UxMlpsMXU3eWltaFg5NzlMQ3VZVThzMEhyRWw0eEwtUDJBTklETkdjQVo2Q0tJSUl0amN4ZDcwd0R0bTQ?oc=5",
+      "publishedAt": "2026-12-30T08:55:51.000Z",
+      "isRelease": true,
+      "titleZh": "阿里千问发布Qwen-Image-3.5：支持百轮连续编辑与多图融合",
+      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5: supports hundreds of rounds of continuous editing and multi-image fusion"
     },
     {
       "id": "n-b518b50c69",
@@ -37,42 +97,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
       "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
-    },
-    {
-      "id": "n-0b0d072cba",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-30T08:12:19.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
-      "id": "n-c2e8bcee5c",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "凤凰网科技",
-      "title": "阿里千问发布Qwen-Image-3.5图像生成与编辑一体模型",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9WNG5NRFRpOXhVdEk0UndwTFFtb1pyVW9QdUszczV0eFROdmxtbXgwRFM3Vm14LXlabzZBQW9uUTNZT0htcTFsSW1xZEw?oc=5",
-      "publishedAt": "2026-12-30T08:11:26.000Z",
-      "isRelease": true,
-      "titleZh": "阿里千问发布Qwen-Image-3.5图像生成与编辑一体模型",
-      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5 image generation and editing integrated model"
-    },
-    {
-      "id": "n-eb41489308",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE53aVFhcHhmZ0pEdklsR1VxOElHSEFjUEdZcTFhaXQtVE5iZTQxQ0tjUDBVN2dObkJKa0tEaTRFTkZTLU5VZ3J4NlBOWWlTWm4wbE5VRWJSZ29femtfNHh4WVlMT0ZkN3ZMaXdHVDVpYWc2T2pMZVU0NVJFQ0gxZFk?oc=5",
-      "publishedAt": "2026-12-30T08:00:03.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%",
-      "titleEn": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%"
     },
     {
       "id": "n-dfe2701bbf",
@@ -97,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Qwen - Audio-4-TTS 对比3.1- TTS-Plus：同价，Elo高60",
       "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
-    },
-    {
-      "id": "n-22bf3217aa",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZRU5kQUlmM3VKTWtCTEc1NHB4RGViR3ZxZWd6YUQ2Yld1MUhzT1FOeTM2RTI1TDBZdnBTMnBDa2JYMlRDZDdhVHpVWWRsVVlJMXR0Qll4MVN6Y0d5STdCOXJKT1E4ZXBLRWctMzVUakhyQ0xhTlE?oc=5",
-      "publishedAt": "2026-12-30T07:53:24.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
-      "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
     },
     {
       "id": "n-be8453c504",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "我们于 2026 年 12 月发布的最新 AI 新闻",
       "titleEn": "The latest AI news we announced in December 2026"
-    },
-    {
-      "id": "n-d8c59c46f5",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/Kimi-K2.5：Open Visual Agentic Intelligence",
-      "url": "https://github.com/MoonshotAI/Kimi-K2.5",
-      "publishedAt": "2026-12-29T14:59:42.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/Kimi-K2.5：打开视觉代理智能",
-      "titleEn": "MoonshotAI/Kimi-K2.5：Open Visual Agentic Intelligence"
     },
     {
       "id": "n-c86f6986ce",
