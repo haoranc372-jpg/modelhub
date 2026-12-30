@@ -310,6 +310,7 @@
   function bindEvents() {
     document.addEventListener("click", function (e) {
       if (!st.root || !document.getElementById("chatStream")) return;
+      if (st.pickerOpen && !e.target.closest(".model-picker-pop") && !e.target.closest("[data-chat-picker]")) { st.pickerOpen = false; render(); return; }
       var ch = e.target.closest("[data-chat-ch]"); if (ch) { st.channel = ch.getAttribute("data-chat-ch"); st.replyTo = null; st.pickerOpen = false; st.pickerQuery = ""; st.pickerSub = "all"; st.forceScroll = true; render(); return; }
       if (e.target.closest("[data-chat-picker]")) { st.pickerOpen = !st.pickerOpen; render(); if (st.pickerOpen) { var pi = document.getElementById("chatPickerSearch"); if (pi) pi.focus(); } return; }
       if (e.target.closest("[data-chat-picker-close]")) { st.pickerOpen = false; render(); return; }
@@ -366,6 +367,7 @@
       if (e.target.id === "chatInput") syncCharCnt(e.target);
     });
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && st.pickerOpen && document.getElementById("chatStream")) { st.pickerOpen = false; render(); return; }
       if (e.target.id === "chatInput" && e.key === "Enter" && !e.shiftKey) {
         e.preventDefault(); var form = document.getElementById("chatComposeForm"); if (form) form.requestSubmit();
       }

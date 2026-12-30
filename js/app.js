@@ -20,29 +20,9 @@
   var PLUGIN_CATS = ["coding", "mcp", "browser", "client"];
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function safeDecode(s) { try { return decodeURIComponent(s); } catch (e) { return String(s || ""); } }
   var PALETTE = ["#52525b", "#3f3f46", "#334155", "#0f766e", "#1d4ed8", "#6d28d9"];
   function colorOf(s) { var h = 0; s = String(s || "?"); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return PALETTE[h % PALETTE.length]; }
-  var CHROMA_VENDORS = {
-    deepseek: "#38bdf8", openai: "#34d399", anthropic: "#f59e0b", google: "#60a5fa",
-    qwen: "#c084fc", moonshotai: "#fbbf24", "z-ai": "#818cf8", minimax: "#fb7185",
-    tencent: "#38bdf8", "bytedance-seed": "#22d3ee", baidu: "#60a5fa", stepfun: "#34d399",
-    "meta-llama": "#818cf8", mistralai: "#fb923c", "x-ai": "#e2e8f0", perplexity: "#2dd4bf"
-  };
-  var CHROMA_CATS = {
-    coding: "#38bdf8", mcp: "#c084fc", browser: "#34d399", client: "#60a5fa",
-    image: "#f472b6", video: "#fb923c", audio: "#2dd4bf", engine: "#38bdf8",
-    agent: "#c084fc", plugin: "#34d399", app: "#60a5fa"
-  };
-  function chromaAccentOf(item) {
-    if (!item) return "#c084fc";
-    if (item.vendorKey && CHROMA_VENDORS[item.vendorKey]) return CHROMA_VENDORS[item.vendorKey];
-    if (item.cat && CHROMA_CATS[item.cat]) return CHROMA_CATS[item.cat];
-    var lang = String(item.language || "").toLowerCase();
-    if (lang === "python") return "#60a5fa";
-    if (lang === "typescript" || lang === "javascript") return "#38bdf8";
-    if (lang === "rust" || lang === "go") return "#fb923c";
-    return "#c084fc";
-  }
   function getLive() { return window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || { updatedAt: "", status: "snapshot", syncing: false, officialModels: [], latestModels: [], ossProjects: [] }); }
   function officialModels() { return (getLive().officialModels || []); }
   function mediaModels() { return window.MEDIA_MODELS || []; }
@@ -141,21 +121,26 @@
     var d = Math.floor(h / 24); return d < 30 ? d + T(" 天前", "d ago") : fmtDate(ts);
   }
   var toastTimer;
-  function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600); }
+  function toast(msg) { var t = document.getElementById("toast"); if (!t) return; t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600); }
   window.MJ_TOAST = toast;
+  function syncFeedbackLinks() {
+    var subjEl = document.getElementById("fbSubject"), bodyEl = document.getElementById("fbBody"), mailEl = document.getElementById("fbMailtoBtn"), issEl = document.getElementById("fbIssueBtn");
+    var contact = (cfg.ads && cfg.ads.contact) || "haoranc372@gmail.com";
+    var subj = subjEl ? subjEl.value : "", body = bodyEl ? bodyEl.value : "";
+    if (mailEl) mailEl.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    if (issEl) issEl.href = "https://github.com/haoranc372-jpg/modelhub/issues/new?title=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  }
   function openFeedbackModal(opts) {
     opts = opts || {};
     var fm = document.getElementById("feedbackModal");
     if (!fm) return;
-    var titleEl = document.getElementById("fbModalTitle"), subjEl = document.getElementById("fbSubject"), bodyEl = document.getElementById("fbBody"), mailEl = document.getElementById("fbMailtoBtn"), issEl = document.getElementById("fbIssueBtn");
-    var contact = (cfg.ads && cfg.ads.contact) || "haoranc372@gmail.com";
+    var titleEl = document.getElementById("fbModalTitle"), subjEl = document.getElementById("fbSubject"), bodyEl = document.getElementById("fbBody");
     var subj = opts.subject || T("[模界反馈]", "[ModelHub Feedback]");
     var body = opts.body || "";
     if (titleEl) titleEl.textContent = opts.title || T("数据勘误与内容举报", "Data Correction & Report");
     if (subjEl) subjEl.value = subj;
     if (bodyEl) bodyEl.value = body;
-    if (mailEl) mailEl.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
-    if (issEl) issEl.href = "https://github.com/haoranc372-jpg/modelhub/issues/new?title=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    syncFeedbackLinks();
     fm.classList.add("open"); fm.setAttribute("aria-hidden", "false");
   }
   window.MJ_FEEDBACK = openFeedbackModal;
@@ -184,7 +169,8 @@
     if (!src) {
       return '<span class="' + cls + ' fallback" style="background:' + colorOf(t.name) + '">' + esc(String(t.name || "?").charAt(0)) + '</span>';
     }
-    var fb = "this.parentNode.classList.add('fallback');this.parentNode.style.background='" + colorOf(t.name) + "';this.parentNode.textContent='" + esc(t.name.charAt(0)) + "'";
+    var fbCh = esc(String(t.name || "?").charAt(0)).replace(/'/g, "").replace(/&/g, "&amp;");
+    var fb = "this.parentNode.classList.add('fallback');this.parentNode.style.background='" + colorOf(t.name) + "';this.parentNode.textContent='" + fbCh + "'";
     var attrs = isData ? 'decoding="sync"' : 'loading="lazy" decoding="async"';
     return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(t.name) + '" width="36" height="36" ' + attrs + ' onerror="' + fb + '"></span>';
   }
@@ -195,21 +181,18 @@
       '<button type="button" class="refresh-btn' + (lv.syncing ? " spinning" : "") + '" data-sync-live aria-label="' + T("立即从 OpenRouter 与 GitHub 同步数据", "Sync from OpenRouter & GitHub") + '">' +
       '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 11-2.64-6.36"/><path d="M21 3v6h-6"/></svg> ' + T("立即同步", "Sync now") + '</button></div>';
   }
-  function adFxHtml() {
-    return '<span class="ad-fx" aria-hidden="true"><i class="ad-orb ad-orb-1"></i><i class="ad-orb ad-orb-2"></i><i class="ad-beam ad-beam-1"></i><i class="ad-beam ad-beam-2"></i><i class="ad-glass-sweep"></i></span>';
-  }
   function adBanner(a) {
     if (a.html) return '<div class="ad-banner" style="padding:0">' + a.html + '</div>';
     if (a.image) return '<a class="ad-banner" href="' + esc(a.url) + '" style="padding:0"><span class="ad-label">' + T("赞助", "Sponsored") + '</span><img src="' + esc(a.image) + '" alt="' + esc(a.title) + '" style="width:100%;height:100%;object-fit:cover"></a>';
     var artHtml = a.art ? '<img class="ad-art" src="' + esc(a.art) + '" alt="" aria-hidden="true">' : "";
-    return '<a class="ad-banner' + (a.art ? " has-art" : "") + '" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#d6d3d1") + '">' + artHtml + adFxHtml() + '<span class="ad-label">' + T("赞助", "Sponsored") + '</span>' +
+    return '<a class="ad-banner' + (a.art ? " has-art" : "") + '" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#d6d3d1") + '">' + artHtml + '<span class="ad-label">' + T("赞助", "Sponsored") + '</span>' +
       '<span class="ad-emblem">' + esc(a.monogram || "01") + '</span><div style="min-width:0"><h4>' + esc(a.title) + '</h4><p>' + esc(a.desc) + '</p></div><span class="ad-cta">' + esc(a.cta) + '</span></a>';
   }
   function adSide() {
     var a = cfg.ads.sidebar; if (!cfg.ads.enabled || !a || !a.enabled) return "";
     if (a.html) return '<div class="ad-side">' + a.html + '</div>';
     if (a.image) return '<a class="ad-side" href="' + esc(a.url) + '" style="padding:0"><span class="ad-label">' + T("赞助", "Sponsored") + '</span><img src="' + esc(a.image) + '" alt="" style="width:100%"></a>';
-    return '<a class="ad-side" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#a1a1aa") + '">' + adFxHtml() + '<span class="ad-label">' + T("赞助", "Sponsored") + '</span>' +
+    return '<a class="ad-side" href="' + esc(a.url) + '" style="--ad-accent:' + esc(a.accent || "#a1a1aa") + '"><span class="ad-label">' + T("赞助", "Sponsored") + '</span>' +
       '<div class="ad-side-head"><span class="ad-emblem" style="width:32px;height:32px;font-size:11px">' + esc(a.monogram || "AD") + '</span><h4>' + esc(a.title) + '</h4></div>' +
       '<p>' + esc(a.desc) + '</p><span class="ad-cta">' + esc(a.cta) + '</span></a>';
   }
@@ -1009,7 +992,9 @@
     }
     if (segs[0] === "cn-light") { setNav("cn-light"); setPageMeta(T("国模之光 · 用户口碑榜", "CN Models Ranking"), T("由真实用户对国产大模型厂商和具体在售版本进行 1–5 星评分与标签评价。", "Community multi-dimension ratings for Chinese AI models.")); if (window.CN_LIGHT_UI) window.CN_LIGHT_UI.render(app); return; }
     if (segs[0] === "cat" && segs[1]) { location.hash = segs[1].indexOf("llm") === 0 ? "#/models" : "#/plugins"; return; }
-    if (segs[0] === "tool" && segs[1]) { setNav(""); var tt = toolById(segs[1]); setPageMeta(tt ? tt.name : T("详情", "Details"), tt ? (tt.modelId ? modelZhBrief(tt) : tt.desc) : T("模型与工具详情。", "Model & tool details.")); renderTool(segs[1]); return; }
+    var tsInp = document.getElementById("topSearchInput");
+    if (tsInp && segs[0] !== "search" && document.activeElement !== tsInp) tsInp.value = "";
+    if (segs[0] === "tool" && segs[1]) { setNav(""); var tid = safeDecode(segs[1]), tt = toolById(tid); setPageMeta(tt ? tt.name : T("详情", "Details"), tt ? (tt.modelId ? modelZhBrief(tt) : tt.desc) : T("模型与工具详情。", "Model & tool details.")); renderTool(tid); return; }
     if (segs[0] === "models" || segs[0] === "radar") {
       var mq = new URLSearchParams(qs), mvq = mq.get("view");
       if (mvq === "compare" || mvq === "image" || mvq === "video" || mvq === "llm") { ui.modelsView = mvq; ui.modelsLatestOnly = false; }
@@ -1027,7 +1012,7 @@
     if (segs[0] === "compare") {
       var cm = qs.match(/(?:^|&)ids=([^&]*)/);
       if (cm && cm[1]) {
-        var arr = decodeURIComponent(cm[1]).split(",").filter(Boolean).slice(0, 3);
+        var arr = safeDecode(cm[1]).split(",").filter(Boolean).slice(0, 3);
         if (arr.length >= 1) {
           var firstObj = toolById(arr[0]);
           ui.compareType = (firstObj && firstObj.mediaType) ? firstObj.mediaType : "llm";
@@ -1038,7 +1023,7 @@
     }
     if (segs[0] === "submit") { location.hash = "#/plugins"; return; }
     if (segs[0] === "forum" || segs[0] === "topic") { location.hash = "#/chat"; return; }
-    if (segs[0] === "search") { var m = qs.match(/(?:^|&)q=([^&]*)/), sq = m ? decodeURIComponent(m[1]) : ""; setNav(""); setPageMeta(T("搜索：", "Search: ") + (sq || T("全部", "All")), T("搜索模型版本、动态、开源项目与教程。", "Search models, news, OSS repos & tutorials.")); renderSearch(sq); return; }
+    if (segs[0] === "search") { var m = qs.match(/(?:^|&)q=([^&]*)/), sq = m ? safeDecode(m[1]) : ""; if (tsInp) tsInp.value = sq; setNav(""); setPageMeta(T("搜索：", "Search: ") + (sq || T("全部", "All")), T("搜索模型版本、动态、开源项目与教程。", "Search models, news, OSS repos & tutorials.")); renderSearch(sq); return; }
     if (segs[0] === "news") { setNav(""); setPageMeta(T("消息速递", "News Feed"), T("实时聚合 OpenAI、Google、DeepSeek、Qwen、Kimi、智谱、MiniMax、混元等官方公告与开源发布动态。", "Live official blog RSS, GitHub org updates & AI release news.")); renderNewsPage(); return; }
     if (segs[0] === "ads") { setNav(""); setPageMeta(T("合作与联系", "Sponsor & Contact"), T("赞助位、模型数据勘误与插件收录联系入口。", "Sponsorship, data corrections & listings.")); renderAds(); return; }
     if (segs[0] === "legal") { setNav(""); setPageMeta(T("版权声明与合规规范", "Legal & Rules"), T("模界 ModelHub 版权声明、侵权下架通道、社区规范与隐私说明。", "Copyright, takedown channel, rules & privacy notice.")); renderLegal(); return; }
@@ -1070,6 +1055,7 @@
     if (e.target.id === "modelsSearch") { ui.modelsQuery = e.target.value; ui.modelsLimit = 18; var mc = document.getElementById("modelsContent"); if (mc) mc.innerHTML = modelsContentHtml(); }
     if (e.target.id === "pluginsSearch") { ui.pluginsQuery = e.target.value; var pc = document.getElementById("pluginsContent"); if (pc) pc.innerHTML = pluginsContentHtml(); }
     if (e.target.id === "newsSearch") { ui.newsQuery = e.target.value; var nc = document.getElementById("newsContent"); if (nc) nc.innerHTML = newsItemsHtml(); }
+    if (e.target.id === "fbSubject" || e.target.id === "fbBody") syncFeedbackLinks();
   });
   document.addEventListener("change", function (e) {
     if (e.target.id === "modelsVendorSel") { ui.modelsVendor = e.target.value; ui.modelsLimit = 18; var mcV = document.getElementById("modelsContent"); if (mcV) mcV.innerHTML = modelsContentHtml(); return; }
@@ -1091,12 +1077,10 @@
     var mds = e.target.closest("[data-mdisp]"); if (mds) { ui.modelsDisplay = mds.getAttribute("data-mdisp"); renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mr = e.target.closest("[data-mr]"); if (mr) { ui.modelsRegion = mr.getAttribute("data-mr"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var mo = e.target.closest("[data-mo]"); if (mo) { ui.modelsOpen = mo.getAttribute("data-mo"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
-    var mv = e.target.closest("[data-mv]"); if (mv) { ui.modelsVendor = mv.getAttribute("data-mv"); ui.modelsLimit = 18; renderModelsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var pmode = e.target.closest("[data-pmode]"); if (pmode) { ui.pluginMode = pmode.getAttribute("data-pmode"); ui.pluginCuratedTab = "all"; ui.ossFilter = "all"; renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var ptab = e.target.closest("[data-ptab]"); if (ptab) { ui.pluginCuratedTab = ptab.getAttribute("data-ptab"); renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
     var oflt = e.target.closest("[data-of]"); if (oflt) { ui.ossFilter = oflt.getAttribute("data-of"); renderPluginsPage(); if (window.RB_FX) window.RB_FX.refresh(); return; }
-    var osort = e.target.closest("[data-osort]"); if (osort) { ui.ossSort = osort.getAttribute("data-osort"); renderPluginsPage(); return; }
-    var mTab = e.target.closest("[data-mcp-tab]"); if (mTab) { ui.mcpTab = mTab.getAttribute("data-mcp-tab"); var tm = location.hash.match(/^#\/tool\/([^/?]+)/); if (tm) renderTool(tm[1]); return; }
+    var mTab = e.target.closest("[data-mcp-tab]"); if (mTab) { ui.mcpTab = mTab.getAttribute("data-mcp-tab"); var tm = location.hash.match(/^#\/tool\/([^/?]+)/); if (tm) renderTool(safeDecode(tm[1])); return; }
     var ctBtn = e.target.closest("[data-copy-text]"); if (ctBtn) { copyText(ctBtn.getAttribute("data-copy-text") || "", T("已复制到剪贴板", "Copied to clipboard")); return; }
     var cmBtn = e.target.closest("[data-copy-mcp]"); if (cmBtn) { var mt = toolById(cmBtn.getAttribute("data-copy-mcp")); if (mt && mt.mcpConfig) copyText(JSON.stringify(mt.mcpConfig, null, 2), T("MCP JSON 已复制", "MCP JSON copied")); return; }
     var cpBtn = e.target.closest("[data-cmp-preset]"); if (cpBtn) { ui.compareIds = cpBtn.getAttribute("data-cmp-preset").split(","); var mcP = document.getElementById("modelsContent"); if (mcP) mcP.innerHTML = modelsContentHtml(); return; }

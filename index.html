@@ -93,10 +93,10 @@
     <div class="footer-bottom">© 2026 模界 ModelHub</div>
   </footer>
 
-  <div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
     <div class="modal-mask" data-auth-close></div>
     <div class="modal-box auth-modal-box">
-      <div class="modal-head"><h3 data-i18n="auth.title">登录模界账号</h3><button type="button" class="icon-btn" data-auth-close aria-label="关闭">&times;</button></div>
+      <div class="modal-head"><h3 id="authModalTitle" data-i18n="auth.title">登录模界账号</h3><button type="button" class="icon-btn" data-auth-close data-i18n-aria="modal.close" aria-label="关闭">&times;</button></div>
       <p class="auth-sub" data-i18n="auth.sub">GitHub / Google 登录，参与实时聊天与评分。</p>
       <div class="oauth-btns">
         <button type="button" class="oauth-btn github" data-oauth="github"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg> <span data-i18n="auth.gh">使用 GitHub 账号登录</span></button>
@@ -107,10 +107,10 @@
       <p class="auth-hint" id="authCloudHint" data-i18n="auth.hint">仅读取公开昵称与头像，发言与评分全网同步。</p>
     </div>
   </div>
-  <div class="modal" id="feedbackModal" aria-hidden="true">
+  <div class="modal" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle" aria-hidden="true">
     <div class="modal-mask" data-fb-close></div>
     <div class="modal-box fb-modal-box">
-      <div class="modal-head"><h3 id="fbModalTitle" data-i18n="fb.title">数据勘误与内容举报</h3><button type="button" class="icon-btn" data-fb-close aria-label="关闭">&times;</button></div>
+      <div class="modal-head"><h3 id="fbModalTitle" data-i18n="fb.title">数据勘误与内容举报</h3><button type="button" class="icon-btn" data-fb-close data-i18n-aria="modal.close" aria-label="关闭">&times;</button></div>
       <p class="auth-sub"><span data-i18n="fb.sub_pre">无需配置本地邮件客户端：可一键复制反馈模板发送至 </span><b>haoranc372@gmail.com</b><span data-i18n="fb.sub_post">，或直接提交 GitHub Issue，核实后 24 小时内处理。</span></p>
       <label class="fb-label" for="fbSubject" data-i18n="fb.subj">主题</label>
       <input id="fbSubject" class="fb-input" type="text" maxlength="120" />
@@ -123,24 +123,24 @@
       </div>
     </div>
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./js/config.js?v=20261229x"></script>
-  <script src="./js/i18n.js?v=20261230b"></script>
+  <script src="./js/i18n.js?v=20261230c"></script>
   <script src="./js/official-models.js?v=20261229x"></script>
   <script src="./js/media-models.js?v=20261229x"></script>
   <script src="./js/news-feed.js?v=20261229ab"></script>
   <script src="./js/data.js?v=20261229x"></script>
   <script src="./js/data-extra.js?v=20261229ae"></script>
   <script src="./js/tool-logos.js?v=20261229x"></script>
-  <script src="./js/live-sync.js?v=20261229ad"></script>
+  <script src="./js/live-sync.js?v=20261230c"></script>
   <script src="./js/model-specs.js?v=20261229x"></script>
   <script src="./js/vendor/supabase.js?v=20261229x"></script>
-  <script src="./js/auth-service.js?v=20261230b"></script>
-  <script src="./js/chat-ui.js?v=20261230b"></script>
-  <script src="./js/cn-light-ui.js?v=20261230b"></script>
+  <script src="./js/auth-service.js?v=20261230c"></script>
+  <script src="./js/chat-ui.js?v=20261230c"></script>
+  <script src="./js/cn-light-ui.js?v=20261230c"></script>
   <script src="./js/react-bits-fx.js?v=20261230b"></script>
   <script src="./js/videos.js?v=20261229ad"></script>
-  <script src="./js/app.js?v=20261230b"></script>
+  <script src="./js/app.js?v=20261230c"></script>
 </body>
 </html>

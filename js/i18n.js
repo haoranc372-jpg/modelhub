@@ -55,7 +55,8 @@
     "fb.body": ["详情（可补充官方链接或原因）", "Details (official link or reason)"],
     "fb.copy": ["一键复制内容与邮箱", "Copy message & email"],
     "fb.issue": ["提交 GitHub Issue ↗", "Open GitHub Issue ↗"],
-    "fb.mail": ["唤起邮件客户端", "Open mail app"]
+    "fb.mail": ["唤起邮件客户端", "Open mail app"],
+    "modal.close": ["关闭", "Close"]
   };
 
   function t(zh, en) { return lang === "en" ? en : zh; }
@@ -178,6 +179,15 @@
   }
 
   var inFlight = {}, queue = [], activeReq = 0;
+  function fetchJsonTimeout(url, ms) {
+    var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 7000) : null;
+    return fetch(url, ctl ? { signal: ctl.signal } : undefined).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r || !r.ok) throw new Error("HTTP " + (r ? r.status : 0));
+      return r.json();
+    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
   function fetchLive(text, sl, tl) {
     var prefix = "", body = text, pm = text.match(PREFIX_RE);
     if (pm && text.length > pm[0].length + 4) { prefix = pm[0]; body = text.slice(prefix.length).trim(); }
@@ -186,12 +196,12 @@
     var mmPair = (sl === "zh" ? "zh-CN" : "en") + "|" + (tl === "zh" ? "zh-CN" : "en");
     var mmUrl = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(pr.masked) + "&langpair=" + encodeURIComponent(mmPair);
     var gtxUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + (sl === "zh" ? "zh-CN" : "en") + "&tl=" + (tl === "zh" ? "zh-CN" : "en") + "&dt=t&q=" + encodeURIComponent(pr.masked);
-    return fetch(mmUrl).then(function (r) { return r.json(); }).then(function (d) {
+    return fetchJsonTimeout(mmUrl, 7000).then(function (d) {
       var tx = d && d.responseData && d.responseData.translatedText;
       if (tx && typeof tx === "string" && !/MYMEMORY WARNING/i.test(tx)) return prefix + restore(tx, pr.tokens);
       throw new Error("mm_empty");
     }).catch(function () {
-      return fetch(gtxUrl).then(function (r) { return r.json(); }).then(function (d) {
+      return fetchJsonTimeout(gtxUrl, 7000).then(function (d) {
         if (!d || !Array.isArray(d[0])) return null;
         return prefix + restore(d[0].map(function (s) { return s && s[0] || ""; }).join(""), pr.tokens);
       }).catch(function () { return null; });

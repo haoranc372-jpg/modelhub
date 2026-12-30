@@ -124,7 +124,7 @@
         if (grouped[ch]) grouped[ch].sort(function (a, b) { return a.createdAt - b.createdAt; });
       });
       msgs = grouped; emit("mj:chat-updated", msgs);
-    });
+    }).catch(function () {});
   }
   function fetchCloudRatings() {
     if (!sb) return Promise.resolve();
@@ -136,7 +136,7 @@
       var localList = readJson(K_RATE, []).filter(function (lr) { return isLocalId(lr.userId); });
       ratings = cloudList.concat(localList);
       emit("mj:ratings-updated", ratings);
-    });
+    }).catch(function () {});
   }
   function loginOAuth(provider) {
     if (!cloudReady) return Promise.resolve({ ok: false, reason: "need_config" });

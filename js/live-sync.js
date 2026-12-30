@@ -1,5 +1,5 @@
 (function () {
-  var CACHE_KEY = "mj_live_cache_v7";
+  var CACHE_KEY = "mj_live_cache_v8";
   var OR_TTL = 10 * 60 * 1000;
   var GH_TTL = 45 * 60 * 1000;
   var VENDORS = {
@@ -83,8 +83,14 @@
 
   var snap = window.OFFICIAL_MODELS_SNAPSHOT || { updatedAt: "", officialModels: [], latestModels: [], ossProjects: [] };
   var cached0 = readCache();
+  var pd0 = (window.MJ_I18N && window.MJ_I18N.preserveDescZh) || function (a) { return a; };
   var state = (cached0 && cached0.officialModels && cached0.officialModels.length)
-    ? Object.assign({}, cached0, { status: "cached" })
+    ? Object.assign({}, cached0, {
+        officialModels: pd0(cached0.officialModels, snap.officialModels),
+        latestModels: pd0(cached0.latestModels || [], snap.latestModels),
+        ossProjects: pd0(cached0.ossProjects || [], snap.ossProjects),
+        status: "cached"
+      })
     : Object.assign({}, snap, { status: "snapshot" });
   var syncing = false;
   function emit() { window.dispatchEvent(new CustomEvent("mj:live-updated", { detail: state })); }

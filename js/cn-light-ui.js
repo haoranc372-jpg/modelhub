@@ -22,11 +22,6 @@
     DIMS.forEach(function (d) { var v = Number(dims && dims[d[0]]) || 0; if (v >= 1 && v <= 5) out.push("dim:" + d[0] + "=" + v); });
     return out;
   }
-  var CN_ACCENTS = {
-    deepseek: "#e2b262", qwen: "#e2b262", moonshotai: "#e2b262", "z-ai": "#e2b262",
-    minimax: "#e2b262", tencent: "#e2b262", "bytedance-seed": "#e2b262", baidu: "#e2b262", stepfun: "#e2b262"
-  };
-  function vColor(vk) { return CN_ACCENTS[vk] || "#e2b262"; }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function cnModels() {
     var lv = window.LIVE_SYNC ? window.LIVE_SYNC.getData() : (window.OFFICIAL_MODELS_SNAPSHOT || {});
@@ -209,13 +204,11 @@
         '<ul><li>' + T("每人每款模型限 1 条有效评分，可随时修改或撤回。", "One active rating per user per model; editable and removable anytime.") + '</li>' +
         '<li>' + T("厂家榜为该厂商全部有效用户评分的等权均值；同分按票数、版本数/发布时间排序。", "Vendor rank uses unweighted mean of all valid ratings; ties break by votes, versions/date.") + '</li>' +
         '<li>' + T("少于 5 票自动标注「样本较少，仅供参考」；赞助位与榜单严格隔离。", "Under 5 votes displays a low-sample badge; sponsorships never affect rankings.") + '</li></ul></details>' + bodyHtml + '</div>';
-    if (window.RB_VERBATIM) window.RB_VERBATIM.mount();
   }
   function bindEvents() {
     document.addEventListener("click", function (e) {
       var tb = e.target.closest("[data-cn-tab]"); if (tb) { st.tab = tb.getAttribute("data-cn-tab"); st.rateTarget = ""; render(); return; }
       var mc = e.target.closest("[data-cn-mcat]"); if (mc) { st.mediaCat = mc.getAttribute("data-cn-mcat"); st.rateTarget = ""; render(); return; }
-      var vf = e.target.closest("[data-cn-v]"); if (vf) { st.vendor = vf.getAttribute("data-cn-v"); render(); return; }
       var gv = e.target.closest("[data-cn-goto-vendor]"); if (gv) { st.tab = "model"; st.vendor = gv.getAttribute("data-cn-goto-vendor"); render(); return; }
       var or = e.target.closest("[data-cn-open-rate]"); if (or) {
         var mid = or.getAttribute("data-cn-open-rate");
