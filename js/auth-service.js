@@ -7,7 +7,7 @@
   var msgs = readJson(K_CHAT, {});
   var ratings = readJson(K_RATE, []);
   var commentsMap = readJson(K_CMT, {});
-  var activeCmtTarget = "", lastCmtAt = 0, lastCmtText = "", cmtDeb = null;
+  var activeCmtTarget = "", lastCmtAt = 0, lastCmtText = "", cmtDeb = null, isAdminFlag = false;
   var channels = (cfg.chatChannels || [{ id: "general", name: "综合闲聊广场" }]);
   var lastSendAt = 0, lastSendText = "", chatDeb = null, rateDeb = null;
   var T = function (zh, en) { return window.MJ_I18N ? window.MJ_I18N.t(zh, en) : zh; };
@@ -67,13 +67,15 @@
         history.replaceState({}, document.title, location.pathname + (location.hash || "#/chat"));
       }
       emit("mj:auth-changed", user);
+      checkAdminStatus();
       sb.auth.onAuthStateChange(function (_ev, sess) {
         if (sess && sess.user) {
           user = mapSbUser(sess.user);
           try { localStorage.removeItem(K_USER); } catch (e) {}
           emit("mj:auth-changed", user);
+          checkAdminStatus();
         } else if (!readJson(K_USER, null)) {
-          user = null;
+          user = null; isAdminFlag = false;
           emit("mj:auth-changed", user);
         }
       });
@@ -154,15 +156,24 @@
       return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname + keepHash } }).then(function (r) { return { ok: !r.error, error: r.error }; });
     });
   }
+  function checkAdminStatus() {
+    if (!isCloudAuthed()) { isAdminFlag = false; return Promise.resolve(false); }
+    return sb.from("site_admins").select("email").maybeSingle().then(function (r) {
+      isAdminFlag = !!(r && !r.error && r.data && r.data.email);
+      emit("mj:auth-changed", user);
+      return isAdminFlag;
+    }).catch(function () { isAdminFlag = false; return false; });
+  }
   function loginGuest(name) {
     var clean = String(name || "").trim().slice(0, 20) || "访客开发者";
     user = { id: "local-" + clean.toLowerCase().replace(/\s+/g, "-"), name: clean, avatar: "", provider: "guest" };
+    isAdminFlag = false;
     writeJson(K_USER, user); emit("mj:auth-changed", user);
     return Promise.resolve({ ok: true, user: user });
   }
   function logout() {
     var wasOAuth = user && user.provider !== "guest";
-    user = null; try { localStorage.removeItem(K_USER); } catch (e) {}
+    user = null; isAdminFlag = false; try { localStorage.removeItem(K_USER); } catch (e) {}
     if (wasOAuth && cloudReady && sb) {
       return sb.auth.signOut().then(function () { emit("mj:auth-changed", null); }, function () { emit("mj:auth-changed", null); });
     }
@@ -294,6 +305,7 @@
             id: r.id, targetId: r.target_id, userId: r.user_id, userName: r.user_name,
             userAvatar: r.user_avatar || "", userProvider: r.user_provider || "github",
             content: r.content, replyTo: r.reply_to || null, likes: lkMap[r.id] || [],
+            isPinned: !!r.is_pinned, editedAt: r.edited_at ? new Date(r.edited_at).getTime() : null,
             createdAt: new Date(r.created_at).getTime()
           };
         });
@@ -340,7 +352,9 @@
     if (!user) return Promise.resolve({ ok: false });
     var tid = String(targetId || "").trim();
     if (isCloudAuthed() && !String(commentId).startsWith("c-")) {
-      return sb.from("tool_comments").delete().eq("id", commentId).eq("user_id", user.id).then(function (res) {
+      var qDel = sb.from("tool_comments").delete().eq("id", commentId);
+      if (!isAdminFlag) qDel = qDel.eq("user_id", user.id);
+      return qDel.then(function (res) {
         if (res && res.error) return { ok: false, error: res.error };
         fetchComments(tid); return { ok: true };
       }).catch(function (err) { return { ok: false, error: err || { message: T("撤回失败，请重试", "Delete failed") } }; });
@@ -382,9 +396,90 @@
     emit("mj:comments-updated", { targetId: tid });
     return Promise.resolve({ ok: true, localOnly: true });
   }
+  function editComment(targetId, commentId, content) {
+    if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
+    var tid = String(targetId || "").trim(), normTxt = String(content || "").trim();
+    if (!tid || !normTxt) return Promise.resolve({ ok: false, reason: "empty", error: { message: T("请输入评论内容", "Please enter a comment") } });
+    var ruleRes = checkContentRules(normTxt, false, 800);
+    if (!ruleRes.ok) return Promise.resolve(ruleRes);
+    if (isCloudAuthed() && !String(commentId).startsWith("c-")) {
+      return sb.from("tool_comments").update({ content: normTxt }).eq("id", commentId).eq("user_id", user.id).then(function (r) {
+        if (!r.error) fetchComments(tid);
+        return { ok: !r.error, error: r.error };
+      }).catch(function (err) { return { ok: false, error: err || { message: T("编辑失败，请重试", "Edit failed") } }; });
+    }
+    var list = commentsMap[tid] || [], item = list.find(function (x) { return x.id === commentId && x.userId === user.id; });
+    if (!item) return Promise.resolve({ ok: false, error: { message: T("仅作者本人可编辑", "Only author can edit") } });
+    item.content = normTxt; item.editedAt = Date.now();
+    var localOnly = {};
+    Object.keys(commentsMap).forEach(function (k) {
+      var arr = (commentsMap[k] || []).filter(function (x) { return isLocalId(x.userId); });
+      if (arr.length) localOnly[k] = arr;
+    });
+    writeJson(K_CMT, localOnly); emit("mj:comments-updated", { targetId: tid });
+    return Promise.resolve({ ok: true, localOnly: true });
+  }
+  function togglePinComment(targetId, commentId, nextPinned) {
+    if (!isCloudAuthed() || !isAdminFlag) return Promise.resolve({ ok: false, error: { message: T("仅管理员可置顶或取消置顶", "Admin only") } });
+    var tid = String(targetId || "").trim();
+    return sb.from("tool_comments").update({ is_pinned: !!nextPinned }).eq("id", commentId).then(function (r) {
+      if (!r.error) fetchComments(tid);
+      return { ok: !r.error, error: r.error };
+    }).catch(function (err) { return { ok: false, error: err || { message: T("操作失败，请重试", "Action failed") } }; });
+  }
+  function submitReport(d) {
+    if (!isCloudAuthed()) return Promise.resolve({ ok: false, reason: "need_oauth", error: { message: T("请先使用 GitHub / Google 登录再提交站内举报", "Sign in with GitHub/Google to submit reports") } });
+    var row = {
+      kind: d.kind === "chat" ? "chat" : (d.kind === "rating" ? "rating" : "comment"),
+      target_id: String(d.targetId || "").slice(0, 160),
+      item_id: String(d.itemId || "").slice(0, 160),
+      snippet: String(d.snippet || "").slice(0, 300),
+      reason: String(d.reason || "").trim().slice(0, 300),
+      reporter_id: user.id, reporter_name: user.name
+    };
+    return sb.from("content_reports").insert(row).then(function (r) {
+      return { ok: !r.error, error: r.error };
+    }).catch(function (err) { return { ok: false, error: err || { message: T("提交失败，请重试", "Submit failed") } }; });
+  }
+  function fetchAdminQueue() {
+    if (!isCloudAuthed() || !isAdminFlag) return Promise.resolve({ ok: false, error: { message: T("无管理员权限", "Admin access required") } });
+    return Promise.all([
+      sb.from("content_reports").select("*").order("created_at", { ascending: false }).limit(100),
+      sb.from("tool_comments").select("*").order("created_at", { ascending: false }).limit(100),
+      sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(100),
+      sb.from("cn_ratings").select("*").order("updated_at", { ascending: false }).limit(100)
+    ]).then(function (arr) {
+      return {
+        ok: true,
+        reports: (arr[0] && arr[0].data) || [],
+        comments: (arr[1] && arr[1].data) || [],
+        chats: (arr[2] && arr[2].data) || [],
+        ratings: (arr[3] && arr[3].data) || []
+      };
+    }).catch(function (err) { return { ok: false, error: err || { message: T("拉取失败，请重试", "Fetch failed") } }; });
+  }
+  function resolveReport(reportId, status) {
+    if (!isCloudAuthed() || !isAdminFlag) return Promise.resolve({ ok: false, error: { message: T("无管理员权限", "Admin access required") } });
+    return sb.from("content_reports").update({ status: status }).eq("id", reportId).then(function (r) {
+      return { ok: !r.error, error: r.error };
+    }).catch(function (err) { return { ok: false, error: err || { message: T("操作失败", "Action failed") } }; });
+  }
+  function adminDeleteContent(kind, targetId, itemId) {
+    if (!isCloudAuthed() || !isAdminFlag) return Promise.resolve({ ok: false, error: { message: T("无管理员权限", "Admin access required") } });
+    var table = kind === "chat" ? "chat_messages" : (kind === "rating" ? "cn_ratings" : "tool_comments");
+    return sb.from(table).delete().eq("id", itemId).then(function (r) {
+      if (!r.error) {
+        if (kind === "chat") fetchCloudChat();
+        else if (kind === "rating") fetchCloudRatings();
+        else if (targetId) fetchComments(targetId);
+      }
+      return { ok: !r.error, error: r.error };
+    }).catch(function (err) { return { ok: false, error: err || { message: T("删除失败", "Delete failed") } }; });
+  }
   window.AUTH_HUB = {
     isCloudReady: function () { return cloudReady; },
     isCloudAuthed: isCloudAuthed,
+    isAdmin: function () { return isAdminFlag; },
     getUser: function () { return user; },
     getChannels: function () { return channels; },
     loginOAuth: loginOAuth, loginGuest: loginGuest, logout: logout,
@@ -393,7 +488,9 @@
     getRatings: function () { return ratings.slice(); },
     submitRating: submitRating, deleteRating: deleteRating,
     getComments: function (tid) { return (commentsMap[tid] || []).slice(); },
-    fetchComments: fetchComments, postComment: postComment, deleteComment: deleteComment, toggleCommentLike: toggleCommentLike
+    fetchComments: fetchComments, postComment: postComment, deleteComment: deleteComment, toggleCommentLike: toggleCommentLike,
+    editComment: editComment, togglePinComment: togglePinComment,
+    submitReport: submitReport, fetchAdminQueue: fetchAdminQueue, resolveReport: resolveReport, adminDeleteContent: adminDeleteContent
   };
   initCloud();
 })();

@@ -1,5 +1,5 @@
 (function () {
-  var st = { targetId: "", title: "", sort: "newest", replyTo: null, drafts: {}, sending: false, confirmDelId: "", confirmDelTimer: null };
+  var st = { targetId: "", title: "", sort: "newest", replyTo: null, drafts: {}, sending: false, confirmDelId: "", confirmDelTimer: null, editId: "", editText: "", editSaving: false };
   var T = function (zh, en) { return window.MJ_I18N ? window.MJ_I18N.t(zh, en) : zh; };
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function colorOf(s) { var p = ["#334155", "#0f766e", "#1d4ed8", "#6d28d9", "#3f3f46", "#0369a1"], h = 0; s = String(s || "?"); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return p[h % p.length]; }
@@ -33,21 +33,36 @@
   }
   function itemHtml(c, curU) {
     var likes = c.likes || [], liked = !!(curU && likes.indexOf(curU.id) !== -1);
+    var isAdmin = !!(window.AUTH_HUB && window.AUTH_HUB.isAdmin && window.AUTH_HUB.isAdmin());
+    var isAuthor = !!(curU && c.userId === curU.id);
+    var isCloudCmt = String(c.id || "").indexOf("c-") !== 0;
     var isDelConfirm = st.confirmDelId === c.id;
+    var isEditing = st.editId === c.id;
+    var pinBadge = c.isPinned ? '<span class="cmt-pin-badge">📌 ' + T("置顶说明", "Pinned") + '</span>' : "";
+    var editedTag = c.editedAt ? '<span class="cmt-edited" title="' + esc(fmtTime(c.editedAt)) + '">(' + T("已编辑", "edited") + ')</span>' : "";
     var quote = c.replyTo
       ? (c.replyTo.id
         ? '<button type="button" class="chat-quote cmt-quote" data-cmt-jump="' + esc(c.replyTo.id) + '" title="' + T("定位原评论", "Jump to comment") + '"><b>' + esc(c.replyTo.userName) + '</b>：' + esc(c.replyTo.snippet) + '</button>'
         : '<div class="chat-quote cmt-quote"><b>' + esc(c.replyTo.userName) + '</b>：' + esc(c.replyTo.snippet) + '</div>')
       : "";
-    var delBtn = (curU && c.userId === curU.id)
+    var bodyHtml = isEditing
+      ? '<form class="cmt-edit-form" id="cmtEditForm"><textarea id="cmtEditInput" maxlength="800" rows="3">' + esc(st.editText) + '</textarea>' +
+        '<div class="cmt-edit-foot"><span class="chat-char-cnt' + (st.editText.length >= 680 ? " warn" : "") + '" id="cmtEditCnt">' + st.editText.length + ' / 800</span>' +
+        '<div class="cmt-edit-acts"><button type="button" class="btn btn-ghost btn-sm" data-cmt-edit-cancel>' + T("取消", "Cancel") + '</button>' +
+        '<button type="submit" class="btn btn-primary btn-sm"' + (st.editSaving ? " disabled" : "") + '>' + (st.editSaving ? T("保存中…", "Saving...") : T("保存", "Save")) + '</button></div></div></form>'
+      : '<div class="cmt-text">' + fmtBody(c.content) + '</div>';
+    var editBtn = (isAuthor && !isEditing) ? '<button type="button" class="msg-act" data-cmt-edit="' + esc(c.id) + '">' + T("编辑", "Edit") + '</button>' : "";
+    var pinBtn = (isAdmin && isCloudCmt) ? '<button type="button" class="msg-act" data-cmt-pin="' + esc(c.id) + '" data-next-pin="' + (c.isPinned ? "0" : "1") + '">' + (c.isPinned ? T("取消置顶", "Unpin") : T("置顶", "Pin")) + '</button>' : "";
+    var delBtn = (isAuthor || (isAdmin && isCloudCmt))
       ? '<button type="button" class="msg-act' + (isDelConfirm ? " msg-del-confirm" : "") + '" data-cmt-del="' + esc(c.id) + '">' + (isDelConfirm ? T("确认撤回?", "Confirm?") : T("撤回", "Delete")) + '</button>'
       : "";
-    return '<article class="cmt-item" data-cid="' + esc(c.id) + '">' + avatarHtml(c.userName, c.userAvatar) + '<div class="cmt-body">' +
-      '<div class="cmt-meta"><b>' + esc(c.userName) + '</b>' + provBadge(c.userProvider) + '<time class="chat-ts">' + esc(fmtTime(c.createdAt)) + '</time></div>' +
-      quote + '<div class="cmt-text">' + fmtBody(c.content) + '</div>' +
+    return '<article class="cmt-item' + (c.isPinned ? " is-pinned" : "") + '" data-cid="' + esc(c.id) + '">' + avatarHtml(c.userName, c.userAvatar) + '<div class="cmt-body">' +
+      '<div class="cmt-meta"><b>' + esc(c.userName) + '</b>' + provBadge(c.userProvider) + pinBadge + '<time class="chat-ts">' + esc(fmtTime(c.createdAt)) + '</time>' + editedTag + '</div>' +
+      quote + bodyHtml +
       '<div class="cmt-acts">' +
         '<button type="button" class="cmt-like-btn' + (liked ? " on" : "") + '" data-cmt-like="' + esc(c.id) + '">👍 <span>' + (likes.length || 0) + '</span></button>' +
         '<button type="button" class="msg-act" data-cmt-reply="' + esc(c.id) + '">' + T("回复", "Reply") + '</button>' +
+        editBtn + pinBtn +
         '<button type="button" class="msg-act" data-cmt-report="' + esc(c.id) + '">' + T("举报", "Report") + '</button>' + delBtn +
       '</div></div></article>';
   }
@@ -70,8 +85,8 @@
     if (oldInp) st.drafts[st.targetId] = oldInp.value;
     var hub = window.AUTH_HUB, u = hub.getUser();
     var list = (hub.getComments ? hub.getComments(st.targetId) : []).slice();
-    if (st.sort === "hot") list.sort(function (a, b) { return ((b.likes || []).length - (a.likes || []).length) || (b.createdAt - a.createdAt); });
-    else list.sort(function (a, b) { return b.createdAt - a.createdAt; });
+    if (st.sort === "hot") list.sort(function (a, b) { return ((b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0)) || ((b.likes || []).length - (a.likes || []).length) || (b.createdAt - a.createdAt); });
+    else list.sort(function (a, b) { return ((b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0)) || (b.createdAt - a.createdAt); });
     var modePill = hub.isCloudReady() ? '<span class="live-badge"><i class="live-dot"></i>' + T("实时同步", "Live") + '</span>' : '';
     var dLink = discUrl();
     var listHtml = list.length
@@ -107,7 +122,7 @@
   }
   function mount(targetId, title) {
     st.targetId = String(targetId || ""); st.title = String(title || "");
-    st.replyTo = null; st.confirmDelId = "";
+    st.replyTo = null; st.confirmDelId = ""; st.editId = ""; st.editText = ""; st.editSaving = false;
     renderInner();
     if (window.AUTH_HUB && window.AUTH_HUB.fetchComments) window.AUTH_HUB.fetchComments(st.targetId);
   }
@@ -153,25 +168,65 @@
         });
         return;
       }
+      var ed = e.target.closest("[data-cmt-edit]");
+      if (ed) {
+        var ec = (window.AUTH_HUB.getComments(st.targetId) || []).find(function (x) { return x.id === ed.getAttribute("data-cmt-edit"); });
+        if (ec) { st.editId = ec.id; st.editText = ec.content || ""; renderInner(); var ei = document.getElementById("cmtEditInput"); if (ei) { ei.focus(); ei.setSelectionRange(ei.value.length, ei.value.length); } }
+        return;
+      }
+      if (e.target.closest("[data-cmt-edit-cancel]")) { st.editId = ""; st.editText = ""; renderInner(); return; }
+      var pn = e.target.closest("[data-cmt-pin]");
+      if (pn && window.AUTH_HUB.togglePinComment) {
+        var pid = pn.getAttribute("data-cmt-pin"), nextP = pn.getAttribute("data-next-pin") === "1";
+        window.AUTH_HUB.togglePinComment(st.targetId, pid, nextP).then(function (r) {
+          if (r && r.ok) { if (window.MJ_TOAST) window.MJ_TOAST(nextP ? T("已置顶该评论", "Comment pinned") : T("已取消置顶", "Comment unpinned")); }
+          else if (window.MJ_TOAST) window.MJ_TOAST((r && r.error && r.error.message) || T("操作失败", "Action failed"));
+        });
+        return;
+      }
       var rpt = e.target.closest("[data-cmt-report]");
       if (rpt) {
         var rid = rpt.getAttribute("data-cmt-report");
         var item = (window.AUTH_HUB.getComments(st.targetId) || []).find(function (x) { return x.id === rid; });
-        if (window.MJ_FEEDBACK) window.MJ_FEEDBACK({ title: T("举报评论", "Report Comment"), subject: "[评论举报] " + st.targetId + " " + rid, body: "目标：" + st.targetId + "\n评论 ID：" + rid + "\n作者：" + (item ? item.userName : "未知") + "\n内容：" + (item ? String(item.content || "").slice(0, 120) : "") + "\n\n【举报原因】：\n" });
+        var snip = item ? String(item.content || "").slice(0, 120) : "";
+        if (window.MJ_FEEDBACK) window.MJ_FEEDBACK({ title: T("举报评论", "Report Comment"), subject: "[评论举报] " + st.targetId + " " + rid, body: "目标：" + st.targetId + "\n评论 ID：" + rid + "\n作者：" + (item ? item.userName : "未知") + "\n内容：" + snip + "\n\n【举报原因】：\n", reportMeta: { kind: "comment", targetId: st.targetId, itemId: rid, snippet: snip } });
       }
     });
     document.addEventListener("input", function (e) {
+      if (e.target.id === "cmtEditInput") {
+        st.editText = e.target.value;
+        var ecnt = document.getElementById("cmtEditCnt");
+        if (ecnt) { ecnt.textContent = e.target.value.length + " / 800"; ecnt.classList.toggle("warn", e.target.value.length >= 680); }
+        return;
+      }
       if (e.target.id !== "cmtInput") return;
       st.drafts[st.targetId] = e.target.value; autoResize(e.target);
       var cc = document.getElementById("cmtCharCnt");
       if (cc) { cc.textContent = e.target.value.length + " / 800"; cc.classList.toggle("warn", e.target.value.length >= 680); }
     });
     document.addEventListener("keydown", function (e) {
+      if (e.target.id === "cmtEditInput" && e.key === "Escape") { st.editId = ""; st.editText = ""; renderInner(); return; }
+      if (e.target.id === "cmtEditInput" && e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault(); var ef = document.getElementById("cmtEditForm"); if (ef) ef.requestSubmit(); return;
+      }
       if (e.target.id === "cmtInput" && e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing && e.keyCode !== 229) {
         e.preventDefault(); var f = document.getElementById("cmtForm"); if (f) f.requestSubmit();
       }
     });
     document.addEventListener("submit", function (e) {
+      if (e.target.id === "cmtEditForm") {
+        e.preventDefault(); if (st.editSaving || !st.editId) return;
+        var valE = String(st.editText || "").trim();
+        if (!valE) { if (window.MJ_TOAST) window.MJ_TOAST(T("评论内容不能为空", "Comment cannot be empty")); return; }
+        st.editSaving = true; renderInner();
+        window.AUTH_HUB.editComment(st.targetId, st.editId, valE).then(function (r) {
+          st.editSaving = false;
+          if (r && r.ok) { st.editId = ""; st.editText = ""; if (window.MJ_TOAST) window.MJ_TOAST(T("评论已更新", "Comment updated")); }
+          else if (window.MJ_TOAST) window.MJ_TOAST((r && r.error && r.error.message) || T("保存失败", "Save failed"));
+          if (document.getElementById("commentsPanel")) renderInner();
+        }, function () { st.editSaving = false; if (document.getElementById("commentsPanel")) renderInner(); });
+        return;
+      }
       if (e.target.id !== "cmtForm") return;
       e.preventDefault(); if (st.sending || !window.CHAT_UI || !window.CHAT_UI.ensureAuth()) return;
       var inp = document.getElementById("cmtInput"), val = inp ? inp.value.trim() : "";

@@ -912,6 +912,25 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
 .cmt-like-btn:hover { border-color: #6e7681; color: #e6edf3; }
 .cmt-like-btn.on { color: #79c0ff; border-color: rgba(88, 166, 255, 0.5); background: rgba(56, 139, 253, 0.14); }
 .cmt-empty { padding: 20px 12px; text-align: center; font-size: 13px; color: #8b949e; border-top: 1px solid #21262d; }
+.cmt-item.is-pinned { background: rgba(56, 139, 253, 0.06); border: 1px solid rgba(88, 166, 255, 0.28); margin-bottom: 6px; }
+.cmt-pin-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; color: #79c0ff; border: 1px solid rgba(88, 166, 255, 0.42); background: rgba(56, 139, 253, 0.14); }
+.cmt-edited { font-size: 11px; color: #6e7681; }
+.cmt-edit-form { display: flex; flex-direction: column; gap: 7px; margin: 4px 0; }
+.cmt-edit-form textarea { width: 100%; min-height: 68px; padding: 8px 10px; border-radius: 6px; border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 13px; line-height: 1.5; resize: vertical; }
+.cmt-edit-form textarea:focus { outline: none; border-color: #58a6ff; box-shadow: 0 0 0 2px rgba(56, 139, 253, 0.22); }
+.cmt-edit-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cmt-edit-acts { display: flex; gap: 6px; }
+.admin-list { border: 1px solid #30363d; border-radius: 6px; background: #0d1117; overflow: hidden; }
+.admin-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 13px 15px; border-bottom: 1px solid #21262d; flex-wrap: wrap; }
+.admin-row:last-child { border-bottom: 0; }
+.admin-row-main { min-width: 0; flex: 1 1 260px; }
+.admin-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12px; color: #8b949e; margin-bottom: 5px; }
+.admin-meta b { color: #e6edf3; }
+.admin-meta a { color: #58a6ff; }
+.admin-meta time { margin-left: auto; }
+.admin-snip { margin: 0; font-size: 13px; color: #c9d1d9; line-height: 1.55; overflow-wrap: anywhere; }
+.admin-reason { margin: 5px 0 0; font-size: 12px; color: #8b949e; overflow-wrap: anywhere; }
+.admin-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
 @media (max-width: 860px) {
   .topbar-inner { height: auto; flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }

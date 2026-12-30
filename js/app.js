@@ -130,16 +130,23 @@
     if (mailEl) mailEl.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
     if (issEl) issEl.href = "https://github.com/haoranc372-jpg/modelhub/issues/new?title=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
   }
+  var activeReportMeta = null;
   function openFeedbackModal(opts) {
     opts = opts || {};
     var fm = document.getElementById("feedbackModal");
     if (!fm) return;
-    var titleEl = document.getElementById("fbModalTitle"), subjEl = document.getElementById("fbSubject"), bodyEl = document.getElementById("fbBody");
+    activeReportMeta = opts.reportMeta || null;
+    var titleEl = document.getElementById("fbModalTitle"), subjEl = document.getElementById("fbSubject"), bodyEl = document.getElementById("fbBody"), qBtn = document.getElementById("fbQueueBtn");
     var subj = opts.subject || T("[模界反馈]", "[ModelHub Feedback]");
     var body = opts.body || "";
     if (titleEl) titleEl.textContent = opts.title || T("数据勘误与内容举报", "Data Correction & Report");
     if (subjEl) subjEl.value = subj;
     if (bodyEl) bodyEl.value = body;
+    if (qBtn) {
+      var showQ = !!(activeReportMeta && window.AUTH_HUB && window.AUTH_HUB.isCloudAuthed && window.AUTH_HUB.isCloudAuthed());
+      qBtn.hidden = !showQ;
+      qBtn.textContent = T("提交到站内审核队列", "Submit to Review Queue");
+    }
     syncFeedbackLinks();
     fm.classList.add("open"); fm.setAttribute("aria-hidden", "false");
   }
@@ -1037,6 +1044,7 @@
       if (nkq === "all" || nkq === "official" || nkq === "oss" || nkq === "leader") ui.newsKind = nkq;
       setNav(""); setPageMeta(T("消息速递", "News Feed"), T("实时聚合 OpenAI、Google、DeepSeek、Qwen、Kimi、智谱、MiniMax、混元等官方公告与开源发布动态。", "Live official blog RSS, GitHub org updates & AI release news.")); renderNewsPage(); return;
     }
+    if (segs[0] === "admin") { setNav(""); setPageMeta(T("管理员审核台", "Moderation Console"), T("站长审核队列与内容管理。", "Site moderation queue.")); if (window.ADMIN_UI) window.ADMIN_UI.render(app); return; }
     if (segs[0] === "ads") { setNav(""); setPageMeta(T("合作与联系", "Sponsor & Contact"), T("赞助位、模型数据勘误与插件收录联系入口。", "Sponsorship, data corrections & listings.")); renderAds(); return; }
     if (segs[0] === "legal") { setNav(""); setPageMeta(T("版权声明与合规规范", "Legal & Rules"), T("模界 ModelHub 版权声明、侵权下架通道、社区规范与隐私说明。", "Copyright, takedown channel, rules & privacy notice.")); renderLegal(); return; }
     setNav("home"); setPageMeta("", T("围绕国内外主流 AI 大模型版本展开实时讨论、参数对比与插件索引。", "Discuss, compare, and explore global & Chinese AI models.")); renderHome();
@@ -1135,7 +1143,20 @@
       openFeedbackModal({ title: fbOpen.getAttribute("data-fb-title"), subject: fbOpen.getAttribute("data-fb-subj"), body: fbOpen.getAttribute("data-fb-body") });
       return;
     }
-    if (e.target.closest("[data-fb-close]")) { var fmC = document.getElementById("feedbackModal"); if (fmC) { fmC.classList.remove("open"); fmC.setAttribute("aria-hidden", "true"); } return; }
+    if (e.target.closest("[data-fb-close]")) { activeReportMeta = null; var fmC = document.getElementById("feedbackModal"); if (fmC) { fmC.classList.remove("open"); fmC.setAttribute("aria-hidden", "true"); } return; }
+    if (e.target.closest("[data-fb-queue]") && activeReportMeta && window.AUTH_HUB && window.AUTH_HUB.submitReport) {
+      var qb = document.getElementById("fbQueueBtn"); if (qb) qb.disabled = true;
+      var rText = ((document.getElementById("fbBody") || {}).value || "").slice(0, 280);
+      window.AUTH_HUB.submitReport({ kind: activeReportMeta.kind, targetId: activeReportMeta.targetId, itemId: activeReportMeta.itemId, snippet: activeReportMeta.snippet, reason: rText }).then(function (r) {
+        if (qb) qb.disabled = false;
+        if (r && r.ok) {
+          activeReportMeta = null;
+          var fmQ = document.getElementById("feedbackModal"); if (fmQ) { fmQ.classList.remove("open"); fmQ.setAttribute("aria-hidden", "true"); }
+          toast(T("已提交到站内审核队列，感谢反馈", "Submitted to moderation queue"));
+        } else toast((r && r.error && r.error.message) || T("提交失败，请重试", "Submit failed"));
+      });
+      return;
+    }
     if (e.target.closest("[data-fb-copy]")) {
       var contactMail = (cfg.ads && cfg.ads.contact) || "haoranc372@gmail.com";
       var fbTxt = "收件邮箱：" + contactMail + "\n主题：" + ((document.getElementById("fbSubject") || {}).value || "") + "\n\n" + ((document.getElementById("fbBody") || {}).value || "");
@@ -1234,10 +1255,11 @@
     btn.removeAttribute("data-open-auth"); btn.removeAttribute("data-i18n"); btn.setAttribute("data-toggle-acct", "");
     btn.classList.add("is-in");
     btn.innerHTML = '<span class="acct-pill-av">' + userAvatarHtml(u, 22) + '<i class="acct-dot"></i></span><span class="acct-pill-name">' + esc(u.name) + '</span><span class="acct-pill-prov">' + provTxt + '</span><span class="acct-caret">▾</span>';
+    var adminItem = (window.AUTH_HUB.isAdmin && window.AUTH_HUB.isAdmin()) ? '<a class="acct-item" href="#/admin">' + T("审核管理台", "Moderation Console") + '</a>' : "";
     if (menu) {
       menu.innerHTML = '<div class="acct-head">' + userAvatarHtml(u, 44) + '<div class="acct-meta"><b>' + esc(u.name) + '</b><small>' + esc(subInfo) + '</small><span class="prov-pill ' + esc(u.provider) + '">' + provLong + '</span></div></div>' +
         '<div class="acct-stats"><div><b>' + msgCnt + '</b><span>' + T("聊天发言", "Messages") + '</span></div><div><b>' + rateCnt + '</b><span>' + T("国模评分", "Ratings") + '</span></div></div>' +
-        '<div class="acct-actions">' +
+        '<div class="acct-actions">' + adminItem +
           '<a class="acct-item" href="#/chat">' + T("进入实时聊天广场", "Open Chat") + '</a>' +
           '<a class="acct-item" href="#/cn-light">' + T("前往「国模之光」评分", "Rate CN Models") + '</a>' +
           '<button type="button" class="acct-item" data-open-auth>' + T("切换登录方式 / 账号", "Switch account") + '</button>' +

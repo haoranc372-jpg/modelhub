@@ -456,7 +456,8 @@
         var subj = "[聊天举报] #" + st.channel + " " + rMid;
         var body = "频道：#" + st.channel + "\n消息 ID：" + rMid + "\n发送者：" + (rItem ? rItem.userName : "未知") + "\n发送时间：" + (rItem ? fmtFullTime(rItem.createdAt) : "未知") + "\n消息摘要：" + (rItem ? String(rItem.content || (rItem.modelCard ? rItem.modelCard.name : "")).slice(0, 120) : "") + "\n\n【举报原因（破解/翻墙/违规API/盗版额度/广告引流等）】：\n";
         if (window.MJ_FEEDBACK) {
-          window.MJ_FEEDBACK({ title: T("举报聊天消息", "Report Message"), subject: subj, body: body });
+          var snipChat = rItem ? String(rItem.content || (rItem.modelCard ? rItem.modelCard.name : "")).slice(0, 120) : "";
+          window.MJ_FEEDBACK({ title: T("举报聊天消息", "Report Message"), subject: subj, body: body, reportMeta: { kind: "chat", targetId: st.channel, itemId: rMid, snippet: snipChat } });
         } else {
           window.location.href = "mailto:" + encodeURIComponent(contact) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
           if (window.MJ_TOAST) window.MJ_TOAST(T("已打开举报邮件，核实后 24 小时内处理", "Report email opened"));
