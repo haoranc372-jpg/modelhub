@@ -1,42 +1,102 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T02:44:07.623Z",
+  "updatedAt": "2026-12-30T03:45:32.962Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-ab3dffb533",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T02:42:52.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-a1c5625185",
+      "id": "n-a5814d56ec",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T02:42:36.000Z",
+      "publishedAt": "2026-12-30T03:44:17.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-bd31a747b6",
+      "id": "n-b65f87385a",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-30T03:38:13.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-3981ff6a00",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2026-12-30T03:35:36.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
+    {
+      "id": "n-f80f2a9c94",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
+      "publishedAt": "2026-12-30T03:27:13.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个",
+      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
+    },
+    {
+      "id": "n-1c94534d65",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "品玩",
+      "title": "阿里语音新模型Qwen-Audio-4三连发，识别及合成语言数超百种",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9zNUM0NlRfUFhrb1lua3JyMGtjT3U0bnp0TTVjU3B5dEpCY3FZZHp3WmJhQ29pSkFEMThkZUVMM2FlVGYtWnpmWg?oc=5",
+      "publishedAt": "2026-12-30T03:25:51.000Z",
+      "isRelease": true,
+      "titleZh": "阿里语音新模型Qwen-Audio-4三连发，识别及合成语言数超百种",
+      "titleEn": "Alibaba’s new voice models Qwen - Audio-4 are three consecutive models that can recognize and synthesize more than 100 languages."
+    },
+    {
+      "id": "n-58aeb9f647",
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
       "title": "anthropics/oss-scanner：仓库近期更新",
       "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T02:28:33.000Z",
+      "publishedAt": "2026-12-30T03:20:55.000Z",
       "isRelease": false,
       "titleZh": "anthropics/oss-scanner：仓库近期更新",
       "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-9323ca3d44",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "金十数据",
+      "title": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPRVhubXFsX3dETnJUSlkwclB4ZmxMdEJHa2JWY3RZTWs0MGlPd3JnOVFZaU50V3Jfb1pKeEs0MlJrTXZJLTNiRjZfMy1VdEE?oc=5",
+      "publishedAt": "2026-12-30T03:12:01.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
+      "titleEn": "CEOs of the five major AI giants including Musk and Altman will go to Congress! Democratic Party's regulatory offensive escalates - Market Reference"
+    },
+    {
+      "id": "n-1c49be6302",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "中新经纬",
+      "title": "马斯克、奥尔特曼、扎克伯格等五大AI巨头掌门人将首次共同出席美国国会听证会接受质询，事关人工智能安全问题",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5yMno5OXlZUlRhVnVVb281b3BLYXNJTGxfWDZwem9BV3h0bUNGdDAxNHVsVlBZZWJvdzNxWndiMmE0dzBSemI3TVZFcDhkNDZ1Z1I3a2ZpTXdiTHFOR2N1NFhPMWtRWmc?oc=5",
+      "publishedAt": "2026-12-30T02:01:50.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、奥尔特曼、扎克伯格等五大AI巨头掌门人将首次共同出席美国国会听证会接受质询，事关人工智能安全问题",
+      "titleEn": "The heads of the five major AI giants including Musk, Altman, and Zuckerberg will jointly attend the U.S. Congressional hearing for the first time to accept questions regarding artificial intelligence security issues."
     },
     {
       "id": "n-670f45294f",
@@ -99,28 +159,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "The U.S. Congress plans to hold multiple hearings focusing on AI risks. Musk, Altman and other five major AI company CEOs will attend the hearings"
     },
     {
-      "id": "n-b8212e7260",
+      "id": "n-55a3a54cdb",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "搜狐网",
-      "title": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNUp6czU2UW9CVzdoZmlHX2plZTBsYUk0OFdLdnBlM1o4NDdVSTBVR01RYXJQTEd0aE9rd1puVmh3ekM1MW1POHFPTHRsRWlweVFZdHBnaV9jb01uUkJBOGd3X1NDMmMyN3lSamhVdUpyQmNGQ2hxNThZR2JYTW81UTVjNGUzOUFa?oc=5",
-      "publishedAt": "2026-12-29T23:52:14.000Z",
+      "source": "凤凰网科技",
+      "title": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1UczdaZHZqY1Y1SGFGMW1zRzJEcjJGell2cmhXT25ibmVvR19DMlhZVThXZWl2UDZWZFVxWnBGWFo0enEyWTB5V0dIU3A?oc=5",
+      "publishedAt": "2026-12-29T22:15:09.000Z",
       "isRelease": false,
-      "titleZh": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
-      "titleEn": "The United States plans to strengthen the supervision of AI, and the CEOs of the five major technology giants including Musk and Altman will collectively attend a congressional hearing"
-    },
-    {
-      "id": "n-5cbd2abf2b",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-29T23:15:14.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+      "titleZh": "美国国会将就AI监管举行听证会，马斯克、奥特曼、扎克伯格等五位科技CEO集体作证",
+      "titleEn": "The U.S. Congress will hold a hearing on the regulation of AI, and five technology CEOs including Musk, Altman, and Zuckerberg will testify collectively."
     },
     {
       "id": "n-cc1ff27940",
@@ -219,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
-      "id": "n-4a94a7b6ba",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-29T12:34:15.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
       "id": "n-a05fe85993",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -315,30 +351,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Ma Weidu talks about \"new cultural heritage\" and the AI show 4.5 model. This conference in Haidian focuses on AI and content creation"
     },
     {
-      "id": "n-534823b1ac",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "联合早报",
-      "title": "DeepSeek研究员：AI明年底将强大到难以想象",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MWHhkaFFlR1FhS0VqaW9lb1A5dEd3eWpIUHRidFZYZEtUaUJRemE4UkhlQ01HU0VZYmE0dDcxY1J2S00yTDNRRHZpZ08wWFF5ZzdDbGFHYkxmTW5YbnBfWGRtRnE2OENWYnNj?oc=5",
-      "publishedAt": "2026-12-29T02:50:36.000Z",
-      "isRelease": false,
-      "titleZh": "DeepSeek研究员：AI明年底将强大到难以想象",
-      "titleEn": "DeepSeek researcher: AI will be unimaginably powerful by the end of next year"
-    },
-    {
-      "id": "n-3b950ce15c",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "东方财富",
-      "title": "马斯克反驳“赢家通吃”论 称光速限制将催生海量AI超级智能",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9FUG54c1J0YUU5S1BUc1oyOUFUQm9tZjNTeXFaTlFjU3JCOFJrVXB3amkxUWtqNWxGckRTWVpOM1BTTjdFZWVYNUlCZ2JYYmdqNHZBN1JUSk1EV3NMUFh1bVhxSjJmdw?oc=5",
-      "publishedAt": "2026-12-29T02:41:21.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克反驳“赢家通吃”论 称光速限制将催生海量AI超级智能",
-      "titleEn": "Musk refuted the \"winner takes all\" theory, saying that the speed of light limit will spawn massive AI super intelligence"
-    },
-    {
       "id": "n-e553404c44",
       "kind": "official",
       "vendor": "Google AI",
@@ -349,18 +361,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "通过搜索坚持 2027 年决心的 6 种方法",
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
-    },
-    {
-      "id": "n-eb1600542d",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "ThePaper.cn",
-      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNkowcHZTZUJPV2x4eFdLenFISWIwN1ozZnBaeFNqLUNKZ0NwSmVieWJrYi1vbUpJSVJfUXlpSTZtcmdmMVQwazE5X3RJVzJIOVRfQ2NJc2NLUFBjTzBHeA?oc=5",
-      "publishedAt": "2026-12-28T15:06:26.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
-      "titleEn": "DeepSeek researcher: By the end of next year, AI will be so powerful that it’s “unimaginable” and we can’t just “sleep” and wait for the model’s capabilities to improve."
     },
     {
       "id": "n-02aaa5108d",
