@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T01:54:27.536Z",
+  "updatedAt": "2026-12-30T02:44:07.623Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-70c33c3621",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T01:54:18.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
-      "id": "n-677c65cad5",
+      "id": "n-ab3dffb533",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T01:51:52.000Z",
+      "publishedAt": "2026-12-30T02:42:52.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-a1c5625185",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T02:42:36.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-bd31a747b6",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-30T02:28:33.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-670f45294f",
@@ -121,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
       "titleEn": "The U.S. Democratic Party plans to strengthen the supervision of AI. Musk and other five major technology giants will attend a congressional hearing"
-    },
-    {
-      "id": "n-b94c0cc9e5",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-29T21:10:10.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-ff735572f8",
@@ -267,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "LLaDA3.0-Live vs. Qwen 4 Max: Voice front-end vs. 2.4T brain"
     },
     {
-      "id": "n-9323ca3d44",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "金十数据",
-      "title": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPRVhubXFsX3dETnJUSlkwclB4ZmxMdEJHa2JWY3RZTWs0MGlPd3JnOVFZaU50V3Jfb1pKeEs0MlJrTXZJLTNiRjZfMy1VdEE?oc=5",
-      "publishedAt": "2026-12-29T09:03:31.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
-      "titleEn": "The CEOs of the five major AI giants, including Musk and Altman, will be heading to Congress! Escalation of the Democratic Party's Regulatory Offensive - Market Reference"
-    },
-    {
       "id": "n-6188771b3c",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -361,6 +349,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "通过搜索坚持 2027 年决心的 6 种方法",
       "titleEn": "6 ways to stick to your 2027 resolutions with Search"
+    },
+    {
+      "id": "n-eb1600542d",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "ThePaper.cn",
+      "title": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNkowcHZTZUJPV2x4eFdLenFISWIwN1ozZnBaeFNqLUNKZ0NwSmVieWJrYi1vbUpJSVJfUXlpSTZtcmdmMVQwazE5X3RJVzJIOVRfQ2NJc2NLUFBjTzBHeA?oc=5",
+      "publishedAt": "2026-12-28T15:06:26.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek研究员：到明年底AI会强大到“难以想象”，不能“大睡”坐等模型能力提升",
+      "titleEn": "DeepSeek researcher: By the end of next year, AI will be so powerful that it’s “unimaginable” and we can’t just “sleep” and wait for the model’s capabilities to improve."
     },
     {
       "id": "n-02aaa5108d",
