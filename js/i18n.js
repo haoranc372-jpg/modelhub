@@ -234,11 +234,23 @@
     queue.push({ key: key, text: text, sl: sl, tl: tl });
     pump();
   }
+  var PHRASE_EN = {
+    "商务合作与赞助": "Sponsorship & Contact",
+    "查看说明": "Details",
+    "商业闭源 API": "Proprietary API",
+    "商业 API": "Commercial API",
+    "开源权重": "Open Weights",
+    "多镜头叙事": "Multi-shot narrative",
+    "原生口型与音效": "Native lip-sync & audio",
+    "高动态物理仿真": "High-motion physics",
+    "新一代多镜头时空注意力架构": "Next-gen multi-shot spatiotemporal attention"
+  };
   function trSpan(text, targetLang, preTr) {
     var raw = String(text || "");
     if (!raw) return "";
     if (preTr && String(preTr).trim()) return escHtml(preTr);
     var tl = targetLang || lang;
+    if (tl === "en" && PHRASE_EN[raw.trim()]) return escHtml(PHRASE_EN[raw.trim()]);
     var need = (tl === "zh" && needsZh(raw)) || (tl === "en" && hasChinese(raw));
     if (!need) return escHtml(raw);
     var k = hashKey(tl, raw);
