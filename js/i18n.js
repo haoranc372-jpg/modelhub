@@ -85,6 +85,7 @@
   function applyStaticDom() {
     document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (el.id === "authNavBtn" && el.classList && el.classList.contains("is-in")) return;
       var entry = STATIC_MAP[el.getAttribute("data-i18n")];
       if (entry) el.textContent = entry[lang === "en" ? 1 : 0];
     });

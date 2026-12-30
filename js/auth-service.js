@@ -201,7 +201,12 @@
         : sb.from("chat_reactions").delete().eq("message_id", msgId).eq("user_id", user.id).eq("emoji", emoji);
       return op.then(function () { fetchCloudChat(); return { ok: true }; });
     }
-    writeJson(K_CHAT, msgs); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true, localOnly: true });
+    var localOnlyMap = {};
+    Object.keys(msgs).forEach(function (k) {
+      var arrLocal = (msgs[k] || []).filter(function (x) { return isLocalId(x.userId); });
+      if (arrLocal.length) localOnlyMap[k] = arrLocal;
+    });
+    writeJson(K_CHAT, localOnlyMap); emit("mj:chat-updated", msgs); return Promise.resolve({ ok: true, localOnly: true });
   }
   function deleteMessage(ch, msgId) {
     if (!user) return Promise.resolve({ ok: false });

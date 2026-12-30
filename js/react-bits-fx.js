@@ -1,6 +1,6 @@
 (function () {
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var rafId = 0, canvasEl = null, canvasVis = true, heroIO = null, countIO = null;
+  var rafId = 0, canvasEl = null, canvasVis = true, heroIO = null, countIO = null, activeResize = null;
   var orreryRaf = 0, orreryEl = null, orreryPlanets = [];
   var orreryCenter = { x: 0, y: 0, ready: false };
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -8,7 +8,7 @@
 
   function mountHeroCanvas() {
     var next = document.getElementById("rbHeroCanvas");
-    if (!next) { stopCanvas(); canvasEl = null; return; }
+    if (!next) { stopCanvas(); canvasEl = null; activeResize = null; return; }
     if (canvasEl === next && rafId) return;
     stopCanvas(); canvasEl = next;
     var ctx = next.getContext("2d"); if (!ctx) return;
@@ -92,7 +92,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    if (!window._rbResizeBound) { window._rbResizeBound = true; window.addEventListener("resize", function () { resize(); if (REDUCED) drawBg(0.5); }, { passive: true }); }
+    activeResize = function () { resize(); if (REDUCED) drawBg(0.5); };
+    if (!window._rbResizeBound) { window._rbResizeBound = true; window.addEventListener("resize", function () { if (activeResize) activeResize(); }, { passive: true }); }
 
     function drawSimpleTrail(ptAt, u, tailLen, rgb, alpha) {
       var segs = 28;

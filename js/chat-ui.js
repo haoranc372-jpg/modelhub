@@ -296,6 +296,10 @@
     var am = document.getElementById("authModal"); if (am) { am.classList.add("open"); am.setAttribute("aria-hidden", "false"); }
     return false;
   }
+  function syncCharCnt(inp) {
+    var cc = document.getElementById("chatCharCnt"), ln = inp ? inp.value.length : 0;
+    if (cc) { cc.textContent = ln + " / 1000"; cc.classList.toggle("warn", ln >= 850); }
+  }
   function updatePickerPop() {
     var pop = document.querySelector(".model-picker-pop");
     if (!pop) return;
@@ -317,7 +321,7 @@
       }
       var mt = e.target.closest("[data-chat-mention]"); if (mt) {
         var name = mt.getAttribute("data-chat-mention"), inpM = document.getElementById("chatInput");
-        if (inpM) { var pre = inpM.value && !/\s$/.test(inpM.value) ? " " : ""; inpM.value += pre + "@" + name + " "; inpM.focus(); }
+        if (inpM) { var pre = inpM.value && !/\s$/.test(inpM.value) ? " " : ""; inpM.value += pre + "@" + name + " "; syncCharCnt(inpM); inpM.focus(); }
         return;
       }
       var cp = e.target.closest("[data-chat-copy]"); if (cp) {
@@ -329,7 +333,7 @@
       }
       var stBtn = e.target.closest("[data-chat-starter]"); if (stBtn) {
         var inpS = document.getElementById("chatInput");
-        if (inpS) { inpS.value = stBtn.getAttribute("data-chat-starter"); inpS.focus(); }
+        if (inpS) { inpS.value = stBtn.getAttribute("data-chat-starter"); syncCharCnt(inpS); inpS.focus(); }
         return;
       }
       if (e.target.closest("[data-chat-unreply]")) { st.replyTo = null; render(); return; }
@@ -359,10 +363,7 @@
     document.addEventListener("input", function (e) {
       if (e.target.id === "chatSearchInput") { st.query = e.target.value; render(); var si = document.getElementById("chatSearchInput"); if (si) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); } }
       if (e.target.id === "chatPickerSearch") { st.pickerQuery = e.target.value; updatePickerPop(); }
-      if (e.target.id === "chatInput") {
-        var cc = document.getElementById("chatCharCnt"), ln = e.target.value.length;
-        if (cc) { cc.textContent = ln + " / 1000"; cc.classList.toggle("warn", ln >= 850); }
-      }
+      if (e.target.id === "chatInput") syncCharCnt(e.target);
     });
     document.addEventListener("keydown", function (e) {
       if (e.target.id === "chatInput" && e.key === "Enter" && !e.shiftKey) {
