@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T10:39:56.967Z",
+  "updatedAt": "2026-12-30T11:36:14.305Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-618f6bd897",
+      "id": "n-89906f6b49",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T10:34:53.000Z",
+      "publishedAt": "2026-12-30T11:35:36.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-0beee237b5",
+      "id": "n-79a4a2b2a0",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T10:30:07.000Z",
+      "publishedAt": "2026-12-30T11:33:24.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-296edcc654",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
+      "publishedAt": "2026-12-30T10:43:27.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个",
+      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
     },
     {
       "id": "n-e68587d309",
@@ -49,18 +61,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/UniRL：UniRL 是统一多模态模型强化学习的框架",
       "titleEn": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning"
-    },
-    {
-      "id": "n-6b47d5e8f9",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-30T09:51:00.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
       "id": "n-6cb6d82c27",
@@ -267,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4 series"
     },
     {
-      "id": "n-ab04dc38d5",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "观点网",
-      "title": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBXam9hUkx3cVBxY1c2X1pvWGZPLXY5WmFEQUljd1NoWTdaX2EtMm0zWlE3R2xxTVRJWXlubUNfUTY1U2xiNlVZNWlDN3JtanZyT3d0UWZGZ3E5emhTd3puaXFn?oc=5",
-      "publishedAt": "2026-12-30T04:59:18.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4 TTS登顶全球第一",
-      "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4, TTS ranks first in the world"
-    },
-    {
       "id": "n-cfb209dd23",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -313,6 +301,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布新一代语音模型Qwen-Audio-4",
       "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
+    },
+    {
+      "id": "n-870cf46b10",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "极客公园",
+      "title": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5zczhaWDE0Z2gwcVdsaHg3bU5fWTNHNkQxT2trbGxsVWhjQW9aREhIeXFmY2ZrVzluX1BpRjhVbTZwa2VDOVlFMXZFLVE?oc=5",
+      "publishedAt": "2026-12-30T03:27:03.000Z",
+      "isRelease": true,
+      "titleZh": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
+      "titleEn": "Measured Kimi Flash: Pricing is on par with DeepSeek, Dark Side of the Moon fills the gap in small models"
     },
     {
       "id": "n-c5d8c94ebb",
