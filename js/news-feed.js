@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T12:42:56.474Z",
+  "updatedAt": "2026-12-30T13:51:54.109Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-3ca8dae1d7",
+      "id": "n-03c4941c59",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T12:42:55.000Z",
+      "publishedAt": "2026-12-30T13:50:59.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-d15b03937f",
+      "id": "n-0b1ca3b270",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T12:38:21.000Z",
+      "publishedAt": "2026-12-30T13:49:48.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-f5def585bc",
+      "kind": "oss",
+      "vendor": "腾讯混元",
+      "source": "GitHub 官方组织",
+      "title": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
+      "publishedAt": "2026-12-30T13:46:58.000Z",
+      "isRelease": false,
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
+      "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
       "id": "n-10e1c725a6",
@@ -289,18 +301,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
       "titleEn": "Musk, Zuckerberg and other CEOs of five major companies will testify before the U.S. Congress"
-    },
-    {
-      "id": "n-6bb2e965ec",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror: Fast and Universal 3D reconstruction model for versatile tasks",
-      "url": "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror",
-      "publishedAt": "2026-12-30T07:01:29.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror：适用于多功能任务的快速通用 3D 重建模型",
-      "titleEn": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror: Fast and Universal 3D reconstruction model for versatile tasks"
     },
     {
       "id": "n-82974bb63a",
