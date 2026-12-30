@@ -1,30 +1,78 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T09:43:08.408Z",
+  "updatedAt": "2026-12-30T10:39:56.967Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-d72029e692",
+      "id": "n-618f6bd897",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T09:41:20.000Z",
+      "publishedAt": "2026-12-30T10:34:53.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-e65795fd60",
+      "id": "n-0beee237b5",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T09:39:49.000Z",
+      "publishedAt": "2026-12-30T10:30:07.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-e68587d309",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "publishedAt": "2026-12-30T10:11:22.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
+    },
+    {
+      "id": "n-cede6e1750",
+      "kind": "oss",
+      "vendor": "腾讯混元",
+      "source": "GitHub 官方组织",
+      "title": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning",
+      "url": "https://github.com/Tencent-Hunyuan/UniRL",
+      "publishedAt": "2026-12-30T09:55:41.000Z",
+      "isRelease": false,
+      "titleZh": "Tencent-Hunyuan/UniRL：UniRL 是统一多模态模型强化学习的框架",
+      "titleEn": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning"
+    },
+    {
+      "id": "n-6b47d5e8f9",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-30T09:51:00.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-6cb6d82c27",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "证券之星",
+      "title": "阿里发布新一代图像模型Qwen-Image-3.5，单张生图价格低至0.08元_财经报道_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11YlAtSXdRWVVidnhzUDVQY09LallHT3N1SjZlWXRmenZnX21qVjd3dTgwN0o1RldYNmM4SWxtMzZFNEJ6bzduVEY4S0hRYVJUSzRWREsyS2kzYnMxcC05bA?oc=5",
+      "publishedAt": "2026-12-30T09:37:49.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布新一代图像模型Qwen-Image-3.5，单张生图价格低至0.08元_财经报道_财经",
+      "titleEn": "Alibaba releases a new generation of image models Qwen - Image-3.5, the price of a single raw image is as low as 0.08 yuan_Financial Report_Finance"
     },
     {
       "id": "n-ed67a090ee",
@@ -37,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/MoonEP：MoonEP：通过动态冗余专家实现完美平衡的专家并行库",
       "titleEn": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts"
-    },
-    {
-      "id": "n-a5662e5a31",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-30T09:09:49.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
       "id": "n-8b9be23ca2",
@@ -75,6 +111,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "Qwen - Image-3.5 new generation image generation and editing integrated model officially released"
     },
     {
+      "id": "n-0c45892601",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "驱动之家",
+      "title": "单图编辑国模第一！阿里发布Qwen-Image-3.5图像模型：生图低至8分钱",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kRVcyTldtaG1RWFR4ZTBEc2VZaW8tWVZGR0VWa0tKcFdENjF4M2c2WUVOWVltejR1eHBQZ2R0U3V4Y25TX0FDYmNnRlMxQWRmdk9XVzVjaUQ?oc=5",
+      "publishedAt": "2026-12-30T08:56:00.000Z",
+      "isRelease": true,
+      "titleZh": "单图编辑国模第一！阿里发布Qwen-Image-3.5图像模型：生图低至8分钱",
+      "titleEn": "No. 1 among Chinese models in single picture editing! Alibaba releases Qwen - Image-3.5 image model: raw images cost as little as 8 cents"
+    },
+    {
       "id": "n-0613154536",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -99,6 +147,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
     },
     {
+      "id": "n-c2e8bcee5c",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "凤凰网科技",
+      "title": "阿里千问发布Qwen-Image-3.5图像生成与编辑一体模型",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9WNG5NRFRpOXhVdEk0UndwTFFtb1pyVW9QdUszczV0eFROdmxtbXgwRFM3Vm14LXlabzZBQW9uUTNZT0htcTFsSW1xZEw?oc=5",
+      "publishedAt": "2026-12-30T08:11:26.000Z",
+      "isRelease": true,
+      "titleZh": "阿里千问发布Qwen-Image-3.5图像生成与编辑一体模型",
+      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5 image generation and editing integrated model"
+    },
+    {
       "id": "n-dfe2701bbf",
       "kind": "oss",
       "vendor": "Anthropic",
@@ -109,18 +169,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-for-legal：一套适用于法律工作流程的插件",
       "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
-    },
-    {
-      "id": "n-548f267467",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU21QcnFGTm51aFZNSTZkaXhLYVJ6S01JVER4OUc4enotRlg0WjIzZXBlOHU0UkhWMUNWLXNYZWF2cVBUcXlYOVhPY01kY09WeXNXNTZNVFVSUVB2bnFMTnpCTXZ4UWk3S2JkMGRYZmRfS2xlUXp5eDM0WHJSMzBvaThPZXBmUmc?oc=5",
-      "publishedAt": "2026-12-30T07:54:33.000Z",
-      "isRelease": false,
-      "titleZh": "Qwen - Audio-4-TTS 对比3.1- TTS-Plus：同价，Elo高60",
-      "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
     },
     {
       "id": "n-be8453c504",
@@ -183,18 +231,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk, Zuckerberg and other CEOs of five major companies will testify before the U.S. Congress"
     },
     {
-      "id": "n-60f95de57e",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2026-12-30T07:12:27.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
       "id": "n-6bb2e965ec",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -205,18 +241,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror：适用于多功能任务的快速通用 3D 重建模型",
       "titleEn": "Tencent-Hunyuan/HunyuanWorld-Mirror：[ICML 2026] WorldMirror: Fast and Universal 3D reconstruction model for versatile tasks"
-    },
-    {
-      "id": "n-9323ca3d44",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "金十数据",
-      "title": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBPRVhubXFsX3dETnJUSlkwclB4ZmxMdEJHa2JWY3RZTWs0MGlPd3JnOVFZaU50V3Jfb1pKeEs0MlJrTXZJLTNiRjZfMy1VdEE?oc=5",
-      "publishedAt": "2026-12-30T05:35:55.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克、奥特曼等五大AI巨头CEO将赴国会！民主党监管攻势升级-市场参考",
-      "titleEn": "CEOs of the five major AI giants including Musk and Altman will go to Congress! Democratic Party's regulatory offensive escalates - Market Reference"
     },
     {
       "id": "n-82974bb63a",
@@ -291,18 +315,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
     },
     {
-      "id": "n-870cf46b10",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "极客公园",
-      "title": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5zczhaWDE0Z2gwcVdsaHg3bU5fWTNHNkQxT2trbGxsVWhjQW9aREhIeXFmY2ZrVzluX1BpRjhVbTZwa2VDOVlFMXZFLVE?oc=5",
-      "publishedAt": "2026-12-30T03:27:03.000Z",
-      "isRelease": true,
-      "titleZh": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
-      "titleEn": "Measured Kimi Flash: Pricing is on par with DeepSeek, Dark Side of the Moon fills the gap in small models"
-    },
-    {
       "id": "n-c5d8c94ebb",
       "kind": "official",
       "vendor": "Google AI",
@@ -337,18 +349,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "black-forest-labs/flux-action：FLUX 3 操作：从 Black Forest Labs 打开 70 亿参数的世界行动模型权重。训练、微调和运行",
       "titleEn": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run"
-    },
-    {
-      "id": "n-6c39107df5",
-      "kind": "oss",
-      "vendor": "DeepSeek",
-      "source": "GitHub 官方组织",
-      "title": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
-      "url": "https://github.com/deepseek-ai/deepseek-harness",
-      "publishedAt": "2026-12-29T13:05:22.000Z",
-      "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
-      "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
       "id": "n-e553404c44",
