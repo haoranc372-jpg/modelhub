@@ -37,7 +37,7 @@
     var isAuthor = !!(curU && c.userId === curU.id);
     var isCloudCmt = String(c.id || "").indexOf("c-") !== 0;
     var isDelConfirm = st.confirmDelId === c.id;
-    var isEditing = st.editId === c.id;
+    var isEditing = isAuthor && st.editId === c.id;
     var pinBadge = c.isPinned ? '<span class="cmt-pin-badge">📌 ' + T("置顶说明", "Pinned") + '</span>' : "";
     var editedTag = c.editedAt ? '<span class="cmt-edited" title="' + esc(fmtTime(c.editedAt)) + '">(' + T("已编辑", "edited") + ')</span>' : "";
     var quote = c.replyTo
@@ -257,7 +257,10 @@
       });
     });
     window.addEventListener("mj:comments-updated", function (ev) { if (document.getElementById("commentsPanel") && (!ev.detail || ev.detail.targetId === st.targetId)) renderInner(); });
-    window.addEventListener("mj:auth-changed", function () { if (document.getElementById("commentsPanel")) renderInner(); });
+    window.addEventListener("mj:auth-changed", function () {
+      st.editId = ""; st.editText = ""; st.confirmDelId = ""; clearTimeout(st.confirmDelTimer);
+      if (document.getElementById("commentsPanel")) renderInner();
+    });
   }
   window.COMMENTS_UI = { panelHtml: panelHtml, mount: mount };
   bindEvents();

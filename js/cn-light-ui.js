@@ -343,7 +343,11 @@
       });
     });
     window.addEventListener("mj:ratings-updated", function () { if (location.hash.indexOf("#/cn-light") === 0) render(); });
-    window.addEventListener("mj:auth-changed", function () { st.detailInitId = ""; if (location.hash.indexOf("#/cn-light") === 0) render(); });
+    window.addEventListener("mj:auth-changed", function () {
+      st.confirmDelId = ""; clearTimeout(st.confirmDelTimer); st.detailInitId = "";
+      if (st.rateTarget) loadDraftFor(st.rateTarget);
+      if (location.hash.indexOf("#/cn-light") === 0) render();
+    });
     window.addEventListener("mj:live-updated", function () { if (location.hash.indexOf("#/cn-light") === 0) render(); });
   }
   window.CN_LIGHT_UI = { render: render, ratingWidgetHtml: ratingWidgetHtml, bindEvents: bindEvents };

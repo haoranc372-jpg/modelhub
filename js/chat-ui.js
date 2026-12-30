@@ -511,7 +511,10 @@
       });
     });
     window.addEventListener("mj:chat-updated", function () { if (document.getElementById("chatStream")) render(); });
-    window.addEventListener("mj:auth-changed", function () { if (document.getElementById("chatStream")) render(); });
+    window.addEventListener("mj:auth-changed", function () {
+      st.confirmDelId = ""; clearTimeout(st.confirmDelTimer);
+      if (document.getElementById("chatStream")) render();
+    });
     window.addEventListener("mj:live-updated", function () { if (document.getElementById("chatStream")) render(); });
   }
   window.CHAT_UI = { render: render, ensureAuth: ensureAuth, bindEvents: bindEvents };

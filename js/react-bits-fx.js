@@ -1,16 +1,18 @@
 (function () {
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var rafId = 0, canvasEl = null, canvasVis = true, heroIO = null, countIO = null, activeResize = null;
-  var orreryRaf = 0, orreryEl = null, orreryPlanets = [];
+  var rafId = 0, canvasEl = null, fgEl = null, fCtx = null, canvasVis = true, heroIO = null, countIO = null, activeResize = null;
+  var orreryRaf = 0, orreryEl = null, orreryPlanets = [], orreryResume = null;
   var orreryCenter = { x: 0, y: 0, ready: false };
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function stopCanvas() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
 
   function mountHeroCanvas() {
     var next = document.getElementById("rbHeroCanvas");
-    if (!next) { stopCanvas(); canvasEl = null; activeResize = null; return; }
+    if (!next) { stopCanvas(); canvasEl = null; fgEl = null; fCtx = null; activeResize = null; return; }
     if (canvasEl === next && rafId) return;
-    stopCanvas(); canvasEl = next;
+    stopCanvas(); canvasEl = next; canvasVis = true;
+    fgEl = document.getElementById("rbHeroFgCanvas");
+    fCtx = fgEl ? fgEl.getContext("2d") : null;
     var ctx = next.getContext("2d"); if (!ctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0, t = 0, lastTs = 0;
     function rand(seed) { var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -150,10 +152,9 @@
       drawSimpleTrail(function (uu) { return { x: bez(cnUpper.x0, cnUpper.cx, cnUpper.x1, uu) * w, y: bez(cnUpper.y0, cnUpper.cy, cnUpper.y1, uu) * h }; }, uc, cnUpper.tail, cnUpper.rgb, ac);
     }
     function stepFg(dt) {
-      var fg = document.getElementById("rbHeroFgCanvas"); if (!fg) return;
-      var fCtx = fg.getContext("2d"); if (!fCtx) return;
-      if (fg.width !== canvasEl.width || fg.height !== canvasEl.height) {
-        fg.width = canvasEl.width; fg.height = canvasEl.height; fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!fgEl || !fCtx) return;
+      if (fgEl.width !== canvasEl.width || fgEl.height !== canvasEl.height) {
+        fgEl.width = canvasEl.width; fgEl.height = canvasEl.height; fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       fCtx.clearRect(0, 0, w, h);
       wisps.forEach(function (wp) {
@@ -220,7 +221,13 @@
     if (REDUCED) { drawBg(0.5); return; }
     if ("IntersectionObserver" in window) {
       if (heroIO) heroIO.disconnect();
-      heroIO = new IntersectionObserver(function (es) { canvasVis = es[0].isIntersecting; if (canvasVis && !rafId && !document.hidden) { lastTs = 0; draw(performance.now()); } });
+      heroIO = new IntersectionObserver(function (es) {
+        canvasVis = es[0].isIntersecting;
+        if (canvasVis && !document.hidden) {
+          if (!rafId) { lastTs = 0; draw(performance.now()); }
+          if (orreryResume) orreryResume();
+        }
+      });
       heroIO.observe(next);
     }
     function draw(ts) {
@@ -256,8 +263,8 @@
 
   function mountOrrery() {
     var stage = document.getElementById("heroOrrery");
-    if (!stage) { if (orreryRaf) { cancelAnimationFrame(orreryRaf); orreryRaf = 0; } orreryEl = null; orreryPlanets = []; return; }
-    if (orreryEl === stage && orreryRaf) return;
+    if (!stage) { if (orreryRaf) { cancelAnimationFrame(orreryRaf); orreryRaf = 0; } orreryEl = null; orreryPlanets = []; orreryResume = null; return; }
+    if (orreryEl === stage && (orreryRaf || document.hidden || !canvasVis)) return;
     if (orreryRaf) { cancelAnimationFrame(orreryRaf); orreryRaf = 0; }
     orreryEl = stage;
     var band = document.getElementById("heroBand");
@@ -306,10 +313,14 @@
     place();
     if (REDUCED) return;
     function tick(ts) {
-      if (!orreryEl || !orreryEl.isConnected) { orreryRaf = 0; orreryPlanets = []; return; }
+      if (!orreryEl || !orreryEl.isConnected || document.hidden || !canvasVis) {
+        orreryRaf = 0; lastTs = 0;
+        if (!orreryEl || !orreryEl.isConnected) { orreryPlanets = []; orreryResume = null; }
+        return;
+      }
       var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
       lastTs = ts;
-      var target = (paused || document.hidden) ? 0 : 1;
+      var target = paused ? 0 : 1;
       speedMul += (target - speedMul) * 0.08;
       if (speedMul > 0.002) {
         for (var i = 0; i < nodes.length; i++) nodes[i].angle += nodes[i].speed * dt * speedMul;
@@ -317,7 +328,12 @@
       place();
       orreryRaf = requestAnimationFrame(tick);
     }
-    orreryRaf = requestAnimationFrame(tick);
+    orreryResume = function () {
+      if (!orreryEl || !orreryEl.isConnected || orreryRaf || document.hidden || !canvasVis || REDUCED) return;
+      lastTs = 0;
+      orreryRaf = requestAnimationFrame(tick);
+    };
+    if (!document.hidden && canvasVis) orreryRaf = requestAnimationFrame(tick);
   }
 
   function bindHeroOrbitLens() {
@@ -350,6 +366,6 @@
   }
 
   function refresh() { mountOrrery(); mountHeroCanvas(); runCountUp(); bindHeroOrbitLens(); }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) mountHeroCanvas(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { mountHeroCanvas(); if (orreryResume) orreryResume(); } });
   window.RB_FX = { refresh: refresh };
 })();
