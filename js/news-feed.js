@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T20:36:27.209Z",
+  "updatedAt": "2026-12-30T21:32:02.200Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-408c8b127e",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T20:15:26.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-e1514293dc",
+      "id": "n-b870858934",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T20:07:07.000Z",
+      "publishedAt": "2026-12-30T21:27:48.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-4cd62a9fb5",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "新浪网",
+      "title": "AI产业强劲拉动全球投资贸易",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMDQ5dUJ2XzdramFBbWxuWVRYLXdlWC1EVkVJNWp3cUN3Z2N2bHdQRFlaY2FuMTdFSHo1MERMNUpjdEZfT3BORDhDcEl3SzcySkY0bVVZZFI0eTMzclZYVHdHMERrZUdPU0YydE41UnphQW5uNDRWTWNVOWxzUXF1dmZn?oc=5",
+      "publishedAt": "2026-12-30T21:27:00.000Z",
+      "isRelease": false,
+      "titleZh": "AI产业强劲拉动全球投资贸易",
+      "titleEn": "AI industry strongly drives global investment and trade"
+    },
+    {
+      "id": "n-8fe9cdb040",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-30T21:12:56.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-762ef4cf4e",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T20:40:03.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-648c8bbaa7",
@@ -61,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "视频大模型密集迭代 能力差距缩小竞争拐点隐现-证券之星",
       "titleEn": "The Gap in Video Large Model Intensive Iteration Capabilities Narrows, Signaling a Competitive Turning Point - Securities Star"
-    },
-    {
-      "id": "n-cc936cf8ef",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/cargo-nix-plugin：A Nix plugin that resolves Cargo workspaces natively and allows for crate level builds",
-      "url": "https://github.com/anthropics/cargo-nix-plugin",
-      "publishedAt": "2026-12-30T18:38:35.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/cargo-nix-plugin：一个 Nix 插件，可以本地解析 Cargo 工作区并允许进行 crate 级别构建",
-      "titleEn": "anthropics/cargo-nix-plugin：A Nix plugin that resolves Cargo workspaces natively and allows for crate level builds"
     },
     {
       "id": "n-6674fbc82a",
@@ -143,7 +155,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
       "publishedAt": "2026-12-30T13:46:58.000Z",
       "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的代理式 3D 开放世界生成",
+      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模代理 3D 开放世界生成",
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
@@ -277,18 +289,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Qwen - Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
       "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
-    },
-    {
-      "id": "n-15aa7d3176",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "OrcaRouter",
-      "title": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0UwZmNWaDRwc3VzSUhBOHp2Qjd5TzF0ZTd0alF3YUVIdVFRR0o1S3pZaE5NX29Bc19lYUhlOG9WbHF6amo2OHVNd0ZqclllZ2hTRURCczdrWU96NTE2N2I5RWg4TV9MMkFFdllvdFF0cVBaZ2c2N0dhZ2s1RUtNQQ?oc=5",
-      "publishedAt": "2026-12-30T07:49:36.000Z",
-      "isRelease": true,
-      "titleZh": "Qwen - Audio-4-TTS 对比 Sonic 3.6：70 Elo 分差，无美国 API",
-      "titleEn": "Qwen-Audio-4-TTS 对比 Sonic 3.6：70 Elo 差距，无美国 API"
     },
     {
       "id": "n-232ecc4080",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
