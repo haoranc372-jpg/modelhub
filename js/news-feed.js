@@ -1,30 +1,78 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T11:36:14.305Z",
+  "updatedAt": "2026-12-30T12:42:56.474Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-89906f6b49",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T11:35:36.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-79a4a2b2a0",
+      "id": "n-3ca8dae1d7",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T11:33:24.000Z",
+      "publishedAt": "2026-12-30T12:42:55.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-d15b03937f",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30T12:38:21.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-10e1c725a6",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "InfoQ.cn",
+      "title": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5KaFc1Y1JzdDZkYUdoY3RoSXpOMGQ5RHp4WE14QURQWTNNekRxV3JWZV9jOVptUnVocGdicjRyenpXc0xEaXRldnhSNkNfb2kzeTFZLXFSeDgwdW1ZSUE?oc=5",
+      "publishedAt": "2026-12-30T12:34:27.000Z",
+      "isRelease": true,
+      "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
+      "titleEn": "National core trains national models! Moore Thread releases flagship GPU S6000: DeepSeek ran out of 480 Token/s, trillion scientific model training has started"
+    },
+    {
+      "id": "n-2480b013c9",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "36Kr",
+      "title": "8个关键词，记录短剧被AI改写的一年",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1XZ3c3WElRaDlQQjdGb2U1RUVNRFQ4b3QtZ1pmVGlmS0pPcXpIdW5NeUpKUUVfUzlFNy1FQnAwMGd5WGFfMERSOWJsajR2U2M?oc=5",
+      "publishedAt": "2026-12-30T12:30:14.000Z",
+      "isRelease": false,
+      "titleZh": "8个关键词，记录短剧被AI改写的一年",
+      "titleEn": "8 keywords to record the year when the short drama was rewritten by AI"
+    },
+    {
+      "id": "n-62ec624f2a",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-30T12:02:47.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-9c872d36ae",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4 vs Fish Audio Live 3: Two Bargains, No Scoreboard",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE91YkkxaURNTzh6ZkdieXVuWjV0c2RVYnp2d1ZwcXF0QUVHcnY5dFQ2eXd0QzFxV1VUV05GbmxPT1M4NHY0SFVTTzZVcmpwdGFrLXRoZVRkYkZBWnRHSGJ6d18xSGc2eEs3S1Nkb3BVOWFXZzhORGlfUFNR?oc=5",
+      "publishedAt": "2026-12-30T11:46:41.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen - Audio-4 vs Fish Audio Live 3：两笔便宜，没有记分牌",
+      "titleEn": "Qwen-Audio-4 vs Fish Audio Live 3: Two Bargains, No Scoreboard"
     },
     {
       "id": "n-296edcc654",
@@ -37,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们相信 Agent 正在演变成下一代操作系统 (OS)。在这个",
       "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
-    },
-    {
-      "id": "n-e68587d309",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2026-12-30T10:11:22.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
     },
     {
       "id": "n-cede6e1750",
@@ -87,6 +123,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts"
     },
     {
+      "id": "n-a92e0e685b",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "DoNews",
+      "title": "阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBIR3pKTGkyWkV5dlkwZTA3LXYzcTNVQmRYVGZXLW1vNmJTS3FFMS1OQ1lwVU5BZzBQSTgta3JJQnZhOEhTRDhMc3RadWlqQWQtdWo0Q3hNd0F1dVR6UXc?oc=5",
+      "publishedAt": "2026-12-30T09:20:09.000Z",
+      "isRelease": true,
+      "titleZh": "阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化",
+      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5 model: integrated photo editing"
+    },
+    {
       "id": "n-8b9be23ca2",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -109,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "Qwen-Image-3.5新一代图像生成与编辑一体模型正式发布",
       "titleEn": "Qwen - Image-3.5 new generation image generation and editing integrated model officially released"
-    },
-    {
-      "id": "n-0c45892601",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "驱动之家",
-      "title": "单图编辑国模第一！阿里发布Qwen-Image-3.5图像模型：生图低至8分钱",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kRVcyTldtaG1RWFR4ZTBEc2VZaW8tWVZGR0VWa0tKcFdENjF4M2c2WUVOWVltejR1eHBQZ2R0U3V4Y25TX0FDYmNnRlMxQWRmdk9XVzVjaUQ?oc=5",
-      "publishedAt": "2026-12-30T08:56:00.000Z",
-      "isRelease": true,
-      "titleZh": "单图编辑国模第一！阿里发布Qwen-Image-3.5图像模型：生图低至8分钱",
-      "titleEn": "No. 1 among Chinese models in single picture editing! Alibaba releases Qwen - Image-3.5 image model: raw images cost as little as 8 cents"
     },
     {
       "id": "n-0613154536",
@@ -147,16 +183,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
     },
     {
-      "id": "n-c2e8bcee5c",
+      "id": "n-eb41489308",
       "kind": "leader",
       "vendor": "阿里通义",
-      "source": "凤凰网科技",
-      "title": "阿里千问发布Qwen-Image-3.5图像生成与编辑一体模型",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9WNG5NRFRpOXhVdEk0UndwTFFtb1pyVW9QdUszczV0eFROdmxtbXgwRFM3Vm14LXlabzZBQW9uUTNZT0htcTFsSW1xZEw?oc=5",
-      "publishedAt": "2026-12-30T08:11:26.000Z",
-      "isRelease": true,
-      "titleZh": "阿里千问发布Qwen-Image-3.5图像生成与编辑一体模型",
-      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5 image generation and editing integrated model"
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE53aVFhcHhmZ0pEdklsR1VxOElHSEFjUEdZcTFhaXQtVE5iZTQxQ0tjUDBVN2dObkJKa0tEaTRFTkZTLU5VZ3J4NlBOWWlTWm4wbE5VRWJSZ29femtfNHh4WVlMT0ZkN3ZMaXdHVDVpYWc2T2pMZVU0NVJFQ0gxZFk?oc=5",
+      "publishedAt": "2026-12-30T08:00:03.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen - Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%",
+      "titleEn": "Qwen-Audio-4-TTS 对比 Fish Audio S3 Pro：102 Elo 对比 95.8%"
     },
     {
       "id": "n-dfe2701bbf",
@@ -169,6 +205,30 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-for-legal：一套适用于法律工作流程的插件",
       "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
+    },
+    {
+      "id": "n-548f267467",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU21QcnFGTm51aFZNSTZkaXhLYVJ6S01JVER4OUc4enotRlg0WjIzZXBlOHU0UkhWMUNWLXNYZWF2cVBUcXlYOVhPY01kY09WeXNXNTZNVFVSUVB2bnFMTnpCTXZ4UWk3S2JkMGRYZmRfS2xlUXp5eDM0WHJSMzBvaThPZXBmUmc?oc=5",
+      "publishedAt": "2026-12-30T07:54:33.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen - Audio-4-TTS 对比3.1- TTS-Plus：同价，Elo高60",
+      "titleEn": "Qwen-Audio-4-TTS 对比 3.1-TTS-Plus：同价，Elo 高 60"
+    },
+    {
+      "id": "n-22bf3217aa",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "OrcaRouter",
+      "title": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZRU5kQUlmM3VKTWtCTEc1NHB4RGViR3ZxZWd6YUQ2Yld1MUhzT1FOeTM2RTI1TDBZdnBTMnBDa2JYMlRDZDdhVHpVWWRsVVlJMXR0Qll4MVN6Y0d5STdCOXJKT1E4ZXBLRWctMzVUakhyQ0xhTlE?oc=5",
+      "publishedAt": "2026-12-30T07:53:24.000Z",
+      "isRelease": false,
+      "titleZh": "Qwen - Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距",
+      "titleEn": "Qwen-Audio-4-TTS 对比 ElevenLabs：115 Elo 的克隆差距"
     },
     {
       "id": "n-be8453c504",
@@ -253,66 +313,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
-      "id": "n-fe36d18530",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "搜狐网",
-      "title": "阿里发布新一代语音模型Qwen-Audio-4系列",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWmpvV1VPbVRHdi1BWnhNN21JVkctRy1UbVhhQWFJQkN4Vkx3dU5HVFdkZV9FS1Ria1VGaXNOOG9rYjZiVmRJMHFUeU1hbl9EVno3M1hUM09WRnh4Q0wtM2ZQMEQ5Q2NBcGwzdExBcUxfUWhhMEtta09OUWVOWmRsNHpqMnJzdkJqdFQ1dQ?oc=5",
-      "publishedAt": "2026-12-30T05:15:25.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4系列",
-      "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4 series"
-    },
-    {
-      "id": "n-cfb209dd23",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "新浪网",
-      "title": "阿里Qwen-Audio-4-TTS登顶权威AI榜单双第一",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mNFlDeDk1U0NOVlFIRl9NVm8wSlViRG9YenVTVTNHRW1MckFfT1FkRGZBOVJyOVhpLWlfOW93RUd5WEp1UHl0OGd4T0pfRldMM2pUR2FIT19RNWV6TmREZHFkSjhVRmpiVzF0UWc5OENqLTJJTnBQWkhWT3ZwVms?oc=5",
-      "publishedAt": "2026-12-30T04:43:03.000Z",
-      "isRelease": false,
-      "titleZh": "阿里Qwen-Audio-4-TTS登顶权威AI榜单双第一",
-      "titleEn": "Ali Qwen - Audio-4-TTS topped the authoritative AI list"
-    },
-    {
-      "id": "n-0b398088c9",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "凤凰网科技",
-      "title": "阿里发布Qwen-Audio-4系列语音模型 含Live、TTS、ASR三款",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1nVndFbFF6eDQ1Q0ROb1YzTE5yUS1pM202UXZkMC1UbXpWNFRzQjgtRWw5aFJ0OTJhTzJUT1FBOEVscm94aVRjRzRDUXo?oc=5",
-      "publishedAt": "2026-12-30T04:27:00.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布Qwen-Audio-4系列语音模型 含Live、TTS、ASR三款",
-      "titleEn": "Alibaba releases Qwen - Audio-4 series of voice models, including Live, TTS, and ASR"
-    },
-    {
-      "id": "n-b4358d586f",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "36kr.com",
-      "title": "阿里发布新一代语音模型Qwen-Audio-4",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01dDQ5WUY5bXFPM2x2bEtCbThoZDBfbF9XX1JYcFduMlZZYXE0bk9HRk05RjJRSXFzWUlVU29yLUVXNmJBYlQxRVBLd2lRZUNKM0hFRTdvUk5tSzFqUl9VZw?oc=5",
-      "publishedAt": "2026-12-30T04:06:06.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布新一代语音模型Qwen-Audio-4",
-      "titleEn": "Alibaba releases new generation speech model Qwen - Audio-4"
-    },
-    {
-      "id": "n-870cf46b10",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "极客公园",
-      "title": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5zczhaWDE0Z2gwcVdsaHg3bU5fWTNHNkQxT2trbGxsVWhjQW9aREhIeXFmY2ZrVzluX1BpRjhVbTZwa2VDOVlFMXZFLVE?oc=5",
-      "publishedAt": "2026-12-30T03:27:03.000Z",
-      "isRelease": true,
-      "titleZh": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
-      "titleEn": "Measured Kimi Flash: Pricing is on par with DeepSeek, Dark Side of the Moon fills the gap in small models"
     },
     {
       "id": "n-c5d8c94ebb",
