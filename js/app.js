@@ -237,7 +237,7 @@
       '<a class="hf-full-link" href="#/chat?ch=' + esc(cur.id) + '">' + T("完整聊天室 ↗", "Full chat ↗") + '</a></div>' +
       '<div class="hf-stream" id="homeFeedStream">' + streamHtml + '</div>' +
       '<form class="hf-compose" id="homeChatForm">' +
-        '<input id="homeChatInput" type="text" maxlength="500" autocomplete="off" placeholder="' + esc(ph) + '">' +
+        '<input id="homeChatInput" type="text" maxlength="1000" autocomplete="off" placeholder="' + esc(ph) + '">' +
         '<button type="submit" class="btn btn-primary btn-sm">' + T("发送", "Send") + '</button>' +
       '</form></section>';
   }
@@ -1030,9 +1030,11 @@
     setNav("home"); setPageMeta("", T("围绕国内外主流 AI 大模型版本展开实时讨论、参数对比与插件索引。", "Discuss, compare, and explore global & Chinese AI models.")); renderHome();
   }
   document.getElementById("topSearchForm").addEventListener("submit", function (e) { e.preventDefault(); var v = document.getElementById("topSearchInput").value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); });
+  var homeChatSending = false;
   document.addEventListener("submit", function (e) {
     if (e.target.id === "homeChatForm") {
       e.preventDefault();
+      if (homeChatSending) return;
       var inp = document.getElementById("homeChatInput"), txt = inp ? inp.value.trim() : "";
       if (!txt) return;
       if (!window.AUTH_HUB || !window.AUTH_HUB.getUser()) {
@@ -1040,12 +1042,21 @@
         toast(T("请先登录或输入昵称再发言", "Please sign in before posting"));
         return;
       }
+      homeChatSending = true;
+      var btnH = e.target.querySelector('button[type="submit"]');
+      if (btnH) btnH.disabled = true;
       window.AUTH_HUB.sendMessage(ui.homeChatCh, { content: txt }).then(function (res) {
+        homeChatSending = false;
+        if (btnH) btnH.disabled = false;
         if (res && res.ok) {
-          if (inp) inp.value = "";
+          var curInp = document.getElementById("homeChatInput"); if (curInp) curInp.value = "";
           var feed = document.getElementById("homeLiveFeed");
           if (feed) { feed.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); var st = document.getElementById("homeFeedStream"); if (st) st.scrollTop = st.scrollHeight; }
         } else toast(T("发送失败：", "Send failed: ") + ((res && res.error && res.error.message) || T("请稍后重试", "Please retry")));
+      }, function () {
+        homeChatSending = false;
+        if (btnH) btnH.disabled = false;
+        toast(T("网络异常，请稍后重试", "Network error, please retry"));
       });
       return;
     }
@@ -1227,7 +1238,16 @@
   }
   window.addEventListener("mj:chat-updated", function () {
     var cb = document.getElementById("homeLiveFeed");
-    if (cb) { cb.outerHTML = homeLiveFeedHtml(); if (window.RB_FX) window.RB_FX.refresh(); }
+    if (!cb) return;
+    var oldInp = document.getElementById("homeChatInput");
+    var draft = oldInp ? oldInp.value : "", focused = document.activeElement === oldInp;
+    var s0 = (oldInp && oldInp.selectionStart != null) ? oldInp.selectionStart : null;
+    var s1 = (oldInp && oldInp.selectionEnd != null) ? oldInp.selectionEnd : null;
+    cb.outerHTML = homeLiveFeedHtml();
+    var newInp = document.getElementById("homeChatInput");
+    if (newInp && draft) newInp.value = draft;
+    if (newInp && focused) { newInp.focus(); if (s0 != null && s1 != null) { try { newInp.setSelectionRange(s0, s1); } catch (e) {} } }
+    if (window.RB_FX) window.RB_FX.refresh();
   });
   window.addEventListener("mj:live-updated", function () {
     var lvNow = getLive(), raw = location.hash || "#/";

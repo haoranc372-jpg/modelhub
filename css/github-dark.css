@@ -463,6 +463,30 @@ input[type="checkbox"], input[type="radio"] { width: auto; height: auto; padding
 .chat-rail { border-left: 1px solid #21262d; padding: 12px; gap: 10px; }
 .chat-main { border: 0; border-radius: 0; background: #0d1117; }
 .chat-head, .chat-compose-wrap { background: #161b22; }
+.chat-stream-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.chat-jump-btn {
+  position: absolute; right: 16px; bottom: 12px; z-index: 6;
+  padding: 5px 12px; border-radius: 999px; border: 1px solid #30363d;
+  background: rgba(22, 27, 34, 0.94); color: #79c0ff; font-size: 12px;
+  font-weight: 500; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .14s, background .14s;
+}
+.chat-jump-btn:hover { border-color: #58a6ff; background: #21262d; }
+.chat-jump-btn[hidden] { display: none; }
+.chat-quote { width: 100%; text-align: left; border-top: 0; border-right: 0; border-bottom: 0; font-family: inherit; }
+button.chat-quote { cursor: pointer; transition: background .12s, border-color .12s; }
+button.chat-quote:hover { background: rgba(56, 139, 253, 0.1); border-left-color: #58a6ff; }
+.chat-msg-flash { animation: chatFlash 1.6s ease-out; }
+@keyframes chatFlash {
+  0%, 25% { background: rgba(56, 139, 253, 0.22); }
+  100% { background: transparent; }
+}
+.msg-act.msg-del-confirm { color: #f85149; font-weight: 600; }
+.chat-msg:focus-within .chat-msg-acts { opacity: 1; }
+.model-picker-pop { bottom: calc(100% + 8px); max-height: min(420px, 60vh); display: flex; flex-direction: column; background: #161b22; border-color: #30363d; }
+.model-picker-pop .mp-head, .model-picker-pop .mp-tabs { flex-shrink: 0; }
+.model-picker-pop .mp-list { max-height: none; flex: 1; min-height: 0; }
+@media (hover: none), (max-width: 860px) { .chat-msg-acts { opacity: 1; } }
 /* Neutralize orange/amber borders & accents across chat, detail, and rankings */
 .chat-head-r input:focus, .chat-composer textarea:focus, .mp-head input:focus,
 .rate-submit-row input:focus, .sub-select:focus, .cmp-col-sel:focus {
@@ -871,6 +895,11 @@ code, pre, .code-pre, .model-ver-id, .ml-title code, .cc-title small, .hf-card-r
   .cmp-table { min-width: 560px; }
   .cmp-table th:first-child { position: sticky; left: 0; z-index: 2; min-width: 96px; background: #161b22; box-shadow: 2px 0 6px rgba(0, 0, 0, 0.35); }
   .chat-main { min-height: 480px; max-height: calc(100vh - 110px); }
+  .chat-head-r { width: 100%; }
+  .chat-head-r input { width: 100%; flex: 1; }
+  .chat-composer { flex-wrap: wrap; }
+  .chat-composer textarea { flex: 1 1 180px; }
+  .chat-embed-row .chat-model-embed { min-width: 0; max-width: 100%; }
   .cn-stats-panel { grid-template-columns: 1fr; }
   .cn-dim-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .verify-bar, .cmp-head-bar { flex-direction: column; align-items: flex-start; gap: 8px; }

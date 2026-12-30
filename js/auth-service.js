@@ -91,39 +91,41 @@
   }
   function fetchCloudChat() {
     if (!sb) return Promise.resolve();
-    return Promise.all([
-      sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(300),
-      sb.from("chat_reactions").select("message_id,user_id,emoji")
-    ]).then(function (arr) {
-      var mRes = arr[0], rRes = arr[1];
+    return sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(300).then(function (mRes) {
       if (!mRes || !mRes.data) return;
-      var rxMap = {};
-      ((rRes && rRes.data) || []).forEach(function (rx) {
-        rxMap[rx.message_id] = rxMap[rx.message_id] || {};
-        rxMap[rx.message_id][rx.emoji] = rxMap[rx.message_id][rx.emoji] || [];
-        rxMap[rx.message_id][rx.emoji].push(rx.user_id);
-      });
-      var grouped = {};
-      mRes.data.slice().reverse().forEach(function (r) {
-        var ch = r.channel || "general"; grouped[ch] = grouped[ch] || [];
-        grouped[ch].push({
-          id: r.id, channel: ch, userId: r.user_id, userName: r.user_name,
-          userAvatar: r.user_avatar || "", userProvider: r.user_provider || "github",
-          content: r.content, replyTo: r.reply_to || null, modelCard: r.model_card || null,
-          reactions: rxMap[r.id] || {}, createdAt: new Date(r.created_at).getTime()
+      var ids = mRes.data.map(function (r) { return r.id; }).filter(Boolean);
+      var pRx = ids.length
+        ? sb.from("chat_reactions").select("message_id,user_id,emoji").in("message_id", ids)
+        : Promise.resolve({ data: [] });
+      return pRx.then(function (rRes) {
+        var rxMap = {};
+        ((rRes && rRes.data) || []).forEach(function (rx) {
+          rxMap[rx.message_id] = rxMap[rx.message_id] || {};
+          rxMap[rx.message_id][rx.emoji] = rxMap[rx.message_id][rx.emoji] || [];
+          rxMap[rx.message_id][rx.emoji].push(rx.user_id);
         });
-      });
-      var localMsgs = readJson(K_CHAT, {});
-      Object.keys(localMsgs).forEach(function (ch) {
-        (localMsgs[ch] || []).forEach(function (lm) {
-          if (isLocalId(lm.userId)) {
-            grouped[ch] = grouped[ch] || [];
-            if (!grouped[ch].some(function (x) { return x.id === lm.id; })) grouped[ch].push(lm);
-          }
+        var grouped = {};
+        mRes.data.slice().reverse().forEach(function (r) {
+          var ch = r.channel || "general"; grouped[ch] = grouped[ch] || [];
+          grouped[ch].push({
+            id: r.id, channel: ch, userId: r.user_id, userName: r.user_name,
+            userAvatar: r.user_avatar || "", userProvider: r.user_provider || "github",
+            content: r.content, replyTo: r.reply_to || null, modelCard: r.model_card || null,
+            reactions: rxMap[r.id] || {}, createdAt: new Date(r.created_at).getTime()
+          });
         });
-        if (grouped[ch]) grouped[ch].sort(function (a, b) { return a.createdAt - b.createdAt; });
+        var localMsgs = readJson(K_CHAT, {});
+        Object.keys(localMsgs).forEach(function (ch) {
+          (localMsgs[ch] || []).forEach(function (lm) {
+            if (isLocalId(lm.userId)) {
+              grouped[ch] = grouped[ch] || [];
+              if (!grouped[ch].some(function (x) { return x.id === lm.id; })) grouped[ch].push(lm);
+            }
+          });
+          if (grouped[ch]) grouped[ch].sort(function (a, b) { return a.createdAt - b.createdAt; });
+        });
+        msgs = grouped; emit("mj:chat-updated", msgs);
       });
-      msgs = grouped; emit("mj:chat-updated", msgs);
     }).catch(function () {});
   }
   function fetchCloudRatings() {
@@ -163,26 +165,30 @@
   }
   function sendMessage(ch, payload) {
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
-    var ruleRes = checkContentRules(payload && payload.content, false);
+    var normTxt = String((payload && payload.content) || "").trim();
+    var mCard = (payload && payload.modelCard) || null;
+    if (!normTxt && !mCard) return Promise.resolve({ ok: false, reason: "empty", error: { message: T("请输入内容或附带模型卡", "Enter a message or attach a card") } });
+    var ruleRes = checkContentRules(normTxt, false);
     if (!ruleRes.ok) return Promise.resolve(ruleRes);
-    var nowMs = Date.now(), normTxt = String((payload && payload.content) || "").trim();
+    var nowMs = Date.now();
     if (nowMs - lastSendAt < 2000) return Promise.resolve({ ok: false, error: { message: T("发言过快，请 2 秒后再试", "Too fast — wait 2 seconds") } });
     if (normTxt && normTxt === lastSendText && nowMs - lastSendAt < 15000) return Promise.resolve({ ok: false, error: { message: T("请勿在 15 秒内重复发送相同消息", "Please avoid repeating the same message within 15s") } });
-    lastSendAt = nowMs; lastSendText = normTxt;
     var row = {
-      id: "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      id: "m-" + nowMs + "-" + Math.random().toString(36).slice(2, 6),
       channel: ch, userId: user.id, userName: user.name, userAvatar: user.avatar || "",
-      userProvider: user.provider || "guest", content: String(payload.content || "").trim(),
-      replyTo: payload.replyTo || null, modelCard: payload.modelCard || null, reactions: {}, createdAt: Date.now()
+      userProvider: user.provider || "guest", content: normTxt,
+      replyTo: (payload && payload.replyTo) || null, modelCard: mCard, reactions: {}, createdAt: nowMs
     };
-    if (!row.content && !row.modelCard) return Promise.resolve({ ok: false, reason: "empty" });
     if (isCloudAuthed()) {
       return sb.from("chat_messages").insert({ channel: row.channel, user_id: user.id, user_name: row.userName, user_avatar: row.userAvatar, user_provider: row.userProvider, content: row.content, reply_to: row.replyTo, model_card: row.modelCard }).then(function (r) {
-        if (!r.error) fetchCloudChat();
+        if (!r.error) { lastSendAt = Date.now(); lastSendText = normTxt; fetchCloudChat(); }
         return { ok: !r.error, error: r.error };
+      }).catch(function (err) {
+        return { ok: false, error: err || { message: T("网络异常，请重试", "Network error") } };
       });
     }
     var localMsgs = readJson(K_CHAT, {}); localMsgs[ch] = localMsgs[ch] || []; localMsgs[ch].push(row); writeJson(K_CHAT, localMsgs);
+    lastSendAt = Date.now(); lastSendText = normTxt;
     msgs[ch] = msgs[ch] || []; msgs[ch].push(row); emit("mj:chat-updated", msgs);
     return Promise.resolve({ ok: true, localOnly: true, message: row });
   }
@@ -190,7 +196,12 @@
     if (!user) return Promise.resolve({ ok: false, reason: "need_auth" });
     var list = msgs[ch] || [], m = list.find(function (x) { return x.id === msgId; });
     if (!m) return Promise.resolve({ ok: false });
-    var r = Object.assign({}, m.reactions || {}), arr = (r[emoji] || []).slice(), idx = arr.indexOf(user.id);
+    var isCloudMsg = !String(msgId).startsWith("m-") && !String(msgId).startsWith("sys-") && !isLocalId(m.userId);
+    if (!isCloudAuthed() && isCloudMsg) {
+      return Promise.resolve({ ok: false, reason: "guest_cloud_react", error: { message: T("访客模式仅可回应本机消息，请用 GitHub / Google 登录后参与全网互动", "Sign in with GitHub/Google to react to cloud messages") } });
+    }
+    var prevReacts = Object.assign({}, m.reactions || {});
+    var r = Object.assign({}, prevReacts), arr = (r[emoji] || []).slice(), idx = arr.indexOf(user.id);
     if (idx === -1) arr.push(user.id); else arr.splice(idx, 1);
     if (arr.length) r[emoji] = arr; else delete r[emoji];
     m.reactions = r;
@@ -199,7 +210,13 @@
       var op = hasNow
         ? sb.from("chat_reactions").insert({ message_id: msgId, user_id: user.id, emoji: emoji })
         : sb.from("chat_reactions").delete().eq("message_id", msgId).eq("user_id", user.id).eq("emoji", emoji);
-      return op.then(function () { fetchCloudChat(); return { ok: true }; });
+      return op.then(function (res) {
+        if (res && res.error) { m.reactions = prevReacts; emit("mj:chat-updated", msgs); return { ok: false, error: res.error }; }
+        fetchCloudChat(); return { ok: true };
+      }).catch(function (err) {
+        m.reactions = prevReacts; emit("mj:chat-updated", msgs);
+        return { ok: false, error: err || { message: T("操作失败，请重试", "Action failed") } };
+      });
     }
     var localOnlyMap = {};
     Object.keys(msgs).forEach(function (k) {
@@ -211,7 +228,12 @@
   function deleteMessage(ch, msgId) {
     if (!user) return Promise.resolve({ ok: false });
     if (isCloudAuthed() && !String(msgId).startsWith("m-")) {
-      return sb.from("chat_messages").delete().eq("id", msgId).eq("user_id", user.id).then(function () { fetchCloudChat(); return { ok: true }; });
+      return sb.from("chat_messages").delete().eq("id", msgId).eq("user_id", user.id).then(function (res) {
+        if (res && res.error) return { ok: false, error: res.error };
+        fetchCloudChat(); return { ok: true };
+      }).catch(function (err) {
+        return { ok: false, error: err || { message: T("撤回失败，请重试", "Delete failed") } };
+      });
     }
     var localMsgs = readJson(K_CHAT, {}); localMsgs[ch] = (localMsgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); }); writeJson(K_CHAT, localMsgs);
     msgs[ch] = (msgs[ch] || []).filter(function (x) { return !(x.id === msgId && x.userId === user.id); });
