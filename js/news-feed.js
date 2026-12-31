@@ -1,7 +1,31 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T21:06:37.051Z",
+  "updatedAt": "2026-12-31T22:03:27.751Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-40ec9c2edc",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-agent-sdk-python：仓库近期更新",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python",
+      "publishedAt": "2026-12-31T21:43:13.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-agent-sdk-python：仓库近期更新",
+      "titleEn": "anthropics/claude-agent-sdk-python: Recent repository updates"
+    },
+    {
+      "id": "n-5420ba0eaa",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2026-12-31T21:25:19.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
     {
       "id": "n-52be4bda88",
       "kind": "oss",
@@ -25,18 +49,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-450151b257",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-31T19:25:23.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -231,18 +243,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Limited-time beta test of the new DeepSeek model! Faster speed, but also burns through money faster."
     },
     {
-      "id": "n-1f5da526eb",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪财经",
-      "title": "SpaceX被曝利用Anthropic模型训练马斯克旗下聊天机器人Grok，被Anthropic发现后叫停，相关员工被永久切断访问模型权限",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9sM01NY2xNS0s1NWRPOS0yMU9FWmtsOFp2S0ZZU1duNVBVVzMzZ0h5b01MUTQyS0lfLVZvbkJhSy1vVlppTGZocDhLMGpTV1hfVUlrM1RBUWJhLWZxaU4tR0NlWHVqeTZOeXQwdGo2ZGhKQQ?oc=5",
-      "publishedAt": "2026-12-31T00:34:29.000Z",
-      "isRelease": true,
-      "titleZh": "SpaceX被曝利用Anthropic模型训练马斯克旗下聊天机器人Grok，被Anthropic发现后叫停，相关员工被永久切断访问模型权限",
-      "titleEn": "It was revealed that SpaceX used the Anthropic model to train Musk's chatbot, Grok. After being discovered by Anthropic, the training was halted, and the employees involved were permanently denied access to the model."
-    },
-    {
       "id": "n-f9796780a8",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -315,16 +315,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "Alibaba releases image models Qwen - Image-3.5, achieving the highest scores among domestic models on Arena's three major image rankings"
     },
     {
-      "id": "n-b518b50c69",
-      "kind": "oss",
-      "vendor": "DeepSeek",
-      "source": "GitHub 官方组织",
-      "title": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation",
-      "url": "https://github.com/deepseek-ai/DeepJIT",
-      "publishedAt": "2026-12-30T08:12:58.000Z",
+      "id": "n-330bc76c52",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "国际金融报",
+      "title": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHeHdYcU9oZ21yeW9ka0lWSFVaUy1ra1dqS0lCbVZHT21hUXp3WUlVQ1lockFZY25DQ1MxSEVNS0p4djlpSFpwdl9fY1RURFpHYVFjaENvclNLY2tfdEhvSndvNA?oc=5",
+      "publishedAt": "2026-12-30T07:59:00.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
-      "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
+      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
+      "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
     },
     {
       "id": "n-1e65404022",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 与全球开放数据相连",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
