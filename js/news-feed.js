@@ -1,54 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T06:54:59.510Z",
+  "updatedAt": "2026-12-31T08:02:21.602Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-9acbb830c6",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/walle：仓库近期更新",
-      "url": "https://github.com/MoonshotAI/walle",
-      "publishedAt": "2026-12-31T06:53:58.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/walle：仓库近期更新",
-      "titleEn": "MoonshotAI/walle: Recent repository updates"
-    },
-    {
-      "id": "n-43f1f94891",
+      "id": "n-328e2712c0",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T06:52:34.000Z",
+      "publishedAt": "2026-12-31T08:01:44.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-6a66351d35",
+      "id": "n-8bcc05863c",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T06:48:09.000Z",
+      "publishedAt": "2026-12-31T07:57:42.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-193c382e14",
+      "id": "n-c3e6596690",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克称AI最大瓶颈是电力，中国特高压与新能源体系优势尽显",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUXJkLUN0eGRSLVFwQVMxZzF1OTk4MWNCUXJvWWZyZ2NIbzR1OWxwVG4xSkNWVGI3bjYtZTRKdktfVVQ0MFNnZndmZUY4OGptWDYzMUtod1NZQnZjdTNPZTEyQWhpRDVhNFF0NWFVUUlfSGdMdUNqWkdKQ0ZkVDdxcQ?oc=5",
+      "publishedAt": "2026-12-31T07:53:18.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克称AI最大瓶颈是电力，中国特高压与新能源体系优势尽显",
+      "titleEn": "Elon Musk states that the biggest bottleneck for AI is electricity, and China's ultra-high voltage and new energy systems are demonstrating their advantages."
+    },
+    {
+      "id": "n-c5d29663b6",
       "kind": "oss",
       "vendor": "MiniMax",
       "source": "GitHub 官方组织",
       "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
       "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-31T06:43:17.000Z",
+      "publishedAt": "2026-12-31T07:47:52.000Z",
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-c86fbd8bed",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/walle：仓库近期更新",
+      "url": "https://github.com/MoonshotAI/walle",
+      "publishedAt": "2026-12-31T06:59:30.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/walle：仓库近期更新",
+      "titleEn": "MoonshotAI/walle: Recent repository updates"
     },
     {
       "id": "n-e6d227606c",
@@ -121,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
-    },
-    {
-      "id": "n-3534ee5e75",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "凤凰网",
-      "title": "韩国《朝鲜日报》驻华记者年终反思：曾严重低估中国AI发展速度",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAzcXFEcFNlTHZ1TkdLSlRZZ2xDMUtDa3Y4ekE1TjNnbmd2c1NEcUZ5eHZYUXQtdEFOMXhjX2QzREtRRzZSY3JRb2JHOVZCQ2p5UGc?oc=5",
-      "publishedAt": "2026-12-31T04:20:18.000Z",
-      "isRelease": false,
-      "titleZh": "韩国《朝鲜日报》驻华记者年终反思：曾严重低估中国AI发展速度",
-      "titleEn": "Year-End Reflections of a South Korean Chosun Ilbo Correspondent in China: I Previously Severely Underestimated China's Speed of Development"
     },
     {
       "id": "n-e3c80fb1d7",
@@ -219,16 +219,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk pulls out all the stops at the end of the year! Grok 5 Testing Begins: Surpassing All Public Models"
     },
     {
-      "id": "n-01977504bf",
+      "id": "n-e78f737cd8",
       "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZUltTzdJVEphbjVrQ05YLVdFakNqOWc0MVdIU2hlNHpsMUNHNTNxQk5iOV9VaTZZa2JxX1RGZExjdVhuSEdVWnVOZXg2cFhHMjMwS1NSTUd1U3ZuN29CTU8zR3QyWDU1WDIyam1jZHNJbFJGaklmMVZpZ2laTGZ0SU1n?oc=5",
-      "publishedAt": "2026-12-31T02:06:00.000Z",
+      "vendor": "Anthropic",
+      "source": "同花顺财经",
+      "title": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscHlJOHh2R2UzRFAxNmtNb01yVC14WFNjekFiYmQzMnhSTlRjc1VYVnBZaUNMV0RXSGV6VjVnYTRDRThmWFowVmhwMzdqRXRxLU50cC1TSWhQNjMyckRaWg?oc=5",
+      "publishedAt": "2026-12-31T01:43:51.000Z",
       "isRelease": false,
-      "titleZh": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
-      "titleEn": "The United States plans to strengthen AI regulation, and the CEOs of five major tech giants, including Elon Musk and Sam Altman, will collectively attend a congressional hearing."
+      "titleZh": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
+      "titleEn": "SpaceX was reportedly used to distill Claude, and Musk stated that he voluntarily halted the process."
     },
     {
       "id": "n-8e866aa639",
