@@ -1,42 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T18:05:42.572Z",
+  "updatedAt": "2026-12-31T19:15:56.795Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-0897a85ebc",
+      "id": "n-a3ca6100f8",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-31T19:11:07.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-f75c8c7a7c",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T18:02:31.000Z",
+      "publishedAt": "2026-12-31T19:05:15.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-77fe760207",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T18:02:24.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-9ab0efdb97",
+      "id": "n-00f2831867",
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
       "title": "anthropics/claude-agent-sdk-python：仓库近期更新",
       "url": "https://github.com/anthropics/claude-agent-sdk-python",
-      "publishedAt": "2026-12-31T17:54:34.000Z",
+      "publishedAt": "2026-12-31T18:56:01.000Z",
       "isRelease": false,
       "titleZh": "anthropics/claude-agent-sdk-python：仓库近期更新",
       "titleEn": "anthropics/claude-agent-sdk-python: Recent repository updates"
+    },
+    {
+      "id": "n-0d473d744b",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T18:24:17.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -73,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
-      "id": "n-bb1803e15c",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-31T09:05:33.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
       "id": "n-2d330dc830",
@@ -193,18 +193,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
-    },
-    {
-      "id": "n-f16d54d669",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "AASTOCKS.com",
-      "title": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYlFPZXBndzhWMDJZcXVqZ3dqTXowcnVlUTdxTEc2Rmxob1NWRjJnRWtJMzJKM0JOTUFyZFN2cjhlbjFsYjk0YWo1Z2VEUmkwZDFQdXdjb0ZaazJGeklfVHREaXJzS05hVGdBZENHU1JLdzM3TWNWdHNhTU5JaUFVd2hhc1czQQ?oc=5",
-      "publishedAt": "2026-12-31T03:28:00.000Z",
-      "isRelease": true,
-      "titleZh": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
-      "titleEn": "Qianwen Officially Releases Qwen - Audio-4 Series Models Financial News"
     },
     {
       "id": "n-1504c86db6",
@@ -325,6 +313,30 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克：与Anthropic化解模型使用争议",
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
+    },
+    {
+      "id": "n-3a24dd4688",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "21财经",
+      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
+      "publishedAt": "2026-12-30T23:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "titleEn": "Breaking News! Musk \"caught red-handed\" for secretly using Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
+    },
+    {
+      "id": "n-1e65404022",
+      "kind": "official",
+      "vendor": "Hugging Face",
+      "source": "HF Blog",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "publishedAt": "2026-12-30T00:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -505,18 +517,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "最好的 Qwen4 线束适配器：单个 LoRA 适配器可在每个推理级别实现高效代理编码",
       "titleEn": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
-    },
-    {
-      "id": "n-c7455d0f05",
-      "kind": "official",
-      "vendor": "Hugging Face",
-      "source": "HF Blog",
-      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "publishedAt": "2026-12-17T19:24:18.000Z",
-      "isRelease": false,
-      "titleZh": "为 Molmo 3 的 vLLM 添加分段和无文本指向",
-      "titleEn": "Adding segmentation and text-free pointing to vLLM for Molmo 3"
     },
     {
       "id": "n-a2b35c4c33",
