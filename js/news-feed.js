@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T17:14:52.005Z",
+  "updatedAt": "2026-12-31T18:05:42.572Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-5f3960833a",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T17:14:37.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-d5c1336ffa",
+      "id": "n-0897a85ebc",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T17:14:02.000Z",
+      "publishedAt": "2026-12-31T18:02:31.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-77fe760207",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T18:02:24.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-9ab0efdb97",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-agent-sdk-python：仓库近期更新",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python",
+      "publishedAt": "2026-12-31T17:54:34.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-agent-sdk-python：仓库近期更新",
+      "titleEn": "anthropics/claude-agent-sdk-python: Recent repository updates"
+    },
+    {
+      "id": "n-50d8bdb1ec",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "publishedAt": "2026-12-31T17:43:04.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
+      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
     },
     {
       "id": "n-71dcf80838",
@@ -123,18 +147,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-e6d227606c",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
-      "url": "https://github.com/anthropics/buffa",
-      "publishedAt": "2026-12-31T05:58:41.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/buffa：Rust 实现支持版本的 protobuf、JSON 序列化和零拷贝视图",
-      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
-    },
-    {
       "id": "n-3e89e3da2c",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -193,18 +205,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
       "titleEn": "Qianwen Officially Releases Qwen - Audio-4 Series Models Financial News"
-    },
-    {
-      "id": "n-fc34478ea0",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
-      "publishedAt": "2026-12-31T03:22:42.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
-      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
     },
     {
       "id": "n-1504c86db6",
