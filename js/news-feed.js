@@ -1,30 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T22:03:27.751Z",
+  "updatedAt": "2026-12-31T23:03:21.178Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-40ec9c2edc",
+      "id": "n-f7e2b32a45",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "url": "https://github.com/anthropics/buffa",
+      "publishedAt": "2026-12-31T22:55:58.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/buffa：Rust 实现支持版本的 protobuf、JSON 序列化和零拷贝视图",
+      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
+    },
+    {
+      "id": "n-8b436a5d19",
+      "kind": "leader",
+      "vendor": "快手可灵",
+      "source": "证券之星",
+      "title": "快手入选证券之星2026“未来力量”AI应用创新榜_公司新闻_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14QzlxR3N3clA3aFE2TUxzQmN3OUtCVHZ4bXg4ZzVOcC1QRU9oZ1RTQmxJcjBwYnU1dGE0MmJHeHdGczl6Rjd3cFEwUEZubmRQR2wtM01abk5ITUhhM3dXYg?oc=5",
+      "publishedAt": "2026-12-31T22:45:19.000Z",
+      "isRelease": false,
+      "titleZh": "快手入选证券之星2026“未来力量”AI应用创新榜_公司新闻_财经",
+      "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
+    },
+    {
+      "id": "n-9fe685b962",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-31T22:22:43.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-42c1ff697f",
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
       "title": "anthropics/claude-agent-sdk-python：仓库近期更新",
       "url": "https://github.com/anthropics/claude-agent-sdk-python",
-      "publishedAt": "2026-12-31T21:43:13.000Z",
+      "publishedAt": "2026-12-31T22:20:26.000Z",
       "isRelease": false,
       "titleZh": "anthropics/claude-agent-sdk-python：仓库近期更新",
       "titleEn": "anthropics/claude-agent-sdk-python: Recent repository updates"
     },
     {
-      "id": "n-5420ba0eaa",
-      "kind": "oss",
+      "id": "n-86156f87bf",
+      "kind": "leader",
       "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2026-12-31T21:25:19.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+      "source": "搜狐网",
+      "title": "马斯克旗下SpaceX被曝秘密使用Anthropic模型训练自家Grok",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRXRnaHYxaWlEZDA5VjZ1MEdyM0hYLU1hZ3hfaVZBdHEwaXRqdWVzdkVWdHl3Mm53dVRKRC1YTmZRaTEzenhMMHY1SE13cGN0Q1dqUTZDRmF6RUpGWFYya09WQ3ZORllDWWNXU2w4ekpxMkFMSmhSWVJHdDZ2Qk8zVzVBWFJ0QnlGYnRBUg?oc=5",
+      "publishedAt": "2026-12-31T22:14:48.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克旗下SpaceX被曝秘密使用Anthropic模型训练自家Grok",
+      "titleEn": "It has been revealed that SpaceX, under Elon Musk, secretly used the Anthropic model to train its own Grok."
     },
     {
       "id": "n-52be4bda88",
@@ -37,18 +73,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-0eda2f7ffb",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T20:02:32.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -145,18 +169,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "SpaceX被曝蒸馏Claude 马斯克称主动叫停",
       "titleEn": "SpaceX exposed to distillation Claude Musk says he voluntarily halted it"
-    },
-    {
-      "id": "n-f63d18fc8e",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "同花顺财经",
-      "title": "SpaceX若不能约束蒸馏 算力租金难换模型边界",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1seWJkeW9LMGJYc0ZDUmNqY2tmQXFXUDYwZkpjamh5UW5ra2U1eUdVQ0JZcWVMOHNIVHFVSFVCUTFtcHIzV1BZUDhhU2NGNDYxdWtZYVpXekRjaTY5RGdRZA?oc=5",
-      "publishedAt": "2026-12-31T05:48:51.000Z",
-      "isRelease": true,
-      "titleZh": "SpaceX若不能约束蒸馏 算力租金难换模型边界",
-      "titleEn": "If SpaceX cannot constrain distillation, it will be difficult to exchange computing power rental for model boundaries."
     },
     {
       "id": "n-27c5998b71",
@@ -277,18 +289,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克：与Anthropic化解模型使用争议",
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
-    },
-    {
-      "id": "n-3a24dd4688",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "21财经",
-      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
-      "publishedAt": "2026-12-30T23:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "titleEn": "Breaking News! Musk \"caught red-handed\" for secretly using Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
     },
     {
       "id": "n-648c8bbaa7",
