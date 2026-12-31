@@ -1,7 +1,43 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T19:15:56.795Z",
+  "updatedAt": "2026-12-31T20:06:33.407Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-0eda2f7ffb",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-31T20:02:32.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-d3ed93b9b9",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T20:01:28.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-450151b257",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2026-12-31T19:25:23.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
     {
       "id": "n-a3ca6100f8",
       "kind": "oss",
@@ -13,42 +49,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/oss-scanner：仓库近期更新",
       "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
-      "id": "n-f75c8c7a7c",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T19:05:15.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-00f2831867",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-agent-sdk-python：仓库近期更新",
-      "url": "https://github.com/anthropics/claude-agent-sdk-python",
-      "publishedAt": "2026-12-31T18:56:01.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-agent-sdk-python：仓库近期更新",
-      "titleEn": "anthropics/claude-agent-sdk-python: Recent repository updates"
-    },
-    {
-      "id": "n-0d473d744b",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T18:24:17.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -121,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "《AI通识100分》（长者版）【87】：会思考的AI助手DeepSeek",
       "titleEn": "\" AI General Knowledge 100 Points\" (Senior Edition) [87]: The Thinking AI Assistant DeepSeek"
-    },
-    {
-      "id": "n-c3e6596690",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克称AI最大瓶颈是电力，中国特高压与新能源体系优势尽显",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUXJkLUN0eGRSLVFwQVMxZzF1OTk4MWNCUXJvWWZyZ2NIbzR1OWxwVG4xSkNWVGI3bjYtZTRKdktfVVQ0MFNnZndmZUY4OGptWDYzMUtod1NZQnZjdTNPZTEyQWhpRDVhNFF0NWFVUUlfSGdMdUNqWkdKQ0ZkVDdxcQ?oc=5",
-      "publishedAt": "2026-12-31T07:53:18.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克称AI最大瓶颈是电力，中国特高压与新能源体系优势尽显",
-      "titleEn": "Elon Musk states that the biggest bottleneck for AI is electricity, and China's ultra-high voltage and new energy systems are demonstrating their advantages."
     },
     {
       "id": "n-c5d29663b6",
@@ -325,6 +313,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
       "titleEn": "Breaking News! Musk \"caught red-handed\" for secretly using Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
+    },
+    {
+      "id": "n-648c8bbaa7",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "RFI",
+      "title": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNVjR2OC1QYXVoWkZ6TEhUMWRQYlZ3QnhKQlVybFc2ZzFKWmxYSllyVXNyck9mT2s3UzlNZzU1M2N6eHlJUzJmTlpqVDh3eE50M0xCSkdZR2QxeFJJZXlKTDkzLUMxNGF5RlY1THB0V1pkTmVYbUhQQmFXdi1uTExPalNTSnFVVzdqMURuZEpQLXE5SGFtcDktZGI4Uk14eW1qUFJrUEZmZzZUbUNRSzFMSGcxMjNtaGhBZV90MEp6UWViQmNJYXNHbDdzMHpRNWlsaGdLWE1wclAzemZEWWxEdkE5aldkOFU1TjBRVWx3TVl0N0ZUZTJlSERhMk4zOWxrd3RJVUpmVFJlSnYzNU9Nc1A4a0lKejRQOFVVWHlwcE1RNjl5ZFBRcDEyNE9vZEQwT2xvU1p2WVVtMnFVSklPczM5NzJDakhzZmN3ZXhiT3o?oc=5",
+      "publishedAt": "2026-12-30T20:03:59.000Z",
+      "isRelease": true,
+      "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
+      "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
     },
     {
       "id": "n-1e65404022",
