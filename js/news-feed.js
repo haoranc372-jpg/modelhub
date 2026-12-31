@@ -1,7 +1,31 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T10:15:08.110Z",
+  "updatedAt": "2026-12-31T11:11:52.813Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-a0081e3bc6",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-31T11:10:05.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-8a61b55e40",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T11:07:34.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
     {
       "id": "n-71dcf80838",
       "kind": "oss",
@@ -13,30 +37,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/walle：仓库近期更新",
       "titleEn": "MoonshotAI/walle: Recent repository updates"
-    },
-    {
-      "id": "n-f5ddc9f3b5",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T10:13:17.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-3805329a31",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T10:12:56.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-71f4ce70ba",
