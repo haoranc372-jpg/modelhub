@@ -1,27 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T11:11:52.813Z",
+  "updatedAt": "2026-12-31T12:05:27.860Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-a0081e3bc6",
+      "id": "n-b4f507b56a",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T11:10:05.000Z",
+      "publishedAt": "2026-12-31T12:05:13.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-8a61b55e40",
+      "id": "n-ccaf33e7b5",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T11:07:34.000Z",
+      "publishedAt": "2026-12-31T12:00:20.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
@@ -207,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
     },
     {
-      "id": "n-f16d54d669",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "AASTOCKS.com",
-      "title": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYlFPZXBndzhWMDJZcXVqZ3dqTXowcnVlUTdxTEc2Rmxob1NWRjJnRWtJMzJKM0JOTUFyZFN2cjhlbjFsYjk0YWo1Z2VEUmkwZDFQdXdjb0ZaazJGeklfVHREaXJzS05hVGdBZENHU1JLdzM3TWNWdHNhTU5JaUFVd2hhc1czQQ?oc=5",
-      "publishedAt": "2026-12-31T03:28:00.000Z",
-      "isRelease": true,
-      "titleZh": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
-      "titleEn": "Qianwen officially releases Qwen - Audio-4 series models Financial News Financial News"
-    },
-    {
       "id": "n-fc34478ea0",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -289,6 +277,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
       "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
+    },
+    {
+      "id": "n-b48f940875",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "第一财经",
+      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
+      "publishedAt": "2026-12-31T00:53:41.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "titleEn": "Limited-time beta test of the new DeepSeek model! Faster speed, but also burns through money faster."
     },
     {
       "id": "n-5a5e233bbe",
