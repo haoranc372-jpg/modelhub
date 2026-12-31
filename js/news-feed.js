@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T14:25:09.286Z",
+  "updatedAt": "2026-12-31T15:15:49.230Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-a0a5f031b2",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T14:24:37.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-4375d0547d",
+      "id": "n-78b71a1d93",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T14:23:46.000Z",
+      "publishedAt": "2026-12-31T15:13:48.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-9e98320b90",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T15:08:08.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-71dcf80838",
@@ -123,18 +123,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-e6e86d40a7",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "凤凰网科技",
-      "title": "SpaceX成全球最大AI巨头，马斯克晒120万块Blackwell芯片家底",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9LRUNkS2Nmc2hRbDFXU1M1NURGbVY1cVduZzZiR0h1UFVkT0lsSFdMQzA5cHBLZFVad252QVBZM1ZfaWd1LWliMFlDNlY?oc=5",
-      "publishedAt": "2026-12-31T06:54:30.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX成全球最大AI巨头，马斯克晒120万块Blackwell芯片家底",
-      "titleEn": "SpaceX becomes the world's largest AI giant, and Musk reveals his holdings of 1.2 million Blackwell chips."
-    },
-    {
       "id": "n-e6d227606c",
       "kind": "oss",
       "vendor": "Anthropic",
@@ -195,6 +183,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
     },
     {
+      "id": "n-f16d54d669",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "AASTOCKS.com",
+      "title": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYlFPZXBndzhWMDJZcXVqZ3dqTXowcnVlUTdxTEc2Rmxob1NWRjJnRWtJMzJKM0JOTUFyZFN2cjhlbjFsYjk0YWo1Z2VEUmkwZDFQdXdjb0ZaazJGeklfVHREaXJzS05hVGdBZENHU1JLdzM3TWNWdHNhTU5JaUFVd2hhc1czQQ?oc=5",
+      "publishedAt": "2026-12-31T03:28:00.000Z",
+      "isRelease": true,
+      "titleZh": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
+      "titleEn": "Qianwen Officially Releases Qwen - Audio-4 Series Models Financial News"
+    },
+    {
       "id": "n-fc34478ea0",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -205,6 +205,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
       "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
+    },
+    {
+      "id": "n-1504c86db6",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "维度网",
+      "title": "马斯克称SpaceX恢复使用Anthropic模型",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB0bEZrMDhMWThjUVdqQ1BCNzlhSmQ1bUV3UjNSSnpMaDk5TC0zY0NvSEFxdFI0OG9KTTloN1NxQ2JMWmk5SVdrTXV2TDFudC0yMmRUcWNtY18?oc=5",
+      "publishedAt": "2026-12-31T02:51:00.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克称SpaceX恢复使用Anthropic模型",
+      "titleEn": "Musk says SpaceX is reverting to the Anthropic model."
     },
     {
       "id": "n-98d197faa8",
@@ -241,18 +253,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克年底放大招！Grok 5开启测试：超越所有公开模型",
       "titleEn": "Musk pulls out all the stops at the end of the year! Grok 5 Testing Begins: Surpassing All Public Models"
-    },
-    {
-      "id": "n-e78f737cd8",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "同花顺财经",
-      "title": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscHlJOHh2R2UzRFAxNmtNb01yVC14WFNjekFiYmQzMnhSTlRjc1VYVnBZaUNMV0RXSGV6VjVnYTRDRThmWFowVmhwMzdqRXRxLU50cC1TSWhQNjMyckRaWg?oc=5",
-      "publishedAt": "2026-12-31T01:43:51.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
-      "titleEn": "SpaceX was reportedly used to distill Claude, and Musk stated that he voluntarily halted it."
     },
     {
       "id": "n-44ddfe1850",
