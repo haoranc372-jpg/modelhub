@@ -1,30 +1,102 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T01:32:02.050Z",
+  "updatedAt": "2026-12-31T02:43:58.714Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-2c495d6cae",
+      "id": "n-1468e67a99",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T02:40:24.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-6cffe0ba88",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T01:30:56.000Z",
+      "publishedAt": "2026-12-31T02:39:21.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-a3069e047f",
+      "id": "n-e5a44c3955",
+      "kind": "oss",
+      "vendor": "腾讯混元",
+      "source": "GitHub 官方组织",
+      "title": "Tencent-Hunyuan/Hy-Embodied-RoboFusion：仓库近期更新",
+      "url": "https://github.com/Tencent-Hunyuan/Hy-Embodied-RoboFusion",
+      "publishedAt": "2026-12-31T02:36:59.000Z",
+      "isRelease": false,
+      "titleZh": "Tencent-Hunyuan/Hy-Embodied-RoboFusion：仓库近期更新",
+      "titleEn": "Tencent-Hunyuan/Hy-Embodied-RoboFusion: Recent repository updates"
+    },
+    {
+      "id": "n-7a77596c19",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "驱动之家",
+      "title": "马斯克年底放大招！Grok 5开启测试：超越所有公开模型",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5mOHQ2ZlEwbng4UnFzdl9sckN1ZEx2QTVaWkw1ZGNqU01tNms0UXM2Rkt5c3Y5V2E3RUI5LTA0c0NUT0wtb3F0VmVKUGluRnJ3cXN3Um03Rlg?oc=5",
+      "publishedAt": "2026-12-31T02:09:00.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克年底放大招！Grok 5开启测试：超越所有公开模型",
+      "titleEn": "Musk pulls out all the stops at the end of the year! Grok 5 Testing Begins: Surpassing All Public Models"
+    },
+    {
+      "id": "n-01977504bf",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZUltTzdJVEphbjVrQ05YLVdFakNqOWc0MVdIU2hlNHpsMUNHNTNxQk5iOV9VaTZZa2JxX1RGZExjdVhuSEdVWnVOZXg2cFhHMjMwS1NSTUd1U3ZuN29CTU8zR3QyWDU1WDIyam1jZHNJbFJGaklmMVZpZ2laTGZ0SU1n?oc=5",
+      "publishedAt": "2026-12-31T02:06:00.000Z",
+      "isRelease": false,
+      "titleZh": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
+      "titleEn": "The United States plans to strengthen AI regulation, and the CEOs of five major tech giants, including Elon Musk and Sam Altman, will collectively attend a congressional hearing."
+    },
+    {
+      "id": "n-992318d12d",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "埃隆·马斯克：SpaceXSI下代模型为Grok 5，（部分）测试表现超越所有已发布前沿模型",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQajlmMG5ZZnpHcFhmanVKem1tUEUtRjhCTWJ3WktzRjBZMTQtVUhXX1hSM0NPanRJU2RBWGJPdWxsMjFsWE9XY3lMMFh5SHJ6dmtmRWthakV0aVE4WHp3aGhhV05DZWxjMEpnekNUR24yR1NBa3poYU44c1p3bVBleG5aWVl5LTUx?oc=5",
+      "publishedAt": "2026-12-31T01:57:31.000Z",
+      "isRelease": true,
+      "titleZh": "埃隆·马斯克：SpaceXSI下代模型为Grok 5，（部分）测试表现超越所有已发布前沿模型",
+      "titleEn": "Elon Musk: The next-generation model of SpaceXSI is Grok 5, (partially) outperforming all previously released cutting-edge models in tests."
+    },
+    {
+      "id": "n-c649976233",
       "kind": "oss",
       "vendor": "Anthropic",
       "source": "GitHub 官方组织",
       "title": "anthropics/oss-scanner：仓库近期更新",
       "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-31T01:18:52.000Z",
+      "publishedAt": "2026-12-31T01:34:14.000Z",
       "isRelease": false,
       "titleZh": "anthropics/oss-scanner：仓库近期更新",
       "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-8e866aa639",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪财经",
+      "title": "SpaceX 被指剽窃 Anthropic，马斯克：垃圾媒体胡说八道",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1hc1pvOU45Z0M3V2FhUWRkcEZPbXVjcjAyU2UwWDNwT0R3THRwQldUelZZX2RrLTh3cmhPUUlXN1lzSl85R1VTdFN4Uk5xQnk3UkR0d05OaWRkQjV3VXVER2tzOGtPdC1zZU1MOFdOeVZvZw?oc=5",
+      "publishedAt": "2026-12-31T01:22:43.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX 被指剽窃 Anthropic，马斯克：垃圾媒体胡说八道",
+      "titleEn": "SpaceX accused of plagiarizing Anthropic. Elon Musk: \"Nonsense from the junk media.\""
     },
     {
       "id": "n-1f5da526eb",
@@ -61,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "QwenLM/Qwen-Live-Delivery-Plugin：仓库近期更新",
       "titleEn": "QwenLM/Qwen-Live-Delivery-Plugin: Recent repository updates"
-    },
-    {
-      "id": "n-f3812b9ae9",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T23:55:09.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-3018b4b964",
@@ -183,18 +243,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
     },
     {
-      "id": "n-f5def585bc",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale",
-      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw",
-      "publishedAt": "2026-12-30T13:46:58.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw：大规模的智能体 3D 开放世界生成",
-      "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
-    },
-    {
       "id": "n-107c7cb42d",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -255,30 +303,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts"
     },
     {
-      "id": "n-8b9be23ca2",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "证券之星",
-      "title": "阿里发布图像模型Qwen-Image-3.5_股市直击",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1RMnlnZUdlQlRNclZlQ2EyQnNKVGQ4ZzZHWGxFVzRmX3QwYlZnUWJoOGxJOC1JLUxNeXM4ejhVS3gtNzczazNBNDdRVVZPVjl0SGFyTmFZUWZMMEVPejZKN0dn?oc=5",
-      "publishedAt": "2026-12-30T09:06:37.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布图像模型Qwen-Image-3.5_股市直击",
-      "titleEn": "Alibaba releases image model Qwen - Image-3. 5_Stock Market Direct"
-    },
-    {
-      "id": "n-80f0b861cf",
-      "kind": "leader",
-      "vendor": "字节跳动",
-      "source": "36Kr",
-      "title": "“45亿美元”幻影：字节Seedance的下一场豪赌",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1oMDdkQzliV3lESGlLNWQ0dXVxOHZPdGxNeDJMYWtRMnRSQXNxLVpBNFlIX2Ric3hSTWxDTk14ZlpVWElBRVY2R0ptVQ?oc=5",
-      "publishedAt": "2026-12-30T09:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "“45亿美元”幻影：字节Seedance的下一场豪赌",
-      "titleEn": "The \"$4.5 Billion\" Mirage: ByteDance's Next Big Gamble"
-    },
-    {
       "id": "n-b518b50c69",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -289,30 +313,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
       "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
-    },
-    {
-      "id": "n-330bc76c52",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "国际金融报",
-      "title": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHeHdYcU9oZ21yeW9ka0lWSFVaUy1ra1dqS0lCbVZHT21hUXp3WUlVQ1lockFZY25DQ1MxSEVNS0p4djlpSFpwdl9fY1RURFpHYVFjaENvclNLY2tfdEhvSndvNA?oc=5",
-      "publishedAt": "2026-12-30T07:59:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
-      "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
-    },
-    {
-      "id": "n-232ecc4080",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "中国新闻网",
-      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
-      "publishedAt": "2026-12-30T07:29:49.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "titleEn": "CEOs of five major AI companies, including Musk and Zuckerberg, will testify before the U.S. Congress."
     },
     {
       "id": "n-82974bb63a",
