@@ -1,18 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T00:02:24.777Z",
+  "updatedAt": "2026-12-31T01:32:02.050Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-d48e9bc692",
+      "id": "n-2c495d6cae",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T23:59:19.000Z",
+      "publishedAt": "2026-12-31T01:30:56.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-a3069e047f",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-31T01:18:52.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-1f5da526eb",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪财经",
+      "title": "SpaceX被曝利用Anthropic模型训练马斯克旗下聊天机器人Grok，被Anthropic发现后叫停，相关员工被永久切断访问模型权限",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9sM01NY2xNS0s1NWRPOS0yMU9FWmtsOFp2S0ZZU1duNVBVVzMzZ0h5b01MUTQyS0lfLVZvbkJhSy1vVlppTGZocDhLMGpTV1hfVUlrM1RBUWJhLWZxaU4tR0NlWHVqeTZOeXQwdGo2ZGhKQQ?oc=5",
+      "publishedAt": "2026-12-31T00:34:29.000Z",
+      "isRelease": true,
+      "titleZh": "SpaceX被曝利用Anthropic模型训练马斯克旗下聊天机器人Grok，被Anthropic发现后叫停，相关员工被永久切断访问模型权限",
+      "titleEn": "It was revealed that SpaceX used the Anthropic model to train Musk's chatbot, Grok. After being discovered by Anthropic, the training was halted, and the employees involved were permanently denied access to the model."
+    },
+    {
+      "id": "n-4be959c4b9",
+      "kind": "leader",
+      "vendor": "Google",
+      "source": "Jiemian.com",
+      "title": "AI早报 | 马斯克等五家美国科技企业CEO将出席国会听证会；美国联邦调查局调查谷歌Gemini模型代码失窃事件",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsS25IT0FxRHdzdGQ2N3NiYlF0N1B2alU2TVdFRmgzejNVZnNzVURpYlR3SlVzeUVzZ2xVakF4Nm8wWk5KZEZSQkFDdzBDcFdrRTlteDVqblc?oc=5",
+      "publishedAt": "2026-12-31T00:25:56.000Z",
+      "isRelease": true,
+      "titleZh": "AI早报 | 马斯克等五家美国科技企业CEO将出席国会听证会；美国联邦调查局调查谷歌Gemini模型代码失窃事件",
+      "titleEn": "AI Morning News | Musk and the CEOs of five other U.S. tech companies will attend a congressional hearing; the U.S. Federal Bureau of Investigation is investigating the theft of Google's Gemini model code."
+    },
+    {
+      "id": "n-f9796780a8",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/Qwen-Live-Delivery-Plugin：仓库近期更新",
+      "url": "https://github.com/QwenLM/Qwen-Live-Delivery-Plugin",
+      "publishedAt": "2026-12-31T00:06:22.000Z",
+      "isRelease": false,
+      "titleZh": "QwenLM/Qwen-Live-Delivery-Plugin：仓库近期更新",
+      "titleEn": "QwenLM/Qwen-Live-Delivery-Plugin: Recent repository updates"
     },
     {
       "id": "n-f3812b9ae9",
@@ -51,18 +99,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
     },
     {
-      "id": "n-6b19e68162",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-30T23:19:27.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
       "id": "n-59c127fd7b",
       "kind": "leader",
       "vendor": "行业动态",
@@ -73,18 +109,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "视频大模型密集迭代 能力差距缩小竞争拐点隐现",
       "titleEn": "The gap in the intensive iteration capabilities of large video models is narrowing, and an inflection point in the competition is emerging."
-    },
-    {
-      "id": "n-4cd62a9fb5",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "新浪网",
-      "title": "AI产业强劲拉动全球投资贸易",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMDQ5dUJ2XzdramFBbWxuWVRYLXdlWC1EVkVJNWp3cUN3Z2N2bHdQRFlaY2FuMTdFSHo1MERMNUpjdEZfT3BORDhDcEl3SzcySkY0bVVZZFI0eTMzclZYVHdHMERrZUdPU0YydE41UnphQW5uNDRWTWNVOWxzUXF1dmZn?oc=5",
-      "publishedAt": "2026-12-30T21:27:00.000Z",
-      "isRelease": false,
-      "titleZh": "AI产业强劲拉动全球投资贸易",
-      "titleEn": "AI industry strongly drives global investment and trade"
     },
     {
       "id": "n-648c8bbaa7",
@@ -171,18 +195,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hunyuan3D-WorldClaw：WorldClaw: Agentic 3D Open-world Generation at Scale"
     },
     {
-      "id": "n-10e1c725a6",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "InfoQ.cn",
-      "title": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5KaFc1Y1JzdDZkYUdoY3RoSXpOMGQ5RHp4WE14QURQWTNNekRxV3JWZV9jOVptUnVocGdicjRyenpXc0xEaXRldnhSNkNfb2kzeTFZLXFSeDgwdW1ZSUE?oc=5",
-      "publishedAt": "2026-12-30T12:34:27.000Z",
-      "isRelease": true,
-      "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
-      "titleEn": "National core trains national models! Moore Thread releases flagship GPU S6000: DeepSeek ran out of 480 Token/s, trillion scientific model training has started"
-    },
-    {
       "id": "n-107c7cb42d",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -219,18 +231,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
     },
     {
-      "id": "n-6cb6d82c27",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "证券之星",
-      "title": "阿里发布新一代图像模型Qwen-Image-3.5，单张生图价格低至0.08元_财经报道_财经",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11YlAtSXdRWVVidnhzUDVQY09LallHT3N1SjZlWXRmenZnX21qVjd3dTgwN0o1RldYNmM4SWxtMzZFNEJ6bzduVEY4S0hRYVJUSzRWREsyS2kzYnMxcC05bA?oc=5",
-      "publishedAt": "2026-12-30T09:37:49.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布新一代图像模型Qwen-Image-3.5，单张生图价格低至0.08元_财经报道_财经",
-      "titleEn": "Alibaba releases a new generation of image models Qwen - Image-3.5, the price of a single raw image is as low as 0.08 yuan_Financial Report_Finance"
-    },
-    {
       "id": "n-fa4600c4a9",
       "kind": "leader",
       "vendor": "阿里通义",
@@ -265,6 +265,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布图像模型Qwen-Image-3.5_股市直击",
       "titleEn": "Alibaba releases image model Qwen - Image-3. 5_Stock Market Direct"
+    },
+    {
+      "id": "n-80f0b861cf",
+      "kind": "leader",
+      "vendor": "字节跳动",
+      "source": "36Kr",
+      "title": "“45亿美元”幻影：字节Seedance的下一场豪赌",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1oMDdkQzliV3lESGlLNWQ0dXVxOHZPdGxNeDJMYWtRMnRSQXNxLVpBNFlIX2Ric3hSTWxDTk14ZlpVWElBRVY2R0ptVQ?oc=5",
+      "publishedAt": "2026-12-30T09:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "“45亿美元”幻影：字节Seedance的下一场豪赌",
+      "titleEn": "The \"$4.5 Billion\" Mirage: ByteDance's Next Big Gamble"
     },
     {
       "id": "n-b518b50c69",
@@ -337,18 +349,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "我们于 2026 年 12 月发布的最新 AI 新闻",
       "titleEn": "The latest AI news we announced in December 2026"
-    },
-    {
-      "id": "n-c86f6986ce",
-      "kind": "oss",
-      "vendor": "FLUX / BFL",
-      "source": "GitHub 官方组织",
-      "title": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run",
-      "url": "https://github.com/black-forest-labs/flux-action",
-      "publishedAt": "2026-12-29T14:58:12.000Z",
-      "isRelease": true,
-      "titleZh": "black-forest-labs/flux-action：FLUX 3 操作：从 Black Forest Labs 打开 70 亿参数的世界行动模型权重。训练、微调和运行",
-      "titleEn": "black-forest-labs/flux-action：FLUX 3 Action: open weights 7B world action model from Black Forest Labs. Train, fine-tune and run"
     },
     {
       "id": "n-e553404c44",
