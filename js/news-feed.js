@@ -1,42 +1,78 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T03:43:47.576Z",
+  "updatedAt": "2026-12-31T04:48:17.054Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-a754ae1820",
+      "id": "n-e2ae9d716c",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T03:41:41.000Z",
+      "publishedAt": "2026-12-31T04:46:51.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-3b316bf0e0",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "AASTOCKS.com",
-      "title": "千问正式发布Qwen-Audio-4系列模型",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WVmF2MDZCbHRNUGtRNWdxUnRPcnN5WFNFQkxCN1FVY1lrTEN6VGRQdVlTTnFlQmUyQTljbVRWQXhqMXlHajNfaUVRT04tQm9kVlpGOUNsVkltTkZ0RzlRY1Y0bHZlTWdGMVZwZDl2ZjM?oc=5",
-      "publishedAt": "2026-12-31T03:28:00.000Z",
-      "isRelease": true,
-      "titleZh": "千问正式发布Qwen-Audio-4系列模型",
-      "titleEn": "Qianwen Officially Launches the Qwen - Audio-4 Series Models"
-    },
-    {
-      "id": "n-ff34bd4b8b",
+      "id": "n-bcb42ba1c1",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T03:22:58.000Z",
+      "publishedAt": "2026-12-31T04:45:43.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-aba043c60c",
+      "kind": "oss",
+      "vendor": "智谱 GLM",
+      "source": "GitHub 官方组织",
+      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
+      "url": "https://github.com/zai-org/zcode-plugins",
+      "publishedAt": "2026-12-31T04:35:16.000Z",
+      "isRelease": false,
+      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
+      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
+    },
+    {
+      "id": "n-e3c80fb1d7",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-31T04:18:28.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-e756954b72",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "同花顺财经",
+      "title": "SpaceX蒸馏Claude被叫停 马斯克称是自己切断",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ndTFNMWhiNXdiNi04cF9KRmlha3pRY3dFc3p2dVJfWURvV1JScWZiTFNMOGlmUVRRa1VRVVRIQjVnaVZwa0FmMm9LRXo1YW43Ukk3dnhYN3QzMUJ6LU8yNg?oc=5",
+      "publishedAt": "2026-12-31T03:48:51.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX蒸馏Claude被叫停 马斯克称是自己切断",
+      "titleEn": "SpaceX distillation Claude was stopped, Musk said he cut it off himself"
+    },
+    {
+      "id": "n-f16d54d669",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "AASTOCKS.com",
+      "title": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYlFPZXBndzhWMDJZcXVqZ3dqTXowcnVlUTdxTEc2Rmxob1NWRjJnRWtJMzJKM0JOTUFyZFN2cjhlbjFsYjk0YWo1Z2VEUmkwZDFQdXdjb0ZaazJGeklfVHREaXJzS05hVGdBZENHU1JLdzM3TWNWdHNhTU5JaUFVd2hhc1czQQ?oc=5",
+      "publishedAt": "2026-12-31T03:28:00.000Z",
+      "isRelease": true,
+      "titleZh": "千问正式发布Qwen-Audio-4系列模型财经新闻Financial News",
+      "titleEn": "Qianwen officially releases Qwen - Audio-4 series models Financial News Financial News"
     },
     {
       "id": "n-fc34478ea0",
@@ -85,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/Hunyuan-MT：仓库近期更新",
       "titleEn": "Tencent-Hunyuan/Hunyuan-MT: Recent repository updates"
-    },
-    {
-      "id": "n-f99b2e6eef",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-31T02:49:46.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-e5a44c3955",
@@ -279,18 +303,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
     },
     {
-      "id": "n-15f0989bea",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "驱动之家",
-      "title": "承诺年底推出却迟迟没动静！马斯克AI版《奥德赛》恐再跳票",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA5UG9YUmJLSTRwc2VvT1d3SmZpNzY5XzBTaGFtOVN3WWRmc3Vocms1NUVNcHo1bFJVdzRrRnFWX1pMWWdHNTVhakl3bWx0VGpSaWs3RmU4ZEg?oc=5",
-      "publishedAt": "2026-12-30T14:23:00.000Z",
-      "isRelease": true,
-      "titleZh": "承诺年底推出却迟迟没动静！马斯克AI版《奥德赛》恐再跳票",
-      "titleEn": "Promised to launch at the end of the year, but there has been no news! Musk's AI version of \"Odyssey\" may be delayed again"
-    },
-    {
       "id": "n-ed67a090ee",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
       "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
-    },
-    {
-      "id": "n-82974bb63a",
-      "kind": "oss",
-      "vendor": "智谱 GLM",
-      "source": "GitHub 官方组织",
-      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
-      "url": "https://github.com/zai-org/zcode-plugins",
-      "publishedAt": "2026-12-30T05:23:33.000Z",
-      "isRelease": false,
-      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
-      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
