@@ -1,42 +1,102 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T05:45:51.093Z",
+  "updatedAt": "2026-12-31T06:54:59.510Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-d1389bedc0",
+      "id": "n-9acbb830c6",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/walle：仓库近期更新",
+      "url": "https://github.com/MoonshotAI/walle",
+      "publishedAt": "2026-12-31T06:53:58.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/walle：仓库近期更新",
+      "titleEn": "MoonshotAI/walle: Recent repository updates"
+    },
+    {
+      "id": "n-43f1f94891",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T05:45:40.000Z",
+      "publishedAt": "2026-12-31T06:52:34.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-685113b66f",
+      "id": "n-6a66351d35",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T05:44:08.000Z",
+      "publishedAt": "2026-12-31T06:48:09.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-c108f82093",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克称AI机器人时代发钱不会通胀",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRWdKeVNmRFlJeFRGSExyS0x0eTU4R3ZoWHVabjBwaF81RUN5MTI5a0NMZzJnbTN1Y2NEWWV1eXgxeGtPaDhkamNMM3FLMjBnOURZeFBoM0ZjODJ5M3FVSDc3WW1ERlMyNi1aRllzNVphTFZmb0ROQ0xJa3lPdkx3RWF3TEM?oc=5",
-      "publishedAt": "2026-12-31T05:38:59.000Z",
+      "id": "n-193c382e14",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-31T06:43:17.000Z",
       "isRelease": false,
-      "titleZh": "马斯克称AI机器人时代发钱不会通胀",
-      "titleEn": "Musk says the era of AI robots paying out money won't cause inflation."
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-e6d227606c",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "url": "https://github.com/anthropics/buffa",
+      "publishedAt": "2026-12-31T05:58:41.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/buffa：Rust 实现支持版本的 protobuf、JSON 序列化和零拷贝视图",
+      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
+    },
+    {
+      "id": "n-3e89e3da2c",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "同花顺财经",
+      "title": "SpaceX被曝蒸馏Claude 马斯克称主动叫停",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IY0NTN0tVQnhoNG1HWl9MMzBnM21kcW45VV9qZ3ZQNUZURVJEMFlxdnZkVFRST3IzUDZuS0JQTU0wbXhFZ3pqSWdHWk90SEJJMkVqVktNdHFqM1dBblBINQ?oc=5",
+      "publishedAt": "2026-12-31T05:48:51.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX被曝蒸馏Claude 马斯克称主动叫停",
+      "titleEn": "SpaceX exposed to distillation Claude Musk says he voluntarily halted it"
+    },
+    {
+      "id": "n-f63d18fc8e",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "同花顺财经",
+      "title": "SpaceX若不能约束蒸馏 算力租金难换模型边界",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1seWJkeW9LMGJYc0ZDUmNqY2tmQXFXUDYwZkpjamh5UW5ra2U1eUdVQ0JZcWVMOHNIVHFVSFVCUTFtcHIzV1BZUDhhU2NGNDYxdWtZYVpXekRjaTY5RGdRZA?oc=5",
+      "publishedAt": "2026-12-31T05:48:51.000Z",
+      "isRelease": true,
+      "titleZh": "SpaceX若不能约束蒸馏 算力租金难换模型边界",
+      "titleEn": "If SpaceX cannot constrain distillation, it will be difficult to exchange computing power rental for model boundaries."
+    },
+    {
+      "id": "n-00956ea8d1",
+      "kind": "oss",
+      "vendor": "智谱 GLM",
+      "source": "GitHub 官方组织",
+      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
+      "url": "https://github.com/zai-org/zcode-plugins",
+      "publishedAt": "2026-12-31T05:48:25.000Z",
+      "isRelease": false,
+      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
+      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
     },
     {
       "id": "n-27c5998b71",
@@ -51,16 +111,28 @@ window.MODELHUB_NEWS = {
       "titleEn": "How Musk distilled the artificial intelligence of Anthropic and was \"caught red-handed\""
     },
     {
-      "id": "n-aba043c60c",
-      "kind": "oss",
-      "vendor": "智谱 GLM",
-      "source": "GitHub 官方组织",
-      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
-      "url": "https://github.com/zai-org/zcode-plugins",
-      "publishedAt": "2026-12-31T04:35:16.000Z",
+      "id": "n-768e23202a",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "每日经济新闻",
+      "title": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBzRmlwdlJzd3BVNllhYWRKSTJ2NW54cHFwNElUSW9RXzZZaWR2dk5Vd3NibERfMG1KSy0wd0R2NVpFaXg1eE1mX1FxZ3Q1UDBXMm9nWjhnQ2ZWTW9PV2owN3N1Uk1tdw?oc=5",
+      "publishedAt": "2026-12-31T04:36:00.000Z",
+      "isRelease": true,
+      "titleZh": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
+      "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
+    },
+    {
+      "id": "n-3534ee5e75",
+      "kind": "leader",
+      "vendor": "行业动态",
+      "source": "凤凰网",
+      "title": "韩国《朝鲜日报》驻华记者年终反思：曾严重低估中国AI发展速度",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAzcXFEcFNlTHZ1TkdLSlRZZ2xDMUtDa3Y4ekE1TjNnbmd2c1NEcUZ5eHZYUXQtdEFOMXhjX2QzREtRRzZSY3JRb2JHOVZCQ2p5UGc?oc=5",
+      "publishedAt": "2026-12-31T04:20:18.000Z",
       "isRelease": false,
-      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
-      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
+      "titleZh": "韩国《朝鲜日报》驻华记者年终反思：曾严重低估中国AI发展速度",
+      "titleEn": "Year-End Reflections of a South Korean Chosun Ilbo Correspondent in China: I Previously Severely Underestimated China's Speed of Development"
     },
     {
       "id": "n-e3c80fb1d7",
@@ -109,30 +181,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
       "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
-    },
-    {
-      "id": "n-c8c66f8f29",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-31T02:58:52.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
-      "id": "n-28e2ea8047",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "汽车之家",
-      "title": "马斯克官宣Grok5，称基准测试超公开模型",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB3alJsYUczQkc5NXVYYzlYM0hlcHY1QXNzQUtVa1A3bF9YRF9Ma0hzVk9VV3hoME0zUGRGZUhndjk2aEtIa2tESTlQckdmSmhUV1J0NzVNTXhFX2M?oc=5",
-      "publishedAt": "2026-12-31T02:52:31.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克官宣Grok5，称基准测试超公开模型",
-      "titleEn": "Elon Musk officially announces Grok5, claiming it outperforms open-source models in benchmark tests."
     },
     {
       "id": "n-98d197faa8",
@@ -207,6 +255,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
     },
     {
+      "id": "n-5a5e233bbe",
+      "kind": "leader",
+      "vendor": "MiniMax",
+      "source": "极客公园",
+      "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部AI 攻防实践，推网络安全解决方案；《变形金刚8》2027 年开拍",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE45TnQ2TVd4eVNLOHQwU1F2YXhLX0VfQW9MUW9aYWlld194XzlUYzRETEE2c3o3MWg4d1FUbjF1Tl8waWppMDg0UFRTV2w?oc=5",
+      "publishedAt": "2026-12-31T00:52:12.000Z",
+      "isRelease": false,
+      "titleZh": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部AI 攻防实践，推网络安全解决方案；《变形金刚8》2027 年开拍",
+      "titleEn": "Grok \"Distilled\" Claude: Musk lashes out at the media; MiniMax reveals internal AI offensive and defensive practices, promoting cybersecurity solutions; \"Transformers 8\" set to begin filming in 2027."
+    },
+    {
       "id": "n-1f5da526eb",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -253,66 +313,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
       "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
-    },
-    {
-      "id": "n-6c952b2791",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "联合早报",
-      "title": "马斯克：与Anthropic化解模型使用争议",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TaTFnOWlPS1Rlbnp5MnRoY2dOZTNvY2dyTlQtZXp5dmJJMkF2Z0tLZDZwelRLRHdnRHdHbk1CejFSc20tQ01QMEI3Y0JSNko0eWJKUFYzazlQYVJCV3hBbEdUVDNYZzYyVDdz?oc=5",
-      "publishedAt": "2026-12-30T23:21:11.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克：与Anthropic化解模型使用争议",
-      "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
-    },
-    {
-      "id": "n-3a24dd4688",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "21财经",
-      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
-      "publishedAt": "2026-12-30T23:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "titleEn": "Breaking News! Musk \"caught red-handed\" stealing Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
-    },
-    {
-      "id": "n-59c127fd7b",
-      "kind": "leader",
-      "vendor": "行业动态",
-      "source": "证券时报",
-      "title": "视频大模型密集迭代 能力差距缩小竞争拐点隐现",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KYi10cFJyY3I0dG12WlVOVWJkNVdWYllCUS1pUE5Ud19MV3JGSlBPcEpMYlE2Ni1YYmJWZlVqaXF5Y0UydnhWZjZ4a18xdTZwcDc5b3hTdXB0d3Bj?oc=5",
-      "publishedAt": "2026-12-30T22:57:00.000Z",
-      "isRelease": true,
-      "titleZh": "视频大模型密集迭代 能力差距缩小竞争拐点隐现",
-      "titleEn": "The gap in the intensive iteration capabilities of large video models is narrowing, and an inflection point in the competition is emerging."
-    },
-    {
-      "id": "n-fda441ff4c",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code-action：仓库近期更新",
-      "url": "https://github.com/anthropics/claude-code-action",
-      "publishedAt": "2026-12-30T19:03:15.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code-action：仓库近期更新",
-      "titleEn": "anthropics/claude-code-action: Recent repository updates"
-    },
-    {
-      "id": "n-ed67a090ee",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts",
-      "url": "https://github.com/MoonshotAI/MoonEP",
-      "publishedAt": "2026-12-30T09:32:07.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/MoonEP：MoonEP：通过动态冗余专家实现完美平衡的专家并行库",
-      "titleEn": "MoonshotAI/MoonEP：MoonEP: A Perfectly Balanced Expert Parallelism Library via Dynamic Redundant Experts"
     },
     {
       "id": "n-b518b50c69",
