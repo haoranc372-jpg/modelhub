@@ -1,30 +1,78 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T08:02:21.602Z",
+  "updatedAt": "2026-12-31T09:14:37.633Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-328e2712c0",
+      "id": "n-b10ad24ee4",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T08:01:44.000Z",
+      "publishedAt": "2026-12-31T09:14:34.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-8bcc05863c",
+      "id": "n-4bbb440ae3",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T07:57:42.000Z",
+      "publishedAt": "2026-12-31T09:08:02.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-49afc959fc",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/walle：仓库近期更新",
+      "url": "https://github.com/MoonshotAI/walle",
+      "publishedAt": "2026-12-31T09:06:50.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/walle：仓库近期更新",
+      "titleEn": "MoonshotAI/walle: Recent repository updates"
+    },
+    {
+      "id": "n-bb1803e15c",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2026-12-31T09:05:33.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
+    {
+      "id": "n-2d330dc830",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪网",
+      "title": "马斯克称特斯拉与Anthropic签长期协议",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBWamp3OTd2aTFqU1VraWs4Y3dSRDJSbktidTZ1TkhZa0lIcl91bEVCVF8zTFlNRjN0UC0tSmI4UUJNQUZwdzRpZnBERVRZbFNkMG40a3cyT2FvM0dubUdnTGhqX2o1cWowcFpQS2ozTXhsNGxEYUhpQUxSS1FiZw?oc=5",
+      "publishedAt": "2026-12-31T08:41:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克称特斯拉与Anthropic签长期协议",
+      "titleEn": "Musk says Tesla has signed a long-term agreement with Anthropic"
+    },
+    {
+      "id": "n-baa51f24fe",
+      "kind": "oss",
+      "vendor": "DeepSeek",
+      "source": "GitHub 官方组织",
+      "title": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "publishedAt": "2026-12-31T08:36:53.000Z",
+      "isRelease": false,
+      "titleZh": "deepseek-ai/3FS：一款高性能分布式文件系统，旨在应对 AI 训练和推理的挑战",
+      "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
       "id": "n-c3e6596690",
@@ -51,16 +99,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-c86fbd8bed",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/walle：仓库近期更新",
-      "url": "https://github.com/MoonshotAI/walle",
-      "publishedAt": "2026-12-31T06:59:30.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/walle：仓库近期更新",
-      "titleEn": "MoonshotAI/walle: Recent repository updates"
+      "id": "n-0505ecbcbe",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "驱动之家",
+      "title": "被曝使用竞手模型训练Gork 马斯克炮轰纽约时报：你们就是一坨！",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KN0NhOTc0bWg4WVYzRlJQdi1XZDJ6N05QdUNZRk1BVjhqWnJvR3RITGlqbTNEVTF6aHRYY3d2VlZ0cE9mMkk3OHo3OXNEc3BUWmdRdzVoVWM?oc=5",
+      "publishedAt": "2026-12-31T07:30:00.000Z",
+      "isRelease": true,
+      "titleZh": "被曝使用竞手模型训练Gork 马斯克炮轰纽约时报：你们就是一坨！",
+      "titleEn": "Elon Musk lashes out at The New York Times after being exposed for using a competitor's model to train Grok: \"You're a piece of shit!\""
     },
     {
       "id": "n-e6d227606c",
@@ -133,18 +181,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
-    },
-    {
-      "id": "n-e3c80fb1d7",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-31T04:18:28.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-e756954b72",
@@ -231,16 +267,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX was reportedly used to distill Claude, and Musk stated that he voluntarily halted the process."
     },
     {
-      "id": "n-8e866aa639",
+      "id": "n-65841bffc5",
       "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪财经",
-      "title": "SpaceX 被指剽窃 Anthropic，马斯克：垃圾媒体胡说八道",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1hc1pvOU45Z0M3V2FhUWRkcEZPbXVjcjAyU2UwWDNwT0R3THRwQldUelZZX2RrLTh3cmhPUUlXN1lzSl85R1VTdFN4Uk5xQnk3UkR0d05OaWRkQjV3VXVER2tzOGtPdC1zZU1MOFdOeVZvZw?oc=5",
-      "publishedAt": "2026-12-31T01:22:43.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX 被指剽窃 Anthropic，马斯克：垃圾媒体胡说八道",
-      "titleEn": "SpaceX accused of plagiarizing Anthropic. Elon Musk: \"Nonsense from the junk media.\""
+      "vendor": "xAI",
+      "source": "观点网",
+      "title": "马斯克称Grok 5在特斯拉与SpaceX工程基准测试中超越前沿模型",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMSXZrQ1NWX3hiU1RqVHBQWlg1aXR5VlFuWVBpdF9ZYXY3OXI0UjJWVElFODRwcVFCdjlTWUhaaHRMLXJfRnEyTkRwNjFmSmQxdjZpeHBKZWJ1bXN3Rng0LVF3?oc=5",
+      "publishedAt": "2026-12-31T01:26:01.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克称Grok 5在特斯拉与SpaceX工程基准测试中超越前沿模型",
+      "titleEn": "Musk claims Grok 5 outperforms cutting-edge models in Tesla's SpaceX engineering benchmarks."
     },
     {
       "id": "n-44ddfe1850",
@@ -279,18 +315,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "It was revealed that SpaceX used the Anthropic model to train Musk's chatbot, Grok. After being discovered by Anthropic, the training was halted, and the employees involved were permanently denied access to the model."
     },
     {
-      "id": "n-4be959c4b9",
-      "kind": "leader",
-      "vendor": "Google",
-      "source": "Jiemian.com",
-      "title": "AI早报 | 马斯克等五家美国科技企业CEO将出席国会听证会；美国联邦调查局调查谷歌Gemini模型代码失窃事件",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsS25IT0FxRHdzdGQ2N3NiYlF0N1B2alU2TVdFRmgzejNVZnNzVURpYlR3SlVzeUVzZ2xVakF4Nm8wWk5KZEZSQkFDdzBDcFdrRTlteDVqblc?oc=5",
-      "publishedAt": "2026-12-31T00:25:56.000Z",
-      "isRelease": true,
-      "titleZh": "AI早报 | 马斯克等五家美国科技企业CEO将出席国会听证会；美国联邦调查局调查谷歌Gemini模型代码失窃事件",
-      "titleEn": "AI Morning News | Musk and the CEOs of five other U.S. tech companies will attend a congressional hearing; the U.S. Federal Bureau of Investigation is investigating the theft of Google's Gemini model code."
-    },
-    {
       "id": "n-f9796780a8",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -301,30 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "QwenLM/Qwen-Live-Delivery-Plugin：仓库近期更新",
       "titleEn": "QwenLM/Qwen-Live-Delivery-Plugin: Recent repository updates"
-    },
-    {
-      "id": "n-173c483e02",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "东方财富",
-      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
-      "publishedAt": "2026-12-30T23:38:39.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
-    },
-    {
-      "id": "n-b518b50c69",
-      "kind": "oss",
-      "vendor": "DeepSeek",
-      "source": "GitHub 官方组织",
-      "title": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation",
-      "url": "https://github.com/deepseek-ai/DeepJIT",
-      "publishedAt": "2026-12-30T08:12:58.000Z",
-      "isRelease": false,
-      "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
-      "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
     },
     {
       "id": "n-c5d8c94ebb",
