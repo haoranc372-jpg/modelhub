@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T04:48:17.054Z",
+  "updatedAt": "2026-12-31T05:45:51.093Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-e2ae9d716c",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T04:46:51.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-bcb42ba1c1",
+      "id": "n-d1389bedc0",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T04:45:43.000Z",
+      "publishedAt": "2026-12-31T05:45:40.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-685113b66f",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T05:44:08.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-c108f82093",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克称AI机器人时代发钱不会通胀",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRWdKeVNmRFlJeFRGSExyS0x0eTU4R3ZoWHVabjBwaF81RUN5MTI5a0NMZzJnbTN1Y2NEWWV1eXgxeGtPaDhkamNMM3FLMjBnOURZeFBoM0ZjODJ5M3FVSDc3WW1ERlMyNi1aRllzNVphTFZmb0ROQ0xJa3lPdkx3RWF3TEM?oc=5",
+      "publishedAt": "2026-12-31T05:38:59.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克称AI机器人时代发钱不会通胀",
+      "titleEn": "Musk says the era of AI robots paying out money won't cause inflation."
+    },
+    {
+      "id": "n-27c5998b71",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "纽约时报中文网",
+      "title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeDVTTkdkaEFmeW53c2d3SGNpdjczY2VCLUVpSHV6bkM5Z2JBMEwzVU9ORkJURGpUb25tRTFwZEpGX2ptRW9OejBMVnVsVHA2b0xnNzE1YndtaHdXbE5nVTRTVUhTTU1zd0NOS29QM1ZGR3ItNGI1clFJQW5LTUFKSW13NnRjMWM?oc=5",
+      "publishedAt": "2026-12-31T04:54:09.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "titleEn": "How Musk distilled the artificial intelligence of Anthropic and was \"caught red-handed\""
     },
     {
       "id": "n-aba043c60c",
@@ -171,6 +195,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX accused of plagiarizing Anthropic. Elon Musk: \"Nonsense from the junk media.\""
     },
     {
+      "id": "n-44ddfe1850",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "财联社电报",
+      "title": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9kOXdMb2lYTlJtNmhjN1NDbnlPOVZDZkNITzZZcjM4UUVPUFlDVkhlUDlZa3VVS24xUjVjalE0ckFRTG9EV2c?oc=5",
+      "publishedAt": "2026-12-31T01:08:16.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
+      "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
+    },
+    {
       "id": "n-1f5da526eb",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -219,18 +255,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
     },
     {
-      "id": "n-3018b4b964",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "凤凰网科技",
-      "title": "《纽约时报》曝Grok秘密蒸馏Claude模型超一年，马斯克怒斥“地球最垃圾报纸”",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBkcXlZak1KYlFJNTJwbS0ycGRLN1hqZkxhaklTekRvOTRwSHNjQUFPa0d0UW8zZWs3Vm1QOXlla3lYcGcycHp6ZlBWLWk?oc=5",
-      "publishedAt": "2026-12-30T23:35:30.000Z",
-      "isRelease": true,
-      "titleZh": "《纽约时报》曝Grok秘密蒸馏Claude模型超一年，马斯克怒斥“地球最垃圾报纸”",
-      "titleEn": "The New York Times exposed that Grok has been secretly distilling the Claude model for over a year, and Musk lashed out at it as \"the worst newspaper on Earth.\""
-    },
-    {
       "id": "n-6c952b2791",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -267,18 +291,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "The gap in the intensive iteration capabilities of large video models is narrowing, and an inflection point in the competition is emerging."
     },
     {
-      "id": "n-648c8bbaa7",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "RFI",
-      "title": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
-      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNVjR2OC1QYXVoWkZ6TEhUMWRQYlZ3QnhKQlVybFc2ZzFKWmxYSllyVXNyck9mT2s3UzlNZzU1M2N6eHlJUzJmTlpqVDh3eE50M0xCSkdZR2QxeFJJZXlKTDkzLUMxNGF5RlY1THB0V1pkTmVYbUhQQmFXdi1uTExPalNTSnFVVzdqMURuZEpQLXE5SGFtcDktZGI4Uk14eW1qUFJrUEZmZzZUbUNRSzFMSGcxMjNtaGhBZV90MEp6UWViQmNJYXNHbDdzMHpRNWlsaGdLWE1wclAzemZEWWxEdkE5aldkOFU1TjBRVWx3TVl0N0ZUZTJlSERhMk4zOWxrd3RJVUpmVFJlSnYzNU9Nc1A4a0lKejRQOFVVWHlwcE1RNjl5ZFBRcDEyNE9vZEQwT2xvU1p2WVVtMnFVSklPczM5NzJDakhzZmN3ZXhiT3o?oc=5",
-      "publishedAt": "2026-12-30T20:03:59.000Z",
-      "isRelease": true,
-      "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
-      "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
-    },
-    {
       "id": "n-fda441ff4c",
       "kind": "oss",
       "vendor": "Anthropic",
@@ -289,18 +301,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-code-action：仓库近期更新",
       "titleEn": "anthropics/claude-code-action: Recent repository updates"
-    },
-    {
-      "id": "n-44ddfe1850",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "财联社电报",
-      "title": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9kOXdMb2lYTlJtNmhjN1NDbnlPOVZDZkNITzZZcjM4UUVPUFlDVkhlUDlZa3VVS24xUjVjalE0ckFRTG9EV2c?oc=5",
-      "publishedAt": "2026-12-30T17:08:16.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
-      "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
     },
     {
       "id": "n-ed67a090ee",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
