@@ -1,30 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-30T23:28:26.435Z",
+  "updatedAt": "2026-12-31T00:02:24.777Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-e24f157f57",
+      "id": "n-d48e9bc692",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-30T23:23:17.000Z",
+      "publishedAt": "2026-12-30T23:59:19.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-21e6b248ea",
+      "id": "n-f3812b9ae9",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-30T23:22:54.000Z",
+      "publishedAt": "2026-12-30T23:55:09.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-3018b4b964",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "凤凰网科技",
+      "title": "《纽约时报》曝Grok秘密蒸馏Claude模型超一年，马斯克怒斥“地球最垃圾报纸”",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBkcXlZak1KYlFJNTJwbS0ycGRLN1hqZkxhaklTekRvOTRwSHNjQUFPa0d0UW8zZWs3Vm1QOXlla3lYcGcycHp6ZlBWLWk?oc=5",
+      "publishedAt": "2026-12-30T23:35:30.000Z",
+      "isRelease": true,
+      "titleZh": "《纽约时报》曝Grok秘密蒸馏Claude模型超一年，马斯克怒斥“地球最垃圾报纸”",
+      "titleEn": "The New York Times exposed that Grok has been secretly distilling the Claude model for over a year, and Musk lashed out at it as \"the worst newspaper on Earth.\""
     },
     {
       "id": "n-6c952b2791",
@@ -253,18 +265,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布图像模型Qwen-Image-3.5_股市直击",
       "titleEn": "Alibaba releases image model Qwen - Image-3. 5_Stock Market Direct"
-    },
-    {
-      "id": "n-0613154536",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "凤凰网科技",
-      "title": "阿里千问发布Qwen-Image-3.5：支持百轮连续编辑与多图融合",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4wRGVLeWJBc0UxMlpsMXU3eWltaFg5NzlMQ3VZVThzMEhyRWw0eEwtUDJBTklETkdjQVo2Q0tJSUl0amN4ZDcwd0R0bTQ?oc=5",
-      "publishedAt": "2026-12-30T08:55:51.000Z",
-      "isRelease": true,
-      "titleZh": "阿里千问发布Qwen-Image-3.5：支持百轮连续编辑与多图融合",
-      "titleEn": "Alibaba Qianwen releases Qwen - Image-3.5: supports hundreds of rounds of continuous editing and multi-image fusion"
     },
     {
       "id": "n-b518b50c69",
