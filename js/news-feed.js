@@ -1,27 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T15:15:49.230Z",
+  "updatedAt": "2026-12-31T16:15:46.583Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-78b71a1d93",
+      "id": "n-20d1367f07",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T15:13:48.000Z",
+      "publishedAt": "2026-12-31T16:14:37.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-9e98320b90",
+      "id": "n-12a5228c74",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T15:08:08.000Z",
+      "publishedAt": "2026-12-31T16:10:23.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
