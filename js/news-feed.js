@@ -1,30 +1,102 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T02:43:58.714Z",
+  "updatedAt": "2026-12-31T03:43:47.576Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-1468e67a99",
+      "id": "n-a754ae1820",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T02:40:24.000Z",
+      "publishedAt": "2026-12-31T03:41:41.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-6cffe0ba88",
+      "id": "n-3b316bf0e0",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "AASTOCKS.com",
+      "title": "千问正式发布Qwen-Audio-4系列模型",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WVmF2MDZCbHRNUGtRNWdxUnRPcnN5WFNFQkxCN1FVY1lrTEN6VGRQdVlTTnFlQmUyQTljbVRWQXhqMXlHajNfaUVRT04tQm9kVlpGOUNsVkltTkZ0RzlRY1Y0bHZlTWdGMVZwZDl2ZjM?oc=5",
+      "publishedAt": "2026-12-31T03:28:00.000Z",
+      "isRelease": true,
+      "titleZh": "千问正式发布Qwen-Audio-4系列模型",
+      "titleEn": "Qianwen Officially Launches the Qwen - Audio-4 Series Models"
+    },
+    {
+      "id": "n-ff34bd4b8b",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T02:39:21.000Z",
+      "publishedAt": "2026-12-31T03:22:58.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-fc34478ea0",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
+      "publishedAt": "2026-12-31T03:22:42.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
+      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
+    },
+    {
+      "id": "n-c8c66f8f29",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
+      "publishedAt": "2026-12-31T02:58:52.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
+      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
+    },
+    {
+      "id": "n-28e2ea8047",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "汽车之家",
+      "title": "马斯克官宣Grok5，称基准测试超公开模型",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB3alJsYUczQkc5NXVYYzlYM0hlcHY1QXNzQUtVa1A3bF9YRF9Ma0hzVk9VV3hoME0zUGRGZUhndjk2aEtIa2tESTlQckdmSmhUV1J0NzVNTXhFX2M?oc=5",
+      "publishedAt": "2026-12-31T02:52:31.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克官宣Grok5，称基准测试超公开模型",
+      "titleEn": "Elon Musk officially announces Grok5, claiming it outperforms open-source models in benchmark tests."
+    },
+    {
+      "id": "n-98d197faa8",
+      "kind": "oss",
+      "vendor": "腾讯混元",
+      "source": "GitHub 官方组织",
+      "title": "Tencent-Hunyuan/Hunyuan-MT：仓库近期更新",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan-MT",
+      "publishedAt": "2026-12-31T02:50:15.000Z",
+      "isRelease": false,
+      "titleZh": "Tencent-Hunyuan/Hunyuan-MT：仓库近期更新",
+      "titleEn": "Tencent-Hunyuan/Hunyuan-MT: Recent repository updates"
+    },
+    {
+      "id": "n-f99b2e6eef",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-31T02:49:46.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-e5a44c3955",
@@ -61,30 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "美国拟加强AI监管，马斯克、奥特曼等五大科技巨头CEO将集体出席国会听证会",
       "titleEn": "The United States plans to strengthen AI regulation, and the CEOs of five major tech giants, including Elon Musk and Sam Altman, will collectively attend a congressional hearing."
-    },
-    {
-      "id": "n-992318d12d",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "搜狐网",
-      "title": "埃隆·马斯克：SpaceXSI下代模型为Grok 5，（部分）测试表现超越所有已发布前沿模型",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQajlmMG5ZZnpHcFhmanVKem1tUEUtRjhCTWJ3WktzRjBZMTQtVUhXX1hSM0NPanRJU2RBWGJPdWxsMjFsWE9XY3lMMFh5SHJ6dmtmRWthakV0aVE4WHp3aGhhV05DZWxjMEpnekNUR24yR1NBa3poYU44c1p3bVBleG5aWVl5LTUx?oc=5",
-      "publishedAt": "2026-12-31T01:57:31.000Z",
-      "isRelease": true,
-      "titleZh": "埃隆·马斯克：SpaceXSI下代模型为Grok 5，（部分）测试表现超越所有已发布前沿模型",
-      "titleEn": "Elon Musk: The next-generation model of SpaceXSI is Grok 5, (partially) outperforming all previously released cutting-edge models in tests."
-    },
-    {
-      "id": "n-c649976233",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-31T01:34:14.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-8e866aa639",
@@ -135,6 +183,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "QwenLM/Qwen-Live-Delivery-Plugin: Recent repository updates"
     },
     {
+      "id": "n-173c483e02",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "东方财富",
+      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
+      "publishedAt": "2026-12-30T23:38:39.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
+    },
+    {
       "id": "n-3018b4b964",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -157,6 +217,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克：与Anthropic化解模型使用争议",
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
+    },
+    {
+      "id": "n-3a24dd4688",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "21财经",
+      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
+      "publishedAt": "2026-12-30T23:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "titleEn": "Breaking News! Musk \"caught red-handed\" stealing Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
     },
     {
       "id": "n-59c127fd7b",
@@ -207,18 +279,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
     },
     {
-      "id": "n-61b92ec7ae",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning",
-      "url": "https://github.com/Tencent-Hunyuan/UniRL",
-      "publishedAt": "2026-12-30T15:13:48.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/UniRL：UniRL 是统一多模态模型强化学习的框架",
-      "titleEn": "Tencent-Hunyuan/UniRL：UniRL is a Framework for Unified Multimodal Model Reinforcement Learning"
-    },
-    {
       "id": "n-15f0989bea",
       "kind": "leader",
       "vendor": "xAI",
@@ -229,66 +289,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "承诺年底推出却迟迟没动静！马斯克AI版《奥德赛》恐再跳票",
       "titleEn": "Promised to launch at the end of the year, but there has been no news! Musk's AI version of \"Odyssey\" may be delayed again"
-    },
-    {
-      "id": "n-7345c4081b",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "publishedAt": "2026-12-30T14:20:56.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力受限的情况下提供情报",
-      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
-    },
-    {
-      "id": "n-107c7cb42d",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "新京报",
-      "title": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81Q3BxOC0zakhCRHRjTEExOWVYVUU4U3V1SldLRzdvR1FRbVZXb2twZXdDaWltQW0zWEF3RG84QkVGelN2VmI2YWtJRTkxSXdtSWI5b0xBY1FVRk1PejFnb1hrcjg?oc=5",
-      "publishedAt": "2026-12-30T12:20:00.000Z",
-      "isRelease": true,
-      "titleZh": "《2026中国品牌人物500强》发布 刘强东、梁文锋、王传福位列前三",
-      "titleEn": "\"China's Top 500 Brand Figures 2026\" Released: Liu Qiangdong, Liang Wenfeng, and Wang Chuanfu Rank in the Top Three"
-    },
-    {
-      "id": "n-62ec624f2a",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-30T12:02:47.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
-      "id": "n-173c483e02",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "东方财富",
-      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
-      "publishedAt": "2026-12-30T11:38:37.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
-    },
-    {
-      "id": "n-fa4600c4a9",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "东方财富",
-      "title": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VRUhmeTJkOGloUXJQRklVVWdHNXp1clBJdExpWHVEbnhsVmVGNS1kSG40WUtSMXIyNHBfeUxCa0xQTUQ2R0ExZGppTWpveDJNbHBGMkc4eTFPSmxIVzJWS2Y3Sm5zUQ?oc=5",
-      "publishedAt": "2026-12-30T09:34:05.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "titleEn": "Alibaba released the image model Qwen - Image-3.5, which won the highest score among domestic models in Arena's three major image lists."
     },
     {
       "id": "n-ed67a090ee",
