@@ -1,7 +1,67 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T23:03:21.178Z",
+  "updatedAt": "2026-12-31T23:58:36.684Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-160248fe2e",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-31T23:56:28.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-ccb9003e1e",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T23:51:05.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-bcea8f4a1a",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "新浪网",
+      "title": "杭州DeepSeek-R1开源 硅谷百亿高墙倒塌",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOGhPb0kwR1drLV9aTkJjU3A4cF80VG1UYnhRZmVJZVR5RmxCdVBQTnp6S0VhbnZUX2NMU2FIdHl5a2Ftc0RjRkZjcmtjeUhlaUtjMHktYjdxdGZuQUROanhtdzhrUFZGRVg5QnB4X0tTd1htNG1iV1JlLUhGUnhSRA?oc=5",
+      "publishedAt": "2026-12-31T23:47:09.000Z",
+      "isRelease": true,
+      "titleZh": "杭州DeepSeek-R1开源 硅谷百亿高墙倒塌",
+      "titleEn": "Hangzhou DeepSeek -R1 Open Source: Silicon Valley's Ten Billion Dollar Wall Comes Crashing Down"
+    },
+    {
+      "id": "n-bb0475c147",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2026-12-31T23:08:56.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-e777127131",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "21财经",
+      "title": "梁文锋远离喧嚣 站在闭源的对面",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQWZGNDZlRjgtRDBKUFBTWW9zcHVZcUlpN1JwRGIzOERYRUJWV21wbmlWcWl1SEtOYXBpNE5mVnVteWM5NWFoeEFVQ24xY3dJSTZOOWlxNl9kNktnZ1AwNjlib2NEbDZtTnJfZ0o5M0w2NGluV1dtR3doYzBoRDhoX3JnQQ?oc=5",
+      "publishedAt": "2026-12-31T23:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "梁文锋远离喧嚣 站在闭源的对面",
+      "titleEn": "Liang Wenfeng stands apart from the hustle and bustle, on the opposite side of closed source."
+    },
     {
       "id": "n-f7e2b32a45",
       "kind": "oss",
@@ -27,30 +87,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
     },
     {
-      "id": "n-9fe685b962",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T22:22:43.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-42c1ff697f",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-agent-sdk-python：仓库近期更新",
-      "url": "https://github.com/anthropics/claude-agent-sdk-python",
-      "publishedAt": "2026-12-31T22:20:26.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-agent-sdk-python：仓库近期更新",
-      "titleEn": "anthropics/claude-agent-sdk-python: Recent repository updates"
-    },
-    {
       "id": "n-86156f87bf",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -61,18 +97,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克旗下SpaceX被曝秘密使用Anthropic模型训练自家Grok",
       "titleEn": "It has been revealed that SpaceX, under Elon Musk, secretly used the Anthropic model to train its own Grok."
-    },
-    {
-      "id": "n-52be4bda88",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T20:44:04.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -109,18 +133,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
-      "id": "n-2d330dc830",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪网",
-      "title": "马斯克称特斯拉与Anthropic签长期协议",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBWamp3OTd2aTFqU1VraWs4Y3dSRDJSbktidTZ1TkhZa0lIcl91bEVCVF8zTFlNRjN0UC0tSmI4UUJNQUZwdzRpZnBERVRZbFNkMG40a3cyT2FvM0dubUdnTGhqX2o1cWowcFpQS2ozTXhsNGxEYUhpQUxSS1FiZw?oc=5",
-      "publishedAt": "2026-12-31T08:41:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克称特斯拉与Anthropic签长期协议",
-      "titleEn": "Musk says Tesla has signed a long-term agreement with Anthropic"
     },
     {
       "id": "n-baa51f24fe",
@@ -195,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
     },
     {
-      "id": "n-1504c86db6",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "维度网",
-      "title": "马斯克称SpaceX恢复使用Anthropic模型",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB0bEZrMDhMWThjUVdqQ1BCNzlhSmQ1bUV3UjNSSnpMaDk5TC0zY0NvSEFxdFI0OG9KTTloN1NxQ2JMWmk5SVdrTXV2TDFudC0yMmRUcWNtY18?oc=5",
-      "publishedAt": "2026-12-31T02:51:00.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克称SpaceX恢复使用Anthropic模型",
-      "titleEn": "Musk says SpaceX is reverting to the Anthropic model."
-    },
-    {
       "id": "n-98d197faa8",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -229,18 +229,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/Hy-Embodied-RoboFusion：仓库近期更新",
       "titleEn": "Tencent-Hunyuan/Hy-Embodied-RoboFusion: Recent repository updates"
-    },
-    {
-      "id": "n-44ddfe1850",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "财联社电报",
-      "title": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9kOXdMb2lYTlJtNmhjN1NDbnlPOVZDZkNITzZZcjM4UUVPUFlDVkhlUDlZa3VVS24xUjVjalE0ckFRTG9EV2c?oc=5",
-      "publishedAt": "2026-12-31T01:08:16.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX被曝秘密利用Claude训练Grok 涉及数百人的相关项目被叫停",
-      "titleEn": "SpaceX was exposed for secretly using Claude to train Grok. The related project involving hundreds of people has been halted."
     },
     {
       "id": "n-b48f940875",
@@ -325,6 +313,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
       "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
+    },
+    {
+      "id": "n-232ecc4080",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "中国新闻网",
+      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
+      "publishedAt": "2026-12-30T07:29:49.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
+      "titleEn": "CEOs of the five major AI companies, including Musk and Zuckerberg, will testify before the U.S. Congress."
     },
     {
       "id": "n-1e65404022",
