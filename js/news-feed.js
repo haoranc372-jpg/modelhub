@@ -1,7 +1,19 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T20:06:33.407Z",
+  "updatedAt": "2026-12-31T21:06:37.051Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-52be4bda88",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T20:44:04.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
     {
       "id": "n-0eda2f7ffb",
       "kind": "oss",
@@ -15,18 +27,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-d3ed93b9b9",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T20:01:28.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
       "id": "n-450151b257",
       "kind": "oss",
       "vendor": "Anthropic",
@@ -37,18 +37,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
       "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
-      "id": "n-a3ca6100f8",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-31T19:11:07.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -219,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hy-Embodied-RoboFusion: Recent repository updates"
     },
     {
-      "id": "n-7a77596c19",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "驱动之家",
-      "title": "马斯克年底放大招！Grok 5开启测试：超越所有公开模型",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5mOHQ2ZlEwbng4UnFzdl9sckN1ZEx2QTVaWkw1ZGNqU01tNms0UXM2Rkt5c3Y5V2E3RUI5LTA0c0NUT0wtb3F0VmVKUGluRnJ3cXN3Um03Rlg?oc=5",
-      "publishedAt": "2026-12-31T02:09:00.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克年底放大招！Grok 5开启测试：超越所有公开模型",
-      "titleEn": "Musk pulls out all the stops at the end of the year! Grok 5 Testing Begins: Surpassing All Public Models"
-    },
-    {
       "id": "n-44ddfe1850",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -327,6 +303,30 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
     },
     {
+      "id": "n-fa4600c4a9",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "东方财富",
+      "title": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VRUhmeTJkOGloUXJQRklVVWdHNXp1clBJdExpWHVEbnhsVmVGNS1kSG40WUtSMXIyNHBfeUxCa0xQTUQ2R0ExZGppTWpveDJNbHBGMkc4eTFPSmxIVzJWS2Y3Sm5zUQ?oc=5",
+      "publishedAt": "2026-12-30T09:34:05.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
+      "titleEn": "Alibaba releases image models Qwen - Image-3.5, achieving the highest scores among domestic models on Arena's three major image rankings"
+    },
+    {
+      "id": "n-b518b50c69",
+      "kind": "oss",
+      "vendor": "DeepSeek",
+      "source": "GitHub 官方组织",
+      "title": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation",
+      "url": "https://github.com/deepseek-ai/DeepJIT",
+      "publishedAt": "2026-12-30T08:12:58.000Z",
+      "isRelease": false,
+      "titleZh": "deepseek-ai/DeepJIT：用于 xPU 内核 JIT 编译的轻量级库",
+      "titleEn": "deepseek-ai/DeepJIT：A lightweight library for xPU kernel JIT compilation"
+    },
+    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 与全球开放数据相连",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
