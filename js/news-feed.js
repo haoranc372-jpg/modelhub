@@ -1,42 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T09:14:37.633Z",
+  "updatedAt": "2026-12-31T10:15:08.110Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-b10ad24ee4",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T09:14:34.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-4bbb440ae3",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T09:08:02.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-49afc959fc",
+      "id": "n-71dcf80838",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/walle：仓库近期更新",
       "url": "https://github.com/MoonshotAI/walle",
-      "publishedAt": "2026-12-31T09:06:50.000Z",
+      "publishedAt": "2026-12-31T10:14:48.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/walle：仓库近期更新",
       "titleEn": "MoonshotAI/walle: Recent repository updates"
+    },
+    {
+      "id": "n-f5ddc9f3b5",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-31T10:13:17.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-3805329a31",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-31T10:12:56.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-71f4ce70ba",
+      "kind": "oss",
+      "vendor": "智谱 GLM",
+      "source": "GitHub 官方组织",
+      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
+      "url": "https://github.com/zai-org/zcode-plugins",
+      "publishedAt": "2026-12-31T09:44:37.000Z",
+      "isRelease": false,
+      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
+      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
     },
     {
       "id": "n-bb1803e15c",
@@ -75,6 +87,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
+      "id": "n-7946e10892",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "上观",
+      "title": "《AI通识100分》（长者版）【87】：会思考的AI助手DeepSeek",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EeF9XWDE5ZnhuejA3NVltSUxaZnVVY1JMVGdvaEhnRks0d3FlTE05RmJPYk1pVlE3TmpKZml2eVcwTzRNeDJvVXRReVFhX2o4MnZyV2NVakVXQQ?oc=5",
+      "publishedAt": "2026-12-31T08:34:00.000Z",
+      "isRelease": false,
+      "titleZh": "《AI通识100分》（长者版）【87】：会思考的AI助手DeepSeek",
+      "titleEn": "\" AI General Knowledge 100 Points\" (Senior Edition) [87]: The Thinking AI Assistant DeepSeek"
+    },
+    {
       "id": "n-c3e6596690",
       "kind": "leader",
       "vendor": "xAI",
@@ -109,6 +133,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "被曝使用竞手模型训练Gork 马斯克炮轰纽约时报：你们就是一坨！",
       "titleEn": "Elon Musk lashes out at The New York Times after being exposed for using a competitor's model to train Grok: \"You're a piece of shit!\""
+    },
+    {
+      "id": "n-e6e86d40a7",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网科技",
+      "title": "SpaceX成全球最大AI巨头，马斯克晒120万块Blackwell芯片家底",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9LRUNkS2Nmc2hRbDFXU1M1NURGbVY1cVduZzZiR0h1UFVkT0lsSFdMQzA5cHBLZFVad252QVBZM1ZfaWd1LWliMFlDNlY?oc=5",
+      "publishedAt": "2026-12-31T06:54:30.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX成全球最大AI巨头，马斯克晒120万块Blackwell芯片家底",
+      "titleEn": "SpaceX becomes the world's largest AI giant, Musk reveals a stockpile of 1.2 million Blackwell chips."
     },
     {
       "id": "n-e6d227606c",
@@ -147,18 +183,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "If SpaceX cannot constrain distillation, it will be difficult to exchange computing power rental for model boundaries."
     },
     {
-      "id": "n-00956ea8d1",
-      "kind": "oss",
-      "vendor": "智谱 GLM",
-      "source": "GitHub 官方组织",
-      "title": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode",
-      "url": "https://github.com/zai-org/zcode-plugins",
-      "publishedAt": "2026-12-31T05:48:25.000Z",
-      "isRelease": false,
-      "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
-      "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
       "id": "n-27c5998b71",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -181,18 +205,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
       "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
-    },
-    {
-      "id": "n-e756954b72",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "同花顺财经",
-      "title": "SpaceX蒸馏Claude被叫停 马斯克称是自己切断",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ndTFNMWhiNXdiNi04cF9KRmlha3pRY3dFc3p2dVJfWURvV1JScWZiTFNMOGlmUVRRa1VRVVRIQjVnaVZwa0FmMm9LRXo1YW43Ukk3dnhYN3QzMUJ6LU8yNg?oc=5",
-      "publishedAt": "2026-12-31T03:48:51.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX蒸馏Claude被叫停 马斯克称是自己切断",
-      "titleEn": "SpaceX distillation Claude was stopped, Musk said he cut it off himself"
     },
     {
       "id": "n-f16d54d669",
@@ -255,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk pulls out all the stops at the end of the year! Grok 5 Testing Begins: Surpassing All Public Models"
     },
     {
-      "id": "n-e78f737cd8",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "同花顺财经",
-      "title": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscHlJOHh2R2UzRFAxNmtNb01yVC14WFNjekFiYmQzMnhSTlRjc1VYVnBZaUNMV0RXSGV6VjVnYTRDRThmWFowVmhwMzdqRXRxLU50cC1TSWhQNjMyckRaWg?oc=5",
-      "publishedAt": "2026-12-31T01:43:51.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
-      "titleEn": "SpaceX was reportedly used to distill Claude, and Musk stated that he voluntarily halted the process."
-    },
-    {
       "id": "n-65841bffc5",
       "kind": "leader",
       "vendor": "xAI",
@@ -306,7 +306,7 @@ window.MODELHUB_NEWS = {
       "id": "n-1f5da526eb",
       "kind": "leader",
       "vendor": "Anthropic",
-      "source": "新浪财经",
+      "source": "新浪财经_金融信息服务商",
       "title": "SpaceX被曝利用Anthropic模型训练马斯克旗下聊天机器人Grok，被Anthropic发现后叫停，相关员工被永久切断访问模型权限",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9sM01NY2xNS0s1NWRPOS0yMU9FWmtsOFp2S0ZZU1duNVBVVzMzZ0h5b01MUTQyS0lfLVZvbkJhSy1vVlppTGZocDhLMGpTV1hfVUlrM1RBUWJhLWZxaU4tR0NlWHVqeTZOeXQwdGo2ZGhKQQ?oc=5",
       "publishedAt": "2026-12-31T00:34:29.000Z",
