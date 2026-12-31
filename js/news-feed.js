@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T13:29:03.018Z",
+  "updatedAt": "2026-12-31T14:25:09.286Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-2a606cfe0b",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T13:28:28.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
-      "id": "n-5a48a12ff6",
+      "id": "n-a0a5f031b2",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T12:45:18.000Z",
+      "publishedAt": "2026-12-31T14:24:37.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-4375d0547d",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2026-12-31T14:23:46.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-71dcf80838",
@@ -123,16 +123,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-0505ecbcbe",
+      "id": "n-e6e86d40a7",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "驱动之家",
-      "title": "被曝使用竞手模型训练Gork 马斯克炮轰纽约时报：你们就是一坨！",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KN0NhOTc0bWg4WVYzRlJQdi1XZDJ6N05QdUNZRk1BVjhqWnJvR3RITGlqbTNEVTF6aHRYY3d2VlZ0cE9mMkk3OHo3OXNEc3BUWmdRdzVoVWM?oc=5",
-      "publishedAt": "2026-12-31T07:30:00.000Z",
-      "isRelease": true,
-      "titleZh": "被曝使用竞手模型训练Gork 马斯克炮轰纽约时报：你们就是一坨！",
-      "titleEn": "Elon Musk lashes out at The New York Times after being exposed for using a competitor's model to train Grok: \"You're a piece of shit!\""
+      "source": "凤凰网科技",
+      "title": "SpaceX成全球最大AI巨头，马斯克晒120万块Blackwell芯片家底",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9LRUNkS2Nmc2hRbDFXU1M1NURGbVY1cVduZzZiR0h1UFVkT0lsSFdMQzA5cHBLZFVad252QVBZM1ZfaWd1LWliMFlDNlY?oc=5",
+      "publishedAt": "2026-12-31T06:54:30.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX成全球最大AI巨头，马斯克晒120万块Blackwell芯片家底",
+      "titleEn": "SpaceX becomes the world's largest AI giant, and Musk reveals his holdings of 1.2 million Blackwell chips."
     },
     {
       "id": "n-e6d227606c",
@@ -243,16 +243,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk pulls out all the stops at the end of the year! Grok 5 Testing Begins: Surpassing All Public Models"
     },
     {
-      "id": "n-65841bffc5",
+      "id": "n-e78f737cd8",
       "kind": "leader",
-      "vendor": "xAI",
-      "source": "观点网",
-      "title": "马斯克称Grok 5在特斯拉与SpaceX工程基准测试中超越前沿模型",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMSXZrQ1NWX3hiU1RqVHBQWlg1aXR5VlFuWVBpdF9ZYXY3OXI0UjJWVElFODRwcVFCdjlTWUhaaHRMLXJfRnEyTkRwNjFmSmQxdjZpeHBKZWJ1bXN3Rng0LVF3?oc=5",
-      "publishedAt": "2026-12-31T01:26:01.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克称Grok 5在特斯拉与SpaceX工程基准测试中超越前沿模型",
-      "titleEn": "Musk claims Grok 5 outperforms cutting-edge models in Tesla's SpaceX engineering benchmarks."
+      "vendor": "Anthropic",
+      "source": "同花顺财经",
+      "title": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBscHlJOHh2R2UzRFAxNmtNb01yVC14WFNjekFiYmQzMnhSTlRjc1VYVnBZaUNMV0RXSGV6VjVnYTRDRThmWFowVmhwMzdqRXRxLU50cC1TSWhQNjMyckRaWg?oc=5",
+      "publishedAt": "2026-12-31T01:43:51.000Z",
+      "isRelease": false,
+      "titleZh": "SpaceX被指蒸馏Claude，马斯克称主动叫停",
+      "titleEn": "SpaceX was reportedly used to distill Claude, and Musk stated that he voluntarily halted it."
     },
     {
       "id": "n-44ddfe1850",
@@ -277,18 +277,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
       "titleEn": "Limited-time beta test of the new DeepSeek model! Faster speed, but also burns through money faster."
-    },
-    {
-      "id": "n-5a5e233bbe",
-      "kind": "leader",
-      "vendor": "MiniMax",
-      "source": "极客公园",
-      "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部AI 攻防实践，推网络安全解决方案；《变形金刚8》2027 年开拍",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE45TnQ2TVd4eVNLOHQwU1F2YXhLX0VfQW9MUW9aYWlld194XzlUYzRETEE2c3o3MWg4d1FUbjF1Tl8waWppMDg0UFRTV2w?oc=5",
-      "publishedAt": "2026-12-31T00:52:12.000Z",
-      "isRelease": false,
-      "titleZh": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部AI 攻防实践，推网络安全解决方案；《变形金刚8》2027 年开拍",
-      "titleEn": "Grok \"Distilled\" Claude: Musk lashes out at the media; MiniMax reveals internal AI offensive and defensive practices, promoting cybersecurity solutions; \"Transformers 8\" set to begin filming in 2027."
     },
     {
       "id": "n-1f5da526eb",
@@ -325,6 +313,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
       "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
+    },
+    {
+      "id": "n-6c952b2791",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "联合早报",
+      "title": "马斯克：与Anthropic化解模型使用争议",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TaTFnOWlPS1Rlbnp5MnRoY2dOZTNvY2dyTlQtZXp5dmJJMkF2Z0tLZDZwelRLRHdnRHdHbk1CejFSc20tQ01QMEI3Y0JSNko0eWJKUFYzazlQYVJCV3hBbEdUVDNYZzYyVDdz?oc=5",
+      "publishedAt": "2026-12-30T23:21:11.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克：与Anthropic化解模型使用争议",
+      "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
     },
     {
       "id": "n-c5d8c94ebb",
