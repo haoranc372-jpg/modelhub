@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T01:58:51.623Z",
+  "updatedAt": "2027-01-01T02:51:08.657Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-c765e8148f",
+      "id": "n-44516da7bf",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T01:57:19.000Z",
+      "publishedAt": "2027-01-01T02:49:48.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-cb84228bfd",
+      "id": "n-34c7535009",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2027-01-01T01:16:16.000Z",
+      "publishedAt": "2027-01-01T02:43:11.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-a504c16ccd",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克跨年夜发布擎天柱第三代机器人",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5raXYwUmFibi1mUHU0X0ttUTVNTm9wVV9YVzFycjBzZEZmLVFJZ0NSc0l1SnJhMmtHQU1LdjRCa1M3ZVFiV2FTNkhINWl0X0JjMFY0ei1rMjV5ajBkTnZFem1FNEZ1NTRUMmVLellvbFpmOEk?oc=5",
+      "publishedAt": "2027-01-01T02:15:28.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克跨年夜发布擎天柱第三代机器人",
+      "titleEn": "Musk unveils the third-generation Optimus robot on New Year's Eve"
+    },
+    {
+      "id": "n-e1001a2fd9",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "证券之星",
+      "title": "全球“AI御四家”成形？22万颗英伟达GPU仅用11天炼出Grok 5！SpaceX(SPCX.US)跻身AI第一梯队",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GZlk2dWJQS3ZBMHh4clV4Q0d4SDlxRWxCQ291a2VmdWlDTTg4R3V5NURWeDNPcjljNnJiTi1QR2lXdUNrSUNBSW8xcmowYzRmUmZjeTVDVFljaXNnSjRtNw?oc=5",
+      "publishedAt": "2027-01-01T01:53:32.000Z",
+      "isRelease": false,
+      "titleZh": "全球“AI御四家”成形？22万颗英伟达GPU仅用11天炼出Grok 5！SpaceX(SPCX.US)跻身AI第一梯队",
+      "titleEn": "The global \" AI Big Four\" taking shape? 220,000 NVIDIA GPU chips were used to produce Grok 5 in just 11 days! SpaceX (SPCX.US) joins the top tier of AI"
     },
     {
       "id": "n-9c699e855c",
@@ -135,6 +159,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
     },
     {
+      "id": "n-90327624b1",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36Kr",
+      "title": "Grok出息了！2.9万个 Agent造出曼哈顿，跨年夜杀回第一梯队",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5iNUkxY012cUlHSS13MExDRzgtNUJNSDZkcjdyTWFWeGpXTmo1bjI4bTkzT1JiZy1hWTFvU04xRGItMnNhOVhuYmM1Q2JIZw?oc=5",
+      "publishedAt": "2026-12-31T10:27:00.000Z",
+      "isRelease": false,
+      "titleZh": "Grok出息了！2.9万个 Agent造出曼哈顿，跨年夜杀回第一梯队",
+      "titleEn": "Grok has made it! 29,000 Agent created Manhattan, making a comeback to the top tier on New Year's Eve."
+    },
+    {
       "id": "n-71dcf80838",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
@@ -147,12 +183,12 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/walle: Recent repository updates"
     },
     {
-      "id": "n-13ea925ce4",
+      "id": "n-9cfbdcad84",
       "kind": "leader",
       "vendor": "xAI",
       "source": "36Kr",
       "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9IR0JjMXZBTl8yZF93YkVhUUh4bGhXeVJtRGtuSGVobXNrUC04ajdxZGdZcjdRTzZ3QXhWWWRkOWZ6NkxMaWFDcDUwTlRhVmFs?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56SzExU0p0Q3NvR2dsd0YwaVpJWXBvVXFXY3ZqZWx3LUd4WXhhNjJldWFhcXN6UzFJelRUZk5fUkJPOFF5blpjamtUT0FzQQ?oc=5",
       "publishedAt": "2026-12-31T09:51:00.000Z",
       "isRelease": false,
       "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
@@ -183,18 +219,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
-      "id": "n-7946e10892",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "上观",
-      "title": "《AI通识100分》（长者版）【87】：会思考的AI助手DeepSeek",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EeF9XWDE5ZnhuejA3NVltSUxaZnVVY1JMVGdvaEhnRks0d3FlTE05RmJPYk1pVlE3TmpKZml2eVcwTzRNeDJvVXRReVFhX2o4MnZyV2NVakVXQQ?oc=5",
-      "publishedAt": "2026-12-31T08:34:00.000Z",
-      "isRelease": false,
-      "titleZh": "《AI通识100分》（长者版）【87】：会思考的AI助手DeepSeek",
-      "titleEn": "\" AI General Knowledge 100 Points\" (Senior Edition) [87]: The Thinking AI Assistant DeepSeek"
-    },
-    {
       "id": "n-c5d29663b6",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -205,18 +229,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
-      "id": "n-3e89e3da2c",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "同花顺财经",
-      "title": "SpaceX被曝蒸馏Claude 马斯克称主动叫停",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IY0NTN0tVQnhoNG1HWl9MMzBnM21kcW45VV9qZ3ZQNUZURVJEMFlxdnZkVFRST3IzUDZuS0JQTU0wbXhFZ3pqSWdHWk90SEJJMkVqVktNdHFqM1dBblBINQ?oc=5",
-      "publishedAt": "2026-12-31T05:48:51.000Z",
-      "isRelease": false,
-      "titleZh": "SpaceX被曝蒸馏Claude 马斯克称主动叫停",
-      "titleEn": "SpaceX exposed to distillation Claude Musk says he voluntarily halted it"
     },
     {
       "id": "n-27c5998b71",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
       "titleEn": "Alibaba releases image models Qwen - Image-3.5, achieving the highest scores among domestic models on Arena's three major image rankings"
-    },
-    {
-      "id": "n-330bc76c52",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "国际金融报",
-      "title": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHeHdYcU9oZ21yeW9ka0lWSFVaUy1ra1dqS0lCbVZHT21hUXp3WUlVQ1lockFZY25DQ1MxSEVNS0p4djlpSFpwdl9fY1RURFpHYVFjaENvclNLY2tfdEhvSndvNA?oc=5",
-      "publishedAt": "2026-12-30T07:59:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
-      "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
     },
     {
       "id": "n-1e65404022",
