@@ -1,7 +1,19 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T11:12:36.460Z",
+  "updatedAt": "2027-01-01T12:05:19.074Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-44ae2663ad",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2027-01-01T12:03:23.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
     {
       "id": "n-08ba80c119",
       "kind": "leader",
@@ -15,18 +27,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "【Video】Elon Musk's Latest Prediction: AI Will Fully Surpass Humans Next Year"
     },
     {
-      "id": "n-01bd743759",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T11:01:45.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
-    },
-    {
       "id": "n-759cd8d097",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -35,20 +35,20 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
-      "id": "n-de09958be4",
+      "id": "n-c29a3e0d7b",
       "kind": "leader",
       "vendor": "xAI",
       "source": "新浪网",
-      "title": "马斯克2026从造车工厂走向人形机器人时代",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hQkdFbUs4TzNYOUxOX19RSTNkTS1tZ05hYmdXakJwMTJMam1iZGdWbUZJa3VnMUZ5VlVvdFVlc2FKeHBKQ0YyY0ZHYWdDU3BmWVQ2VTBLYWU0WkhOdWVVWS15RDBCXzk0dG5PUG1CbEt4NWs?oc=5",
-      "publishedAt": "2027-01-01T08:52:21.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克2026从造车工厂走向人形机器人时代",
-      "titleEn": "Musk: From Car Manufacturing Plants to the Era of Humanoid Robots by 2026"
+      "title": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTUFRam9PTk1lNGpVa0VvRHEtd0NsNVF6V3gyaERycWJkT3VUOGd6NGM2NXpCLXhKSHI0Rmo4ZHZ1ODFMT1dnVmYwcFAxZHlReFkzOEdzMW9pZEI0Rm5kRnhJSTJNeTVlV3NYTFpoMU9jdG44RWhSa05Td1BseXEtdA?oc=5",
+      "publishedAt": "2027-01-01T08:04:09.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
+      "titleEn": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型"
     },
     {
       "id": "n-44d82347c0",
@@ -167,7 +167,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-01T04:04:03.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "Introducing OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
