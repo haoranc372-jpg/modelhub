@@ -1,18 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T06:56:57.206Z",
+  "updatedAt": "2027-01-01T08:08:36.853Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-834b5387f4",
+      "id": "n-44a2bf82e6",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T06:56:32.000Z",
+      "publishedAt": "2027-01-01T08:06:49.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-c29a3e0d7b",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTUFRam9PTk1lNGpVa0VvRHEtd0NsNVF6V3gyaERycWJkT3VUOGd6NGM2NXpCLXhKSHI0Rmo4ZHZ1ODFMT1dnVmYwcFAxZHlReFkzOEdzMW9pZEI0Rm5kRnhJSTJNeTVlV3NYTFpoMU9jdG44RWhSa05Td1BseXEtdA?oc=5",
+      "publishedAt": "2027-01-01T08:04:09.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
+      "titleEn": "Musk announces the release of Grok 5 beta, claiming it has surpassed all publicly available state-of-the-art models."
+    },
+    {
+      "id": "n-44d82347c0",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
+      "publishedAt": "2027-01-01T07:07:28.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
+      "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
+    },
+    {
+      "id": "n-b6a051ef98",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "Moomoo",
+      "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mb1B5RzZ3QWo0eWhKaXlRVFFKTnlITXlKNzZPN0ljV09jUDRQVDFzNnVIbk5vbHo2eWtpcURDUTZkM0RwdFJ2YWMwblBKQW44QzBBOVhGWHRBRFZH?oc=5",
+      "publishedAt": "2027-01-01T06:57:07.000Z",
+      "isRelease": true,
+      "titleZh": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
+      "titleEn": "SpaceX releases Grok 5, which Musk calls \"uncompromised,\" subtly criticizing Anthropic."
     },
     {
       "id": "n-9a752f680c",
@@ -35,7 +71,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/claude-plugins-official",
       "publishedAt": "2027-01-01T06:00:23.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/claude-plugins-official：Anthropic 管理的官方高质量 Claude 代码插件目录。",
+      "titleZh": "anthropics/claude-plugins-official：由 Anthropic 管理的高质量 Claude 代码插件官方目录。",
       "titleEn": "anthropics/claude-plugins-official：Official, Anthropic-managed directory of high quality Claude Code Plugins."
     },
     {
@@ -219,30 +255,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
     },
     {
-      "id": "n-86156f87bf",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "搜狐网",
-      "title": "马斯克旗下SpaceX被曝秘密使用Anthropic模型训练自家Grok",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRXRnaHYxaWlEZDA5VjZ1MEdyM0hYLU1hZ3hfaVZBdHEwaXRqdWVzdkVWdHl3Mm53dVRKRC1YTmZRaTEzenhMMHY1SE13cGN0Q1dqUTZDRmF6RUpGWFYya09WQ3ZORllDWWNXU2w4ekpxMkFMSmhSWVJHdDZ2Qk8zVzVBWFJ0QnlGYnRBUg?oc=5",
-      "publishedAt": "2026-12-31T22:14:48.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克旗下SpaceX被曝秘密使用Anthropic模型训练自家Grok",
-      "titleEn": "It has been revealed that SpaceX, under Elon Musk, secretly used the Anthropic model to train its own Grok."
-    },
-    {
-      "id": "n-970375df93",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "Baidu AI Cloud",
-      "title": "多模态AI新突破：DeepSeek模型的技术演进与应用实践",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vYVBRME1hRFhsM0ltelA0ZktOUEw2T0NtcVc3WWdScTgxQkNucEU4MzhSWmlWTEtPeDlVRXFocllkSnNNbHM1TEJEZ1BaaXdUTkFpVGdDajU2Vm8?oc=5",
-      "publishedAt": "2026-12-31T18:19:45.000Z",
-      "isRelease": true,
-      "titleZh": "多模态AI新突破：DeepSeek模型的技术演进与应用实践",
-      "titleEn": "New breakthrough in multi-modal AI: technological evolution and application practice of DeepSeek model"
-    },
-    {
       "id": "n-50d8bdb1ec",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -291,18 +303,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
-      "id": "n-c5d29663b6",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether",
-      "url": "https://github.com/MiniMax-AI/MiniMax-Provider-Verifier",
-      "publishedAt": "2026-12-31T07:47:52.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax - Provider-Verifier 提供了一种严格的、与供应商无关的方法来验证是否",
-      "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
-    },
-    {
       "id": "n-98d197faa8",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
