@@ -1,7 +1,19 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T20:29:38.191Z",
+  "updatedAt": "2027-01-01T21:11:17.642Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-e2064d7fd5",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2027-01-01T20:55:33.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
     {
       "id": "n-430d9502b8",
       "kind": "leader",
@@ -13,18 +25,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克质问团队是否用Claude训练Grok，员工否认后承认澄清信由Claude撰写",
       "titleEn": "Musk asked the team if they used Claude to train Grok. After the employees denied it, they admitted that the clarification letter was written by Claude."
-    },
-    {
-      "id": "n-1b7260c271",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T19:41:34.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-96c98f9d4d",
@@ -107,7 +107,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公开测试版）",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公测版）",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
@@ -121,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
-    },
-    {
-      "id": "n-9a752f680c",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "凤凰网科技",
-      "title": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VNzdQTVBKdnlUV0JuWUFQNkRzZFJEak8tU0g4VmdxMWNSdkhaZVVjUU9leXp4UURONkxfS2d5WUJTeG1sR1ZSY1IyQmM?oc=5",
-      "publishedAt": "2027-01-01T06:09:30.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
-      "titleEn": "Musk responds to \" Grok distilling Claude,\" retweets AI test data to debunk rumors"
     },
     {
       "id": "n-dd1156bd39",
@@ -277,6 +265,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+    },
+    {
+      "id": "n-173c483e02",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "东方财富",
+      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
+      "publishedAt": "2026-12-30T23:38:39.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
     },
     {
       "id": "n-6c952b2791",
