@@ -1,30 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T00:57:20.960Z",
+  "updatedAt": "2027-01-01T01:58:51.623Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-f703ecabbc",
+      "id": "n-c765e8148f",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T00:53:25.000Z",
+      "publishedAt": "2027-01-01T01:57:19.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-854b5dae21",
+      "id": "n-cb84228bfd",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2027-01-01T00:48:54.000Z",
+      "publishedAt": "2027-01-01T01:16:16.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-9c699e855c",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "腾讯新闻",
+      "title": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1YQkI3WTkwaFAwbGFhV3ptU3RQMm9KM05mMlFNRklCOERyZnlPYVFCVUZXSzhqdUxBcy1uemQ1STFNUTJaSnFMdUJNV25SMTJiUEl5MEVR?oc=5",
+      "publishedAt": "2027-01-01T01:11:23.000Z",
+      "isRelease": true,
+      "titleZh": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "titleEn": "On the first day of 2027, Musk returns to the AI large model table."
+    },
+    {
+      "id": "n-1d6e9ffab1",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "爱范儿",
+      "title": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBaTHpSM25UNGtoLW9INHRSdVppOEtyZWo0ZDVFU1dhZV9BakJRVDJrSDV0NGhBWUZxakcwc0ZJaFB4UEE?oc=5",
+      "publishedAt": "2026-12-31T23:50:41.000Z",
+      "isRelease": false,
+      "titleZh": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+      "titleEn": "Musk just made a big move at the start of the year! The Grok 5 and the third-generation Optimus Prime make their debut in real-world tests, continuing to deliver powerful performance."
     },
     {
       "id": "n-bcea8f4a1a",
@@ -123,6 +147,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/walle: Recent repository updates"
     },
     {
+      "id": "n-13ea925ce4",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36Kr",
+      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9IR0JjMXZBTl8yZF93YkVhUUh4bGhXeVJtRGtuSGVobXNrUC04ajdxZGdZcjdRTzZ3QXhWWWRkOWZ6NkxMaWFDcDUwTlRhVmFs?oc=5",
+      "publishedAt": "2026-12-31T09:51:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "titleEn": "Musk trained Grok 5 with 220,000 GB300s in 11 days! New Year's Eve marks the end of the Silicon Valley Big Three era"
+    },
+    {
       "id": "n-71f4ce70ba",
       "kind": "oss",
       "vendor": "智谱 GLM",
@@ -133,18 +169,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/zcode-plugins：ZCode 插件市场 - ZCode 的官方内置和社区插件",
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
-    },
-    {
-      "id": "n-2d330dc830",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪网",
-      "title": "马斯克称特斯拉与Anthropic签长期协议",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBWamp3OTd2aTFqU1VraWs4Y3dSRDJSbktidTZ1TkhZa0lIcl91bEVCVF8zTFlNRjN0UC0tSmI4UUJNQUZwdzRpZnBERVRZbFNkMG40a3cyT2FvM0dubUdnTGhqX2o1cWowcFpQS2ozTXhsNGxEYUhpQUxSS1FiZw?oc=5",
-      "publishedAt": "2026-12-31T08:41:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克称特斯拉与Anthropic签长期协议",
-      "titleEn": "马斯克称特斯拉与Anthropic签长期协议"
     },
     {
       "id": "n-baa51f24fe",
@@ -205,18 +229,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
       "titleEn": "How Musk distilled the artificial intelligence of Anthropic and was \"caught red-handed\""
-    },
-    {
-      "id": "n-768e23202a",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "每日经济新闻",
-      "title": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBzRmlwdlJzd3BVNllhYWRKSTJ2NW54cHFwNElUSW9RXzZZaWR2dk5Vd3NibERfMG1KSy0wd0R2NVpFaXg1eE1mX1FxZ3Q1UDBXMm9nWjhnQ2ZWTW9PV2owN3N1Uk1tdw?oc=5",
-      "publishedAt": "2026-12-31T04:36:00.000Z",
-      "isRelease": true,
-      "titleZh": "“SpaceX偷用Anthropic模型训练Grok遭封禁，特斯拉被波及”，马斯克回应：是我们主动停用",
-      "titleEn": "\" SpaceX was banned for using the Anthropic model to train Grok, and Tesla was implicated.\" Musk responded: \"We took the initiative to deactivate it.\""
     },
     {
       "id": "n-98d197faa8",
@@ -315,18 +327,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
     },
     {
-      "id": "n-232ecc4080",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "中国新闻网",
-      "title": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56MWJsTXdoSFZXSW1LMXFUZTRWVXdTUmtyWnVZQzNSQUFxS3FVZnNPcXhORXJBRWxDUFk5cFp2V1VxeGIzQTFjYkE2LTZ1YVMyUGo0ZldOVTFjMGFBd0ozYVFwazdXQ1Et?oc=5",
-      "publishedAt": "2026-12-30T07:29:49.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证",
-      "titleEn": "CEOs of the five major AI companies, including Musk and Zuckerberg, will testify before the U.S. Congress."
-    },
-    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "Introducing OpenAI Voyager",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
