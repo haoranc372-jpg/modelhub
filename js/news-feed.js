@@ -1,27 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T18:44:42.246Z",
+  "updatedAt": "2027-01-01T19:38:02.961Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-1e93dcadca",
+      "id": "n-bdfdbf9f34",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T18:35:47.000Z",
+      "publishedAt": "2027-01-01T19:27:13.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-edaa72146a",
+      "id": "n-96c98f9d4d",
       "kind": "leader",
       "vendor": "xAI",
       "source": "东方财富",
       "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84UUpsN1U3c3RDUWtsNVg3QmNLcXh2YXQ0T2k3WHo1cGhmWTJ6Wk1tZ0tpT3k0M1FtUGtzZi1HNkdwZHFTcGI5cTdzOV8xVkx0NWlzOUpFQXV0aEhIenlWeQ?oc=5",
-      "publishedAt": "2027-01-01T17:13:46.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12a2t3cDN3SUU3MEt3WHBEUWtaNzg4WktQSWFUYWY1Z2NsdDc1ZG5jNHVIMVhlWmY3WGRkSFp2N2RrQ3YwWlB0eHlkSU12NjE2eXlKQk52bXEwUEdVTmJja19qNA?oc=5",
+      "publishedAt": "2027-01-01T17:04:39.000Z",
       "isRelease": false,
       "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
       "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
@@ -83,7 +83,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-01T12:48:24.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -95,7 +95,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公测版）",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
@@ -107,7 +107,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -121,30 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
       "titleEn": "Musk responds to \" Grok distilling Claude,\" retweets AI test data to debunk rumors"
-    },
-    {
-      "id": "n-ee7862a6eb",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "全天候科技",
-      "title": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE85aFAxaXF0T0ZlQ1gtZFVTRW0xbXIyTG5ud2pGTk9jeFFSdzNWYmx4MnlJN3RvZldGRHZLVzF0Qkt3cFduTS1YcnNB?oc=5",
-      "publishedAt": "2027-01-01T05:49:00.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
-      "titleEn": "Musk's Grok 5 launched, 29,000 smart homes rebuild Manhattan. Tech investor: Grok has joined the \" AI Big Four.\""
-    },
-    {
-      "id": "n-df0528f736",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "搜狐网",
-      "title": "2027 年开局王炸！马斯克发布GROK 5，训练仅用11天，跑分屠榜，敞开用不限制能力",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM280eTdMREhvYldmOFZ1akE3VDNqcmhKWTVwcmhLYUpST3otdjdvbEt3T1Q5ZVplQnVNLTRQS0FaMmx4X18xOGNiaDlpVmF3Y2Y3QjA4ai1rcnR0SGdmUmxuZ25rYTEyUkRNQ3FkYlNTMXgzbkkwRnctcVdIOEhLR2JROVpNd1ViZWl2dA?oc=5",
-      "publishedAt": "2027-01-01T05:05:42.000Z",
-      "isRelease": true,
-      "titleZh": "2027 年开局王炸！马斯克发布GROK 5，训练仅用11天，跑分屠榜，敞开用不限制能力",
-      "titleEn": "A blockbuster start to 2027! Musk launches GROK 5, trained in just 11 days, topping the benchmark charts, and available for unrestricted use."
     },
     {
       "id": "n-dd1156bd39",
@@ -231,6 +207,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/walle: Recent repository updates"
     },
     {
+      "id": "n-9cfbdcad84",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36Kr",
+      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56SzExU0p0Q3NvR2dsd0YwaVpJWXBvVXFXY3ZqZWx3LUd4WXhhNjJldWFhcXN6UzFJelRUZk5fUkJPOFF5blpjamtUT0FzQQ?oc=5",
+      "publishedAt": "2026-12-31T09:51:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "titleEn": "Musk trained Grok 5 with 220,000 GB300s in 11 days! New Year's Eve marks the end of Silicon Valley's Big Three era"
+    },
+    {
       "id": "n-71f4ce70ba",
       "kind": "oss",
       "vendor": "智谱 GLM",
@@ -287,7 +275,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -324,7 +312,7 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-30T12:34:27.000Z",
       "isRelease": true,
       "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
-      "titleEn": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训"
+      "titleEn": "Chinese chip trains Chinese model! Moore Threads Launches Flagship GPU S6000: DeepSeek Achieves 480 Token/s, Training of Trillion-Parameter Scientific Models Has Begun"
     },
     {
       "id": "n-fa4600c4a9",
@@ -336,7 +324,19 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-30T09:34:05.000Z",
       "isRelease": true,
       "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "titleEn": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分"
+      "titleEn": "Alibaba releases image models Qwen - Image-3.5, achieving the highest scores among domestic models on Arena's three major image leaderboards"
+    },
+    {
+      "id": "n-330bc76c52",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "国际金融报",
+      "title": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHeHdYcU9oZ21yeW9ka0lWSFVaUy1ra1dqS0lCbVZHT21hUXp3WUlVQ1lockFZY25DQ1MxSEVNS0p4djlpSFpwdl9fY1RURFpHYVFjaENvclNLY2tfdEhvSndvNA?oc=5",
+      "publishedAt": "2026-12-30T07:59:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
+      "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
     },
     {
       "id": "n-c5d8c94ebb",
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "Introducing OpenAI Voyager",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
