@@ -1,15 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T10:17:14.187Z",
+  "updatedAt": "2027-01-01T11:12:36.460Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-18e5cbc285",
+      "id": "n-08ba80c119",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "汽车之家",
+      "title": "【视频】马斯克最新预测：明年AI将全面超越人类",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE91TmF2cFV0MmVGWms0QlJFeWxXQWFIdWpkbUFZZFNfUHJacHdoOWN0Um5SU2NQS2dyTkFTblMzV1BfWDB1WTV1bWRmNHhpRV8td092SzA4UmtfMFU?oc=5",
+      "publishedAt": "2027-01-01T11:03:24.000Z",
+      "isRelease": false,
+      "titleZh": "【视频】马斯克最新预测：明年AI将全面超越人类",
+      "titleEn": "【Video】Elon Musk's Latest Prediction: AI Will Fully Surpass Humans Next Year"
+    },
+    {
+      "id": "n-01bd743759",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T10:13:02.000Z",
+      "publishedAt": "2027-01-01T11:01:45.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -37,18 +49,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克2026从造车工厂走向人形机器人时代",
       "titleEn": "Musk: From Car Manufacturing Plants to the Era of Humanoid Robots by 2026"
-    },
-    {
-      "id": "n-c29a3e0d7b",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTUFRam9PTk1lNGpVa0VvRHEtd0NsNVF6V3gyaERycWJkT3VUOGd6NGM2NXpCLXhKSHI0Rmo4ZHZ1ODFMT1dnVmYwcFAxZHlReFkzOEdzMW9pZEI0Rm5kRnhJSTJNeTVlV3NYTFpoMU9jdG44RWhSa05Td1BseXEtdA?oc=5",
-      "publishedAt": "2027-01-01T08:04:09.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
-      "titleEn": "Musk announces the release of Grok 5 beta, claiming it has surpassed all publicly available state-of-the-art models."
     },
     {
       "id": "n-44d82347c0",
@@ -207,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Claude banned Musk's SpaceX account! Grok was exposed for secretly using Claude 's training data. Musk responded: \"I banned them.\""
     },
     {
-      "id": "n-e1001a2fd9",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "证券之星",
-      "title": "全球“AI御四家”成形？22万颗英伟达GPU仅用11天炼出Grok 5！SpaceX(SPCX.US)跻身AI第一梯队",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GZlk2dWJQS3ZBMHh4clV4Q0d4SDlxRWxCQ291a2VmdWlDTTg4R3V5NURWeDNPcjljNnJiTi1QR2lXdUNrSUNBSW8xcmowYzRmUmZjeTVDVFljaXNnSjRtNw?oc=5",
-      "publishedAt": "2027-01-01T01:53:32.000Z",
-      "isRelease": false,
-      "titleZh": "全球“AI御四家”成形？22万颗英伟达GPU仅用11天炼出Grok 5！SpaceX(SPCX.US)跻身AI第一梯队",
-      "titleEn": "The global \" AI Big Four\" taking shape? 220,000 NVIDIA GPU chips were used to produce Grok 5 in just 11 days! SpaceX (SPCX.US) joins the top tier of AI"
-    },
-    {
       "id": "n-1d6e9ffab1",
       "kind": "leader",
       "vendor": "xAI",
@@ -313,6 +301,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/3FS：一款高性能分布式文件系统，旨在应对 AI 训练和推理的挑战",
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
+    },
+    {
+      "id": "n-ce6e8d8b4c",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪军事",
+      "title": "马斯克怒了：简直玷污地球",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8yMlBkRHpPWnl2YVhhajVLeUFTWW1oa2VFblNxUV9sNTZNSFlZUlp4LUg0MkR1U0tBVlpxQWYyOHNUOHFDelMtMk5tSm10dTY4cnR6X1hKbjBwanlpdE1RbE83LV9TY1hrdlhDOThaUkQwWEU?oc=5",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克怒了：简直玷污地球",
+      "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
     },
     {
       "id": "n-98d197faa8",
