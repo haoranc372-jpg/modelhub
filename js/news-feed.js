@@ -1,15 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T19:38:02.961Z",
+  "updatedAt": "2027-01-01T20:29:38.191Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-bdfdbf9f34",
+      "id": "n-430d9502b8",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪网",
+      "title": "马斯克质问团队是否用Claude训练Grok，员工否认后承认澄清信由Claude撰写",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0xeVNNNnNydmsyTFNqTUFUa1NsSDAzdVkxemxHb29WR3A5LUlPNlhTeXlMQ0Nfd3FiMy1BRlVMLUVmUFdRMXpsc3RfcWFBUGc3eGxxT0VIOXI4WjFvY2JQNXd1cm1yMVFxM1I1eXNFTEFBUQ?oc=5",
+      "publishedAt": "2027-01-01T20:21:12.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克质问团队是否用Claude训练Grok，员工否认后承认澄清信由Claude撰写",
+      "titleEn": "Musk asked the team if they used Claude to train Grok. After the employees denied it, they admitted that the clarification letter was written by Claude."
+    },
+    {
+      "id": "n-1b7260c271",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T19:27:13.000Z",
+      "publishedAt": "2027-01-01T19:41:34.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -95,7 +107,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公测版）",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公开测试版）",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
@@ -145,18 +157,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/GLM-V：GLM-4.6V/4.5V /4.1V-Thinking：通过可扩展的强化学习实现多功能多模态推理",
       "titleEn": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
-    },
-    {
-      "id": "n-4cb22876a4",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "凤凰网科技",
-      "title": "马斯克开年放话：Grok 5每天都在快速进化，通往全球第一AI的路已清晰",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9xNmg0M1NDTGpjRmRsaG84bktnVDlBS0U4bEpsdXVwYUFVWjREU3FHdjVZR3k2SHlUdVR2bzBrdkFRVDl0RG84aUJVdXo?oc=5",
-      "publishedAt": "2027-01-01T04:10:26.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克开年放话：Grok 5每天都在快速进化，通往全球第一AI的路已清晰",
-      "titleEn": "Elon Musk's New Year's Statement: Grok 5 is evolving rapidly every day, and the path to becoming the world's leading AI is clear."
     },
     {
       "id": "n-4fd72d98b3",
