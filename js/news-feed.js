@@ -1,18 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T22:00:33.828Z",
+  "updatedAt": "2027-01-01T23:00:30.664Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-e2064d7fd5",
+      "id": "n-c97d60dae3",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T20:55:33.000Z",
+      "publishedAt": "2027-01-01T22:54:14.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-5370b78ffa",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2027-01-01T22:25:34.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
+    {
+      "id": "n-70ad406320",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2027-01-01T22:07:51.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-430d9502b8",
@@ -51,18 +75,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
     },
     {
-      "id": "n-d70b7c07ed",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2027-01-01T15:38:36.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
       "id": "n-e28c4477c0",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -99,18 +111,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-13916f1a16",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
-      "url": "https://github.com/anthropics/anthropic-sdk-rust",
-      "publishedAt": "2027-01-01T12:47:48.000Z",
-      "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公测版）",
-      "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
-    },
-    {
       "id": "n-759cd8d097",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -121,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
-    },
-    {
-      "id": "n-9a752f680c",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "凤凰网科技",
-      "title": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VNzdQTVBKdnlUV0JuWUFQNkRzZFJEak8tU0g4VmdxMWNSdkhaZVVjUU9leXp4UURONkxfS2d5WUJTeG1sR1ZSY1IyQmM?oc=5",
-      "publishedAt": "2027-01-01T06:09:30.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
-      "titleEn": "Musk responds to \" Grok distilling Claude,\" retweets AI test data to debunk rumors"
     },
     {
       "id": "n-dd1156bd39",
@@ -157,18 +145,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/GLM-V：GLM-4.6V/4.5V /4.1V-Thinking：通过可扩展的强化学习实现多功能多模态推理",
       "titleEn": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
-    },
-    {
-      "id": "n-4fd72d98b3",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "智源社区",
-      "title": "Claude封了马斯克SpaceX的号！Grok被曝偷用Claude训练，马斯克回应：是我封的他们",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBSUU96ellPamlYUVVHTG5CcEFacTVQVnBDcHRnOUI4ZlB5b3JWMDdJenRLUkJsRDlPNmpESkQwNmxuWFNXbVJOUw?oc=5",
-      "publishedAt": "2027-01-01T02:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "Claude封了马斯克SpaceX的号！Grok被曝偷用Claude训练，马斯克回应：是我封的他们",
-      "titleEn": "Claude banned Musk's SpaceX account! Grok was exposed for secretly using Claude 's training data. Musk responded: \"I banned them.\""
     },
     {
       "id": "n-1d6e9ffab1",
@@ -267,6 +243,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "How Musk distilled the AI of Anthropic and was \"caught red-handed\""
     },
     {
+      "id": "n-b48f940875",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "第一财经",
+      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
+      "publishedAt": "2026-12-31T00:53:41.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "titleEn": "Limited-time beta testing of the new DeepSeek model! Faster speed, but also burns through money faster."
+    },
+    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -277,6 +265,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+    },
+    {
+      "id": "n-173c483e02",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "东方财富",
+      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
+      "publishedAt": "2026-12-30T23:38:39.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
+      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
     },
     {
       "id": "n-6c952b2791",
