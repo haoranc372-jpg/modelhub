@@ -1,27 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T17:10:39.514Z",
+  "updatedAt": "2027-01-01T17:59:19.463Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-53bc83727f",
+      "id": "n-4bf1980cb4",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T17:09:56.000Z",
+      "publishedAt": "2027-01-01T17:58:28.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-96c98f9d4d",
+      "id": "n-edaa72146a",
       "kind": "leader",
       "vendor": "xAI",
       "source": "东方财富",
       "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12a2t3cDN3SUU3MEt3WHBEUWtaNzg4WktQSWFUYWY1Z2NsdDc1ZG5jNHVIMVhlWmY3WGRkSFp2N2RrQ3YwWlB0eHlkSU12NjE2eXlKQk52bXEwUEdVTmJja19qNA?oc=5",
-      "publishedAt": "2027-01-01T17:04:39.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84UUpsN1U3c3RDUWtsNVg3QmNLcXh2YXQ0T2k3WHo1cGhmWTJ6Wk1tZ0tpT3k0M1FtUGtzZi1HNkdwZHFTcGI5cTdzOV8xVkx0NWlzOUpFQXV0aEhIenlWeQ?oc=5",
+      "publishedAt": "2027-01-01T17:13:46.000Z",
       "isRelease": false,
       "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
       "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
@@ -147,6 +147,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk's Grok 5 launched, 29,000 smart homes rebuild Manhattan. Tech investor: Grok has joined the \" AI Big Four.\""
     },
     {
+      "id": "n-df0528f736",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "2027 年开局王炸！马斯克发布GROK 5，训练仅用11天，跑分屠榜，敞开用不限制能力",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM280eTdMREhvYldmOFZ1akE3VDNqcmhKWTVwcmhLYUpST3otdjdvbEt3T1Q5ZVplQnVNLTRQS0FaMmx4X18xOGNiaDlpVmF3Y2Y3QjA4ai1rcnR0SGdmUmxuZ25rYTEyUkRNQ3FkYlNTMXgzbkkwRnctcVdIOEhLR2JROVpNd1ViZWl2dA?oc=5",
+      "publishedAt": "2027-01-01T05:05:42.000Z",
+      "isRelease": true,
+      "titleZh": "2027 年开局王炸！马斯克发布GROK 5，训练仅用11天，跑分屠榜，敞开用不限制能力",
+      "titleEn": "A blockbuster start to 2027! Musk launches GROK 5, trained in just 11 days, topping the benchmark charts, and available for unrestricted use."
+    },
+    {
       "id": "n-dd1156bd39",
       "kind": "leader",
       "vendor": "xAI",
@@ -193,18 +205,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
       "titleEn": "Musk announces Grok 5: 220,000 GPU training, RSI reaches the top as the world's leading provider. Zhitong Finance"
-    },
-    {
-      "id": "n-a504c16ccd",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克跨年夜发布擎天柱第三代机器人",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5raXYwUmFibi1mUHU0X0ttUTVNTm9wVV9YVzFycjBzZEZmLVFJZ0NSc0l1SnJhMmtHQU1LdjRCa1M3ZVFiV2FTNkhINWl0X0JjMFY0ei1rMjV5ajBkTnZFem1FNEZ1NTRUMmVLellvbFpmOEk?oc=5",
-      "publishedAt": "2027-01-01T02:15:28.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克跨年夜发布擎天柱第三代机器人",
-      "titleEn": "Musk unveils the third-generation Optimus robot on New Year's Eve"
     },
     {
       "id": "n-4fd72d98b3",
@@ -303,6 +303,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "How Musk distilled the AI of Anthropic and was \"caught red-handed\""
     },
     {
+      "id": "n-1e65404022",
+      "kind": "official",
+      "vendor": "Hugging Face",
+      "source": "HF Blog",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+    },
+    {
       "id": "n-6c952b2791",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -325,18 +337,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
       "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
-    },
-    {
-      "id": "n-1e65404022",
-      "kind": "official",
-      "vendor": "Hugging Face",
-      "source": "HF Blog",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "publishedAt": "2026-12-30T00:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
-      "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
       "id": "n-c5d8c94ebb",
