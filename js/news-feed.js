@@ -1,5 +1,5 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T21:11:17.642Z",
+  "updatedAt": "2027-01-01T22:00:33.828Z",
   "sourcesCount": 15,
   "items": [
     {
@@ -27,13 +27,13 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk asked the team if they used Claude to train Grok. After the employees denied it, they admitted that the clarification letter was written by Claude."
     },
     {
-      "id": "n-96c98f9d4d",
+      "id": "n-edaa72146a",
       "kind": "leader",
       "vendor": "xAI",
       "source": "东方财富",
       "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12a2t3cDN3SUU3MEt3WHBEUWtaNzg4WktQSWFUYWY1Z2NsdDc1ZG5jNHVIMVhlWmY3WGRkSFp2N2RrQ3YwWlB0eHlkSU12NjE2eXlKQk52bXEwUEdVTmJja19qNA?oc=5",
-      "publishedAt": "2027-01-01T17:04:39.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84UUpsN1U3c3RDUWtsNVg3QmNLcXh2YXQ0T2k3WHo1cGhmWTJ6Wk1tZ0tpT3k0M1FtUGtzZi1HNkdwZHFTcGI5cTdzOV8xVkx0NWlzOUpFQXV0aEhIenlWeQ?oc=5",
+      "publishedAt": "2027-01-01T17:13:46.000Z",
       "isRelease": false,
       "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
       "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
@@ -121,6 +121,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
+    },
+    {
+      "id": "n-9a752f680c",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "凤凰网科技",
+      "title": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VNzdQTVBKdnlUV0JuWUFQNkRzZFJEak8tU0g4VmdxMWNSdkhaZVVjUU9leXp4UURONkxfS2d5WUJTeG1sR1ZSY1IyQmM?oc=5",
+      "publishedAt": "2027-01-01T06:09:30.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
+      "titleEn": "Musk responds to \" Grok distilling Claude,\" retweets AI test data to debunk rumors"
     },
     {
       "id": "n-dd1156bd39",
@@ -265,18 +277,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
-    },
-    {
-      "id": "n-173c483e02",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "东方财富",
-      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
-      "publishedAt": "2026-12-30T23:38:39.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
     },
     {
       "id": "n-6c952b2791",
