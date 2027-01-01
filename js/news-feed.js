@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T08:08:36.853Z",
+  "updatedAt": "2027-01-01T09:17:37.866Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-44a2bf82e6",
+      "id": "n-5286eef7bb",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T08:06:49.000Z",
+      "publishedAt": "2027-01-01T09:17:34.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-de09958be4",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克2026从造车工厂走向人形机器人时代",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hQkdFbUs4TzNYOUxOX19RSTNkTS1tZ05hYmdXakJwMTJMam1iZGdWbUZJa3VnMUZ5VlVvdFVlc2FKeHBKQ0YyY0ZHYWdDU3BmWVQ2VTBLYWU0WkhOdWVVWS15RDBCXzk0dG5PUG1CbEt4NWs?oc=5",
+      "publishedAt": "2027-01-01T08:52:21.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克2026从造车工厂走向人形机器人时代",
+      "titleEn": "Musk: From Car Manufacturing Plants to the Era of Humanoid Robots by 2026"
     },
     {
       "id": "n-c29a3e0d7b",
@@ -71,7 +83,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/claude-plugins-official",
       "publishedAt": "2027-01-01T06:00:23.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/claude-plugins-official：由 Anthropic 管理的高质量 Claude 代码插件官方目录。",
+      "titleZh": "anthropics/claude-plugins-official：由 Claude 管理的高质量 Claude 代码插件官方目录。",
       "titleEn": "anthropics/claude-plugins-official：Official, Anthropic-managed directory of high quality Claude Code Plugins."
     },
     {
@@ -97,18 +109,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
       "titleEn": "Musk's Grok 5 is released, with 29,000 smart homes transforming Manhattan. Tech investors: Grok has joined the \" AI Big Four.\""
-    },
-    {
-      "id": "n-6b547b55e9",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "虎嗅网",
-      "title": "马斯克宣布Grok 5并披露C/C++重写AI技术栈，22万GPU训练循环式Transformer",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5UV3UwNUxXYzc2YlFMNkVBbnREbFFQN2hpek9SdE9Od2lrTDlLY2FXTXREWkJDYVNTRWtTN2M4ZkFGV19sZElwMVpGejlBcFNZN1RYWA?oc=5",
-      "publishedAt": "2027-01-01T05:31:08.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克宣布Grok 5并披露C/C++重写AI技术栈，22万GPU训练循环式Transformer",
-      "titleEn": "Musk announced Grok 5 and revealed that C/C ++ rewrites the AI technology stack, and 220,000 GPU trains cyclic Transformer"
     },
     {
       "id": "n-dd1156bd39",
@@ -159,16 +159,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
-      "id": "n-80dbb8c09c",
+      "id": "n-9f3608ff83",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "证券之星",
-      "title": "马斯克发布Grok 5：22 万 GPU 训练，RSI 登顶全球第一_滚动新闻_财经",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9wNXM1RHlEUlVXNHB1V1J4NFk3TUVzT2w3ZWZfZ1laRnNjNkdMenZua2RsMGpEZEFsUDN0VS1fa1hkMXphMjEwTUwwUGJOUnB4MGNWSVFXRzZLeGFtcVNaeg?oc=5",
-      "publishedAt": "2027-01-01T02:42:22.000Z",
+      "source": "英为财情 Investing.com",
+      "title": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GS3FWOEw5ZHhENDQtRzBDUGptamx3OFZ0TUxZWGcxbjd2ZDY5MWR2SUxzUHFOVU5RSThkenVJQkg5emJPQlUwRXJiclNGUFNLN3B1TlQzbmpBUlVtZ01zMFk2T2syLUszX18wU3FoZE8?oc=5",
+      "publishedAt": "2027-01-01T02:42:00.000Z",
       "isRelease": true,
-      "titleZh": "马斯克发布Grok 5：22 万 GPU 训练，RSI 登顶全球第一_滚动新闻_财经",
-      "titleEn": "Musk announces Grok 5:22 million GPU training, RSI reaches global number one_Breaking News_Finance"
+      "titleZh": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
+      "titleEn": "Musk announces Grok 5:220,000 GPU training, RSI reaches the top as the world's number one provider. Zhitong Finance"
     },
     {
       "id": "n-a504c16ccd",
@@ -181,6 +181,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克跨年夜发布擎天柱第三代机器人",
       "titleEn": "Musk unveils the third-generation Optimus robot on New Year's Eve"
+    },
+    {
+      "id": "n-4fd72d98b3",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "智源社区",
+      "title": "Claude封了马斯克SpaceX的号！Grok被曝偷用Claude训练，马斯克回应：是我封的他们",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBSUU96ellPamlYUVVHTG5CcEFacTVQVnBDcHRnOUI4ZlB5b3JWMDdJenRLUkJsRDlPNmpESkQwNmxuWFNXbVJOUw?oc=5",
+      "publishedAt": "2027-01-01T02:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "Claude封了马斯克SpaceX的号！Grok被曝偷用Claude训练，马斯克回应：是我封的他们",
+      "titleEn": "Claude banned Musk's SpaceX account! Grok was exposed for secretly using Claude 's training data. Musk responded: \"I banned them.\""
     },
     {
       "id": "n-e1001a2fd9",
@@ -241,18 +253,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "梁文锋远离喧嚣 站在闭源的对面",
       "titleEn": "Liang Wenfeng stands apart from the hustle and bustle, on the opposite side of closed source."
-    },
-    {
-      "id": "n-8bfafdc5f1",
-      "kind": "leader",
-      "vendor": "快手可灵",
-      "source": "证券之星",
-      "title": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14QzlxR3N3clA3aFE2TUxzQmN3OUtCVHZ4bXg4ZzVOcC1QRU9oZ1RTQmxJcjBwYnU1dGE0MmJHeHdGczl6Rjd3cFEwUEZubmRQR2wtM01abk5ITUhhM3dXYg?oc=5",
-      "publishedAt": "2026-12-31T22:45:19.000Z",
-      "isRelease": false,
-      "titleZh": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
-      "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
     },
     {
       "id": "n-50d8bdb1ec",
