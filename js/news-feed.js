@@ -1,27 +1,51 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T03:48:31.624Z",
+  "updatedAt": "2027-01-01T04:52:11.228Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-a174831691",
+      "id": "n-534d74af24",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T03:46:01.000Z",
+      "publishedAt": "2027-01-01T04:50:33.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-34c7535009",
+      "id": "n-dd1156bd39",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1LbmxJczlGczMtU2JvNWZHb09Oa0JCYnlrc21jQjdhVjl0TDJmcTFWMk1NQjBYVkg5NWtuRlh6ZE81RlZrdmEyVDR6NWNSMGx3NENoaG9hakpNdXpzSVRSQ0ltc3RMdmRQVm42aXA1eUxYQQ?oc=5",
+      "publishedAt": "2027-01-01T04:45:00.000Z",
+      "isRelease": true,
+      "titleZh": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "titleEn": "On the first day of 2027, Musk returns to the AI large model table."
+    },
+    {
+      "id": "n-d97ab134d8",
+      "kind": "oss",
+      "vendor": "智谱 GLM",
+      "source": "GitHub 官方组织",
+      "title": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning",
+      "url": "https://github.com/zai-org/GLM-V",
+      "publishedAt": "2027-01-01T04:10:37.000Z",
+      "isRelease": false,
+      "titleZh": "zai-org/GLM-V：GLM-4.6V/4.5V /4.1V-Thinking：通过可扩展的强化学习实现多功能多模态推理",
+      "titleEn": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
+    },
+    {
+      "id": "n-0ccfa9b33c",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2027-01-01T02:43:11.000Z",
+      "publishedAt": "2027-01-01T04:04:03.000Z",
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
@@ -61,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "全球“AI御四家”成形？22万颗英伟达GPU仅用11天炼出Grok 5！SpaceX(SPCX.US)跻身AI第一梯队",
       "titleEn": "The global \" AI Big Four\" taking shape? 220,000 NVIDIA GPU chips were used to produce Grok 5 in just 11 days! SpaceX (SPCX.US) joins the top tier of AI"
-    },
-    {
-      "id": "n-9c699e855c",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "腾讯新闻",
-      "title": "2027年第一天，马斯克重新坐回AI大模型牌桌",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1YQkI3WTkwaFAwbGFhV3ptU3RQMm9KM05mMlFNRklCOERyZnlPYVFCVUZXSzhqdUxBcy1uemQ1STFNUTJaSnFMdUJNV25SMTJiUEl5MEVR?oc=5",
-      "publishedAt": "2027-01-01T01:11:23.000Z",
-      "isRelease": true,
-      "titleZh": "2027年第一天，马斯克重新坐回AI大模型牌桌",
-      "titleEn": "On the first day of 2027, Musk returns to the AI large model table."
     },
     {
       "id": "n-1d6e9ffab1",
@@ -157,6 +169,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克旗下SpaceX被曝秘密使用Anthropic模型训练自家Grok",
       "titleEn": "It has been revealed that SpaceX, under Elon Musk, secretly used the Anthropic model to train its own Grok."
+    },
+    {
+      "id": "n-970375df93",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "Baidu AI Cloud",
+      "title": "多模态AI新突破：DeepSeek模型的技术演进与应用实践",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vYVBRME1hRFhsM0ltelA0ZktOUEw2T0NtcVc3WWdScTgxQkNucEU4MzhSWmlWTEtPeDlVRXFocllkSnNNbHM1TEJEZ1BaaXdUTkFpVGdDajU2Vm8?oc=5",
+      "publishedAt": "2026-12-31T18:19:45.000Z",
+      "isRelease": true,
+      "titleZh": "多模态AI新突破：DeepSeek模型的技术演进与应用实践",
+      "titleEn": "New breakthrough in multi-modal AI: technological evolution and application practice of DeepSeek model"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -267,18 +291,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hy-Embodied-RoboFusion: Recent repository updates"
     },
     {
-      "id": "n-f9796780a8",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/Qwen-Live-Delivery-Plugin：仓库近期更新",
-      "url": "https://github.com/QwenLM/Qwen-Live-Delivery-Plugin",
-      "publishedAt": "2026-12-31T00:06:22.000Z",
-      "isRelease": false,
-      "titleZh": "QwenLM/Qwen-Live-Delivery-Plugin：仓库近期更新",
-      "titleEn": "QwenLM/Qwen-Live-Delivery-Plugin: Recent repository updates"
-    },
-    {
       "id": "n-173c483e02",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -315,18 +327,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
     },
     {
-      "id": "n-fa4600c4a9",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "东方财富",
-      "title": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VRUhmeTJkOGloUXJQRklVVWdHNXp1clBJdExpWHVEbnhsVmVGNS1kSG40WUtSMXIyNHBfeUxCa0xQTUQ2R0ExZGppTWpveDJNbHBGMkc4eTFPSmxIVzJWS2Y3Sm5zUQ?oc=5",
-      "publishedAt": "2026-12-30T09:34:05.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "titleEn": "Alibaba releases image models Qwen - Image-3.5, achieving the highest scores among domestic models on Arena's three major image rankings"
-    },
-    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
