@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T02:51:08.657Z",
+  "updatedAt": "2027-01-01T03:48:31.624Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-44516da7bf",
+      "id": "n-a174831691",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T02:49:48.000Z",
+      "publishedAt": "2027-01-01T03:46:01.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -25,6 +25,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-80dbb8c09c",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "证券之星",
+      "title": "马斯克发布Grok 5：22 万 GPU 训练，RSI 登顶全球第一_滚动新闻_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9wNXM1RHlEUlVXNHB1V1J4NFk3TUVzT2w3ZWZfZ1laRnNjNkdMenZua2RsMGpEZEFsUDN0VS1fa1hkMXphMjEwTUwwUGJOUnB4MGNWSVFXRzZLeGFtcVNaeg?oc=5",
+      "publishedAt": "2027-01-01T02:42:22.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克发布Grok 5：22 万 GPU 训练，RSI 登顶全球第一_滚动新闻_财经",
+      "titleEn": "Musk announces Grok 5:22 million GPU training, RSI reaches global number one_Breaking News_Finance"
     },
     {
       "id": "n-a504c16ccd",
@@ -157,18 +169,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
-      "id": "n-90327624b1",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "36Kr",
-      "title": "Grok出息了！2.9万个 Agent造出曼哈顿，跨年夜杀回第一梯队",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5iNUkxY012cUlHSS13MExDRzgtNUJNSDZkcjdyTWFWeGpXTmo1bjI4bTkzT1JiZy1hWTFvU04xRGItMnNhOVhuYmM1Q2JIZw?oc=5",
-      "publishedAt": "2026-12-31T10:27:00.000Z",
-      "isRelease": false,
-      "titleZh": "Grok出息了！2.9万个 Agent造出曼哈顿，跨年夜杀回第一梯队",
-      "titleEn": "Grok has made it! 29,000 Agent created Manhattan, making a comeback to the top tier on New Year's Eve."
     },
     {
       "id": "n-71dcf80838",
