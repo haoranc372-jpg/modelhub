@@ -1,29 +1,29 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2026-12-31T23:58:36.684Z",
+  "updatedAt": "2027-01-01T00:57:20.960Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-160248fe2e",
+      "id": "n-f703ecabbc",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2026-12-31T23:56:28.000Z",
+      "publishedAt": "2027-01-01T00:53:25.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-ccb9003e1e",
+      "id": "n-854b5dae21",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
       "source": "GitHub 官方组织",
       "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2026-12-31T23:51:05.000Z",
+      "publishedAt": "2027-01-01T00:48:54.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -135,6 +135,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "zai-org/zcode-plugins：ZCode Plugins Marketplace - official built-in and community plugins for ZCode"
     },
     {
+      "id": "n-2d330dc830",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪网",
+      "title": "马斯克称特斯拉与Anthropic签长期协议",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBWamp3OTd2aTFqU1VraWs4Y3dSRDJSbktidTZ1TkhZa0lIcl91bEVCVF8zTFlNRjN0UC0tSmI4UUJNQUZwdzRpZnBERVRZbFNkMG40a3cyT2FvM0dubUdnTGhqX2o1cWowcFpQS2ozTXhsNGxEYUhpQUxSS1FiZw?oc=5",
+      "publishedAt": "2026-12-31T08:41:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克称特斯拉与Anthropic签长期协议",
+      "titleEn": "马斯克称特斯拉与Anthropic签长期协议"
+    },
+    {
       "id": "n-baa51f24fe",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -231,18 +243,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Tencent-Hunyuan/Hy-Embodied-RoboFusion: Recent repository updates"
     },
     {
-      "id": "n-b48f940875",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "第一财经",
-      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
-      "publishedAt": "2026-12-31T00:53:41.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "titleEn": "Limited-time beta test of the new DeepSeek model! Faster speed, but also burns through money faster."
-    },
-    {
       "id": "n-f9796780a8",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "Introducing OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
