@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T17:59:19.463Z",
+  "updatedAt": "2027-01-01T18:44:42.246Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-4bf1980cb4",
+      "id": "n-1e93dcadca",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T17:58:28.000Z",
+      "publishedAt": "2027-01-01T18:35:47.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -83,7 +83,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-01T12:48:24.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -95,7 +95,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公开测试版）",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
@@ -107,7 +107,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -121,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
       "titleEn": "Musk responds to \" Grok distilling Claude,\" retweets AI test data to debunk rumors"
-    },
-    {
-      "id": "n-3f4c2050ef",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "人工智能",
-      "title": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4LXYtd20yUHYwLVJidldYS24yZDNJcWw2dHVzcy1hWmoxZmhLZ09WTzhsajZraUZza1BPNmNHaDc5djVpSGpYTWpBdnZnUnVlMmc?oc=5",
-      "publishedAt": "2027-01-01T05:58:00.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
-      "titleEn": "Musk unveils the Grok 5 model, with an intelligence index ranking among the top."
     },
     {
       "id": "n-ee7862a6eb",
@@ -193,18 +181,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克开年放话：Grok 5每天都在快速进化，通往全球第一AI的路已清晰",
       "titleEn": "Elon Musk's New Year's Statement: Grok 5 is evolving rapidly every day, and the path to becoming the world's leading AI is clear."
-    },
-    {
-      "id": "n-9f3608ff83",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "英为财情 Investing.com",
-      "title": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GS3FWOEw5ZHhENDQtRzBDUGptamx3OFZ0TUxZWGcxbjd2ZDY5MWR2SUxzUHFOVU5RSThkenVJQkg5emJPQlUwRXJiclNGUFNLN3B1TlQzbmpBUlVtZ01zMFk2T2syLUszX18wU3FoZE8?oc=5",
-      "publishedAt": "2027-01-01T02:42:00.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
-      "titleEn": "Musk announces Grok 5: 220,000 GPU training, RSI reaches the top as the world's leading provider. Zhitong Finance"
     },
     {
       "id": "n-4fd72d98b3",
@@ -311,7 +287,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -337,6 +313,30 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
       "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
+    },
+    {
+      "id": "n-10e1c725a6",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "InfoQ.cn",
+      "title": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5KaFc1Y1JzdDZkYUdoY3RoSXpOMGQ5RHp4WE14QURQWTNNekRxV3JWZV9jOVptUnVocGdicjRyenpXc0xEaXRldnhSNkNfb2kzeTFZLXFSeDgwdW1ZSUE?oc=5",
+      "publishedAt": "2026-12-30T12:34:27.000Z",
+      "isRelease": true,
+      "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
+      "titleEn": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训"
+    },
+    {
+      "id": "n-fa4600c4a9",
+      "kind": "leader",
+      "vendor": "阿里通义",
+      "source": "东方财富",
+      "title": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VRUhmeTJkOGloUXJQRklVVWdHNXp1clBJdExpWHVEbnhsVmVGNS1kSG40WUtSMXIyNHBfeUxCa0xQTUQ2R0ExZGppTWpveDJNbHBGMkc4eTFPSmxIVzJWS2Y3Sm5zUQ?oc=5",
+      "publishedAt": "2026-12-30T09:34:05.000Z",
+      "isRelease": true,
+      "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
+      "titleEn": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "Introducing OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
