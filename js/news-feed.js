@@ -1,18 +1,66 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T12:05:19.074Z",
+  "updatedAt": "2027-01-01T13:28:47.694Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-44ae2663ad",
+      "id": "n-01bb93f311",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T12:03:23.000Z",
+      "publishedAt": "2027-01-01T13:16:07.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-821445871c",
+      "kind": "oss",
+      "vendor": "MiniMax",
+      "source": "GitHub 官方组织",
+      "title": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "publishedAt": "2027-01-01T12:57:40.000Z",
+      "isRelease": false,
+      "titleZh": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+    },
+    {
+      "id": "n-f51c11d842",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2027-01-01T12:48:24.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
+    },
+    {
+      "id": "n-13916f1a16",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
+      "url": "https://github.com/anthropics/anthropic-sdk-rust",
+      "publishedAt": "2027-01-01T12:47:48.000Z",
+      "isRelease": true,
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
+      "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
+    },
+    {
+      "id": "n-0415020ff4",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "url": "https://github.com/anthropics/buffa",
+      "publishedAt": "2027-01-01T12:16:26.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
     },
     {
       "id": "n-08ba80c119",
@@ -37,18 +85,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
-    },
-    {
-      "id": "n-c29a3e0d7b",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTUFRam9PTk1lNGpVa0VvRHEtd0NsNVF6V3gyaERycWJkT3VUOGd6NGM2NXpCLXhKSHI0Rmo4ZHZ1ODFMT1dnVmYwcFAxZHlReFkzOEdzMW9pZEI0Rm5kRnhJSTJNeTVlV3NYTFpoMU9jdG44RWhSa05Td1BseXEtdA?oc=5",
-      "publishedAt": "2027-01-01T08:04:09.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型",
-      "titleEn": "马斯克宣布Grok 5测试版开放，称已超越所有公开前沿模型"
     },
     {
       "id": "n-44d82347c0",
@@ -85,18 +121,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
       "titleEn": "Musk responded to \" Grok distilled Claude \" and forwarded AI measured data to refute rumors"
-    },
-    {
-      "id": "n-f81d429b2e",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-plugins-official：Official, Anthropic-managed directory of high quality Claude Code Plugins.",
-      "url": "https://github.com/anthropics/claude-plugins-official",
-      "publishedAt": "2027-01-01T06:00:23.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-plugins-official：由 Claude 管理的高质量 Claude 代码插件官方目录。",
-      "titleEn": "anthropics/claude-plugins-official：Official, Anthropic-managed directory of high quality Claude Code Plugins."
     },
     {
       "id": "n-3f4c2050ef",
@@ -159,18 +183,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Elon Musk's New Year's Statement: Grok 5 is evolving rapidly every day, and the path to becoming the world's leading AI is clear."
     },
     {
-      "id": "n-0ccfa9b33c",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2027-01-01T04:04:03.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
       "id": "n-9f3608ff83",
       "kind": "leader",
       "vendor": "xAI",
@@ -219,18 +231,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk just made a big move at the start of the year! The Grok 5 and the third-generation Optimus Prime make their debut in real-world tests, continuing to deliver powerful performance."
     },
     {
-      "id": "n-bb0475c147",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2026-12-31T23:08:56.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
-    },
-    {
       "id": "n-e777127131",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -253,18 +253,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
       "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
-    },
-    {
-      "id": "n-50d8bdb1ec",
-      "kind": "oss",
-      "vendor": "MiniMax",
-      "source": "GitHub 官方组织",
-      "title": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2026-12-31T17:43:04.000Z",
-      "isRelease": false,
-      "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
-      "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
     },
     {
       "id": "n-71dcf80838",
@@ -313,6 +301,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克怒了：简直玷污地球",
       "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
+    },
+    {
+      "id": "n-27c5998b71",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "纽约时报中文网",
+      "title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeDVTTkdkaEFmeW53c2d3SGNpdjczY2VCLUVpSHV6bkM5Z2JBMEwzVU9ORkJURGpUb25tRTFwZEpGX2ptRW9OejBMVnVsVHA2b0xnNzE1YndtaHdXbE5nVTRTVUhTTU1zd0NOS29QM1ZGR3ItNGI1clFJQW5LTUFKSW13NnRjMWM?oc=5",
+      "publishedAt": "2026-12-31T04:54:09.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "titleEn": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”"
     },
     {
       "id": "n-98d197faa8",
