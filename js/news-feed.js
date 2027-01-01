@@ -1,27 +1,39 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T16:14:11.920Z",
-  "sourcesCount": 14,
+  "updatedAt": "2027-01-01T17:10:39.514Z",
+  "sourcesCount": 15,
   "items": [
     {
-      "id": "n-8bfe2f41e0",
+      "id": "n-53bc83727f",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T16:13:24.000Z",
+      "publishedAt": "2027-01-01T17:09:56.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-13312dde19",
+      "id": "n-96c98f9d4d",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "东方财富",
+      "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12a2t3cDN3SUU3MEt3WHBEUWtaNzg4WktQSWFUYWY1Z2NsdDc1ZG5jNHVIMVhlWmY3WGRkSFp2N2RrQ3YwWlB0eHlkSU12NjE2eXlKQk52bXEwUEdVTmJja19qNA?oc=5",
+      "publishedAt": "2027-01-01T17:04:39.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
+      "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
+    },
+    {
+      "id": "n-15995bdbf9",
       "kind": "oss",
       "vendor": "MiniMax",
       "source": "GitHub 官方组织",
       "title": "MiniMax-AI/MFlashKV：仓库近期更新",
       "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "publishedAt": "2027-01-01T16:12:52.000Z",
+      "publishedAt": "2027-01-01T16:48:43.000Z",
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
@@ -71,7 +83,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-01T12:48:24.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -83,7 +95,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公开测试版）",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
@@ -95,8 +107,56 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
+    },
+    {
+      "id": "n-9a752f680c",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "凤凰网科技",
+      "title": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VNzdQTVBKdnlUV0JuWUFQNkRzZFJEak8tU0g4VmdxMWNSdkhaZVVjUU9leXp4UURONkxfS2d5WUJTeG1sR1ZSY1IyQmM?oc=5",
+      "publishedAt": "2027-01-01T06:09:30.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
+      "titleEn": "Musk responds to \" Grok distilling Claude,\" retweets AI test data to debunk rumors"
+    },
+    {
+      "id": "n-3f4c2050ef",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "人工智能",
+      "title": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4LXYtd20yUHYwLVJidldYS24yZDNJcWw2dHVzcy1hWmoxZmhLZ09WTzhsajZraUZza1BPNmNHaDc5djVpSGpYTWpBdnZnUnVlMmc?oc=5",
+      "publishedAt": "2027-01-01T05:58:00.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
+      "titleEn": "Musk unveils the Grok 5 model, with an intelligence index ranking among the top."
+    },
+    {
+      "id": "n-ee7862a6eb",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "全天候科技",
+      "title": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE85aFAxaXF0T0ZlQ1gtZFVTRW0xbXIyTG5ud2pGTk9jeFFSdzNWYmx4MnlJN3RvZldGRHZLVzF0Qkt3cFduTS1YcnNB?oc=5",
+      "publishedAt": "2027-01-01T05:49:00.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
+      "titleEn": "Musk's Grok 5 launched, 29,000 smart homes rebuild Manhattan. Tech investor: Grok has joined the \" AI Big Four.\""
+    },
+    {
+      "id": "n-dd1156bd39",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1LbmxJczlGczMtU2JvNWZHb09Oa0JCYnlrc21jQjdhVjl0TDJmcTFWMk1NQjBYVkg5NWtuRlh6ZE81RlZrdmEyVDR6NWNSMGx3NENoaG9hakpNdXpzSVRSQ0ltc3RMdmRQVm42aXA1eUxYQQ?oc=5",
+      "publishedAt": "2027-01-01T04:45:00.000Z",
+      "isRelease": true,
+      "titleZh": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "titleEn": "On the first day of 2027, Musk returns to the AI large model table."
     },
     {
       "id": "n-d97ab134d8",
@@ -109,6 +169,78 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/GLM-V：GLM-4.6V/4.5V /4.1V-Thinking：通过可扩展的强化学习实现多功能多模态推理",
       "titleEn": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
+    },
+    {
+      "id": "n-4cb22876a4",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网科技",
+      "title": "马斯克开年放话：Grok 5每天都在快速进化，通往全球第一AI的路已清晰",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9xNmg0M1NDTGpjRmRsaG84bktnVDlBS0U4bEpsdXVwYUFVWjREU3FHdjVZR3k2SHlUdVR2bzBrdkFRVDl0RG84aUJVdXo?oc=5",
+      "publishedAt": "2027-01-01T04:10:26.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克开年放话：Grok 5每天都在快速进化，通往全球第一AI的路已清晰",
+      "titleEn": "Elon Musk's New Year's Statement: Grok 5 is evolving rapidly every day, and the path to becoming the world's leading AI is clear."
+    },
+    {
+      "id": "n-9f3608ff83",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "英为财情 Investing.com",
+      "title": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GS3FWOEw5ZHhENDQtRzBDUGptamx3OFZ0TUxZWGcxbjd2ZDY5MWR2SUxzUHFOVU5RSThkenVJQkg5emJPQlUwRXJiclNGUFNLN3B1TlQzbmpBUlVtZ01zMFk2T2syLUszX18wU3FoZE8?oc=5",
+      "publishedAt": "2027-01-01T02:42:00.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克发布 Grok 5：22 万 GPU 训练，RSI 登顶全球第一 提供者 智通财经",
+      "titleEn": "Musk announces Grok 5: 220,000 GPU training, RSI reaches the top as the world's leading provider. Zhitong Finance"
+    },
+    {
+      "id": "n-a504c16ccd",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克跨年夜发布擎天柱第三代机器人",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5raXYwUmFibi1mUHU0X0ttUTVNTm9wVV9YVzFycjBzZEZmLVFJZ0NSc0l1SnJhMmtHQU1LdjRCa1M3ZVFiV2FTNkhINWl0X0JjMFY0ei1rMjV5ajBkTnZFem1FNEZ1NTRUMmVLellvbFpmOEk?oc=5",
+      "publishedAt": "2027-01-01T02:15:28.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克跨年夜发布擎天柱第三代机器人",
+      "titleEn": "Musk unveils the third-generation Optimus robot on New Year's Eve"
+    },
+    {
+      "id": "n-4fd72d98b3",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "智源社区",
+      "title": "Claude封了马斯克SpaceX的号！Grok被曝偷用Claude训练，马斯克回应：是我封的他们",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBSUU96ellPamlYUVVHTG5CcEFacTVQVnBDcHRnOUI4ZlB5b3JWMDdJenRLUkJsRDlPNmpESkQwNmxuWFNXbVJOUw?oc=5",
+      "publishedAt": "2027-01-01T02:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "Claude封了马斯克SpaceX的号！Grok被曝偷用Claude训练，马斯克回应：是我封的他们",
+      "titleEn": "Claude banned Musk's SpaceX account! Grok was exposed for secretly using Claude 's training data. Musk responded: \"I banned them.\""
+    },
+    {
+      "id": "n-1d6e9ffab1",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "爱范儿",
+      "title": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBaTHpSM25UNGtoLW9INHRSdVppOEtyZWo0ZDVFU1dhZV9BakJRVDJrSDV0NGhBWUZxakcwc0ZJaFB4UEE?oc=5",
+      "publishedAt": "2026-12-31T23:50:41.000Z",
+      "isRelease": false,
+      "titleZh": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+      "titleEn": "Musk just made a big move to kick off the year! The Grok 5 and the third-generation Optimus Prime make their debut in real-world tests, continuing to deliver powerful performance."
+    },
+    {
+      "id": "n-e777127131",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "21财经",
+      "title": "梁文锋远离喧嚣 站在闭源的对面",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQWZGNDZlRjgtRDBKUFBTWW9zcHVZcUlpN1JwRGIzOERYRUJWV21wbmlWcWl1SEtOYXBpNE5mVnVteWM5NWFoeEFVQ24xY3dJSTZOOWlxNl9kNktnZ1AwNjlib2NEbDZtTnJfZ0o5M0w2NGluV1dtR3doYzBoRDhoX3JnQQ?oc=5",
+      "publishedAt": "2026-12-31T23:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "梁文锋远离喧嚣 站在闭源的对面",
+      "titleEn": "Liang Wenfeng stands apart from the hustle and bustle, on the opposite side of closed source."
     },
     {
       "id": "n-71dcf80838",
@@ -147,6 +279,54 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
+      "id": "n-ce6e8d8b4c",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪军事",
+      "title": "马斯克怒了：简直玷污地球",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8yMlBkRHpPWnl2YVhhajVLeUFTWW1oa2VFblNxUV9sNTZNSFlZUlp4LUg0MkR1U0tBVlpxQWYyOHNUOHFDelMtMk5tSm10dTY4cnR6X1hKbjBwanlpdE1RbE83LV9TY1hrdlhDOThaUkQwWEU?oc=5",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克怒了：简直玷污地球",
+      "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
+    },
+    {
+      "id": "n-27c5998b71",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "纽约时报中文网",
+      "title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeDVTTkdkaEFmeW53c2d3SGNpdjczY2VCLUVpSHV6bkM5Z2JBMEwzVU9ORkJURGpUb25tRTFwZEpGX2ptRW9OejBMVnVsVHA2b0xnNzE1YndtaHdXbE5nVTRTVUhTTU1zd0NOS29QM1ZGR3ItNGI1clFJQW5LTUFKSW13NnRjMWM?oc=5",
+      "publishedAt": "2026-12-31T04:54:09.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "titleEn": "How Musk distilled the AI of Anthropic and was \"caught red-handed\""
+    },
+    {
+      "id": "n-6c952b2791",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "联合早报",
+      "title": "马斯克：与Anthropic化解模型使用争议",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TaTFnOWlPS1Rlbnp5MnRoY2dOZTNvY2dyTlQtZXp5dmJJMkF2Z0tLZDZwelRLRHdnRHdHbk1CejFSc20tQ01QMEI3Y0JSNko0eWJKUFYzazlQYVJCV3hBbEdUVDNYZzYyVDdz?oc=5",
+      "publishedAt": "2026-12-30T23:21:11.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克：与Anthropic化解模型使用争议",
+      "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
+    },
+    {
+      "id": "n-648c8bbaa7",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "RFI",
+      "title": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNVjR2OC1QYXVoWkZ6TEhUMWRQYlZ3QnhKQlVybFc2ZzFKWmxYSllyVXNyck9mT2s3UzlNZzU1M2N6eHlJUzJmTlpqVDh3eE50M0xCSkdZR2QxeFJJZXlKTDkzLUMxNGF5RlY1THB0V1pkTmVYbUhQQmFXdi1uTExPalNTSnFVVzdqMURuZEpQLXE5SGFtcDktZGI4Uk14eW1qUFJrUEZmZzZUbUNRSzFMSGcxMjNtaGhBZV90MEp6UWViQmNJYXNHbDdzMHpRNWlsaGdLWE1wclAzemZEWWxEdkE5aldkOFU1TjBRVWx3TVl0N0ZUZTJlSERhMk4zOWxrd3RJVUpmVFJlSnYzNU9Nc1A4a0lKejRQOFVVWHlwcE1RNjl5ZFBRcDEyNE9vZEQwT2xvU1p2WVVtMnFVSklPczM5NzJDakhzZmN3ZXhiT3o?oc=5",
+      "publishedAt": "2026-12-30T20:03:59.000Z",
+      "isRelease": true,
+      "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
+      "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
+    },
+    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -155,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -323,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "Introducing OpenAI Voyager",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
