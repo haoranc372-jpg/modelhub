@@ -1,18 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T05:51:12.892Z",
+  "updatedAt": "2027-01-01T06:56:57.206Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-edb2d9c2d6",
+      "id": "n-834b5387f4",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T05:51:04.000Z",
+      "publishedAt": "2027-01-01T06:56:32.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-9a752f680c",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "凤凰网科技",
+      "title": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VNzdQTVBKdnlUV0JuWUFQNkRzZFJEak8tU0g4VmdxMWNSdkhaZVVjUU9leXp4UURONkxfS2d5WUJTeG1sR1ZSY1IyQmM?oc=5",
+      "publishedAt": "2027-01-01T06:09:30.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克回应“Grok蒸馏Claude”，转发AI实测数据辟谣",
+      "titleEn": "Musk responded to \" Grok distilled Claude \" and forwarded AI measured data to refute rumors"
+    },
+    {
+      "id": "n-f81d429b2e",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-plugins-official：Official, Anthropic-managed directory of high quality Claude Code Plugins.",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "publishedAt": "2027-01-01T06:00:23.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-plugins-official：Anthropic 管理的官方高质量 Claude 代码插件目录。",
+      "titleEn": "anthropics/claude-plugins-official：Official, Anthropic-managed directory of high quality Claude Code Plugins."
+    },
+    {
+      "id": "n-3f4c2050ef",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "人工智能",
+      "title": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4LXYtd20yUHYwLVJidldYS24yZDNJcWw2dHVzcy1hWmoxZmhLZ09WTzhsajZraUZza1BPNmNHaDc5djVpSGpYTWpBdnZnUnVlMmc?oc=5",
+      "publishedAt": "2027-01-01T05:58:00.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
+      "titleEn": "Musk releases Grok 5 model, smart index ranks among the top"
     },
     {
       "id": "n-ee7862a6eb",
@@ -25,6 +61,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
       "titleEn": "Musk's Grok 5 is released, with 29,000 smart homes transforming Manhattan. Tech investors: Grok has joined the \" AI Big Four.\""
+    },
+    {
+      "id": "n-6b547b55e9",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "虎嗅网",
+      "title": "马斯克宣布Grok 5并披露C/C++重写AI技术栈，22万GPU训练循环式Transformer",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5UV3UwNUxXYzc2YlFMNkVBbnREbFFQN2hpek9SdE9Od2lrTDlLY2FXTXREWkJDYVNTRWtTN2M4ZkFGV19sZElwMVpGejlBcFNZN1RYWA?oc=5",
+      "publishedAt": "2027-01-01T05:31:08.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克宣布Grok 5并披露C/C++重写AI技术栈，22万GPU训练循环式Transformer",
+      "titleEn": "Musk announced Grok 5 and revealed that C/C ++ rewrites the AI technology stack, and 220,000 GPU trains cyclic Transformer"
     },
     {
       "id": "n-dd1156bd39",
@@ -159,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Liang Wenfeng stands apart from the hustle and bustle, on the opposite side of closed source."
     },
     {
-      "id": "n-f7e2b32a45",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
-      "url": "https://github.com/anthropics/buffa",
-      "publishedAt": "2026-12-31T22:55:58.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/buffa：Rust 实现支持版本的 protobuf、JSON 序列化和零拷贝视图",
-      "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
-    },
-    {
       "id": "n-8bfafdc5f1",
       "kind": "leader",
       "vendor": "快手可灵",
@@ -231,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MoonshotAI/walle: Recent repository updates"
     },
     {
-      "id": "n-9cfbdcad84",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "36Kr",
-      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56SzExU0p0Q3NvR2dsd0YwaVpJWXBvVXFXY3ZqZWx3LUd4WXhhNjJldWFhcXN6UzFJelRUZk5fUkJPOFF5blpjamtUT0FzQQ?oc=5",
-      "publishedAt": "2026-12-31T09:51:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
-      "titleEn": "Musk trained Grok 5 with 220,000 GB300s in 11 days! New Year's Eve marks the end of the Silicon Valley Big Three era"
-    },
-    {
       "id": "n-71f4ce70ba",
       "kind": "oss",
       "vendor": "智谱 GLM",
@@ -279,30 +303,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/MiniMax-Provider-Verifier：MiniMax-Provider-Verifier offers a rigorous, vendor-agnostic way to verify whether"
     },
     {
-      "id": "n-ce6e8d8b4c",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪军事",
-      "title": "马斯克怒了：简直玷污地球",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8yMlBkRHpPWnl2YVhhajVLeUFTWW1oa2VFblNxUV9sNTZNSFlZUlp4LUg0MkR1U0tBVlpxQWYyOHNUOHFDelMtMk5tSm10dTY4cnR6X1hKbjBwanlpdE1RbE83LV9TY1hrdlhDOThaUkQwWEU?oc=5",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克怒了：简直玷污地球",
-      "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
-    },
-    {
-      "id": "n-27c5998b71",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "纽约时报中文网",
-      "title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeDVTTkdkaEFmeW53c2d3SGNpdjczY2VCLUVpSHV6bkM5Z2JBMEwzVU9ORkJURGpUb25tRTFwZEpGX2ptRW9OejBMVnVsVHA2b0xnNzE1YndtaHdXbE5nVTRTVUhTTU1zd0NOS29QM1ZGR3ItNGI1clFJQW5LTUFKSW13NnRjMWM?oc=5",
-      "publishedAt": "2026-12-31T04:54:09.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "titleEn": "How Musk distilled the artificial intelligence of Anthropic and was \"caught red-handed\""
-    },
-    {
       "id": "n-98d197faa8",
       "kind": "oss",
       "vendor": "腾讯混元",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
