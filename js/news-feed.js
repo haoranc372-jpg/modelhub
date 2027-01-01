@@ -1,15 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T13:28:47.694Z",
+  "updatedAt": "2027-01-01T14:23:24.116Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-01bb93f311",
+      "id": "n-3709f0af32",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code",
+      "url": "https://github.com/QwenLM/qwen-code-docs",
+      "publishedAt": "2027-01-01T14:21:55.000Z",
+      "isRelease": false,
+      "titleZh": "QwenLM/qwen-code-docs：专为 Qwen Code 设计的文档翻译工具",
+      "titleEn": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code"
+    },
+    {
+      "id": "n-8bbac03dbd",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T13:16:07.000Z",
+      "publishedAt": "2027-01-01T14:20:40.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -23,7 +35,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MiniMax-AI/minimax-code",
       "publishedAt": "2027-01-01T12:57:40.000Z",
       "isRelease": false,
-      "titleZh": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力受限的情况下提供情报",
       "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
     },
     {
@@ -35,7 +47,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-01T12:48:24.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -47,7 +59,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的 Claude API 客户端库（公测版）",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
@@ -59,7 +71,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/buffa",
       "publishedAt": "2027-01-01T12:16:26.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views",
+      "titleZh": "anthropics/buffa：Rust 实现支持版本的 protobuf、JSON 序列化和零拷贝视图",
       "titleEn": "anthropics/buffa：Rust implementation of protobuf with editions support, JSON serialization, and zero-copy views"
     },
     {
@@ -83,7 +95,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -97,18 +109,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MiniMax-Code-MiniApps：我们认为，Agent 正在演变为下一代操作系统 (OS)。在此",
       "titleEn": "MiniMax-AI/MiniMax-Code-MiniApps：We believe the Agent is evolving into the next-generation operating system (OS). In this"
-    },
-    {
-      "id": "n-b6a051ef98",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "Moomoo",
-      "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mb1B5RzZ3QWo0eWhKaXlRVFFKTnlITXlKNzZPN0ljV09jUDRQVDFzNnVIbk5vbHo2eWtpcURDUTZkM0RwdFJ2YWMwblBKQW44QzBBOVhGWHRBRFZH?oc=5",
-      "publishedAt": "2027-01-01T06:57:07.000Z",
-      "isRelease": true,
-      "titleZh": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
-      "titleEn": "SpaceX releases Grok 5, which Musk calls \"uncompromised,\" subtly criticizing Anthropic."
     },
     {
       "id": "n-9a752f680c",
@@ -243,18 +243,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Liang Wenfeng stands apart from the hustle and bustle, on the opposite side of closed source."
     },
     {
-      "id": "n-8bfafdc5f1",
-      "kind": "leader",
-      "vendor": "快手可灵",
-      "source": "证券之星",
-      "title": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14QzlxR3N3clA3aFE2TUxzQmN3OUtCVHZ4bXg4ZzVOcC1QRU9oZ1RTQmxJcjBwYnU1dGE0MmJHeHdGczl6Rjd3cFEwUEZubmRQR2wtM01abk5ITUhhM3dXYg?oc=5",
-      "publishedAt": "2026-12-31T22:45:19.000Z",
-      "isRelease": false,
-      "titleZh": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
-      "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
-    },
-    {
       "id": "n-71dcf80838",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
@@ -265,6 +253,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/walle：仓库近期更新",
       "titleEn": "MoonshotAI/walle: Recent repository updates"
+    },
+    {
+      "id": "n-9cfbdcad84",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36Kr",
+      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56SzExU0p0Q3NvR2dsd0YwaVpJWXBvVXFXY3ZqZWx3LUd4WXhhNjJldWFhcXN6UzFJelRUZk5fUkJPOFF5blpjamtUT0FzQQ?oc=5",
+      "publishedAt": "2026-12-31T09:51:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "titleEn": "Musk trained Grok 5 with 220,000 GB300s in 11 days! New Year's Eve marks the end of the Silicon Valley Big Three era"
     },
     {
       "id": "n-71f4ce70ba",
@@ -312,19 +312,19 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2026-12-31T04:54:09.000Z",
       "isRelease": false,
       "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "titleEn": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”"
+      "titleEn": "How Musk distilled the AI of Anthropic and was \"caught red-handed\""
     },
     {
-      "id": "n-98d197faa8",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/Hunyuan-MT：仓库近期更新",
-      "url": "https://github.com/Tencent-Hunyuan/Hunyuan-MT",
-      "publishedAt": "2026-12-31T02:50:15.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hunyuan-MT：仓库近期更新",
-      "titleEn": "Tencent-Hunyuan/Hunyuan-MT: Recent repository updates"
+      "id": "n-6c952b2791",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "联合早报",
+      "title": "马斯克：与Anthropic化解模型使用争议",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TaTFnOWlPS1Rlbnp5MnRoY2dOZTNvY2dyTlQtZXp5dmJJMkF2Z0tLZDZwelRLRHdnRHdHbk1CejFSc20tQ01QMEI3Y0JSNko0eWJKUFYzazlQYVJCV3hBbEdUVDNYZzYyVDdz?oc=5",
+      "publishedAt": "2026-12-30T23:21:11.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克：与Anthropic化解模型使用争议",
+      "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
     },
     {
       "id": "n-1e65404022",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-30T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "Introducing OpenAI Voyager",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
