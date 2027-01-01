@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T23:00:30.664Z",
+  "updatedAt": "2027-01-01T23:58:51.194Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-c97d60dae3",
+      "id": "n-3d8a997925",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T22:54:14.000Z",
+      "publishedAt": "2027-01-01T23:54:53.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-1e01d1bc52",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/terraform-provider-anthropic：仓库近期更新",
+      "url": "https://github.com/anthropics/terraform-provider-anthropic",
+      "publishedAt": "2027-01-01T23:19:16.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/terraform-provider-anthropic：仓库近期更新",
+      "titleEn": "anthropics/terraform-provider-anthropic: Recent repository updates"
     },
     {
       "id": "n-5370b78ffa",
@@ -25,18 +37,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
       "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
-      "id": "n-70ad406320",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/oss-scanner：仓库近期更新",
-      "url": "https://github.com/anthropics/oss-scanner",
-      "publishedAt": "2027-01-01T22:07:51.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/oss-scanner：仓库近期更新",
-      "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
       "id": "n-430d9502b8",
@@ -267,18 +267,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
-      "id": "n-173c483e02",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "东方财富",
-      "title": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84Tlg3U3FhMDZ4NUVkOS1USUVsVGZtRkVqUGtXcTRmMkctU1l6NjRHb3BQTlVqeldoNGdmYk9lRnhaMExjUk9NcmJ6TEhwUDM1eUlENENZYVNGY1dnSjAwODlxRQ?oc=5",
-      "publishedAt": "2026-12-30T23:38:39.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克被曝利用Anthropic模型训练Grok遭封禁 SpaceX相关员工被永久切断访问权限",
-      "titleEn": "It has been revealed that Musk used the Anthropic model to train Grok, resulting in its ban. Access for employees associated with SpaceX has been permanently revoked."
-    },
-    {
       "id": "n-6c952b2791",
       "kind": "leader",
       "vendor": "Anthropic",
@@ -289,6 +277,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克：与Anthropic化解模型使用争议",
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
+    },
+    {
+      "id": "n-3a24dd4688",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "21财经",
+      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
+      "publishedAt": "2026-12-30T23:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "titleEn": "Breaking News! Musk \"caught red-handed\" stealing Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
     },
     {
       "id": "n-648c8bbaa7",
