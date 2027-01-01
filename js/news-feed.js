@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T09:17:37.866Z",
+  "updatedAt": "2027-01-01T10:17:14.187Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-5286eef7bb",
+      "id": "n-18e5cbc285",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T09:17:34.000Z",
+      "publishedAt": "2027-01-01T10:13:02.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-759cd8d097",
+      "kind": "oss",
+      "vendor": "DeepSeek",
+      "source": "GitHub 官方组织",
+      "title": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "publishedAt": "2027-01-01T09:58:27.000Z",
+      "isRelease": false,
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
+      "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
       "id": "n-de09958be4",
@@ -219,18 +231,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Musk just made a big move at the start of the year! The Grok 5 and the third-generation Optimus Prime make their debut in real-world tests, continuing to deliver powerful performance."
     },
     {
-      "id": "n-bcea8f4a1a",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "新浪网",
-      "title": "杭州DeepSeek-R1开源 硅谷百亿高墙倒塌",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOGhPb0kwR1drLV9aTkJjU3A4cF80VG1UYnhRZmVJZVR5RmxCdVBQTnp6S0VhbnZUX2NMU2FIdHl5a2Ftc0RjRkZjcmtjeUhlaUtjMHktYjdxdGZuQUROanhtdzhrUFZGRVg5QnB4X0tTd1htNG1iV1JlLUhGUnhSRA?oc=5",
-      "publishedAt": "2026-12-31T23:47:09.000Z",
-      "isRelease": true,
-      "titleZh": "杭州DeepSeek-R1开源 硅谷百亿高墙倒塌",
-      "titleEn": "Hangzhou DeepSeek -R1 Open Source: Silicon Valley's Ten Billion Dollar Wall Comes Crashing Down"
-    },
-    {
       "id": "n-bb0475c147",
       "kind": "oss",
       "vendor": "Anthropic",
@@ -253,6 +253,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "梁文锋远离喧嚣 站在闭源的对面",
       "titleEn": "Liang Wenfeng stands apart from the hustle and bustle, on the opposite side of closed source."
+    },
+    {
+      "id": "n-8bfafdc5f1",
+      "kind": "leader",
+      "vendor": "快手可灵",
+      "source": "证券之星",
+      "title": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14QzlxR3N3clA3aFE2TUxzQmN3OUtCVHZ4bXg4ZzVOcC1QRU9oZ1RTQmxJcjBwYnU1dGE0MmJHeHdGczl6Rjd3cFEwUEZubmRQR2wtM01abk5ITUhhM3dXYg?oc=5",
+      "publishedAt": "2026-12-31T22:45:19.000Z",
+      "isRelease": false,
+      "titleZh": "快手入选证券之星2026年度“未来力量”AI应用创新榜_公司新闻_财经",
+      "titleEn": "Kuaishou Selected for Securities Star's 2026 \"Future Power\" AI Application Innovation List_Company News_Finance"
     },
     {
       "id": "n-50d8bdb1ec",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Tencent-Hunyuan/Hunyuan-MT：仓库近期更新",
       "titleEn": "Tencent-Hunyuan/Hunyuan-MT: Recent repository updates"
-    },
-    {
-      "id": "n-e5a44c3955",
-      "kind": "oss",
-      "vendor": "腾讯混元",
-      "source": "GitHub 官方组织",
-      "title": "Tencent-Hunyuan/Hy-Embodied-RoboFusion：仓库近期更新",
-      "url": "https://github.com/Tencent-Hunyuan/Hy-Embodied-RoboFusion",
-      "publishedAt": "2026-12-31T02:36:59.000Z",
-      "isRelease": false,
-      "titleZh": "Tencent-Hunyuan/Hy-Embodied-RoboFusion：仓库近期更新",
-      "titleEn": "Tencent-Hunyuan/Hy-Embodied-RoboFusion: Recent repository updates"
     },
     {
       "id": "n-1e65404022",
