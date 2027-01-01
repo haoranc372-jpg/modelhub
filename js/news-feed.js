@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T14:23:24.116Z",
+  "updatedAt": "2027-01-01T15:16:52.059Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-3709f0af32",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code",
-      "url": "https://github.com/QwenLM/qwen-code-docs",
-      "publishedAt": "2027-01-01T14:21:55.000Z",
-      "isRelease": false,
-      "titleZh": "QwenLM/qwen-code-docs：专为 Qwen Code 设计的文档翻译工具",
-      "titleEn": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code"
-    },
-    {
-      "id": "n-8bbac03dbd",
+      "id": "n-e3b0b2a208",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T14:20:40.000Z",
+      "publishedAt": "2027-01-01T15:13:07.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-e28c4477c0",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code",
+      "url": "https://github.com/QwenLM/qwen-code-docs",
+      "publishedAt": "2027-01-01T14:40:24.000Z",
+      "isRelease": false,
+      "titleZh": "QwenLM/qwen-code-docs：专为 Qwen Code 设计的文档翻译工具",
+      "titleEn": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code"
     },
     {
       "id": "n-821445871c",
@@ -59,7 +59,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/anthropics/anthropic-sdk-rust",
       "publishedAt": "2027-01-01T12:47:48.000Z",
       "isRelease": true,
-      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的 Claude API 客户端库（公测版）",
+      "titleZh": "anthropics/anthropic-sdk-rust：Anthropic 的客户端库，适用于 Claude API （公测版）",
       "titleEn": "anthropics/anthropic-sdk-rust：Anthropic's client library for the Claude API (public beta)"
     },
     {
