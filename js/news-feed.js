@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T07:45:38.888Z",
+  "updatedAt": "2027-01-02T08:36:41.488Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-0eea6728b9",
+      "id": "n-eed54e4b42",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T07:45:19.000Z",
+      "publishedAt": "2027-01-02T08:34:24.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -195,6 +195,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code"
     },
     {
+      "id": "n-8b83d2f2b5",
+      "kind": "leader",
+      "vendor": "字节跳动",
+      "source": "品玩",
+      "title": "SeedWorld：给Seedance加上coding，就是一个世界",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBVUkNsYmFvbGhSWjUyRFAwTGgyWE44ck80Wi1oa2dGa3F5Z3NUT0RfMk5xM3ozZHZHUDY4bGVSbGgwSWp1b3hUYg?oc=5",
+      "publishedAt": "2027-01-01T14:05:55.000Z",
+      "isRelease": false,
+      "titleZh": "SeedWorld：给Seedance加上coding，就是一个世界",
+      "titleEn": "SeedWorld: Add coding to Seedance, and it becomes a whole world."
+    },
+    {
       "id": "n-821445871c",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
       "titleEn": "How Musk distilled the artificial intelligence of Anthropic and was \"caught red-handed\""
-    },
-    {
-      "id": "n-b48f940875",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "第一财经",
-      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
-      "publishedAt": "2026-12-31T00:53:41.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "titleEn": "Limited-time beta testing of the new DeepSeek model! Faster speed, but also burns through money faster."
     },
     {
       "id": "n-1e65404022",
