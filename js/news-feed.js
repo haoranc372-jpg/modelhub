@@ -1,18 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T13:39:29.410Z",
+  "updatedAt": "2027-01-02T14:28:24.783Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-46ee261545",
+      "id": "n-79a85765cd",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T13:37:53.000Z",
+      "publishedAt": "2027-01-02T14:27:01.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-72587d9526",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克：同行就该互帮互助，我不介意对手用Grok 5搞AI研发",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA0YXpodm4wNjgyMTRhbGo5X2trMmZ6ZmxzdkFwNWstczFWZkd0c2dHcXVqcXQwdnNuUXJTd0NlR0dYVlBaSHVlaUNLTnBFcm1JVUd0T1RLZjZIXy1rUldDcWV1T3RQRFRrWHhGZ1VFWUh2T0FrR2d0ZTZzNVE1UQ?oc=5",
+      "publishedAt": "2027-01-02T14:11:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克：同行就该互帮互助，我不介意对手用Grok 5搞AI研发",
+      "titleEn": "Elon Musk: Competitors should help each other. I don't mind if they use Grok 5 for AI R&D."
+    },
+    {
+      "id": "n-a3632806d2",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/oss-scanner：仓库近期更新",
+      "url": "https://github.com/anthropics/oss-scanner",
+      "publishedAt": "2027-01-02T14:00:05.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/oss-scanner：仓库近期更新",
+      "titleEn": "anthropics/oss-scanner: Recent repository updates"
+    },
+    {
+      "id": "n-05bfeb13fa",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "驱动之家",
+      "title": "AI造游戏进化神速！Grok 5打造类《暗黑破坏神4》游戏 马斯克亲自推荐 免安装免费玩",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Yam52UWV0UWtPYmROOHZBckYzQmF1RS1PQUNHaER4WWJwdFFyTWp2WDJoWnVxS1BKMVdzb2RxVlNuVzVpb1VVcjEzMlhWQ3pxZE5Fa0lKM2s?oc=5",
+      "publishedAt": "2027-01-02T13:21:00.000Z",
+      "isRelease": false,
+      "titleZh": "AI造游戏进化神速！Grok 5打造类《暗黑破坏神4》游戏 马斯克亲自推荐 免安装免费玩",
+      "titleEn": "AI 's game development is evolving at lightning speed! Grok 5 creates a game similar to Diablo IV, personally recommended by Elon Musk. No installation required, play for free."
     },
     {
       "id": "n-1766cda46a",
@@ -147,64 +183,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "In 2027, Elon Musk will unveil Tesla's 3rd-generation Optimus, capable of fully autonomous operation."
     },
     {
-      "id": "n-2c18c99350",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "凤凰网科技",
-      "title": "马斯克：同行就该互帮互助，我不介意对手用Grok 5搞AI研发",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBLbXFOSjNsNjRPaFJvbFVoMldvVnZmT3Rsc1BDZHd0bWV0TlBjYnlSQWdRR1VMaDJFRVVJMkIwSzdXMFlZejR3b3NtaEE?oc=5",
-      "publishedAt": "2027-01-02T01:17:38.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克：同行就该互帮互助，我不介意对手用Grok 5搞AI研发",
-      "titleEn": "Elon Musk: Competitors should help each other. I don't mind if they use Grok 5 for AI R&D."
-    },
-    {
       "id": "n-200cffbcc7",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "凤凰网财经",
+      "source": "凤凰网",
       "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9WSWhMeHhCWUw4WHRqdmVpZnNKNWNCMENJZ2JjXzZ3SXJtTkcycWJwdXNlTXRLakp2bjJMZzVaZmwwMGloUU8xS1RCVTZCWTdI?oc=5",
       "publishedAt": "2027-01-02T01:05:56.000Z",
       "isRelease": false,
       "titleZh": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
       "titleEn": "At the beginning of 2027, Musk put the Grok 5 on the table at only 27% of his competitor's cost."
-    },
-    {
-      "id": "n-afd8da2a8b",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "news.qq.com",
-      "title": "马斯克：Grok 5 AI研究能力世界第一，将开源帮助同行",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fc1ZPMHFHTUYyQnF3bW0wZmJtVTVKRkxuMU9GbmNma0ZkWmI0N1MxZmxmQW04TGpya3lsOVJURFlIUVl6U2dZZmFvOVdfTUZIUV83LTVB?oc=5",
-      "publishedAt": "2027-01-02T01:03:08.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克：Grok 5 AI研究能力世界第一，将开源帮助同行",
-      "titleEn": "Musk: Grok 5 AI ranks first in the world in research capabilities and will open source to help peers"
-    },
-    {
-      "id": "n-1e01d1bc52",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/terraform-provider-anthropic：仓库近期更新",
-      "url": "https://github.com/anthropics/terraform-provider-anthropic",
-      "publishedAt": "2027-01-01T23:19:16.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/terraform-provider-anthropic：仓库近期更新",
-      "titleEn": "anthropics/terraform-provider-anthropic: Recent repository updates"
-    },
-    {
-      "id": "n-0d118afb91",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "东方财富",
-      "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBfbVJoN1RNM2Vkc1otTy1POFJETHIxTFBoSWVIYlBHMlFldzdRb3JTRjVSTWo4d0ZERWxwSGRQT21zaTlTTDJvSkhwSjVoR2Z6clpWZ290aEpCQWEtUlJwWThDN01ZQQ?oc=5",
-      "publishedAt": "2027-01-01T17:51:31.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
-      "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
     },
     {
       "id": "n-15995bdbf9",
@@ -229,6 +217,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/minimax-code：MiniMax 代码：在成本和注意力受限的情况下提供情报",
       "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+    },
+    {
+      "id": "n-0d118afb91",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "东方财富",
+      "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBfbVJoN1RNM2Vkc1otTy1POFJETHIxTFBoSWVIYlBHMlFldzdRb3JTRjVSTWo4d0ZERWxwSGRQT21zaTlTTDJvSkhwSjVoR2Z6clpWZ290aEpCQWEtUlJwWThDN01ZQQ?oc=5",
+      "publishedAt": "2027-01-01T12:45:43.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
+      "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
     },
     {
       "id": "n-759cd8d097",
@@ -289,18 +289,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/walle：仓库近期更新",
       "titleEn": "MoonshotAI/walle: Recent repository updates"
-    },
-    {
-      "id": "n-9cfbdcad84",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "36Kr",
-      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56SzExU0p0Q3NvR2dsd0YwaVpJWXBvVXFXY3ZqZWx3LUd4WXhhNjJldWFhcXN6UzFJelRUZk5fUkJPOFF5blpjamtUT0FzQQ?oc=5",
-      "publishedAt": "2026-12-31T09:51:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
-      "titleEn": "Musk trained Grok 5 with 220,000 GB300s in 11 days! New Year's Eve marks the end of the Silicon Valley Big Three era"
     },
     {
       "id": "n-71f4ce70ba",
