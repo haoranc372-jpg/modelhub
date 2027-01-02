@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T14:28:24.783Z",
+  "updatedAt": "2027-01-02T15:04:45.638Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-79a85765cd",
+      "id": "n-59bde9d849",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T14:27:01.000Z",
+      "publishedAt": "2027-01-02T15:01:49.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -39,18 +39,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/oss-scanner: Recent repository updates"
     },
     {
-      "id": "n-05bfeb13fa",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "驱动之家",
-      "title": "AI造游戏进化神速！Grok 5打造类《暗黑破坏神4》游戏 马斯克亲自推荐 免安装免费玩",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Yam52UWV0UWtPYmROOHZBckYzQmF1RS1PQUNHaER4WWJwdFFyTWp2WDJoWnVxS1BKMVdzb2RxVlNuVzVpb1VVcjEzMlhWQ3pxZE5Fa0lKM2s?oc=5",
-      "publishedAt": "2027-01-02T13:21:00.000Z",
-      "isRelease": false,
-      "titleZh": "AI造游戏进化神速！Grok 5打造类《暗黑破坏神4》游戏 马斯克亲自推荐 免安装免费玩",
-      "titleEn": "AI 's game development is evolving at lightning speed! Grok 5 creates a game similar to Diablo IV, personally recommended by Elon Musk. No installation required, play for free."
-    },
-    {
       "id": "n-1766cda46a",
       "kind": "leader",
       "vendor": "xAI",
@@ -71,7 +59,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/QwenLM/qwen-code-action",
       "publishedAt": "2027-01-02T13:03:45.000Z",
       "isRelease": false,
-      "titleZh": "QwenLM/qwen-code-action：将 Qwen Code 集成到您的开发工作流中的 GitHub Action。",
+      "titleZh": "QwenLM/qwen-code-action：将 Qwen Code 集成到您的开发工作流程中的 GitHub Action。",
       "titleEn": "QwenLM/qwen-code-action：A GitHub Action that integrates Qwen Code into your development workflow."
     },
     {
@@ -289,6 +277,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/walle：仓库近期更新",
       "titleEn": "MoonshotAI/walle: Recent repository updates"
+    },
+    {
+      "id": "n-9cfbdcad84",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "36Kr",
+      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56SzExU0p0Q3NvR2dsd0YwaVpJWXBvVXFXY3ZqZWx3LUd4WXhhNjJldWFhcXN6UzFJelRUZk5fUkJPOFF5blpjamtUT0FzQQ?oc=5",
+      "publishedAt": "2026-12-31T09:51:00.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "titleEn": "Musk trained Grok 5 with 220,000 GB300s in 11 days! The New Year's Eve that ended the Silicon Valley Big Three's dominance"
     },
     {
       "id": "n-71f4ce70ba",
