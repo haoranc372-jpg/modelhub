@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-01T23:58:51.194Z",
+  "updatedAt": "2027-01-02T00:53:21.049Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-3d8a997925",
+      "id": "n-e292d94566",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-01T23:54:53.000Z",
+      "publishedAt": "2027-01-02T00:51:28.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-8aaf3f69bf",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "极客公园",
+      "title": "苹果 iPhone 18 标准版曝光；华强北二手DDR4 内存价格跳水；马斯克称Grok 5 正在高速进化｜极客早知道",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5va242YWxQTGtSdHF5bU9wbE45VkxDM0lGaldBcDRfWEE4aEZtZEg2RDI5MGw0Q05CLVFham1mcmVrTHFUOHpOb290OUE?oc=5",
+      "publishedAt": "2027-01-02T00:17:01.000Z",
+      "isRelease": false,
+      "titleZh": "苹果 iPhone 18 标准版曝光；华强北二手DDR4 内存价格跳水；马斯克称Grok 5 正在高速进化｜极客早知道",
+      "titleEn": "Apple iPhone 18 Standard Edition leaked; Huaqiangbei used DDR4 memory prices plummet; Musk says Grok 5 is evolving rapidly | Geek Early Bird"
     },
     {
       "id": "n-1e01d1bc52",
@@ -277,18 +289,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克：与Anthropic化解模型使用争议",
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
-    },
-    {
-      "id": "n-3a24dd4688",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "21财经",
-      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
-      "publishedAt": "2026-12-30T23:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "titleEn": "Breaking News! Musk \"caught red-handed\" stealing Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
     },
     {
       "id": "n-648c8bbaa7",
