@@ -1,18 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T12:35:07.513Z",
+  "updatedAt": "2027-01-02T13:39:29.410Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-65b0c5315f",
+      "id": "n-46ee261545",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T12:32:20.000Z",
+      "publishedAt": "2027-01-02T13:37:53.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-1766cda46a",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "证券之星",
+      "title": "马斯克，一边收租，一边抄作业_公司新闻",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA3OG10U2E3ZDQ5RlE5dHlSQlF4NzhJckc1MHBfWkxORHllOEpEaXBEQW14cGdNTkpib3dPUi1rdlMzWUFUNzlxZ3FRM2V2a3ZWSFVLZlZhdTBiUmlBaTN6ZWxn?oc=5",
+      "publishedAt": "2027-01-02T13:06:38.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克，一边收租，一边抄作业_公司新闻",
+      "titleEn": "Elon Musk: Collecting Rent While Copying Homework_Company News"
+    },
+    {
+      "id": "n-0a28ef7094",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code-action：A GitHub Action that integrates Qwen Code into your development workflow.",
+      "url": "https://github.com/QwenLM/qwen-code-action",
+      "publishedAt": "2027-01-02T13:03:45.000Z",
+      "isRelease": false,
+      "titleZh": "QwenLM/qwen-code-action：将 Qwen Code 集成到您的开发工作流中的 GitHub Action。",
+      "titleEn": "QwenLM/qwen-code-action：A GitHub Action that integrates Qwen Code into your development workflow."
     },
     {
       "id": "n-9fc6e193db",
@@ -85,18 +109,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克、杨立昆罕见达成共识：没有任何AI大模型能实时控制机器人",
       "titleEn": "Elon Musk and Yann LeCun Rarely Agree: No AI Large Model Can Control Robots in Real Time"
-    },
-    {
-      "id": "n-edd0ac97fd",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪网",
-      "title": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lZi1CcmJzNUtFZXlsT2lBeGp0TkRIU09EMTVnZTA1eG96YmFubDB1RVlkdEN5eGdYVEZBeXZQOWdzNVAyeHhweTRmSkRCOGVEU1VRMlhsVVo1LWdzbmRSWXBBZFZ5NFg0U3VNUzNLZmxxOXc?oc=5",
-      "publishedAt": "2027-01-02T05:34:13.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
-      "titleEn": "Musk asked whether Claude was used to train Grok. After the employee denied it, he admitted that the clarification letter was written by Claude."
     },
     {
       "id": "n-78f6d40775",
@@ -205,18 +217,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MiniMax-AI/MFlashKV：仓库近期更新",
       "titleEn": "MiniMax-AI/MFlashKV: Recent repository updates"
-    },
-    {
-      "id": "n-e28c4477c0",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code",
-      "url": "https://github.com/QwenLM/qwen-code-docs",
-      "publishedAt": "2027-01-01T14:40:24.000Z",
-      "isRelease": false,
-      "titleZh": "QwenLM/qwen-code-docs：专为 Qwen Code 设计的文档翻译工具",
-      "titleEn": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code"
     },
     {
       "id": "n-821445871c",
