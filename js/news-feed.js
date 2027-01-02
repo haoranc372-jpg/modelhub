@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T01:49:51.534Z",
+  "updatedAt": "2027-01-02T02:39:40.995Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-c6bf737caf",
+      "id": "n-9f4b7107da",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T01:49:20.000Z",
+      "publishedAt": "2027-01-02T02:39:27.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-73652a0a0f",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克2027年开年放王炸，特斯拉Optimus自主踢球拧螺丝",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9la3ZkMmdGR29KaFNBLTV0MnNsMEV6WjgxbXM1QlBOam12cndHb2w3ZjF0c0FMQVRTWVNUYUtRR1RLWWJoSk02OFZwRnFUQlhxTTFUWk5vS1AwTjBHRXFmbURqaENnWEl2Nm54SmIzbko2Wnc?oc=5",
+      "publishedAt": "2027-01-02T02:17:51.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克2027年开年放王炸，特斯拉Optimus自主踢球拧螺丝",
+      "titleEn": "Elon Musk drops a bombshell at the start of 2027: Tesla's Optimus autonomously kicks a ball and tightens screws."
     },
     {
       "id": "n-4f29032311",
@@ -61,6 +73,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "苹果 iPhone 18 标准版曝光；华强北二手DDR4 内存价格跳水；马斯克称Grok 5 正在高速进化｜极客早知道",
       "titleEn": "Apple iPhone 18 Standard Edition leaked; Huaqiangbei used DDR4 memory prices plummet; Musk says Grok 5 is evolving rapidly | Geek Early Bird"
+    },
+    {
+      "id": "n-8bf7c1ea1e",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网科技",
+      "title": "特斯拉晒Optimus机器人自主干活 马斯克与杨立昆争论机器人“大脑”用什么AI",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBiR0NCSkJfaXZCVDZIejhoeFdPSFJhcnFlbzBic21XR2l0Nzdwb1RvNUt0aGRlN3FMMWxLb1A0TGQxWWd3cjF2UU9JMWE?oc=5",
+      "publishedAt": "2027-01-01T23:30:36.000Z",
+      "isRelease": false,
+      "titleZh": "特斯拉晒Optimus机器人自主干活 马斯克与杨立昆争论机器人“大脑”用什么AI",
+      "titleEn": "Tesla showcases Optimus robot performing tasks autonomously. Musk and Yann LeCun debate what to use for the robot's \"brain.\" AI"
     },
     {
       "id": "n-1e01d1bc52",
@@ -255,16 +279,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
     },
     {
-      "id": "n-27c5998b71",
+      "id": "n-b48f940875",
       "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "纽约时报中文网",
-      "title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeDVTTkdkaEFmeW53c2d3SGNpdjczY2VCLUVpSHV6bkM5Z2JBMEwzVU9ORkJURGpUb25tRTFwZEpGX2ptRW9OejBMVnVsVHA2b0xnNzE1YndtaHdXbE5nVTRTVUhTTU1zd0NOS29QM1ZGR3ItNGI1clFJQW5LTUFKSW13NnRjMWM?oc=5",
-      "publishedAt": "2026-12-31T04:54:09.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "titleEn": "How Musk distilled the AI of Anthropic and was \"caught red-handed\""
+      "vendor": "DeepSeek",
+      "source": "第一财经",
+      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
+      "publishedAt": "2026-12-31T00:53:41.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "titleEn": "Limited-time beta testing of the new DeepSeek model! Faster speed, but also burns through money faster."
     },
     {
       "id": "n-1e65404022",
@@ -313,30 +337,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "国芯训国模！摩尔线程发布旗舰GPU S6000：DeepSeek 跑出480 Token/s，万亿科学模型已开训",
       "titleEn": "Chinese chip trains Chinese model! Moore Threads Launches Flagship GPU S6000: DeepSeek Achieves 480 Token/s, Training of Trillion-Parameter Scientific Models Has Begun"
-    },
-    {
-      "id": "n-fa4600c4a9",
-      "kind": "leader",
-      "vendor": "阿里通义",
-      "source": "东方财富",
-      "title": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VRUhmeTJkOGloUXJQRklVVWdHNXp1clBJdExpWHVEbnhsVmVGNS1kSG40WUtSMXIyNHBfeUxCa0xQTUQ2R0ExZGppTWpveDJNbHBGMkc4eTFPSmxIVzJWS2Y3Sm5zUQ?oc=5",
-      "publishedAt": "2026-12-30T09:34:05.000Z",
-      "isRelease": true,
-      "titleZh": "阿里发布图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分",
-      "titleEn": "Alibaba releases image models Qwen - Image-3.5, achieving the highest scores among domestic models on Arena's three major image leaderboards"
-    },
-    {
-      "id": "n-330bc76c52",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "国际金融报",
-      "title": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHeHdYcU9oZ21yeW9ka0lWSFVaUy1ra1dqS0lCbVZHT21hUXp3WUlVQ1lockFZY25DQ1MxSEVNS0p4djlpSFpwdl9fY1RURFpHYVFjaENvclNLY2tfdEhvSndvNA?oc=5",
-      "publishedAt": "2026-12-30T07:59:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克、奥尔特曼等五家美国科技企业CEO，将出席AI安全听证会",
-      "titleEn": "Musk, Altman, and three other CEOs of U.S. tech companies will attend the AI security hearing."
     },
     {
       "id": "n-c5d8c94ebb",
