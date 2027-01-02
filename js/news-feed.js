@@ -1,30 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T10:59:43.158Z",
+  "updatedAt": "2027-01-02T11:32:05.301Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-df9afa4c25",
+      "id": "n-cc1024f5d4",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T10:56:50.000Z",
+      "publishedAt": "2027-01-02T11:29:04.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-e17e6d3d6a",
+      "id": "n-9fc6e193db",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克发布特斯拉第三代擎天柱机器人 全程AI自主控制",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZTB4Vm10a2pQOUtyREg1RDdGckpKMUc4Nkg2dVFtREl1MjhwRDY0ZUtRb1RyOENWN2lmRHE4TXh6Yk1UbElEcFlPYjlQOUxhLXp4REJfdXM0U1lCVUlDejY2YUV4Z1VrY01WeWxMSW9VbzVObUMzR0pDQy1vRjI5Xw?oc=5",
-      "publishedAt": "2027-01-02T10:06:53.000Z",
-      "isRelease": true,
-      "titleZh": "马斯克发布特斯拉第三代擎天柱机器人 全程AI自主控制",
-      "titleEn": "Musk releases Tesla's third-generation Optimus Prime robot, fully autonomously controlled by AI"
+      "source": "虎嗅网",
+      "title": "马斯克与杨立昆讨论人形机器人AI架构，特斯拉Optimus技术路线曝光",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9vZll3THNIV3o4RHFaMGlKVGtXSUhEQ0ZxVG9Hck1xQ2ZZMzNMWVl0X3FJU0lfNmFkWXJWdnJSSHpPUFlMRWZnSmR0XzFEWEtNVnd1WA?oc=5",
+      "publishedAt": "2027-01-02T10:33:04.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克与杨立昆讨论人形机器人AI架构，特斯拉Optimus技术路线曝光",
+      "titleEn": "马斯克与杨立昆讨论人形机器人AI架构，特斯拉Optimus技术路线曝光"
     },
     {
       "id": "n-0d71747c26",
@@ -87,18 +87,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Elon Musk and Yann LeCun Rarely Agree: No AI Large Model Can Control Robots in Real Time"
     },
     {
-      "id": "n-edd0ac97fd",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪网",
-      "title": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lZi1CcmJzNUtFZXlsT2lBeGp0TkRIU09EMTVnZTA1eG96YmFubDB1RVlkdEN5eGdYVEZBeXZQOWdzNVAyeHhweTRmSkRCOGVEU1VRMlhsVVo1LWdzbmRSWXBBZFZ5NFg0U3VNUzNLZmxxOXc?oc=5",
-      "publishedAt": "2027-01-02T05:34:13.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
-      "titleEn": "Musk asked whether Grok was trained using Claude. After denying it, the employee admitted that the clarification letter was written by Claude."
-    },
-    {
       "id": "n-78f6d40775",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
@@ -107,7 +95,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-02T05:18:43.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -239,7 +227,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -327,6 +315,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
+      "id": "n-b48f940875",
+      "kind": "leader",
+      "vendor": "DeepSeek",
+      "source": "第一财经",
+      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
+      "publishedAt": "2026-12-31T00:53:41.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "titleEn": "DeepSeek新模型限时内测！速度更快，烧钱也更快了"
+    },
+    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "Introducing OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
