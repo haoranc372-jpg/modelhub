@@ -1,27 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T03:39:11.034Z",
+  "updatedAt": "2027-01-02T04:39:14.003Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-5e4f3de4f8",
+      "id": "n-ce19310ddd",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T03:38:05.000Z",
+      "publishedAt": "2027-01-02T04:38:26.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
-      "id": "n-0553909247",
+      "id": "n-898a32a600",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "搜狐网",
+      "source": "上观",
       "title": "背后站着彼得·蒂尔、马斯克的硅谷CEO”：AI时代，要重启“曼哈顿计划”",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNc0dFc1o2ZEpMN0ktZ29ENFVSWWMxeW9RVGViNTdBdHpTNGZGa2FHQVVNZl9jMktwd1A3TXZQRTVpRFRLNmQtaVA4a0wwQ1M4Zng2Y0ZMaUQ0aUV1YU1RMEUzcUFhd2taVU0xYnZwUGljbTYzMkxmOWNFTm9icGU3SFdHYnFBVDQxZzBVYg?oc=5",
-      "publishedAt": "2027-01-02T02:55:54.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IcHhNRGhuMnV3QjlocHNMSW40bTJvUnM3V0h3WWNCRkFJanE2VnRvVFBsVHlNNTVVQWZNN0V0dG5PUEZRbkJTelg3cHh3aERucDl3YldxSW1pQQ?oc=5",
+      "publishedAt": "2027-01-02T02:48:00.000Z",
       "isRelease": false,
       "titleZh": "背后站着彼得·蒂尔、马斯克的硅谷CEO”：AI时代，要重启“曼哈顿计划”",
       "titleEn": "Behind him are Peter Thiel and Musk's Silicon Valley CEO: In the AI era, the \"Manhattan Project\" must be restarted"
@@ -37,18 +37,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
-      "id": "n-73652a0a0f",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "马斯克2027年开年放王炸，特斯拉Optimus自主踢球拧螺丝",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9la3ZkMmdGR29KaFNBLTV0MnNsMEV6WjgxbXM1QlBOam12cndHb2w3ZjF0c0FMQVRTWVNUYUtRR1RLWWJoSk02OFZwRnFUQlhxTTFUWk5vS1AwTjBHRXFmbURqaENnWEl2Nm54SmIzbko2Wnc?oc=5",
-      "publishedAt": "2027-01-02T02:17:51.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克2027年开年放王炸，特斯拉Optimus自主踢球拧螺丝",
-      "titleEn": "Elon Musk drops a bombshell at the start of 2027: Tesla's Optimus autonomously kicks a ball and tightens screws."
     },
     {
       "id": "n-4f29032311",
@@ -179,7 +167,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -205,6 +193,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "zai-org/GLM-V：GLM-4.6V/4.5V /4.1V-Thinking：通过可扩展的强化学习实现多功能多模态推理",
       "titleEn": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
+    },
+    {
+      "id": "n-1d6e9ffab1",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "爱范儿",
+      "title": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBaTHpSM25UNGtoLW9INHRSdVppOEtyZWo0ZDVFU1dhZV9BakJRVDJrSDV0NGhBWUZxakcwc0ZJaFB4UEE?oc=5",
+      "publishedAt": "2026-12-31T23:50:41.000Z",
+      "isRelease": false,
+      "titleZh": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+      "titleEn": "Musk just made a big move to kick off the year! The Grok 5 and the third-generation Optimus Prime make their debut in real-world tests, continuing to deliver powerful performance."
     },
     {
       "id": "n-e777127131",
@@ -267,16 +267,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
-      "id": "n-ce6e8d8b4c",
+      "id": "n-b48f940875",
       "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪军事",
-      "title": "马斯克怒了：简直玷污地球",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8yMlBkRHpPWnl2YVhhajVLeUFTWW1oa2VFblNxUV9sNTZNSFlZUlp4LUg0MkR1U0tBVlpxQWYyOHNUOHFDelMtMk5tSm10dTY4cnR6X1hKbjBwanlpdE1RbE83LV9TY1hrdlhDOThaUkQwWEU?oc=5",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克怒了：简直玷污地球",
-      "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
+      "vendor": "DeepSeek",
+      "source": "第一财经",
+      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
+      "publishedAt": "2026-12-31T00:53:41.000Z",
+      "isRelease": true,
+      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
+      "titleEn": "Limited-time beta testing of the new DeepSeek model! Faster speed, but also burns through money faster."
     },
     {
       "id": "n-1e65404022",
@@ -287,7 +287,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -301,6 +301,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克：与Anthropic化解模型使用争议",
       "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
+    },
+    {
+      "id": "n-3a24dd4688",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "21财经",
+      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
+      "publishedAt": "2026-12-30T23:00:00.000Z",
+      "isRelease": false,
+      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
+      "titleEn": "Breaking News! Musk \"caught red-handed\" for secretly using Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
     },
     {
       "id": "n-648c8bbaa7",
@@ -491,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
