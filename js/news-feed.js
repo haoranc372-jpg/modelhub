@@ -1,18 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T02:39:40.995Z",
+  "updatedAt": "2027-01-02T03:39:11.034Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-9f4b7107da",
+      "id": "n-5e4f3de4f8",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T02:39:27.000Z",
+      "publishedAt": "2027-01-02T03:38:05.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-0553909247",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "搜狐网",
+      "title": "背后站着彼得·蒂尔、马斯克的硅谷CEO”：AI时代，要重启“曼哈顿计划”",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNc0dFc1o2ZEpMN0ktZ29ENFVSWWMxeW9RVGViNTdBdHpTNGZGa2FHQVVNZl9jMktwd1A3TXZQRTVpRFRLNmQtaVA4a0wwQ1M4Zng2Y0ZMaUQ0aUV1YU1RMEUzcUFhd2taVU0xYnZwUGljbTYzMkxmOWNFTm9icGU3SFdHYnFBVDQxZzBVYg?oc=5",
+      "publishedAt": "2027-01-02T02:55:54.000Z",
+      "isRelease": false,
+      "titleZh": "背后站着彼得·蒂尔、马斯克的硅谷CEO”：AI时代，要重启“曼哈顿计划”",
+      "titleEn": "Behind him are Peter Thiel and Musk's Silicon Valley CEO: In the AI era, the \"Manhattan Project\" must be restarted"
+    },
+    {
+      "id": "n-1e9195d3c0",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2027-01-02T02:39:54.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-73652a0a0f",
@@ -99,18 +123,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/terraform-provider-anthropic: Recent repository updates"
     },
     {
-      "id": "n-430d9502b8",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "新浪网",
-      "title": "马斯克质问团队是否用Claude训练Grok，员工否认后承认澄清信由Claude撰写",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0xeVNNNnNydmsyTFNqTUFUa1NsSDAzdVkxemxHb29WR3A5LUlPNlhTeXlMQ0Nfd3FiMy1BRlVMLUVmUFdRMXpsc3RfcWFBUGc3eGxxT0VIOXI4WjFvY2JQNXd1cm1yMVFxM1I1eXNFTEFBUQ?oc=5",
-      "publishedAt": "2027-01-01T20:21:12.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克质问团队是否用Claude训练Grok，员工否认后承认澄清信由Claude撰写",
-      "titleEn": "Musk asked the team if they used Claude to train Grok. After the employees denied it, they admitted that the clarification letter was written by Claude."
-    },
-    {
       "id": "n-edaa72146a",
       "kind": "leader",
       "vendor": "xAI",
@@ -159,18 +171,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "MiniMax-AI/minimax-code：MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
     },
     {
-      "id": "n-f51c11d842",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2027-01-01T12:48:24.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
-    },
-    {
       "id": "n-759cd8d097",
       "kind": "oss",
       "vendor": "DeepSeek",
@@ -179,20 +179,20 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
-      "id": "n-dd1156bd39",
+      "id": "n-3f4c2050ef",
       "kind": "leader",
       "vendor": "xAI",
-      "source": "新浪网",
-      "title": "2027年第一天，马斯克重新坐回AI大模型牌桌",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1LbmxJczlGczMtU2JvNWZHb09Oa0JCYnlrc21jQjdhVjl0TDJmcTFWMk1NQjBYVkg5NWtuRlh6ZE81RlZrdmEyVDR6NWNSMGx3NENoaG9hakpNdXpzSVRSQ0ltc3RMdmRQVm42aXA1eUxYQQ?oc=5",
-      "publishedAt": "2027-01-01T04:45:00.000Z",
+      "source": "人工智能",
+      "title": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4LXYtd20yUHYwLVJidldYS24yZDNJcWw2dHVzcy1hWmoxZmhLZ09WTzhsajZraUZza1BPNmNHaDc5djVpSGpYTWpBdnZnUnVlMmc?oc=5",
+      "publishedAt": "2027-01-01T05:58:00.000Z",
       "isRelease": true,
-      "titleZh": "2027年第一天，马斯克重新坐回AI大模型牌桌",
-      "titleEn": "On the first day of 2027, Musk returns to the AI large model table."
+      "titleZh": "马斯克发布Grok 5模型，智能指数跻身顶级行列",
+      "titleEn": "Musk releases Grok 5 model, smart index ranks among the top"
     },
     {
       "id": "n-d97ab134d8",
@@ -279,18 +279,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Elon Musk is furious: It's simply defiling the Earth."
     },
     {
-      "id": "n-b48f940875",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "第一财经",
-      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
-      "publishedAt": "2026-12-31T00:53:41.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "titleEn": "Limited-time beta testing of the new DeepSeek model! Faster speed, but also burns through money faster."
-    },
-    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -299,7 +287,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
