@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T15:04:45.638Z",
+  "updatedAt": "2027-01-02T15:58:11.965Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-59bde9d849",
+      "id": "n-b9a59430d3",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T15:01:49.000Z",
+      "publishedAt": "2027-01-02T15:52:06.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-cba596b9f7",
+      "kind": "oss",
+      "vendor": "Kimi 月之暗面",
+      "source": "GitHub 官方组织",
+      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "url": "https://github.com/MoonshotAI/kimi-code",
+      "publishedAt": "2027-01-02T15:32:21.000Z",
+      "isRelease": false,
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
+      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-72587d9526",
@@ -133,18 +145,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克、杨立昆罕见达成共识：没有任何AI大模型能实时控制机器人",
       "titleEn": "Elon Musk and Yann LeCun Rarely Agree: No AI Large Model Can Control Robots in Real Time"
-    },
-    {
-      "id": "n-78f6d40775",
-      "kind": "oss",
-      "vendor": "Kimi 月之暗面",
-      "source": "GitHub 官方组织",
-      "title": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "publishedAt": "2027-01-02T05:18:43.000Z",
-      "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
-      "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
       "id": "n-898a32a600",
