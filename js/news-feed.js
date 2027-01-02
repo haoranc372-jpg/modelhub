@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T17:56:41.103Z",
+  "updatedAt": "2027-01-02T18:35:29.374Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-374c7383d5",
+      "id": "n-3f1dbf6ee5",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T17:55:27.000Z",
+      "publishedAt": "2027-01-02T18:33:02.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -227,7 +227,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -311,7 +311,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
