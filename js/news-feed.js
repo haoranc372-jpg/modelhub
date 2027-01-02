@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T08:36:41.488Z",
+  "updatedAt": "2027-01-02T09:29:27.001Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-eed54e4b42",
+      "id": "n-f184742a11",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T08:34:24.000Z",
+      "publishedAt": "2027-01-02T09:22:22.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-0d71747c26",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "虎嗅网",
+      "title": "马斯克称固态变压器是未来，AI数据中心供电升级进入样机验证与项目导入阶段",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA5amFvTHdHMnpvUWtNcmg1NkJpSW1ab3JfelJvaXFkM29Xd1EySmktdjhqRTFsWkN3SGlJX2k0SWNvY0RnQllOamJLeVI0ME00bkhhWg?oc=5",
+      "publishedAt": "2027-01-02T08:10:38.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克称固态变压器是未来，AI数据中心供电升级进入样机验证与项目导入阶段",
+      "titleEn": "Elon Musk says solid-state transformers are the future. The AI data center power supply upgrade has entered the prototype validation and project implementation phase."
     },
     {
       "id": "n-c3b809413d",
@@ -133,18 +145,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
       "titleEn": "At the beginning of 2027, Musk put the Grok 5 on the table at only 27% of his competitor's cost."
-    },
-    {
-      "id": "n-8aaf3f69bf",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "极客公园",
-      "title": "苹果 iPhone 18 标准版曝光；华强北二手DDR4 内存价格跳水；马斯克称Grok 5 正在高速进化｜极客早知道",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5va242YWxQTGtSdHF5bU9wbE45VkxDM0lGaldBcDRfWEE4aEZtZEg2RDI5MGw0Q05CLVFham1mcmVrTHFUOHpOb290OUE?oc=5",
-      "publishedAt": "2027-01-02T00:36:40.000Z",
-      "isRelease": false,
-      "titleZh": "苹果 iPhone 18 标准版曝光；华强北二手DDR4 内存价格跳水；马斯克称Grok 5 正在高速进化｜极客早知道",
-      "titleEn": "Apple iPhone 18 Standard Edition leaked; Huaqiangbei used DDR4 memory prices plummet; Musk says Grok 5 is evolving rapidly | Geek Early Bird"
     },
     {
       "id": "n-1e01d1bc52",
