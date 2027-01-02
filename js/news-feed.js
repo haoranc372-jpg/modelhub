@@ -1,18 +1,30 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T20:59:36.946Z",
+  "updatedAt": "2027-01-02T21:31:07.776Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-52c57be762",
+      "id": "n-a0c1618695",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T20:56:26.000Z",
+      "publishedAt": "2027-01-02T21:17:25.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-7f0e11d59e",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-for-legal：A suite of plugins for legal workflows",
+      "url": "https://github.com/anthropics/claude-for-legal",
+      "publishedAt": "2027-01-02T21:14:07.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-for-legal：适用于法律工作流程的一套插件",
+      "titleEn": "anthropics/claude-for-legal：A suite of plugins for legal workflows"
     },
     {
       "id": "n-72f63e5b2a",
@@ -111,18 +123,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Elon Musk says solid-state transformers are the future. The AI data center power supply upgrade has entered the prototype validation and project implementation phase."
     },
     {
-      "id": "n-c3b809413d",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2027-01-02T07:25:26.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
-    },
-    {
       "id": "n-8971fefb25",
       "kind": "leader",
       "vendor": "xAI",
@@ -171,18 +171,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "Backed by Peter Thiel and Elon Musk, the Silicon Valley CEOs: In the AI era, it's time to relaunch the \"Manhattan Project\""
     },
     {
-      "id": "n-4f29032311",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "新浪网",
-      "title": "2027年马斯克发布特斯拉Optimus第3代完全自主运行",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUm9NNWxWMXJOSF94d0p6ajYtSEFhTHNQU25iY2xvYWV4VWVLSk1UdkpDeU9oZHQ2SjdxWjFpaEl2Szg2R240ZklCNVlrMzQxTnY3MmV5ZUdkYnpTT08tMkVzRThFRmJTaVJKRG5wekVlTXpZdlJnUlBoTy1nSkVqWg?oc=5",
-      "publishedAt": "2027-01-02T01:37:45.000Z",
-      "isRelease": true,
-      "titleZh": "2027年马斯克发布特斯拉Optimus第3代完全自主运行",
-      "titleEn": "In 2027, Elon Musk will unveil Tesla's 3rd-generation Optimus, capable of fully autonomous operation."
-    },
-    {
       "id": "n-15995bdbf9",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -227,7 +215,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -323,8 +311,20 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+    },
+    {
+      "id": "n-6c952b2791",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "联合早报",
+      "title": "马斯克：与Anthropic化解模型使用争议",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TaTFnOWlPS1Rlbnp5MnRoY2dOZTNvY2dyTlQtZXp5dmJJMkF2Z0tLZDZwelRLRHdnRHdHbk1CejFSc20tQ01QMEI3Y0JSNko0eWJKUFYzazlQYVJCV3hBbEdUVDNYZzYyVDdz?oc=5",
+      "publishedAt": "2026-12-30T23:21:11.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克：与Anthropic化解模型使用争议",
+      "titleEn": "Musk: Dispute over the use of the Anthropic resolution model"
     },
     {
       "id": "n-c5d8c94ebb",
@@ -491,7 +491,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "OpenAI Voyager 简介",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
