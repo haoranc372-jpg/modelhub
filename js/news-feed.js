@@ -1,7 +1,19 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T10:09:03.237Z",
+  "updatedAt": "2027-01-02T10:59:43.158Z",
   "sourcesCount": 15,
   "items": [
+    {
+      "id": "n-df9afa4c25",
+      "kind": "oss",
+      "vendor": "通义千问 Qwen",
+      "source": "GitHub 官方组织",
+      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "publishedAt": "2027-01-02T10:56:50.000Z",
+      "isRelease": true,
+      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
+      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
     {
       "id": "n-e17e6d3d6a",
       "kind": "leader",
@@ -13,18 +25,6 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克发布特斯拉第三代擎天柱机器人 全程AI自主控制",
       "titleEn": "Musk releases Tesla's third-generation Optimus Prime robot, fully autonomously controlled by AI"
-    },
-    {
-      "id": "n-605f4efe28",
-      "kind": "oss",
-      "vendor": "通义千问 Qwen",
-      "source": "GitHub 官方组织",
-      "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
-      "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T10:06:22.000Z",
-      "isRelease": true,
-      "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
-      "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
     },
     {
       "id": "n-0d71747c26",
@@ -157,6 +157,18 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
       "titleEn": "At the beginning of 2027, Musk put the Grok 5 on the table at only 27% of his competitor's cost."
+    },
+    {
+      "id": "n-afd8da2a8b",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "news.qq.com",
+      "title": "马斯克：Grok 5 AI研究能力世界第一，将开源帮助同行",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fc1ZPMHFHTUYyQnF3bW0wZmJtVTVKRkxuMU9GbmNma0ZkWmI0N1MxZmxmQW04TGpya3lsOVJURFlIUVl6U2dZZmFvOVdfTUZIUV83LTVB?oc=5",
+      "publishedAt": "2027-01-02T01:03:08.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克：Grok 5 AI研究能力世界第一，将开源帮助同行",
+      "titleEn": "Musk: Grok 5 AI ranks first in the world in research capabilities and will open source to help peers"
     },
     {
       "id": "n-1e01d1bc52",
@@ -313,18 +325,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "deepseek-ai/3FS：一款高性能分布式文件系统，旨在应对 AI 训练和推理的挑战",
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
-    },
-    {
-      "id": "n-27c5998b71",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "纽约时报中文网",
-      "title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeDVTTkdkaEFmeW53c2d3SGNpdjczY2VCLUVpSHV6bkM5Z2JBMEwzVU9ORkJURGpUb25tRTFwZEpGX2ptRW9OejBMVnVsVHA2b0xnNzE1YndtaHdXbE5nVTRTVUhTTU1zd0NOS29QM1ZGR3ItNGI1clFJQW5LTUFKSW13NnRjMWM?oc=5",
-      "publishedAt": "2026-12-31T04:54:09.000Z",
-      "isRelease": false,
-      "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
-      "titleEn": "How Musk distilled the artificial intelligence of Anthropic and was \"caught red-handed\""
     },
     {
       "id": "n-1e65404022",
