@@ -1,15 +1,15 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T11:32:05.301Z",
+  "updatedAt": "2027-01-02T12:35:07.513Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-cc1024f5d4",
+      "id": "n-65b0c5315f",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T11:29:04.000Z",
+      "publishedAt": "2027-01-02T12:32:20.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -24,7 +24,7 @@ window.MODELHUB_NEWS = {
       "publishedAt": "2027-01-02T10:33:04.000Z",
       "isRelease": false,
       "titleZh": "马斯克与杨立昆讨论人形机器人AI架构，特斯拉Optimus技术路线曝光",
-      "titleEn": "马斯克与杨立昆讨论人形机器人AI架构，特斯拉Optimus技术路线曝光"
+      "titleEn": "Elon Musk and Yann LeCun Discuss the AI Architecture of Humanoid Robots, Revealing Tesla's Optimus Technology Roadmap"
     },
     {
       "id": "n-0d71747c26",
@@ -87,6 +87,18 @@ window.MODELHUB_NEWS = {
       "titleEn": "Elon Musk and Yann LeCun Rarely Agree: No AI Large Model Can Control Robots in Real Time"
     },
     {
+      "id": "n-edd0ac97fd",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪网",
+      "title": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lZi1CcmJzNUtFZXlsT2lBeGp0TkRIU09EMTVnZTA1eG96YmFubDB1RVlkdEN5eGdYVEZBeXZQOWdzNVAyeHhweTRmSkRCOGVEU1VRMlhsVVo1LWdzbmRSWXBBZFZ5NFg0U3VNUzNLZmxxOXc?oc=5",
+      "publishedAt": "2027-01-02T05:34:13.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
+      "titleEn": "Musk asked whether Claude was used to train Grok. After the employee denied it, he admitted that the clarification letter was written by Claude."
+    },
+    {
       "id": "n-78f6d40775",
       "kind": "oss",
       "vendor": "Kimi 月之暗面",
@@ -95,7 +107,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/MoonshotAI/kimi-code",
       "publishedAt": "2027-01-02T05:18:43.000Z",
       "isRelease": false,
-      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "titleZh": "MoonshotAI/kimi-code：Kimi Code CLI — Next-Gen Agents 的起点",
       "titleEn": "MoonshotAI/kimi-code：Kimi Code CLI — The Starting Point for Next-Gen Agents"
     },
     {
@@ -171,13 +183,13 @@ window.MODELHUB_NEWS = {
       "titleEn": "anthropics/terraform-provider-anthropic: Recent repository updates"
     },
     {
-      "id": "n-edaa72146a",
+      "id": "n-0d118afb91",
       "kind": "leader",
       "vendor": "xAI",
       "source": "东方财富",
       "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84UUpsN1U3c3RDUWtsNVg3QmNLcXh2YXQ0T2k3WHo1cGhmWTJ6Wk1tZ0tpT3k0M1FtUGtzZi1HNkdwZHFTcGI5cTdzOV8xVkx0NWlzOUpFQXV0aEhIenlWeQ?oc=5",
-      "publishedAt": "2027-01-01T17:13:46.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBfbVJoN1RNM2Vkc1otTy1POFJETHIxTFBoSWVIYlBHMlFldzdRb3JTRjVSTWo4d0ZERWxwSGRQT21zaTlTTDJvSkhwSjVoR2Z6clpWZ290aEpCQWEtUlJwWThDN01ZQQ?oc=5",
+      "publishedAt": "2027-01-01T17:51:31.000Z",
       "isRelease": false,
       "titleZh": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
       "titleEn": "Elon Musk: The real challenge with the AI robot lies in the real-time processing of massive amounts of visual information."
@@ -227,7 +239,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin.",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -315,18 +327,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "deepseek-ai/3FS：A high-performance distributed file system designed to address the challenges of AI training and inference"
     },
     {
-      "id": "n-b48f940875",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "第一财经",
-      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
-      "publishedAt": "2026-12-31T00:53:41.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "titleEn": "DeepSeek新模型限时内测！速度更快，烧钱也更快了"
-    },
-    {
       "id": "n-1e65404022",
       "kind": "official",
       "vendor": "Hugging Face",
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "Introducing OpenAI Voyager",
+      "titleZh": "隆重推出 OpenAI Voyager",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
