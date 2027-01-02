@@ -1,18 +1,42 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T06:40:39.711Z",
+  "updatedAt": "2027-01-02T07:45:38.888Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-1880780f2e",
+      "id": "n-0eea6728b9",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T06:39:58.000Z",
+      "publishedAt": "2027-01-02T07:45:19.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-c3b809413d",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2027-01-02T07:25:26.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
+    {
+      "id": "n-8971fefb25",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网科技",
+      "title": "Grok 5首批实测：29000个AI一起做游戏，马斯克杀回来了",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5hNkxocXpOcW85bmwyd0FNbU4yLWtzMnVVSDVrdGpyOHFSWlAyTFI4R1hhWFQxeHNqcFFWaWV4NkxrTDl6WGZNQUxOcUc?oc=5",
+      "publishedAt": "2027-01-02T06:53:00.000Z",
+      "isRelease": false,
+      "titleZh": "Grok 5首批实测：29000个AI一起做游戏，马斯克杀回来了",
+      "titleEn": "Grok 5 First Batch Test Results: 29,000 AI playing games together. Musk is back with a vengeance."
     },
     {
       "id": "n-14f726c24c",
@@ -37,6 +61,18 @@ window.MODELHUB_NEWS = {
       "isRelease": true,
       "titleZh": "马斯克、杨立昆罕见达成共识：没有任何AI大模型能实时控制机器人",
       "titleEn": "Elon Musk and Yann LeCun Rarely Agree: No AI Large Model Can Control Robots in Real Time"
+    },
+    {
+      "id": "n-edd0ac97fd",
+      "kind": "leader",
+      "vendor": "Anthropic",
+      "source": "新浪网",
+      "title": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lZi1CcmJzNUtFZXlsT2lBeGp0TkRIU09EMTVnZTA1eG96YmFubDB1RVlkdEN5eGdYVEZBeXZQOWdzNVAyeHhweTRmSkRCOGVEU1VRMlhsVVo1LWdzbmRSWXBBZFZ5NFg0U3VNUzNLZmxxOXc?oc=5",
+      "publishedAt": "2027-01-02T05:34:13.000Z",
+      "isRelease": false,
+      "titleZh": "马斯克追问是否用Claude训练Grok，员工否认后承认澄清信由Claude写",
+      "titleEn": "Musk asked whether Grok was trained using Claude. After denying it, the employee admitted that the clarification letter was written by Claude."
     },
     {
       "id": "n-78f6d40775",
@@ -75,16 +111,16 @@ window.MODELHUB_NEWS = {
       "titleEn": "In 2027, Elon Musk will unveil Tesla's 3rd-generation Optimus, capable of fully autonomous operation."
     },
     {
-      "id": "n-4a5081296b",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2027-01-02T01:25:13.000Z",
+      "id": "n-2c18c99350",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网科技",
+      "title": "马斯克：同行就该互帮互助，我不介意对手用Grok 5搞AI研发",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBLbXFOSjNsNjRPaFJvbFVoMldvVnZmT3Rsc1BDZHd0bWV0TlBjYnlSQWdRR1VMaDJFRVVJMkIwSzdXMFlZejR3b3NtaEE?oc=5",
+      "publishedAt": "2027-01-02T01:17:38.000Z",
       "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+      "titleZh": "马斯克：同行就该互帮互助，我不介意对手用Grok 5搞AI研发",
+      "titleEn": "Elon Musk: Competitors should help each other. I don't mind if they use Grok 5 for AI R&D."
     },
     {
       "id": "n-200cffbcc7",
@@ -109,18 +145,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "苹果 iPhone 18 标准版曝光；华强北二手DDR4 内存价格跳水；马斯克称Grok 5 正在高速进化｜极客早知道",
       "titleEn": "Apple iPhone 18 Standard Edition leaked; Huaqiangbei used DDR4 memory prices plummet; Musk says Grok 5 is evolving rapidly | Geek Early Bird"
-    },
-    {
-      "id": "n-8bf7c1ea1e",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "凤凰网科技",
-      "title": "特斯拉晒Optimus机器人自主干活 马斯克与杨立昆争论机器人“大脑”用什么AI",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBiR0NCSkJfaXZCVDZIejhoeFdPSFJhcnFlbzBic21XR2l0Nzdwb1RvNUt0aGRlN3FMMWxLb1A0TGQxWWd3cjF2UU9JMWE?oc=5",
-      "publishedAt": "2027-01-01T23:30:36.000Z",
-      "isRelease": false,
-      "titleZh": "特斯拉晒Optimus机器人自主干活 马斯克与杨立昆争论机器人“大脑”用什么AI",
-      "titleEn": "Tesla showcases Optimus robot performing tasks autonomously. Musk and Yann LeCun debate what to use for the robot's \"brain.\" AI"
     },
     {
       "id": "n-1e01d1bc52",
@@ -313,30 +337,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
-    },
-    {
-      "id": "n-3a24dd4688",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "21财经",
-      "title": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWS1YS0xRYmxHS0x2TVBVY3N0S3NINkQ2dFFDdEw5c0JtendNd0k2a0dudzc2Z2ZvQm50SHJ4czVpWkJlV095M0Z1ejVCV3dPaWwyYW1MNHNJOHJJMWU5Z2dMMG1IaFBfZ2ZkTlBPc3pMTHE3aDRQY3ZpWEE0QUVlVEVTTmJ3Y1VCMTJLYw?oc=5",
-      "publishedAt": "2026-12-30T23:00:00.000Z",
-      "isRelease": false,
-      "titleZh": "突发！马斯克被“抓包”，偷用 Claude 蒸馏训练 Grok 翻车，访问权限被 Anthropic 一刀切断",
-      "titleEn": "Breaking News! Musk \"caught red-handed\" stealing Claude distillation to train Grok, only to fail, and his access was completely cut off by Anthropic."
-    },
-    {
-      "id": "n-648c8bbaa7",
-      "kind": "leader",
-      "vendor": "Anthropic",
-      "source": "RFI",
-      "title": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
-      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNVjR2OC1QYXVoWkZ6TEhUMWRQYlZ3QnhKQlVybFc2ZzFKWmxYSllyVXNyck9mT2s3UzlNZzU1M2N6eHlJUzJmTlpqVDh3eE50M0xCSkdZR2QxeFJJZXlKTDkzLUMxNGF5RlY1THB0V1pkTmVYbUhQQmFXdi1uTExPalNTSnFVVzdqMURuZEpQLXE5SGFtcDktZGI4Uk14eW1qUFJrUEZmZzZUbUNRSzFMSGcxMjNtaGhBZV90MEp6UWViQmNJYXNHbDdzMHpRNWlsaGdLWE1wclAzemZEWWxEdkE5aldkOFU1TjBRVWx3TVl0N0ZUZTJlSERhMk4zOWxrd3RJVUpmVFJlSnYzNU9Nc1A4a0lKejRQOFVVWHlwcE1RNjl5ZFBRcDEyNE9vZEQwT2xvU1p2WVVtMnFVSklPczM5NzJDakhzZmN3ZXhiT3o?oc=5",
-      "publishedAt": "2026-12-30T20:03:59.000Z",
-      "isRelease": true,
-      "titleZh": "SpaceX工程师秘密利用Anthropic人工智能模型训练Grok",
-      "titleEn": "SpaceX engineers secretly use the Anthropic AI model to train Grok."
     },
     {
       "id": "n-c5d8c94ebb",
