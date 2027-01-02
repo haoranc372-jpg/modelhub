@@ -1,15 +1,27 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T09:29:27.001Z",
+  "updatedAt": "2027-01-02T10:09:03.237Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-f184742a11",
+      "id": "n-e17e6d3d6a",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "马斯克发布特斯拉第三代擎天柱机器人 全程AI自主控制",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZTB4Vm10a2pQOUtyREg1RDdGckpKMUc4Nkg2dVFtREl1MjhwRDY0ZUtRb1RyOENWN2lmRHE4TXh6Yk1UbElEcFlPYjlQOUxhLXp4REJfdXM0U1lCVUlDejY2YUV4Z1VrY01WeWxMSW9VbzVObUMzR0pDQy1vRjI5Xw?oc=5",
+      "publishedAt": "2027-01-02T10:06:53.000Z",
+      "isRelease": true,
+      "titleZh": "马斯克发布特斯拉第三代擎天柱机器人 全程AI自主控制",
+      "titleEn": "Musk releases Tesla's third-generation Optimus Prime robot, fully autonomously controlled by AI"
+    },
+    {
+      "id": "n-605f4efe28",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T09:22:22.000Z",
+      "publishedAt": "2027-01-02T10:06:22.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
@@ -195,18 +207,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "QwenLM/qwen-code-docs：A documentation translation tool specifically designed for Qwen Code"
     },
     {
-      "id": "n-8b83d2f2b5",
-      "kind": "leader",
-      "vendor": "字节跳动",
-      "source": "品玩",
-      "title": "SeedWorld：给Seedance加上coding，就是一个世界",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBVUkNsYmFvbGhSWjUyRFAwTGgyWE44ck80Wi1oa2dGa3F5Z3NUT0RfMk5xM3ozZHZHUDY4bGVSbGgwSWp1b3hUYg?oc=5",
-      "publishedAt": "2027-01-01T14:05:55.000Z",
-      "isRelease": false,
-      "titleZh": "SeedWorld：给Seedance加上coding，就是一个世界",
-      "titleEn": "SeedWorld: Add coding to Seedance, and it becomes a whole world."
-    },
-    {
       "id": "n-821445871c",
       "kind": "oss",
       "vendor": "MiniMax",
@@ -227,7 +227,7 @@ window.MODELHUB_NEWS = {
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "publishedAt": "2027-01-01T09:58:27.000Z",
       "isRelease": false,
-      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切皆插件。",
+      "titleZh": "deepseek-ai/deepseek-harness：DeepSeek Harness：一切都是插件。",
       "titleEn": "deepseek-ai/deepseek-harness：DeepSeek Harness: Everything is a Plugin."
     },
     {
@@ -335,7 +335,7 @@ window.MODELHUB_NEWS = {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "publishedAt": "2026-12-31T00:00:00.000Z",
       "isRelease": false,
-      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到全球开放数据",
+      "titleZh": "Agentic Resource Discovery 1.0 和 Banyan：将 Agents 连接到世界开放数据",
       "titleEn": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
     },
     {
@@ -503,7 +503,7 @@ window.MODELHUB_NEWS = {
       "url": "https://openai.com/index/voyager",
       "publishedAt": "2026-12-21T14:00:00.000Z",
       "isRelease": true,
-      "titleZh": "隆重推出 OpenAI Voyager",
+      "titleZh": "OpenAI Voyager 简介",
       "titleEn": "Introducing OpenAI Voyager"
     },
     {
