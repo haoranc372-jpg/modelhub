@@ -1,18 +1,54 @@
 window.MODELHUB_NEWS = {
-  "updatedAt": "2027-01-02T00:53:21.049Z",
+  "updatedAt": "2027-01-02T01:49:51.534Z",
   "sourcesCount": 15,
   "items": [
     {
-      "id": "n-e292d94566",
+      "id": "n-c6bf737caf",
       "kind": "oss",
       "vendor": "通义千问 Qwen",
       "source": "GitHub 官方组织",
       "title": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model",
       "url": "https://github.com/QwenLM/qwen-code",
-      "publishedAt": "2027-01-02T00:51:28.000Z",
+      "publishedAt": "2027-01-02T01:49:20.000Z",
       "isRelease": true,
       "titleZh": "QwenLM/qwen-code：适用于终端、IDE、桌面、浏览器和聊天的开源 AI 编码代理 — MCP、子代理、技能、多模型",
       "titleEn": "QwenLM/qwen-code：Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model"
+    },
+    {
+      "id": "n-4f29032311",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "新浪网",
+      "title": "2027年马斯克发布特斯拉Optimus第3代完全自主运行",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUm9NNWxWMXJOSF94d0p6ajYtSEFhTHNQU25iY2xvYWV4VWVLSk1UdkpDeU9oZHQ2SjdxWjFpaEl2Szg2R240ZklCNVlrMzQxTnY3MmV5ZUdkYnpTT08tMkVzRThFRmJTaVJKRG5wekVlTXpZdlJnUlBoTy1nSkVqWg?oc=5",
+      "publishedAt": "2027-01-02T01:37:45.000Z",
+      "isRelease": true,
+      "titleZh": "2027年马斯克发布特斯拉Optimus第3代完全自主运行",
+      "titleEn": "In 2027, Elon Musk will unveil Tesla's 3rd-generation Optimus, which will operate fully autonomously."
+    },
+    {
+      "id": "n-4a5081296b",
+      "kind": "oss",
+      "vendor": "Anthropic",
+      "source": "GitHub 官方组织",
+      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
+      "url": "https://github.com/anthropics/claude-code",
+      "publishedAt": "2027-01-02T01:25:13.000Z",
+      "isRelease": false,
+      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
+      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
+    },
+    {
+      "id": "n-200cffbcc7",
+      "kind": "leader",
+      "vendor": "xAI",
+      "source": "凤凰网财经",
+      "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9WSWhMeHhCWUw4WHRqdmVpZnNKNWNCMENJZ2JjXzZ3SXJtTkcycWJwdXNlTXRLakp2bjJMZzVaZmwwMGloUU8xS1RCVTZCWTdI?oc=5",
+      "publishedAt": "2027-01-02T01:05:56.000Z",
+      "isRelease": false,
+      "titleZh": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+      "titleEn": "At the beginning of 2027, Musk put the Grok 5 on the table at only 27% of his competitor's cost."
     },
     {
       "id": "n-8aaf3f69bf",
@@ -37,18 +73,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "anthropics/terraform-provider-anthropic：仓库近期更新",
       "titleEn": "anthropics/terraform-provider-anthropic: Recent repository updates"
-    },
-    {
-      "id": "n-5370b78ffa",
-      "kind": "oss",
-      "vendor": "Anthropic",
-      "source": "GitHub 官方组织",
-      "title": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps",
-      "url": "https://github.com/anthropics/claude-code",
-      "publishedAt": "2027-01-01T22:25:34.000Z",
-      "isRelease": false,
-      "titleZh": "anthropics/claude-code：Claude Code 是一款代理式编码工具，驻留在您的终端中，能够理解您的代码库，并帮助",
-      "titleEn": "anthropics/claude-code：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps"
     },
     {
       "id": "n-430d9502b8",
@@ -159,18 +183,6 @@ window.MODELHUB_NEWS = {
       "titleEn": "zai-org/GLM-V：GLM-4.6V/4.5V/4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
     },
     {
-      "id": "n-1d6e9ffab1",
-      "kind": "leader",
-      "vendor": "xAI",
-      "source": "爱范儿",
-      "title": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
-      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBaTHpSM25UNGtoLW9INHRSdVppOEtyZWo0ZDVFU1dhZV9BakJRVDJrSDV0NGhBWUZxakcwc0ZJaFB4UEE?oc=5",
-      "publishedAt": "2026-12-31T23:50:41.000Z",
-      "isRelease": false,
-      "titleZh": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
-      "titleEn": "Musk just made a big move to kick off the year! The Grok 5 and the third-generation Optimus Prime make their debut in real-world tests, continuing to deliver powerful performance."
-    },
-    {
       "id": "n-e777127131",
       "kind": "leader",
       "vendor": "DeepSeek",
@@ -253,18 +265,6 @@ window.MODELHUB_NEWS = {
       "isRelease": false,
       "titleZh": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
       "titleEn": "How Musk distilled the AI of Anthropic and was \"caught red-handed\""
-    },
-    {
-      "id": "n-b48f940875",
-      "kind": "leader",
-      "vendor": "DeepSeek",
-      "source": "第一财经",
-      "title": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBid3JydWdnX1NLRk9aVlJlbzBLUkZQVExzYnAwQXAycC0yekRYN1VJSU9KQ2VKTmpKdV9jbXo1UDM5VzI2eG1FbTRjSDd1aDRD?oc=5",
-      "publishedAt": "2026-12-31T00:53:41.000Z",
-      "isRelease": true,
-      "titleZh": "DeepSeek新模型限时内测！速度更快，烧钱也更快了",
-      "titleEn": "Limited-time beta testing of the new DeepSeek model! Faster speed, but also burns through money faster."
     },
     {
       "id": "n-1e65404022",
